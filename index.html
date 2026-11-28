@@ -18,6 +18,8 @@
 </script>
 <noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
 <!-- /ey-guard -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(self!==top)top.location=self.location.href}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web Tasarım ve Web Sitesi Yaptırma | 81 İlde Uzaktan | EY Studios TR</title>
 <meta name="description" content="İstanbul, Ankara, İzmir, Isparta ve Türkiye'nin 81 iline uzaktan web tasarım. Avukat, doktor, diyetisyen ve işletmeler için mobil uyumlu web sitesi. Kurucu: Emre Yüksel - EY Studios TR.">
@@ -1699,23 +1701,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 (function () {
   /* Sayfadaki tr/en/de sözlüğünü satır içi script'ten kendisi okur */
   var I = window.EY_I18N;
-  if (!I) {
-    try {
-      Array.prototype.forEach.call(document.scripts, function (s) {
-        var t = s.textContent, m = t.indexOf('const i18n = ');
-        if (I || m < 0) return;
-        var a = t.indexOf('{', m), depth = 0, i = a, q = null;
-        for (; i < t.length; i++) {
-          var c = t[i];
-          if (q) { if (c === '\\') i++; else if (c === q) q = null; }
-          else if (c === '"' || c === "'") q = c;
-          else if (c === '{') depth++;
-          else if (c === '}' && --depth === 0) break;
-        }
-        I = (new Function('return ' + t.slice(a, i + 1)))();
-      });
-    } catch (e) {}
-  }
   if (!I) { console.warn('ey-lang: çeviri sözlüğü okunamadı.'); return; }
 
   /* ES / NL / FR / IT / RU: ana metinler. Burada olmayan anahtarlar İngilizceye düşer. */
