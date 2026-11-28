@@ -182,8 +182,12 @@
   .chrome i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--line); display: block; }
   .chrome span { margin-left: .6rem; font-size: .78rem; color: var(--muted); min-height: 1.1em; }
 
-  .site .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; z-index: 2; transition: opacity .45s ease; }
-  .site .shot.swap { opacity: 0; }
+  /* Gerçek ekran görüntüsü: çerçeve görüntünün kendi oranını alır, kırpma olmaz; eski sahte içerik gizlenir */
+  .stage .browser, .stage .phone { aspect-ratio: auto; }
+  .stage .site { padding: 0 !important; gap: 0 !important; display: block; background: var(--s-bg); }
+  .stage .site > :not(.shot) { display: none !important; }
+  .site .shot { position: relative; display: block; width: 100%; height: auto; transition: opacity .35s ease; }
+  .site .shot.swap { opacity: .15; }
   .site { position: relative; overflow: hidden; flex: 1; display: flex; flex-direction: column; gap: .8rem; padding: 1.2rem 1.4rem; background: var(--s-bg); color: var(--s-ink); transition: background-color .7s ease, color .7s ease; }
   .s-nav { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .8rem; }
   .s-links i { display: inline-block; width: 1.8rem; height: .28rem; background: currentColor; opacity: .25; border-radius: 2px; margin-left: .5rem; }
