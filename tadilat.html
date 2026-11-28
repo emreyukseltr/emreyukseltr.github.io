@@ -65,13 +65,15 @@ header.s{background:rgba(11,10,8,.94);border-color:var(--line)}
 nav.links{display:none;gap:26px}
 nav.links a{text-decoration:none;font-size:14px;color:var(--mut)}
 nav.links a:hover{color:var(--ink)}
-.hcall{min-height:42px;padding:0 14px;font-size:14px}
+[hidden]{display:none!important}
+.hcall{min-height:42px;padding:0 14px;font-size:14px;white-space:nowrap;flex:none}
+@media (max-width:380px){.hcall{padding:0 11px;font-size:13px;gap:6px}.brand .ic{width:34px;height:34px}.brand b{font-size:16px}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:110px 0 46px;overflow:hidden}
 .hero .bgw{position:absolute;inset:0;overflow:hidden}.hero .bg{position:absolute;inset:0;background:url(media/tadilat/ev.webp) center/cover no-repeat;transform-origin:50% 58%;animation:pull 7s cubic-bezier(.16,.7,.2,1) .2s both;will-change:transform}
 @keyframes pull{from{transform:scale(2.6)}to{transform:scale(1)}}
-@media (max-width:719px){.hero .bgw{bottom:auto;height:calc(100vw * .776 + 80px)}.hero .bg{background-size:100% auto;background-position:50% 100%}.hero:after{background:linear-gradient(180deg,rgba(11,10,8,.5) 0,rgba(11,10,8,0) 90px,rgba(11,10,8,0) calc(100vw * .6),var(--bg) calc(100vw * .776 + 80px))}}
+@media (max-width:719px){.hero{min-height:0;align-items:flex-start;padding-top:calc(100vw * .776 + 92px)}.hero .bgw{bottom:auto;height:calc(100vw * .776 + 80px)}.hero .bg{background-size:100% auto;background-position:50% 100%}.hero:after{background:linear-gradient(180deg,rgba(11,10,8,.5) 0,rgba(11,10,8,0) 90px,rgba(11,10,8,0) calc(100vw * .6),var(--bg) calc(100vw * .776 + 80px))}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.55) 0%,rgba(11,10,8,.25) 30%,rgba(11,10,8,.82) 68%,var(--bg) 100%)}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{font-size:clamp(50px,14vw,104px);margin:14px 0 10px}
@@ -407,6 +409,15 @@ footer a{color:var(--gold2)}
   var b=document.querySelector('.demo-back');
   new IntersectionObserver(function(e){var on=e[0].isIntersecting;mb.classList.toggle('h',on);b.style.transition='opacity .35s';b.style.opacity=on?'0':'';b.style.pointerEvents=on?'none':'';if(on){b.setAttribute('tabindex','-1');b.setAttribute('aria-hidden','true')}else{b.removeAttribute('tabindex');b.removeAttribute('aria-hidden')}}).observe(ft);
 })();
+</script>
+<script>
+/* "örnek çalışma" etiketi alttaki sabit çubukların üstüne binmesin: çubuğun gerçek yüksekliğini ölçüp üstüne yerleşir */
+(function(){var d=document.querySelector('.demo-back');if(!d)return;var base=null;
+function fit(){if(base===null)base=parseFloat(getComputedStyle(d).bottom)||16;var a=d.getBoundingClientRect(),H=innerHeight,need=0;
+[].forEach.call(document.querySelectorAll('body *'),function(e){if(e===d||d.contains(e))return;var cs=getComputedStyle(e);if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.1)return;var r=e.getBoundingClientRect();if(!r.width||!r.height||r.bottom<H-4||r.height>H*.5)return;if(r.left<a.right&&r.right>a.left)need=Math.max(need,H-r.top+10)});
+d.style.bottom=Math.max(base,need)+'px'}
+var t=0;function q(){clearTimeout(t);t=setTimeout(fit,60)}
+addEventListener('load',fit);addEventListener('resize',q);addEventListener('scroll',q,{passive:true});document.addEventListener('click',function(){setTimeout(fit,350)});setTimeout(fit,600)})();
 </script>
 </body>
 </html>
