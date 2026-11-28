@@ -180,7 +180,7 @@
   .browser { border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 40px 80px rgba(4,8,60,.5); aspect-ratio: 16 / 11; display: flex; flex-direction: column; }
   .chrome { display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--ink); flex: none; }
   .chrome i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--line); display: block; }
-  .chrome span { margin-left: .6rem; font-size: .78rem; color: var(--muted); min-height: 1.1em; }
+  .chrome span { margin-left: .6rem; font-size: .78rem; color: var(--muted); display: block; height: 1.5em; line-height: 1.5em; overflow: hidden; white-space: nowrap; }
 
   /* Gerçek ekran görüntüsü: çerçeve görüntünün kendi oranını alır, kırpma olmaz; eski sahte içerik gizlenir */
   .stage .browser, .stage .phone { aspect-ratio: auto; }
@@ -1207,9 +1207,9 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 
   function typeInto(el, text) {
     clearInterval(typeTimer);
-    var i = 0; el.textContent = '';
+    var i = 0; el.textContent = '\u00a0';
     typeTimer = setInterval(function () {
-      i++; el.textContent = text.slice(0, i);
+      i++; el.textContent = text.slice(0, i) || '\u00a0';
       if (i >= text.length) clearInterval(typeTimer);
     }, 32);
   }
