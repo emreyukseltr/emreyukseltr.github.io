@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Çiçek Atölyesi — örnek site</title>
+<meta name="description" content="Buketler, aranjmanlar ve orkideler. Seçin, sepete ekleyin, WhatsApp'tan sipariş verin.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f5ef">
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{--bg:#f7f5ef;--bg2:#eef0e6;--card:#fff;--ink:#22301f;--mut:#5f6b5a;--leaf:#2f5d3a;--leaf2:#dfe9d8;--rose:#c2506a;--line:rgba(34,48,31,.12);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden;overflow-wrap:anywhere}
+a{color:inherit}img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;background:none;border:0}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.k{font:800 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;color:var(--leaf)}
+h2{font-size:clamp(34px,6vw,54px);margin:8px 0 12px}
+.lead{color:var(--mut);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;font:800 15px/1 var(--sans);text-decoration:none;text-align:center;transition:transform .2s}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:#1f9d55;color:#fff;box-shadow:0 10px 26px rgba(31,157,85,.25)}
+.btn-dark{background:var(--leaf);color:#fff}
+.btn-ghost{border:1.5px solid var(--leaf);color:var(--leaf)}
+.ico{width:20px;height:20px;flex:none}
+header{position:sticky;top:0;z-index:40;background:rgba(247,245,239,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px}
+.logo{text-decoration:none;min-width:0}
+.logo b{display:block;font:600 25px/1 var(--serif);color:var(--leaf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo small{display:block;font:700 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--leaf);color:#fff;font:800 13px/1 var(--sans);flex:none}
+.cartbtn .n{min-width:22px;height:22px;border-radius:99px;background:#fff;color:var(--leaf);display:grid;place-items:center;font-size:12px;padding:0 6px}
+.hero{padding:30px 0 20px}
+.hero-g{display:grid;gap:26px;align-items:center}
+.hero h1{font-size:clamp(44px,10vw,84px);margin:10px 0 14px}
+.hero h1 em{color:var(--rose)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero-img{border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2);position:relative;box-shadow:0 30px 60px -32px rgba(34,48,31,.5)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img .tag{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.93);border-radius:14px;padding:12px 14px;font:700 13px/1.35 var(--sans);color:var(--leaf)}
+.hero-img .tag span{display:block;font-weight:500;color:var(--mut);font-size:12px}
+@media(min-width:860px){.hero{padding:60px 0 36px}.hero-g{grid-template-columns:1.1fr .9fr;gap:56px}}
+.perks{display:grid;gap:10px;margin-top:22px}
+.perk{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.perk i{font-style:normal;font-size:20px;line-height:1.2}
+.perk b{display:block;font-size:15px}.perk span{color:var(--mut);font-size:14px}
+@media(min-width:620px){.perks{grid-template-columns:repeat(3,1fr)}}
+section{padding:60px 0}
+.cat-sec{background:var(--bg2)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;background:#fff3d6;color:#8a5a12;font:800 11px/1.2 var(--sans);letter-spacing:.06em}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin:18px 0 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:700 13px/1 var(--sans);color:var(--leaf);white-space:nowrap}
+.filters button[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.p{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.p[hidden]{display:none}
+.p .ph{aspect-ratio:4/5;background:var(--bg2);overflow:hidden}
+.p img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.p:hover img{transform:scale(1.04)}
+.p .bd{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.p .occ{font:700 11px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.p h3{font:600 21px/1.1 var(--serif);color:var(--ink)}
+.p .ds{color:var(--mut);font-size:13px;line-height:1.4}
+.p .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
+.p .pr{font:800 16px/1 var(--sans);color:var(--leaf);white-space:nowrap}
+.add{min-height:40px;padding:0 14px;border-radius:12px;background:var(--leaf2);color:var(--leaf);font:800 13px/1 var(--sans)}
+.add.ok{background:var(--leaf);color:#fff}
+.note-sm{margin-top:16px;color:var(--mut);font-size:13.5px}
+.how{display:grid;gap:12px;margin-top:22px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.how b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;font-size:14px;margin-bottom:10px}
+.how h3{font-size:24px;margin-bottom:4px}.how p{color:var(--mut);font-size:15px}
+@media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+.custom{background:var(--leaf);color:#e9efe5;border-radius:30px;padding:30px 24px;display:grid;gap:18px;align-items:center}
+.custom h2{color:#fff}.custom p{color:#d5e0cf}
+@media(min-width:860px){.custom{grid-template-columns:1.3fr .7fr;padding:44px}}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 18px}
+.faq{display:grid;gap:10px;margin-top:20px}
+summary{list-style:none;cursor:pointer;padding:16px 0;font:700 16px/1.35 var(--sans);display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--rose);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);padding:0 0 16px}
+.contact{text-align:center}
+.contact .cta{justify-content:center}
+.addr{margin-top:14px;color:var(--mut);font-size:14px}
+footer{padding:28px 0 90px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.demo-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:rgba(34,48,31,.92);color:#fff;font:700 12px/1 var(--sans);padding:12px 15px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s}
+.has-bar .demo-back,.has-bar .fab{opacity:0;pointer-events:none}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;gap:8px;min-height:54px;padding:0 18px;border-radius:99px;background:var(--leaf);color:#fff;font:800 14px/1 var(--sans);box-shadow:0 12px 28px rgba(0,0,0,.25);transition:opacity .3s,transform .3s;transform:translateY(120px)}
+.fab.on{transform:none}
+.fab .n{min-width:22px;height:22px;border-radius:99px;background:#fff;color:var(--leaf);display:grid;place-items:center;font-size:12px;padding:0 6px}
+/* cart drawer */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(20,28,18,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:81;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:28px}
+.dx{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:22px}
+.db{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.ci{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+.ci img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.ci b{display:block;font-size:14px;line-height:1.25}.ci span{color:var(--mut);font-size:13px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:10px;background:var(--leaf2);color:var(--leaf);font-weight:800}
+.qty em{font-style:normal;min-width:18px;text-align:center;font-weight:800}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+.fld{display:grid;gap:6px}
+.fld label{font:700 13px/1.2 var(--sans)}
+.fld input,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:12px;font-size:16px}
+.fld textarea{min-height:76px;resize:vertical}
+.df{border-top:1px solid var(--line);padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font:800 17px/1 var(--sans)}
+.df small{color:var(--mut);font-size:12.5px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <a class="logo" href="#top"><b class="bn">Çiçek Atölyesi</b><small>Çiçekçi · <span class="cy">Ankara</span></small></a>
+  <button class="cartbtn" data-open aria-label="Sepeti aç">Sepet <span class="n" data-count>0</span></button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hero-g">
+  <div class="rv">
+    <span class="k">Buket · Aranjman · Orkide</span>
+    <h1>Sevdiklerinize <em>çiçekle</em> söyleyin.</h1>
+    <p class="lead">Buketinizi seçin, sepete ekleyin, teslim gününü ve kart notunuzu yazın. Sipariş WhatsApp'tan bize gelir; teslimatı birlikte netleştiririz.</p>
+    <div class="cta">
+      <a class="btn btn-dark" href="#cicekler">Buketleri gör</a>
+      <a class="btn btn-wa wa" href="#"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp'tan sor</a>
+    </div>
+    <div class="perks">
+      <div class="perk"><i>🚚</i><div><b>Adrese teslim</b><span>Teslim gününü ve semtinizi yazın, saati birlikte ayarlayalım.</span></div></div>
+      <div class="perk"><i>💌</i><div><b>Kart notu</b><span>Mesajınızı yazın, el yazısıyla karta ekleyelim.</span></div></div>
+      <div class="perk"><i>🌿</i><div><b>Taze çiçek</b><span>Her buket sipariş günü hazırlanır.</span></div></div>
+    </div>
+  </div>
+  <div class="hero-img rv">
+    <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=900&q=70&auto=format&fit=crop" alt="Pembe ve beyaz güllerden buket" width="900" height="1125" fetchpriority="high">
+    <div class="tag">Bugün kime çiçek gönderiyoruz?<span>Sepete ekleyin, WhatsApp'tan tek mesajla sipariş verin.</span></div>
+  </div>
+</div></section>
+
+<section id="cicekler" class="cat-sec"><div class="wrap">
+  <div class="head"><div><span class="k">Buketler &amp; aranjmanlar</span><h2 class="rv">Seçin, sepete ekleyin</h2></div><span class="badge">Örnek fiyatlar</span></div>
+  <div class="filters" role="group" aria-label="Özel gün">
+    <button aria-pressed="true" data-f="all">Hepsi</button>
+    <button aria-pressed="false" data-f="sev">Sevgiliye</button>
+    <button aria-pressed="false" data-f="dg">Doğum günü</button>
+    <button aria-pressed="false" data-f="bb">Yeni bebek &amp; geçmiş olsun</button>
+    <button aria-pressed="false" data-f="ac">Açılış &amp; tebrik</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note-sm">Fotoğraflar örnek amaçlıdır; sitenizde kendi buketlerinizin fotoğrafları ve fiyatlarınız yer alır.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="k">Nasıl sipariş verilir?</span>
+  <h2 class="rv">Üç adımda çiçeğiniz yolda</h2>
+  <div class="how">
+    <div class="rv"><b>1</b><h3>Buketi seçin</h3><p>Özel güne göre filtreleyin, beğendiklerinizi sepete ekleyin.</p></div>
+    <div class="rv"><b>2</b><h3>Teslim bilgisini yazın</h3><p>Teslim günü, semt ve kart notunu sepette yazın.</p></div>
+    <div class="rv"><b>3</b><h3>WhatsApp'tan gönderin</h3><p>Sipariş tek mesajla bize gelir; teslimat saatini ve ödemeyi birlikte netleştiririz.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="custom rv">
+    <div><span class="k" style="color:#f3c2cd">Size özel tasarım</span><h2>Aklınızdaki buketi biz yapalım</h2><p>Renk, bütçe ya da gördüğünüz bir buketin fotoğrafını gönderin; size özel hazırlayalım. Düğün, nişan ve açılış için toplu siparişleri de konuşalım.</p></div>
+    <a class="btn btn-wa wa" data-msg="custom" href="#"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>Fotoğraf / fikir gönder</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <span class="k">Sık sorulanlar</span>
+  <h2 class="rv">Aklınıza takılanlar</h2>
+  <div class="faq">
+    <details><summary>Aynı gün teslimat yapıyor musunuz?</summary><p>Siparişinizi ne kadar erken verirseniz aynı gün teslim o kadar kolay olur. Teslim saatini ve semtinizi mesajınızda yazın, size hemen dönelim.</p></details>
+    <details><summary>Ödemeyi nasıl yapıyorum?</summary><p>Sipariş WhatsApp'tan bize geldikten sonra ödeme yöntemini (havale/EFT, kapıda ya da mağazada) birlikte netleştiriyoruz.</p></details>
+    <details><summary>Kart notu ekleyebilir miyim?</summary><p>Evet. Sepette "kart notu" alanına mesajınızı yazın; karta ekleyip buketle birlikte teslim ediyoruz.</p></details>
+    <details><summary>Fotoğraftaki buketin aynısını alabilir miyim?</summary><p>Mevsime göre çiçek çeşidi değişebilir; aynı renk ve stilde hazırlıyoruz. Farklı bir şey olacaksa önceden size soruyoruz.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap contact">
+  <span class="k">Mağaza &amp; iletişim</span>
+  <h2 class="rv">Çiçek göndermeye hazırız</h2>
+  <div class="cta">
+    <a class="btn btn-wa wa" href="#"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp'tan yaz</a>
+    <a class="btn btn-ghost ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+    <a class="btn btn-ghost" id="dir" href="#" target="_blank" rel="noopener">Yol tarifi</a>
+  </div>
+  <div class="addr"><span class="bn">Çiçek Atölyesi</span> · <span class="cy">Ankara</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span class="bn">Çiçek Atölyesi</span> · <span class="cy">Ankara</span></span><span>Tasarım &amp; geliştirme: <a href="https://eystudios.com.tr">EY Studios</a></span></div></footer>
+
+<button class="fab" data-open aria-label="Sepeti aç">Sepeti gör <span class="n" data-count>0</span></button>
+<a class="demo-back" href="index.html">← EY Studios örnek çalışma</a>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Sepet">
+  <div class="dh"><h3>Sepetiniz</h3><button class="dx" id="dx" aria-label="Kapat">×</button></div>
+  <div class="db">
+    <div id="items"></div>
+    <div class="fld"><label for="f-date">Teslim günü</label><input id="f-date" type="date"></div>
+    <div class="fld"><label for="f-area">Teslimat semti / adres</label><input id="f-area" type="text" placeholder="Örn. Çankaya, Kızılay" autocomplete="off"></div>
+    <div class="fld"><label for="f-note">Kart notu (isteğe bağlı)</label><textarea id="f-note" placeholder="Örn. İyi ki doğdun canım annem…"></textarea></div>
+  </div>
+  <div class="df">
+    <div class="tot"><span>Toplam</span><span id="tot">0 TL</span></div>
+    <a class="btn btn-wa" id="send" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp'tan sipariş ver</a>
+    <small>Teslimat ücreti ve saati sipariş mesajından sonra birlikte netleşir.</small>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  function g(k,n){return (q.get(k)||'').trim().slice(0,n)}
+  var NAME=g('m',50)||'Çiçek Atölyesi',NOCITY=q.has('c')&&!g('c',30),CITY=g('c',30)||'Ankara',IG=g('ig',40).replace(/[^\w.]/g,'');
+  var WA=(g('w',20).replace(/\D/g,''))||'905306284284';
+  document.querySelectorAll('.bn').forEach(function(e){e.textContent=NAME});
+  document.querySelectorAll('.cy').forEach(function(e){e.textContent=CITY});
+  if(NOCITY){document.querySelectorAll('.cy').forEach(function(e){var p=e.previousSibling;if(p&&p.nodeType===3)p.textContent=p.textContent.replace(/\s*·\s*$/,'');e.remove()})}
+  document.title=NOCITY?NAME:NAME+' — '+CITY;
+  document.getElementById('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(NOCITY?NAME:NAME+' '+CITY);
+  if(IG){var ig=document.querySelector('.ig');ig.href='https://instagram.com/'+IG;ig.hidden=false}
+  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  var MSG={def:'Merhaba '+NAME+', çiçek siparişi hakkında bilgi almak istiyorum.',custom:'Merhaba '+NAME+', size özel bir buket yaptırmak istiyorum. Fotoğrafını/fikrimi şimdi gönderiyorum.\nBütçem: \nTeslim günü: '};
+  document.querySelectorAll('a.wa').forEach(function(a){a.href=wa(MSG[a.getAttribute('data-msg')]||MSG.def);a.target='_blank';a.rel='noopener'});
+
+  var U='https://images.unsplash.com/photo-',P='?w=600&q=68&auto=format&fit=crop';
+  var D=[
+    ['1589095181425-c038b3871b6a','Kırmızı gül buketi','11 kırmızı gül, okaliptüs yeşillik','sev','Sevgiliye',1450],
+    ['1523693916903-027d144a2b7d','Pembe & beyaz güller','Pastel güllerden yuvarlak buket','sev dg','Sevgiliye',1250],
+    ['1582794543139-8ac9cb0f7b11','Pembe gül aranjmanı','Yoğun pembe güller, şık ambalaj','sev','Sevgiliye',1100],
+    ['1782647862359-9feecdd97933','Rengârenk mevsim buketi','Mevsimin en canlı çiçekleri','dg','Doğum günü',950],
+    ['1778101410311-6cca527142d6','Ayçiçekli neşe buketi','Ayçiçeği, gül ve ortanca','dg bb','Doğum günü',1150],
+    ['1572454591674-2739f30d8c40','Cam vazoda aranjman','Pembe-bej tonlarda, vazosuyla','dg ac','Doğum günü',1350],
+    ['1763073064881-9bf81eadd3e2','Kır çiçekleri testisi','Rustik testide kır çiçekleri','bb','Geçmiş olsun',1050],
+    ['1622658641558-235f26dd270b','Kuru çiçek buketi','Uzun ömürlü, şeftali ambalajlı','bb','Yeni bebek',850],
+    ['1548014251-6c4f4b6055d3','Beyaz orkide (2 dal)','Seramik saksıda, uzun ömürlü','ac','Açılış & tebrik',1600],
+    ['1611850916723-9a5f14e9e20e','Pembe orkide','Çift dallı, hediye ambalajlı','ac bb','Açılış & tebrik',1700]
+  ];
+  function tl(n){return n.toLocaleString('tr-TR')+' TL'}
+  var grid=document.getElementById('grid'),h='';
+  D.forEach(function(p,i){
+    h+='<article class="p" data-c="'+p[3]+'"><div class="ph"><img loading="lazy" src="'+U+p[0]+P+'" alt="'+p[1]+'" width="600" height="750"></div><div class="bd"><span class="occ">'+p[4]+'</span><h3>'+p[1]+'</h3><span class="ds">'+p[2]+'</span><div class="row"><span class="pr">'+tl(p[5])+'</span><button class="add" data-i="'+i+'">Sepete ekle</button></div></div></article>';
+  });
+  grid.innerHTML=h;
+  document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    document.querySelectorAll('.p').forEach(function(k){k.hidden=!(f==='all'||(' '+k.getAttribute('data-c')+' ').indexOf(' '+f+' ')>=0)});
+  })});
+
+  var cart={};
+  try{cart=JSON.parse(sessionStorage.getItem('ey-cicek')||'{}')}catch(e){}
+  var items=document.getElementById('items'),totEl=document.getElementById('tot'),send=document.getElementById('send'),fab=document.querySelector('.fab');
+  var fd=document.getElementById('f-date'),fa=document.getElementById('f-area'),fn=document.getElementById('f-note');
+  try{var t=new Date();fd.min=t.toISOString().slice(0,10)}catch(e){}
+  function render(){
+    var n=0,tot=0,html='';
+    Object.keys(cart).forEach(function(i){var p=D[i],c=cart[i];if(!c)return;n+=c;tot+=c*p[5];html+='<div class="ci"><img src="'+U+p[0]+'?w=120&q=60&auto=format&fit=crop" alt=""><div><b>'+p[1]+'</b><span>'+tl(p[5])+'</span></div><div class="qty"><button data-d="'+i+'" aria-label="Azalt">−</button><em>'+c+'</em><button data-u="'+i+'" aria-label="Arttır">+</button></div></div>'});
+    items.innerHTML=html||'<p class="empty">Sepetiniz boş. Beğendiğiniz buketi "Sepete ekle" ile ekleyin.</p>';
+    document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=n});
+    totEl.textContent=tl(tot);
+    fab.classList.toggle('on',n>0);
+    try{sessionStorage.setItem('ey-cicek',JSON.stringify(cart))}catch(e){}
+    var lines=Object.keys(cart).filter(function(i){return cart[i]}).map(function(i){return '• '+cart[i]+' x '+D[i][1]+' ('+tl(D[i][5])+')'});
+    var dt=fd.value?new Date(fd.value+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}):'';
+    var msg='Merhaba '+NAME+', sipariş vermek istiyorum:\n'+(lines.join('\n')||'• (henüz ürün seçmedim)')+'\nToplam: '+tl(tot)+'\nTeslim günü: '+dt+'\nTeslimat semti/adres: '+fa.value.trim()+(fn.value.trim()?'\nKart notu: '+fn.value.trim():'');
+    send.href=wa(msg);
+  }
+  grid.addEventListener('click',function(e){var b=e.target.closest('.add');if(!b)return;var i=b.getAttribute('data-i');cart[i]=(cart[i]||0)+1;render();b.textContent='Eklendi ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Sepete ekle';b.classList.remove('ok')},1300)});
+  items.addEventListener('click',function(e){var u=e.target.getAttribute('data-u'),d=e.target.getAttribute('data-d');if(u!==null)cart[u]=(cart[u]||0)+1;if(d!==null){cart[d]=Math.max(0,(cart[d]||0)-1);if(!cart[d])delete cart[d]}render()});
+  [fd,fa,fn].forEach(function(el){el.addEventListener('input',render)});
+  var ov=document.getElementById('ov'),dr=document.getElementById('drawer');
+  function open(){ov.classList.add('on');dr.classList.add('on');document.body.style.overflow='hidden'}
+  function close(){ov.classList.remove('on');dr.classList.remove('on');document.body.style.overflow=''}
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',open)});
+  ov.addEventListener('click',close);document.getElementById('dx').addEventListener('click',close);
+  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  render();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  new IntersectionObserver(function(es){document.body.classList.toggle('has-bar',es[0].isIntersecting)}).observe(document.querySelector('footer'));
+})();
+</script>
+</body>
+</html>
