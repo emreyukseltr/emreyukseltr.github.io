@@ -273,12 +273,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 (function(){
   var q=new URLSearchParams(location.search);
   function g(k,n){return (q.get(k)||'').trim().slice(0,n)}
-  var NAME=g('m',50)||'Butik Pasta Atölyesi',CITY=g('c',30)||'Girne',IG=g('ig',40).replace(/[^\w.]/g,'');
+  var NAME=g('m',50)||'Butik Pasta Atölyesi',NOCITY=q.has('c')&&!g('c',30),CITY=g('c',30)||'Girne',IG=g('ig',40).replace(/[^\w.]/g,'');
   var WA=(g('w',20).replace(/\D/g,''))||'905306284284';
   document.querySelectorAll('.bn').forEach(function(e){e.textContent=NAME});
   document.querySelectorAll('.cy').forEach(function(e){e.textContent=CITY});
-  document.title=NAME+' — '+CITY;
-  document.getElementById('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(NAME+' '+CITY);
+  document.title=NOCITY?NAME:NAME+' — '+CITY;
+  if(NOCITY){document.querySelectorAll('.cy').forEach(function(e){var p=e.previousSibling;if(p&&p.nodeType===3)p.textContent=p.textContent.replace(/\s*·\s*$/,'');e.remove()})}
+  document.getElementById('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(NOCITY?NAME:NAME+' '+CITY);
   if(IG){var ig=document.querySelector('.ig');ig.href='https://instagram.com/'+IG;ig.hidden=false}
   var MSG={
     intro:'Merhaba '+NAME+', pasta siparişi hakkında bilgi almak istiyorum.',
