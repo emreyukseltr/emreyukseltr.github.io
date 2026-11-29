@@ -19,7 +19,7 @@
 <noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
 <!-- /ey-guard -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Çiçek Atölyesi — örnek site</title>
+<title>Çiçek Atölyesi — Buket ve Çiçek Siparişi</title>
 <meta name="description" content="Buketler, aranjmanlar ve orkideler. Seçin, sepete ekleyin, WhatsApp'tan sipariş verin.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f7f5ef">
@@ -29,7 +29,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 :root{--bg:#f7f5ef;--bg2:#eef0e6;--card:#fff;--ink:#22301f;--mut:#5f6b5a;--leaf:#2f5d3a;--leaf2:#dfe9d8;--rose:#c2506a;--line:rgba(34,48,31,.12);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -172,7 +171,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     </div>
   </div>
   <div class="hero-img rv">
-    <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=900&q=70&auto=format&fit=crop" alt="Pembe ve beyaz güllerden buket" width="900" height="1125" fetchpriority="high">
+    <img src="media/cicekci/1487530811176-3780de880c2d.webp" alt="Pembe ve beyaz güllerden buket" width="900" height="1125" fetchpriority="high">
     <div class="tag">Bugün kime çiçek gönderiyoruz?<span>Sepete ekleyin, WhatsApp'tan tek mesajla sipariş verin.</span></div>
   </div>
 </div></section>
@@ -267,7 +266,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   var MSG={def:'Merhaba '+NAME+', çiçek siparişi hakkında bilgi almak istiyorum.',custom:'Merhaba '+NAME+', size özel bir buket yaptırmak istiyorum. Fotoğrafını/fikrimi şimdi gönderiyorum.\nBütçem: \nTeslim günü: '};
   document.querySelectorAll('a.wa').forEach(function(a){a.href=wa(MSG[a.getAttribute('data-msg')]||MSG.def);a.target='_blank';a.rel='noopener'});
 
-  var U='https://images.unsplash.com/photo-',P='?w=600&q=68&auto=format&fit=crop';
+  var U='media/cicekci/',P='-s.webp';
   var D=[
     ['1589095181425-c038b3871b6a','Kırmızı gül buketi','11 kırmızı gül, okaliptüs yeşillik','sev','Sevgiliye',1450],
     ['1523693916903-027d144a2b7d','Pembe & beyaz güller','Pastel güllerden yuvarlak buket','sev dg','Sevgiliye',1250],
@@ -299,7 +298,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   try{var t=new Date();fd.min=t.toISOString().slice(0,10)}catch(e){}
   function render(){
     var n=0,tot=0,html='';
-    Object.keys(cart).forEach(function(i){var p=D[i],c=cart[i];if(!c)return;n+=c;tot+=c*p[5];html+='<div class="ci"><img src="'+U+p[0]+'?w=120&q=60&auto=format&fit=crop" alt=""><div><b>'+p[1]+'</b><span>'+tl(p[5])+'</span></div><div class="qty"><button data-d="'+i+'" aria-label="Azalt">−</button><em>'+c+'</em><button data-u="'+i+'" aria-label="Arttır">+</button></div></div>'});
+    Object.keys(cart).forEach(function(i){var p=D[i],c=cart[i];if(!c)return;n+=c;tot+=c*p[5];html+='<div class="ci"><img src="'+U+p[0]+'-s.webp" alt=""><div><b>'+p[1]+'</b><span>'+tl(p[5])+'</span></div><div class="qty"><button data-d="'+i+'" aria-label="Azalt">−</button><em>'+c+'</em><button data-u="'+i+'" aria-label="Arttır">+</button></div></div>'});
     items.innerHTML=html||'<p class="empty">Sepetiniz boş. Beğendiğiniz buketi "Sepete ekle" ile ekleyin.</p>';
     document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=n});
     totEl.textContent=tl(tot);
