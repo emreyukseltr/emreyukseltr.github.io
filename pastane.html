@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Butik Pasta Atölyesi — örnek site</title>
+<meta name="description" content="Size özel butik pastalar. Hayalinizdeki pastanın fotoğrafını WhatsApp'tan gönderin, birlikte konuşalım.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf4ef">
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{--bg:#fbf4ef;--bg2:#f6e9e1;--card:#fff;--ink:#3a2420;--mut:#7d625a;--rose:#c9566e;--rose2:#e8a3b0;--choc:#5a3328;--gold:#b98a4a;--line:rgba(58,36,32,.12);--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);overflow-x:hidden;overflow-wrap:anywhere}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:none;border:0}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.k{font:800 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em;color:var(--choc)}
+h2{font-size:clamp(30px,5.4vw,48px);margin:10px 0 14px}
+.lead{color:var(--mut);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;font:800 15px/1 var(--sans);text-decoration:none;transition:transform .2s,box-shadow .2s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:#1f9d55;color:#fff;box-shadow:0 10px 26px rgba(31,157,85,.28)}
+.btn-wa:hover{box-shadow:0 14px 32px rgba(31,157,85,.38)}
+.btn-ghost{border:1.5px solid var(--choc);color:var(--choc)}
+.wa-ico{width:20px;height:20px;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,244,239,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{font:600 22px/1 var(--serif);color:var(--choc);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.logo small{display:block;font:700 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+.hd .btn{min-height:42px;padding:0 16px;font-size:13px;flex:none}
+/* hero */
+.hero{padding:34px 0 26px}
+.hero-g{display:grid;gap:28px;align-items:center}
+.hero h1{font-size:clamp(38px,9vw,74px);margin:12px 0 16px}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-img{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2);box-shadow:0 30px 60px -30px rgba(90,51,40,.45)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img .tag{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(255,255,255,.92);border-radius:16px;padding:12px 14px;font:700 13px/1.35 var(--sans);color:var(--choc)}
+.hero-img .tag span{display:block;font-weight:500;color:var(--mut);font-size:12px}
+@media(min-width:860px){.hero{padding:64px 0 40px}.hero-g{grid-template-columns:1.1fr .9fr;gap:56px}.hero-img{aspect-ratio:4/5}}
+/* notice */
+.notice{margin:8px 0 0;border-radius:var(--r);background:var(--choc);color:#fbeee6;padding:20px 22px;display:grid;gap:6px;grid-template-columns:auto 1fr;align-items:start}
+.notice .ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:22px;grid-row:span 2}
+.notice b{font:600 20px/1.25 var(--serif);color:#fff}
+.notice p{color:#e9d3c8;font-size:14.5px}
+/* steps */
+section{padding:64px 0}
+.steps{display:grid;gap:14px;margin-top:26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font:800 15px/1 var(--sans);margin-bottom:12px}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{color:var(--mut);font-size:15px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+/* gallery */
+.gal-sec{background:var(--bg2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+.filters button{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:700 13px/1 var(--sans);color:var(--choc)}
+.filters button[aria-pressed="true"]{background:var(--choc);border-color:var(--choc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.cake{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.cake[hidden]{display:none}
+.cake .ph{aspect-ratio:1/1;background:var(--bg2);overflow:hidden;position:relative}
+.cake .ph button{position:absolute;inset:0;width:100%;height:100%}
+.cake img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cake:hover img{transform:scale(1.04)}
+.cake .bd{padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cake h3{font-size:17px;line-height:1.2}
+.cake .cat{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.cake .like{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:12px;background:#eaf6ee;color:#17773f;font:800 12.5px/1.2 var(--sans);text-decoration:none;padding:6px 8px;text-align:center}
+.gal-note{margin-top:18px;color:var(--mut);font-size:14px}
+/* own photo */
+.own{display:grid;gap:22px;align-items:center}
+.own-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px}
+.own-card ul{list-style:none;display:grid;gap:10px;margin:16px 0 22px}
+.own-card li{display:flex;gap:10px;color:var(--mut)}
+.own-card li:before{content:"✓";color:var(--rose);font-weight:800}
+@media(min-width:860px){.own{grid-template-columns:1fr 1fr;gap:48px}}
+/* faq */
+.faq{display:grid;gap:10px;margin-top:22px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 18px}
+summary{list-style:none;cursor:pointer;padding:17px 0;font:700 16px/1.35 var(--sans);color:var(--choc);display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;line-height:1;color:var(--rose)}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);padding:0 0 17px}
+/* contact */
+.contact{background:var(--choc);color:#fbeee6;border-radius:32px;padding:34px 24px;text-align:center}
+.contact h2{color:#fff}
+.contact p{color:#e9d3c8;margin:0 auto 22px;max-width:52ch}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.contact .btn-ghost{border-color:#f3d9cf;color:#fff}
+.addr{margin-top:18px;font-size:14px;color:#e2c8bd}
+footer{padding:30px 0 90px;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+/* sticky wa (mobile) */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;width:58px;height:58px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:opacity .3s}
+.fab svg{width:28px;height:28px}
+.has-bar .fab{opacity:0;pointer-events:none}
+.demo-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:rgba(58,36,32,.92);color:#fff;font:700 12px/1 var(--sans);padding:12px 15px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s}
+.has-bar .demo-back{opacity:0;pointer-events:none}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(30,18,15,.92);display:none;align-items:center;justify-content:center;padding:18px}
+.lb.on{display:flex}
+.lb figure{max-width:min(720px,100%);width:100%;display:flex;flex-direction:column;gap:12px}
+.lb img{width:100%;max-height:70vh;object-fit:contain;border-radius:16px}
+.lb figcaption{color:#fff;font:600 20px/1.3 var(--serif);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.lb .x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <a class="logo" href="#top"><span class="bn">Butik Pasta Atölyesi</span><small class="cy-lbl">Butik pasta · <span class="cy">Girne</span></small></a>
+  <a class="btn btn-wa wa" data-msg="intro" href="#"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>Sipariş için yaz</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding-top:34px"><div class="wrap hero-g">
+  <div class="rv">
+    <span class="k">Size özel butik pastalar</span>
+    <h1>Hayalinizdeki pastayı <em>birlikte</em> yapalım.</h1>
+    <p class="lead">Beğendiğiniz bir pastanın fotoğrafını ya da aklınızdaki fikri WhatsApp'tan gönderin. Bakalım, yapılabilir mi, kaç kişilik olur, ne zaman hazır olur; hepsini sizinle birebir konuşalım.</p>
+    <div class="cta">
+      <a class="btn btn-wa wa" data-msg="photo" href="#"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>Fotoğrafını WhatsApp'tan gönder</a>
+      <a class="btn btn-ghost" href="#pastalar">Pastalarımızı gör</a>
+    </div>
+    <div class="notice" role="note">
+      <div class="ic" aria-hidden="true">⏰</div>
+      <b>Siparişinizi en az 1–2 gün önceden verin</b>
+      <p>Her pasta sizin için sıfırdan hazırlanıyor. Özel tasarım ve katlı pastalar için daha erken yazarsanız tarihinizi rahatça ayırırız.</p>
+    </div>
+  </div>
+  <div class="hero-img rv">
+    <img src="https://images.unsplash.com/photo-1604413191066-4dd20bedf486?w=900&q=70&auto=format&fit=crop" alt="Pembe ve beyaz çiçekli butik pasta" width="900" height="1125" fetchpriority="high">
+    <div class="tag">Fotoğraf atın, konuşalım.<span>Yapabileceğimiz her pastayı size özel hazırlıyoruz.</span></div>
+  </div>
+</div></section>
+
+<section id="nasil"><div class="wrap">
+  <span class="k">Nasıl sipariş verilir?</span>
+  <h2 class="rv">Form yok, bekletme yok. Sadece konuşuyoruz.</h2>
+  <div class="steps">
+    <div class="step rv"><div class="n">1</div><h3>Fotoğrafı gönderin</h3><p>Beğendiğiniz pastanın fotoğrafını, temasını ya da aklınızdaki fikri WhatsApp'tan yazın.</p></div>
+    <div class="step rv"><div class="n">2</div><h3>Birlikte konuşalım</h3><p>Yapılabilir mi, kaç kişilik olmalı, hangi tat ve renkler olsun; fiyatı da birlikte netleştiriyoruz.</p></div>
+    <div class="step rv"><div class="n">3</div><h3>Günü gelince hazır</h3><p>Pastanız kararlaştırdığımız gün hazır oluyor. Bunun için siparişi en az 1–2 gün önceden verin.</p></div>
+  </div>
+</div></section>
+
+<section id="pastalar" class="gal-sec"><div class="wrap">
+  <span class="k">Yaptığımız pastalardan</span>
+  <h2 class="rv">Beğendiğinizi seçin, benzerini konuşalım</h2>
+  <p class="lead">Bir pastaya dokunun, büyüsün. "Buna benzer istiyorum" butonu o pastayı WhatsApp mesajınıza ekler.</p>
+  <div class="filters" role="group" aria-label="Pasta türü">
+    <button aria-pressed="true" data-f="all">Hepsi</button>
+    <button aria-pressed="false" data-f="dogum">Doğum günü</button>
+    <button aria-pressed="false" data-f="dugun">Düğün &amp; nişan</button>
+    <button aria-pressed="false" data-f="butik">Butik &amp; meyveli</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="gal-note">Fotoğraflar örnek amaçlıdır; sitenizde kendi pastalarınızın fotoğrafları yer alır.</p>
+</div></section>
+
+<section><div class="wrap own">
+  <div class="rv">
+    <span class="k">Kendi fikriniz mi var?</span>
+    <h2>İnternette gördüğünüz bir pastayı da gönderebilirsiniz</h2>
+    <p class="lead">Pinterest'te, Instagram'da ya da bir düğünde gördüğünüz pastanın fotoğrafı yeterli. Bakar, sizin için yapıp yapamayacağımızı dürüstçe söyleriz.</p>
+  </div>
+  <div class="own-card rv">
+    <b style="font:600 22px/1.2 var(--serif);color:var(--choc)">Mesajınıza şunları ekleyin, hızlıca dönelim:</b>
+    <ul>
+      <li>Pastanın fotoğrafı ya da fikriniz</li>
+      <li>Kaç kişilik olacağı</li>
+      <li>İstediğiniz tarih (en az 1–2 gün sonrası)</li>
+      <li>Özel yazı, isim ya da renk isteğiniz</li>
+    </ul>
+    <a class="btn btn-wa wa" data-msg="photo" href="#" style="width:100%"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp'tan fotoğraf gönder</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <span class="k">Sık sorulanlar</span>
+  <h2 class="rv">Aklınıza takılanlar</h2>
+  <div class="faq">
+    <details><summary>Siparişi ne kadar önceden vermeliyim?</summary><p>En az 1–2 gün önceden yazmanızı rica ediyoruz. Katlı, düğün ya da çok detaylı tasarımlarda ne kadar erken yazarsanız tarihinizi o kadar rahat ayırırız.</p></details>
+    <details><summary>Gönderdiğim fotoğraftaki pastanın aynısını yapar mısınız?</summary><p>Fotoğrafa bakıp yapabileceğimizi, yapamayacağımızı ya da nasıl benzetebileceğimizi açıkça söylüyoruz. Karar vermeden önce hep konuşuyoruz.</p></details>
+    <details><summary>Fiyatı nasıl öğrenirim?</summary><p>Fiyat kişi sayısına, kat sayısına ve süslemeye göre değişiyor. Fotoğrafı ve kişi sayısını yazmanız yeterli, size net fiyatı söyleyelim.</p></details>
+    <details><summary>Şekersiz ya da özel içerikli pasta yapılır mı?</summary><p>Özel isteklerinizi mesajınızda belirtin; yapabildiğimiz seçenekleri birlikte konuşalım.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="contact rv">
+    <span class="k" style="color:var(--rose2)">Sipariş &amp; iletişim</span>
+    <h2>Pastanızı konuşmaya hazırız</h2>
+    <p>Fotoğrafı gönderin, kaç kişilik ve hangi gün için istediğinizi yazın. Siparişler en az 1–2 gün önceden alınır.</p>
+    <div class="row">
+      <a class="btn btn-wa wa" data-msg="photo" href="#"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp'tan yaz</a>
+      <a class="btn btn-ghost ig" href="#" target="_blank" rel="noopener" hidden>Instagram'da gör</a>
+      <a class="btn btn-ghost" id="dir" href="#" target="_blank" rel="noopener">Yol tarifi</a>
+    </div>
+    <div class="addr"><span class="bn">Butik Pasta Atölyesi</span> · <span class="cy">Girne</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span class="bn">Butik Pasta Atölyesi</span> · <span class="cy">Girne</span></span><span>Tasarım &amp; geliştirme: <a href="https://eystudios.com.tr">EY Studios</a></span></div></footer>
+
+<a class="fab wa" data-msg="photo" href="#" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg></a>
+<a class="demo-back" href="index.html">← EY Studios örnek çalışma</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Pasta fotoğrafı">
+  <button class="x" id="lbx" aria-label="Kapat">×</button>
+  <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><a class="btn btn-wa" id="lbwa" href="#" style="min-height:44px;font-size:13px">Buna benzer istiyorum</a></figcaption></figure>
+</div>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  function g(k,n){return (q.get(k)||'').trim().slice(0,n)}
+  var NAME=g('m',50)||'Butik Pasta Atölyesi',CITY=g('c',30)||'Girne',IG=g('ig',40).replace(/[^\w.]/g,'');
+  var WA=(g('w',20).replace(/\D/g,''))||'905306284284';
+  document.querySelectorAll('.bn').forEach(function(e){e.textContent=NAME});
+  document.querySelectorAll('.cy').forEach(function(e){e.textContent=CITY});
+  document.title=NAME+' — '+CITY;
+  document.getElementById('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(NAME+' '+CITY);
+  if(IG){var ig=document.querySelector('.ig');ig.href='https://instagram.com/'+IG;ig.hidden=false}
+  var MSG={
+    intro:'Merhaba '+NAME+', pasta siparişi hakkında bilgi almak istiyorum.',
+    photo:'Merhaba '+NAME+', bu pastanın benzerini yaptırmak istiyorum. Fotoğrafını şimdi gönderiyorum.\nKaç kişilik: \nİstediğim tarih: '
+  };
+  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  document.querySelectorAll('.wa').forEach(function(a){a.href=wa(MSG[a.getAttribute('data-msg')]||MSG.intro);a.target='_blank';a.rel='noopener'});
+
+  var U='https://images.unsplash.com/photo-',P='?w=640&q=68&auto=format&fit=crop',PL='?w=1200&q=75&auto=format&fit=crop';
+  var C=[
+    ['1606983340126-99ab4feaa64a','Çikolatalı doğum günü pastası','dogum','Doğum günü'],
+    ['1617922784605-041e1e1a5d8e','Pastel çiçekli pasta','butik','Butik'],
+    ['1764269710986-0b69be00d7ca','Üç katlı çiçekli düğün pastası','dugun','Düğün & nişan'],
+    ['1559553156-2e97137af16f','Çilekli kremalı pasta','butik','Meyveli'],
+    ['1577998474517-7eeeed4e448a','Maytaplı kutlama pastası','dogum','Doğum günü'],
+    ['1764380746142-b35392fe7428','Vişneli katlı beyaz pasta','dugun','Düğün & nişan'],
+    ['1628509633348-a39defbc44c4','Gül süslemeli çikolatalı pasta','dogum','Doğum günü'],
+    ['1733515371242-2c7f8255fde6','Altın yazılı beyaz pasta','dugun','Nişan'],
+    ['1621434632683-6156a81cafcf','Meyveli beyaz pasta','butik','Meyveli']
+  ];
+  var grid=document.getElementById('grid'),h='';
+  C.forEach(function(c,i){
+    h+='<article class="cake" data-c="'+c[2]+'"><div class="ph"><img loading="lazy" src="'+U+c[0]+P+'" alt="'+c[1]+'" width="640" height="640"><button data-i="'+i+'" aria-label="'+c[1]+' — büyüt"></button></div><div class="bd"><span class="cat">'+c[3]+'</span><h3>'+c[1]+'</h3><a class="like" target="_blank" rel="noopener" href="'+wa('Merhaba '+NAME+', sitenizdeki "'+c[1]+'" gibi bir pasta istiyorum.\nKaç kişilik: \nİstediğim tarih: ')+'">Buna benzer istiyorum</a></div></article>';
+  });
+  grid.innerHTML=h;
+  document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    document.querySelectorAll('.cake').forEach(function(k){k.hidden=!(f==='all'||k.getAttribute('data-c')===f)});
+  })});
+  var lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap'),lw=document.getElementById('lbwa');
+  grid.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var c=C[+b.getAttribute('data-i')];li.src=U+c[0]+PL;li.alt=c[1];lc.textContent=c[1];lw.href=wa('Merhaba '+NAME+', sitenizdeki "'+c[1]+'" gibi bir pasta istiyorum.\nKaç kişilik: \nİstediğim tarih: ');lb.classList.add('on');document.body.style.overflow='hidden'});
+  function close(){lb.classList.remove('on');document.body.style.overflow=''}
+  document.getElementById('lbx').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  var f=document.querySelector('footer');
+  new IntersectionObserver(function(es){document.body.classList.toggle('has-bar',es[0].isIntersecting)}).observe(f);
+})();
+</script>
+</body>
+</html>
