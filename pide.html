@@ -71,19 +71,15 @@ h2 span{color:var(--fire)}
 .facts li{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;color:var(--mut)}
 .facts b{color:var(--ink)}
 /* taş fırın */
-.oven{justify-self:center;position:relative;width:min(400px,82vw);aspect-ratio:1/.92}
-.oven .arch{position:absolute;inset:0;border-radius:50% 50% 14px 14px/62% 62% 14px 14px;background:repeating-linear-gradient(0deg,#6e3a25 0 18px,#5a2e1d 18px 20px),#6e3a25;box-shadow:inset 0 0 0 10px #4a2416,0 40px 80px rgba(0,0,0,.5)}
-.oven .arch::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(0,0,0,.25) 38px 40px);mix-blend-mode:multiply}
-.oven .mouth{position:absolute;left:20%;right:20%;bottom:10%;height:52%;border-radius:50% 50% 6px 6px/70% 70% 6px 6px;background:radial-gradient(ellipse at 50% 100%,#ffcf6b 0%,#ff8a2b 30%,#c13d14 60%,#2a0d06 85%);overflow:hidden;box-shadow:inset 0 0 30px rgba(0,0,0,.8)}
-.flame{position:absolute;bottom:-10%;width:34%;height:80%;border-radius:50% 50% 40% 40%;background:radial-gradient(ellipse at 50% 80%,#fff2b0,#ffb13b 40%,rgba(232,100,42,0) 70%);filter:blur(2px);animation:flick 1.4s ease-in-out infinite alternate;transform-origin:50% 100%}
-.flame.a{left:10%}.flame.b{left:34%;height:95%;animation-delay:-.5s}.flame.c{left:58%;animation-delay:-.9s}
-@keyframes flick{0%{transform:scaleY(.85) skewX(-4deg);opacity:.85}100%{transform:scaleY(1.08) skewX(5deg);opacity:1}}
-.peel{position:absolute;left:50%;bottom:4%;width:78%;height:9%;translate:-50% 0;border-radius:40px;background:linear-gradient(#e9c27e,#b98843);box-shadow:0 10px 24px rgba(0,0,0,.5)}
-.peel::before{content:"";position:absolute;inset:18% 8%;border-radius:40px;background:linear-gradient(90deg,#d98a3c,#b5532a 30%,#d98a3c 60%,#b5532a);opacity:.95}
-.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffb13b;bottom:40%;animation:rise 3s linear infinite;opacity:0}
-.spark:nth-child(4){left:40%}.spark:nth-child(5){left:55%;animation-delay:-1s}.spark:nth-child(6){left:62%;animation-delay:-2s}
-@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-160px) translateX(20px);opacity:0}}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:auto;padding-top:104px}.oven{width:min(300px,76vw);order:-1}}
+.oven{justify-self:center;position:relative;margin:0;width:min(620px,100%);aspect-ratio:4/3;border-radius:50% 50% 22px 22px/36% 36% 22px 22px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,177,59,.18);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.oven img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.oven .glow{position:absolute;left:44%;top:24%;width:36%;height:44%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,60,.55),rgba(255,120,30,.18) 60%,transparent);mix-blend-mode:screen;animation:glow 2.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glow{0%{opacity:.35;transform:scale(.94)}55%{opacity:.75}100%{opacity:.5;transform:scale(1.05)}}
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffc861;box-shadow:0 0 6px 1px rgba(255,170,60,.9);top:52%;animation:rise 3.2s linear infinite;opacity:0;pointer-events:none}
+.spark:nth-of-type(1){left:56%}.spark:nth-of-type(2){left:61%;animation-delay:-.8s}.spark:nth-of-type(3){left:66%;animation-delay:-1.6s}.spark:nth-of-type(4){left:58%;animation-delay:-2.3s;animation-duration:2.6s}.spark:nth-of-type(5){left:64%;animation-delay:-.4s;animation-duration:3.8s}
+@media (prefers-reduced-motion:reduce){.oven .glow,.spark{animation:none;opacity:0}}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(18px,-130px);opacity:0}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:auto;padding-top:104px}.oven{width:100%;order:-1;border-radius:50% 50% 16px 16px/32% 32% 16px 16px}}
 
 section{padding:84px 0}
 /* menü */
@@ -164,7 +160,7 @@ footer a{color:var(--ink);font-weight:700}
       <div class="cta rv"><a class="btn" href="#menu">Menüyü gör</a><a class="btn o" id="callHero" href="#iletisim">Hemen ara</a></div>
       <ul class="facts rv"><li><b>Her gün</b> <span class="hrs">10:00–22:00</span></li><li><b>Paket</b> servis</li><li><b>Taş fırın</b></li></ul>
     </div>
-    <div class="oven rv" aria-hidden="true"><div class="arch"></div><div class="mouth"><i class="flame a"></i><i class="flame b"></i><i class="flame c"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></div><div class="peel"></div></div>
+    <figure class="oven rv"><img src="media/pide/firin.webp" srcset="media/pide/firin-s.webp 800w, media/pide/firin.webp 1400w" sizes="(max-width:860px) 92vw, 560px" width="1400" height="1051" alt="Odun ateşiyle yanan tuğla taş fırında pişen pideler ve lahmacunlar" fetchpriority="high"><span class="glow" aria-hidden="true"></span><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></figure>
   </div>
 </section>
 
