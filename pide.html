@@ -96,6 +96,11 @@ section{padding:84px 0}
 .qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-weight:800;font-size:18px;line-height:1}
 .qty button.add{background:var(--fire);border-color:var(--fire);color:#fff}
 .qty span{min-width:18px;text-align:center;font-weight:800}
+.it.ph{grid-template-columns:84px 1fr auto;padding:12px 14px 12px 12px}
+.it.ph img{grid-column:1;grid-row:1/3;width:84px;height:84px;border-radius:12px;object-fit:cover}
+.it.ph h3{grid-column:2;grid-row:1}.it.ph .pr{grid-column:3;grid-row:1}.it.ph p{grid-column:2;grid-row:2}.it.ph .qty{grid-column:3;grid-row:2}
+@media (max-width:360px){.it.ph{grid-template-columns:64px 1fr auto}.it.ph img{width:64px;height:64px}}
+.phnote{color:var(--mut);font-size:12px;margin-top:10px}
 .note{color:var(--mut);font-size:13px;margin-top:14px}
 @media (max-width:760px){.menu{grid-template-columns:1fr}}
 
@@ -170,7 +175,7 @@ footer a{color:var(--ink);font-weight:700}
     <h2 class="rv">Ne <span>yersiniz?</span></h2>
     <div class="tabs" id="tabs" role="group" aria-label="Menü kategorileri"></div>
     <div class="menu" id="list"></div>
-    <p class="note">Fiyatlar örnektir; işletmenin güncel menüsüyle güncellenir. Ürün ekleyip WhatsApp'tan sipariş verebilirsiniz.</p>
+    <p class="note">Fiyatlar ve fotoğraflar örnektir; işletmenin güncel menüsüyle güncellenir. Ürün ekleyip WhatsApp'tan sipariş verebilirsiniz.</p>
   </div>
 </section>
 
@@ -246,13 +251,15 @@ footer a{color:var(--ink);font-weight:700}
     ['pide','Pide',[['Kaşarlı Pide','Bol kaşar, tereyağı',170],['Kıymalı Pide','Kıyma, soğan, biber',190],['Kuşbaşılı Kaşarlı Pide','Kuşbaşı ve kaşar',240],['Yumurtalı Kaşarlı Pide','Kaşar ve köy yumurtası',180],['Karışık Pide','Kıyma, kuşbaşı, kaşar, sucuk',260]]],
     ['lahmacun','Lahmacun',[['Lahmacun','İnce hamur, bol yeşillik ve limonla',90],['Acılı Lahmacun','Acı biberli',95]]],
     ['icecek','İçecekler',[['Ayran','Yayık ayranı',30],['Şalgam','Acılı / acısız',35],['Kola','33 cl',45],['Çay','Demlik çay',15]]]];
+  /* ürün fotoğrafları (temsili) */
+  var PH={'Kıymalı Etli Ekmek':'etli','Kuşbaşılı Etli Ekmek':'etli','Peynirli Etli Ekmek':'etli','Yarım Etli Ekmek':'etli','Kaşarlı Pide':'kasarli','Kıymalı Pide':'kusbasili','Kuşbaşılı Kaşarlı Pide':'kusbasili','Yumurtalı Kaşarlı Pide':'yumurtali','Karışık Pide':'kusbasili','Lahmacun':'lahmacun','Acılı Lahmacun':'lahmacun'};
   var cur='etli',cart={},LINES=[],TOTAL=0;
   var byK={};M.forEach(function(c){c[2].forEach(function(x,i){byK[c[0]+i]=x})});
   function tl(n){return n.toLocaleString('tr-TR')+' TL'}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function tabs(){document.getElementById('tabs').innerHTML=M.map(function(c){return '<button type="button" class="tab" data-c="'+c[0]+'" aria-pressed="'+(c[0]===cur)+'">'+c[1]+'</button>'}).join('')}
   function list(){var c=M.filter(function(x){return x[0]===cur})[0];
-    document.getElementById('list').innerHTML=c[2].map(function(x,i){var k=c[0]+i,n=cart[k]||0;return '<div class="it"><h3>'+esc(x[0])+'</h3><span class="pr">'+tl(x[2])+'</span><p>'+esc(x[1])+'</p><div class="qty">'+(n?'<button type="button" data-d="'+k+'" aria-label="Azalt">−</button><span>'+n+'</span>':'')+'<button type="button" class="add" data-a="'+k+'" aria-label="'+esc(x[0])+' ekle">+</button></div></div>'}).join('')}
+    document.getElementById('list').innerHTML=c[2].map(function(x,i){var k=c[0]+i,n=cart[k]||0;var ph=PH[x[0]];return '<div class="it'+(ph?' ph':'')+'">'+(ph?'<img src="media/pide/'+ph+'.webp" alt="" width="480" height="480" loading="lazy" decoding="async">':'')+'<h3>'+esc(x[0])+'</h3><span class="pr">'+tl(x[2])+'</span><p>'+esc(x[1])+'</p><div class="qty">'+(n?'<button type="button" data-d="'+k+'" aria-label="Azalt">−</button><span>'+n+'</span>':'')+'<button type="button" class="add" data-a="'+k+'" aria-label="'+esc(x[0])+' ekle">+</button></div></div>'}).join('')}
   function bar(){var n=0,t=0,L=[];for(var k in cart){var x=byK[k];n+=cart[k];t+=cart[k]*x[2];L.push('• '+cart[k]+' × '+x[0])}
     document.getElementById('barN').textContent=n+' ürün';document.getElementById('barT').textContent=tl(t);
     document.getElementById('bar').classList.toggle('on',n>0);document.body.classList.toggle('has-bar',n>0);
