@@ -54,6 +54,19 @@ header{position:sticky;top:0;z-index:40;background:rgba(251,244,239,.9);-webkit-
 .logo{font:600 22px/1 var(--serif);color:var(--choc);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .logo small{display:block;font:700 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-top:3px}
 .hd .btn{min-height:42px;padding:0 16px;font-size:13px;flex:none}
+.hr{display:flex;align-items:center;gap:8px;flex:none}
+.lang-w{position:relative}
+.lang{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border:1.5px solid var(--line);border-radius:99px;background:#fff;font:800 12px/1 var(--sans);letter-spacing:.08em;color:var(--choc)}
+.lang svg{width:9px;height:9px;transition:transform .3s}
+.lang[aria-expanded="true"] svg{transform:rotate(180deg)}
+.lang-m{position:absolute;top:calc(100% + 8px);right:0;min-width:176px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -12px rgba(90,51,40,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .3s,visibility 0s .3s;z-index:50}
+.lang-m.show{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .3s,visibility 0s}
+.lang-m button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:42px;padding:0 12px;border-radius:10px;font:600 14px/1.2 var(--sans);color:var(--choc);text-align:left}
+.lang-m button small{font-size:10.5px;font-weight:800;letter-spacing:.1em;opacity:.45}
+.lang-m button:hover,.lang-m button:focus-visible{background:var(--bg2)}
+.lang-m button[aria-checked="true"]{color:var(--rose)}
+.lang-m button[aria-checked="true"] small{opacity:1}
+@media(max-width:479px){.hd-wa span{display:none}.hd .hd-wa{width:42px;padding:0}.hd-wa .wa-ico{width:22px;height:22px}}
 /* hero */
 .hero{padding:34px 0 26px}
 .hero-x>:first-child{margin-top:0}
@@ -152,172 +165,226 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 </head>
 <body>
 <header><div class="wrap hd">
-  <a class="logo" href="#top"><span class="bn">Butik Pasta Atölyesi</span><small class="cy-lbl">Butik pasta · <span class="cy">Girne</span></small></a>
-  <a class="btn btn-wa wa" data-msg="intro" href="#"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>Sipariş için yaz</a>
+  <a class="logo" href="#top"><span class="bn">Butik Pasta Atölyesi</span><small class="cy-lbl"><span data-i="sub">Butik pasta</span> · <span class="cy">Girne</span></small></a>
+  <div class="hr">
+  <div class="lang-w">
+    <button class="lang" id="langT" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langM"><span id="langC">TR</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <ul class="lang-m" id="langM" role="menu"></ul>
+  </div>
+  <a class="btn btn-wa wa hd-wa" data-msg="intro" href="#"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg><span data-i="order">Sipariş için yaz</span></a>
+  </div>
 </div></header>
 
 <main id="top">
 <section class="hero" style="padding-top:34px"><div class="wrap hero-g">
   <div class="rv">
-    <span class="k">Size özel butik pastalar</span>
-    <h1>Hayalinizdeki pastayı <em>birlikte</em> yapalım.</h1>
-    <p class="lead">Beğendiğiniz bir pastanın fotoğrafını ya da aklınızdaki fikri WhatsApp'tan gönderin. Bakalım, yapılabilir mi, kaç kişilik olur, ne zaman hazır olur; hepsini sizinle birebir konuşalım.</p>
+    <span class="k"><span data-i="k1">Size özel butik pastalar</span></span>
+    <h1 data-i="h1">Hayalinizdeki pastayı <em>birlikte</em> yapalım.</h1>
+    <p class="lead"><span data-i="lead1">Beğendiğiniz bir pastanın fotoğrafını ya da aklınızdaki fikri WhatsApp'tan gönderin. Bakalım, yapılabilir mi, kaç kişilik olur, ne zaman hazır olur; hepsini sizinle birebir konuşalım.</span></p>
     <div class="cta">
-      <a class="btn btn-wa wa" data-msg="photo" href="#"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>Fotoğrafını WhatsApp'tan gönder</a>
-      <a class="btn btn-ghost" href="#pastalar">Pastalarımızı gör</a>
+      <a class="btn btn-wa wa" data-msg="photo" href="#"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg><span data-i="sendPhoto">Fotoğrafını WhatsApp'tan gönder</span></a>
+      <a class="btn btn-ghost" href="#pastalar"><span data-i="seeCakes">Pastalarımızı gör</span></a>
     </div>
   </div>
   <div class="hero-img rv">
     <img src="media/pastane/1604413191066-4dd20bedf486.webp" alt="Pembe ve beyaz çiçekli butik pasta" width="900" height="1125" fetchpriority="high">
-    <div class="tag">Fotoğraf atın, konuşalım.<span>Yapabileceğimiz her pastayı size özel hazırlıyoruz.</span></div>
+    <div class="tag" data-i="tag">Fotoğraf atın, konuşalım.<span>Yapabileceğimiz her pastayı size özel hazırlıyoruz.</span></div>
   </div>
   <div class="hero-x rv">
     <div class="notice" role="note">
       <div class="ic" aria-hidden="true">⏰</div>
-      <b>Siparişinizi en az 1–2 gün önceden verin</b>
-      <p>Her pasta sizin için sıfırdan hazırlanıyor. Özel tasarım ve katlı pastalar için daha erken yazarsanız tarihinizi rahatça ayırırız.</p>
+      <b><span data-i="nt">Siparişinizi en az 1–2 gün önceden verin</span></b>
+      <p><span data-i="np">Her pasta sizin için sıfırdan hazırlanıyor. Özel tasarım ve katlı pastalar için daha erken yazarsanız tarihinizi rahatça ayırırız.</span></p>
     </div>
   </div>
 </div></section>
 
 <section id="nasil"><div class="wrap">
-  <span class="k">Nasıl sipariş verilir?</span>
-  <h2 class="rv">Form yok, bekletme yok. Sadece konuşuyoruz.</h2>
+  <span class="k"><span data-i="k2">Nasıl sipariş verilir?</span></span>
+  <h2 class="rv"><span data-i="h2a">Form yok, bekletme yok. Sadece konuşuyoruz.</span></h2>
   <div class="steps">
-    <div class="step rv"><div class="n">1</div><h3>Fotoğrafı gönderin</h3><p>Beğendiğiniz pastanın fotoğrafını, temasını ya da aklınızdaki fikri WhatsApp'tan yazın.</p></div>
-    <div class="step rv"><div class="n">2</div><h3>Birlikte konuşalım</h3><p>Yapılabilir mi, kaç kişilik olmalı, hangi tat ve renkler olsun; fiyatı da birlikte netleştiriyoruz.</p></div>
-    <div class="step rv"><div class="n">3</div><h3>Günü gelince hazır</h3><p>Pastanız kararlaştırdığımız gün hazır oluyor. Bunun için siparişi en az 1–2 gün önceden verin.</p></div>
+    <div class="step rv"><div class="n">1</div><h3><span data-i="s1h">Fotoğrafı gönderin</span></h3><p><span data-i="s1p">Beğendiğiniz pastanın fotoğrafını, temasını ya da aklınızdaki fikri WhatsApp'tan yazın.</span></p></div>
+    <div class="step rv"><div class="n">2</div><h3><span data-i="s2h">Birlikte konuşalım</span></h3><p><span data-i="s2p">Yapılabilir mi, kaç kişilik olmalı, hangi tat ve renkler olsun; fiyatı da birlikte netleştiriyoruz.</span></p></div>
+    <div class="step rv"><div class="n">3</div><h3><span data-i="s3h">Günü gelince hazır</span></h3><p><span data-i="s3p">Pastanız kararlaştırdığımız gün hazır oluyor. Bunun için siparişi en az 1–2 gün önceden verin.</span></p></div>
   </div>
 </div></section>
 
 <section id="pastalar" class="gal-sec"><div class="wrap">
-  <span class="k">Yaptığımız pastalardan</span>
-  <h2 class="rv">Beğendiğinizi seçin, benzerini konuşalım</h2>
-  <p class="lead">Bir pastaya dokunun, büyüsün. "Buna benzer istiyorum" butonu o pastayı WhatsApp mesajınıza ekler.</p>
+  <span class="k"><span data-i="k3">Yaptığımız pastalardan</span></span>
+  <h2 class="rv"><span data-i="h2b">Beğendiğinizi seçin, benzerini konuşalım</span></h2>
+  <p class="lead"><span data-i="lead2">Bir pastaya dokunun, büyüsün. "Buna benzer istiyorum" butonu o pastayı WhatsApp mesajınıza ekler.</span></p>
   <div class="filters" role="group" aria-label="Pasta türü">
-    <button aria-pressed="true" data-f="all">Hepsi</button>
-    <button aria-pressed="false" data-f="dogum">Doğum günü</button>
-    <button aria-pressed="false" data-f="dugun">Düğün &amp; nişan</button>
-    <button aria-pressed="false" data-f="butik">Butik &amp; meyveli</button>
+    <button aria-pressed="true" data-f="all"><span data-i="fAll">Hepsi</span></button>
+    <button aria-pressed="false" data-f="dogum"><span data-i="fDog">Doğum günü</span></button>
+    <button aria-pressed="false" data-f="dugun"><span data-i="fDug">Düğün &amp; nişan</span></button>
+    <button aria-pressed="false" data-f="butik"><span data-i="fBut">Butik &amp; meyveli</span></button>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="gal-note">Fotoğraflar örnek amaçlıdır; sitenizde kendi pastalarınızın fotoğrafları yer alır.</p>
+  <p class="gal-note"><span data-i="galNote">Fotoğraflar örnek amaçlıdır; sitenizde kendi pastalarınızın fotoğrafları yer alır.</span></p>
 </div></section>
 
 <section><div class="wrap own">
   <div class="rv">
-    <span class="k">Kendi fikriniz mi var?</span>
-    <h2>İnternette gördüğünüz bir pastayı da gönderebilirsiniz</h2>
-    <p class="lead">Pinterest'te, Instagram'da ya da bir düğünde gördüğünüz pastanın fotoğrafı yeterli. Bakar, sizin için yapıp yapamayacağımızı dürüstçe söyleriz.</p>
+    <span class="k"><span data-i="k4">Kendi fikriniz mi var?</span></span>
+    <h2><span data-i="h2c">İnternette gördüğünüz bir pastayı da gönderebilirsiniz</span></h2>
+    <p class="lead"><span data-i="lead3">Pinterest'te, Instagram'da ya da bir düğünde gördüğünüz pastanın fotoğrafı yeterli. Bakar, sizin için yapıp yapamayacağımızı dürüstçe söyleriz.</span></p>
   </div>
   <div class="own-card rv">
-    <b style="font:600 22px/1.2 var(--serif);color:var(--choc)">Mesajınıza şunları ekleyin, hızlıca dönelim:</b>
+    <b style="font:600 22px/1.2 var(--serif);color:var(--choc)"><span data-i="ownB">Mesajınıza şunları ekleyin, hızlıca dönelim:</span></b>
     <ul>
-      <li>Pastanın fotoğrafı ya da fikriniz</li>
-      <li>Kaç kişilik olacağı</li>
-      <li>İstediğiniz tarih (en az 1–2 gün sonrası)</li>
-      <li>Özel yazı, isim ya da renk isteğiniz</li>
+      <li><span data-i="li1">Pastanın fotoğrafı ya da fikriniz</span></li>
+      <li><span data-i="li2">Kaç kişilik olacağı</span></li>
+      <li><span data-i="li3">İstediğiniz tarih (en az 1–2 gün sonrası)</span></li>
+      <li><span data-i="li4">Özel yazı, isim ya da renk isteğiniz</span></li>
     </ul>
-    <a class="btn btn-wa wa" data-msg="photo" href="#" style="width:100%"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp'tan fotoğraf gönder</a>
+    <a class="btn btn-wa wa" data-msg="photo" href="#" style="width:100%"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg><span data-i="sendPhoto2">WhatsApp'tan fotoğraf gönder</span></a>
   </div>
 </div></section>
 
 <section id="fiyatlar" style="padding-top:0"><div class="wrap">
-  <span class="k">Fiyat listesi</span><span class="badge">Örnek fiyatlar</span>
-  <h2 class="rv">Kaç kişilik, ne kadar?</h2>
-  <p class="lead">Standart pastalarımızın başlangıç fiyatları. Süsleme, kat ve özel tasarım fiyatı değiştirir; net fiyatı fotoğrafa bakıp birlikte konuşuyoruz.</p>
+  <span class="k"><span data-i="k5">Fiyat listesi</span></span><span class="badge"><span data-i="badge">Örnek fiyatlar</span></span>
+  <h2 class="rv"><span data-i="h2d">Kaç kişilik, ne kadar?</span></h2>
+  <p class="lead"><span data-i="lead4">Standart pastalarımızın başlangıç fiyatları. Süsleme, kat ve özel tasarım fiyatı değiştirir; net fiyatı fotoğrafa bakıp birlikte konuşuyoruz.</span></p>
   <div class="price-g">
-    <div class="pc rv"><span class="sz">4 kişilik</span><span class="pr">1.200 TL</span><p>Küçük kutlamalar ve sürpriz için</p></div>
-    <div class="pc rv"><span class="sz">6–8 kişilik</span><span class="pr">1.900 TL</span><p>Doğum günü için en çok tercih edilen</p></div>
-    <div class="pc rv"><span class="sz">10–12 kişilik</span><span class="pr">2.700 TL</span><p>Kalabalık aile ve ofis kutlamaları</p></div>
-    <div class="pc alt rv"><span class="sz">Katlı &amp; düğün</span><span class="pr">Konuşarak</span><p>Kişi sayısı ve tasarıma göre fiyat veriyoruz</p></div>
+    <div class="pc rv"><span class="sz"><span data-i="p4">4 kişilik</span></span><span class="pr">1.200 TL</span><p><span data-i="d4">Küçük kutlamalar ve sürpriz için</span></p></div>
+    <div class="pc rv"><span class="sz"><span data-i="p68">6–8 kişilik</span></span><span class="pr">1.900 TL</span><p><span data-i="d68">Doğum günü için en çok tercih edilen</span></p></div>
+    <div class="pc rv"><span class="sz"><span data-i="p1012">10–12 kişilik</span></span><span class="pr">2.700 TL</span><p><span data-i="d1012">Kalabalık aile ve ofis kutlamaları</span></p></div>
+    <div class="pc alt rv"><span class="sz"><span data-i="pKat">Katlı &amp; düğün</span></span><span class="pr"><span data-i="pOn">Konuşarak</span></span><p><span data-i="dKat">Kişi sayısı ve tasarıma göre fiyat veriyoruz</span></p></div>
   </div>
-  <p class="price-note">Siparişler en az 1–2 gün önceden alınır. Fiyatlar sitede sizin belirlediğiniz şekilde yazılır ve istediğiniz zaman güncellenir.</p>
+  <p class="price-note"><span data-i="priceNote">Siparişler en az 1–2 gün önceden alınır. Fiyatlar sitede sizin belirlediğiniz şekilde yazılır ve istediğiniz zaman güncellenir.</span></p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  <span class="k">Sık sorulanlar</span>
-  <h2 class="rv">Aklınıza takılanlar</h2>
+  <span class="k"><span data-i="k6">Sık sorulanlar</span></span>
+  <h2 class="rv"><span data-i="h2e">Aklınıza takılanlar</span></h2>
   <div class="faq">
-    <details><summary>Siparişi ne kadar önceden vermeliyim?</summary><p>En az 1–2 gün önceden yazmanızı rica ediyoruz. Katlı, düğün ya da çok detaylı tasarımlarda ne kadar erken yazarsanız tarihinizi o kadar rahat ayırırız.</p></details>
-    <details><summary>Gönderdiğim fotoğraftaki pastanın aynısını yapar mısınız?</summary><p>Fotoğrafa bakıp yapabileceğimizi, yapamayacağımızı ya da nasıl benzetebileceğimizi açıkça söylüyoruz. Karar vermeden önce hep konuşuyoruz.</p></details>
-    <details><summary>Fiyatı nasıl öğrenirim?</summary><p>Yukarıdaki listede kişi sayısına göre başlangıç fiyatları var. Kat, süsleme ve özel tasarım fiyatı değiştirir; fotoğrafı ve kişi sayısını yazmanız yeterli, size net fiyatı söyleyelim.</p></details>
-    <details><summary>Şekersiz ya da özel içerikli pasta yapılır mı?</summary><p>Özel isteklerinizi mesajınızda belirtin; yapabildiğimiz seçenekleri birlikte konuşalım.</p></details>
+    <details><summary><span data-i="q1">Siparişi ne kadar önceden vermeliyim?</span></summary><p><span data-i="a1">En az 1–2 gün önceden yazmanızı rica ediyoruz. Katlı, düğün ya da çok detaylı tasarımlarda ne kadar erken yazarsanız tarihinizi o kadar rahat ayırırız.</span></p></details>
+    <details><summary><span data-i="q2">Gönderdiğim fotoğraftaki pastanın aynısını yapar mısınız?</span></summary><p><span data-i="a2">Fotoğrafa bakıp yapabileceğimizi, yapamayacağımızı ya da nasıl benzetebileceğimizi açıkça söylüyoruz. Karar vermeden önce hep konuşuyoruz.</span></p></details>
+    <details><summary><span data-i="q3">Fiyatı nasıl öğrenirim?</span></summary><p><span data-i="a3">Yukarıdaki listede kişi sayısına göre başlangıç fiyatları var. Kat, süsleme ve özel tasarım fiyatı değiştirir; fotoğrafı ve kişi sayısını yazmanız yeterli, size net fiyatı söyleyelim.</span></p></details>
+    <details><summary><span data-i="q4">Şekersiz ya da özel içerikli pasta yapılır mı?</span></summary><p><span data-i="a4">Özel isteklerinizi mesajınızda belirtin; yapabildiğimiz seçenekleri birlikte konuşalım.</span></p></details>
   </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
   <div class="contact rv">
-    <span class="k" style="color:var(--rose2)">Sipariş &amp; iletişim</span>
-    <h2>Pastanızı konuşmaya hazırız</h2>
-    <p>Fotoğrafı gönderin, kaç kişilik ve hangi gün için istediğinizi yazın. Siparişler en az 1–2 gün önceden alınır.</p>
+    <span class="k" style="color:var(--rose2)"><span data-i="k7">Sipariş &amp; iletişim</span></span>
+    <h2><span data-i="h2f">Pastanızı konuşmaya hazırız</span></h2>
+    <p><span data-i="cp">Fotoğrafı gönderin, kaç kişilik ve hangi gün için istediğinizi yazın. Siparişler en az 1–2 gün önceden alınır.</span></p>
     <div class="row">
-      <a class="btn btn-wa wa" data-msg="photo" href="#"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp'tan yaz</a>
-      <a class="btn btn-ghost ig" href="#" target="_blank" rel="noopener" hidden>Instagram'da gör</a>
-      <a class="btn btn-ghost" id="dir" href="#" target="_blank" rel="noopener">Yol tarifi</a>
+      <a class="btn btn-wa wa" data-msg="photo" href="#"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg><span data-i="waWrite">WhatsApp'tan yaz</span></a>
+      <a class="btn btn-ghost ig" href="#" target="_blank" rel="noopener" hidden><span data-i="ig">Instagram'da gör</span></a>
+      <a class="btn btn-ghost" id="dir" href="#" target="_blank" rel="noopener"><span data-i="dir">Yol tarifi</span></a>
     </div>
     <div class="addr"><span class="bn">Butik Pasta Atölyesi</span> · <span class="cy">Girne</span></div>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© <span class="bn">Butik Pasta Atölyesi</span> · <span class="cy">Girne</span></span><span>Tasarım &amp; geliştirme: <a href="https://eystudios.com.tr">EY Studios</a></span></div></footer>
+<footer><div class="wrap"><span>© <span class="bn">Butik Pasta Atölyesi</span> · <span class="cy">Girne</span></span><span><span data-i="credit">Tasarım &amp; geliştirme:</span> <a href="https://eystudios.com.tr">EY Studios</a></span></div></footer>
 
 <a class="fab wa" data-msg="photo" href="#" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg></a>
-<a class="demo-back" href="/">← EY Studios örnek çalışma</a>
+<a class="demo-back" href="/"><span data-i="back">← EY Studios örnek çalışma</span></a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Pasta fotoğrafı">
   <button class="x" id="lbx" aria-label="Kapat">×</button>
-  <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><a class="btn btn-wa" id="lbwa" href="#" style="min-height:44px;font-size:13px">Buna benzer istiyorum</a></figcaption></figure>
+  <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><a class="btn btn-wa" id="lbwa" href="#" style="min-height:44px;font-size:13px"><span data-i="like">Buna benzer istiyorum</span></a></figcaption></figure>
 </div>
 
 <script>
 (function(){
   var q=new URLSearchParams(location.search);
+  var T={"order":["Sipariş için yaz","Order on WhatsApp","Auf WhatsApp bestellen","Bestellen via WhatsApp","Commander sur WhatsApp","Ordina su WhatsApp","Pedir por WhatsApp"],"k1":["Size özel butik pastalar","Custom boutique cakes","Individuelle Boutique-Torten","Taarten op maat","Gâteaux personnalisés","Torte personalizzate","Tartas personalizadas"],"lead1":["Beğendiğiniz bir pastanın fotoğrafını ya da aklınızdaki fikri WhatsApp'tan gönderin. Bakalım, yapılabilir mi, kaç kişilik olur, ne zaman hazır olur; hepsini sizinle birebir konuşalım.","Send us a photo of a cake you like, or just your idea, on WhatsApp. We'll talk it through one-to-one: can it be made, how many people it serves, when it will be ready.","Schicken Sie uns per WhatsApp ein Foto einer Torte, die Ihnen gefällt, oder einfach Ihre Idee. Wir besprechen alles persönlich: ob sie machbar ist, für wie viele Personen und wann sie fertig ist.","Stuur ons via WhatsApp een foto van een taart die u mooi vindt, of gewoon uw idee. We bespreken alles persoonlijk: of het kan, voor hoeveel personen en wanneer hij klaar is.","Envoyez-nous sur WhatsApp la photo d'un gâteau qui vous plaît, ou simplement votre idée. On en parle ensemble : est-ce faisable, pour combien de personnes, quand sera-t-il prêt.","Mandaci su WhatsApp la foto di una torta che ti piace, o semplicemente la tua idea. Ne parliamo insieme: se si può fare, per quante persone e quando sarà pronta.","Envíanos por WhatsApp la foto de una tarta que te guste, o simplemente tu idea. Lo hablamos contigo: si se puede hacer, para cuántas personas y cuándo estará lista."],"sendPhoto":["Fotoğrafını WhatsApp'tan gönder","Send the photo on WhatsApp","Foto per WhatsApp senden","Stuur de foto via WhatsApp","Envoyer la photo sur WhatsApp","Invia la foto su WhatsApp","Envía la foto por WhatsApp"],"sendPhoto2":["WhatsApp'tan fotoğraf gönder","Send a photo on WhatsApp","Foto per WhatsApp senden","Stuur een foto via WhatsApp","Envoyer une photo sur WhatsApp","Invia una foto su WhatsApp","Envía una foto por WhatsApp"],"seeCakes":["Pastalarımızı gör","See our cakes","Unsere Torten ansehen","Bekijk onze taarten","Voir nos gâteaux","Guarda le nostre torte","Ver nuestras tartas"],"nt":["Siparişinizi en az 1–2 gün önceden verin","Please order at least 1–2 days ahead","Bitte mindestens 1–2 Tage vorher bestellen","Bestel minstens 1–2 dagen van tevoren","Commandez au moins 1 à 2 jours à l'avance","Ordina almeno 1–2 giorni prima","Haz tu pedido con al menos 1–2 días de antelación"],"np":["Her pasta sizin için sıfırdan hazırlanıyor. Özel tasarım ve katlı pastalar için daha erken yazarsanız tarihinizi rahatça ayırırız.","Every cake is made from scratch for you. For custom designs and tiered cakes, write earlier and we can easily hold your date.","Jede Torte wird für Sie frisch zubereitet. Bei Sonderanfertigungen und Etagentorten reservieren wir Ihr Datum gern, wenn Sie früher schreiben.","Elke taart wordt vers voor u gemaakt. Voor speciale ontwerpen en stapeltaarten: schrijf eerder, dan houden we uw datum makkelijk vrij.","Chaque gâteau est préparé de zéro pour vous. Pour les créations sur mesure et les pièces montées, écrivez plus tôt et nous réserverons votre date sans souci.","Ogni torta è preparata da zero per te. Per torte su misura e a piani, scrivici prima e terremo libera la tua data.","Cada tarta se prepara desde cero para ti. Para diseños especiales y tartas de pisos, escríbenos antes y reservaremos tu fecha sin problema."],"k2":["Nasıl sipariş verilir?","How to order","So bestellen Sie","Zo bestelt u","Comment commander","Come ordinare","Cómo pedir"],"h2a":["Form yok, bekletme yok. Sadece konuşuyoruz.","No forms, no waiting. We just talk.","Kein Formular, kein Warten. Wir reden einfach.","Geen formulier, geen wachten. We praten gewoon.","Pas de formulaire, pas d'attente. On discute, c'est tout.","Niente moduli, niente attese. Parliamo e basta.","Sin formularios ni esperas. Solo hablamos."],"s1h":["Fotoğrafı gönderin","Send the photo","Foto senden","Stuur de foto","Envoyez la photo","Invia la foto","Envía la foto"],"s1p":["Beğendiğiniz pastanın fotoğrafını, temasını ya da aklınızdaki fikri WhatsApp'tan yazın.","Send a photo of a cake you like, a theme, or the idea you have in mind on WhatsApp.","Schicken Sie per WhatsApp ein Foto, ein Motto oder Ihre Idee.","Stuur via WhatsApp een foto van een taart die u mooi vindt, een thema of uw idee.","Envoyez sur WhatsApp la photo d'un gâteau, un thème ou votre idée.","Mandaci su WhatsApp la foto di una torta, un tema o la tua idea.","Envía por WhatsApp la foto de una tarta, una temática o tu idea."],"s2h":["Birlikte konuşalım","Let's talk it through","Wir besprechen alles","We overleggen samen","On en parle ensemble","Ne parliamo insieme","Lo hablamos juntos"],"s2p":["Yapılabilir mi, kaç kişilik olmalı, hangi tat ve renkler olsun; fiyatı da birlikte netleştiriyoruz.","Can it be made, how many people, which flavours and colours. We agree on the price together too.","Ist es machbar, für wie viele Personen, welche Geschmäcker und Farben. Auch den Preis legen wir gemeinsam fest.","Kan het, voor hoeveel personen, welke smaken en kleuren. Ook de prijs spreken we samen af.","Est-ce faisable, pour combien de personnes, quels parfums et couleurs. Le prix aussi, on le fixe ensemble.","Si può fare, per quante persone, quali gusti e colori. Anche il prezzo lo definiamo insieme.","Si se puede hacer, para cuántas personas, qué sabores y colores. El precio también lo acordamos juntos."],"s3h":["Günü gelince hazır","Ready on the day","Pünktlich fertig","Klaar op de dag","Prêt le jour J","Pronta nel giorno giusto","Lista el día acordado"],"s3p":["Pastanız kararlaştırdığımız gün hazır oluyor. Bunun için siparişi en az 1–2 gün önceden verin.","Your cake is ready on the day we agreed. For that, please order at least 1–2 days ahead.","Ihre Torte ist am vereinbarten Tag fertig. Dafür bitte mindestens 1–2 Tage vorher bestellen.","Uw taart is klaar op de afgesproken dag. Bestel daarom minstens 1–2 dagen van tevoren.","Votre gâteau est prêt le jour convenu. Pour cela, commandez au moins 1 à 2 jours à l'avance.","La tua torta è pronta il giorno concordato. Per questo, ordina almeno 1–2 giorni prima.","Tu tarta estará lista el día acordado. Para ello, pide con al menos 1–2 días de antelación."],"k3":["Yaptığımız pastalardan","From our cakes","Aus unserer Backstube","Uit onze bakkerij","Nos réalisations","Le nostre torte","Algunas de nuestras tartas"],"h2b":["Beğendiğinizi seçin, benzerini konuşalım","Pick one you like, and we'll talk about yours","Wählen Sie eine aus, wir besprechen Ihre Version","Kies er een uit, dan bespreken we die van u","Choisissez-en un, on parle du vôtre","Scegline una, parliamo della tua","Elige una y hablamos de la tuya"],"lead2":["Bir pastaya dokunun, büyüsün. \"Buna benzer istiyorum\" butonu o pastayı WhatsApp mesajınıza ekler.","Tap a cake to enlarge it. The \"I want one like this\" button adds that cake to your WhatsApp message.","Tippen Sie auf eine Torte, um sie zu vergrößern. Der Button „So eine möchte ich“ fügt sie Ihrer WhatsApp-Nachricht hinzu.","Tik op een taart om hem te vergroten. De knop \"Zo eentje wil ik\" zet die taart in uw WhatsApp-bericht.","Touchez un gâteau pour l'agrandir. Le bouton « J'en veux un comme ça » l'ajoute à votre message WhatsApp.","Tocca una torta per ingrandirla. Il pulsante \"Ne voglio una così\" la aggiunge al tuo messaggio WhatsApp.","Toca una tarta para ampliarla. El botón \"Quiero una así\" la añade a tu mensaje de WhatsApp."],"like":["Buna benzer istiyorum","I want one like this","So eine möchte ich","Zo eentje wil ik","J'en veux un comme ça","Ne voglio una così","Quiero una así"],"fAll":["Hepsi","All","Alle","Alle","Tous","Tutte","Todas"],"fDog":["Doğum günü","Birthday","Geburtstag","Verjaardag","Anniversaire","Compleanno","Cumpleaños"],"fDug":["Düğün &amp; nişan","Wedding &amp; engagement","Hochzeit &amp; Verlobung","Bruiloft &amp; verloving","Mariage &amp; fiançailles","Matrimonio &amp; fidanzamento","Boda y compromiso"],"fBut":["Butik &amp; meyveli","Boutique &amp; fruit","Boutique &amp; Obst","Boutique &amp; fruit","Boutique &amp; fruits","Artigianali &amp; frutta","Artesanas y con fruta"],"galNote":["Fotoğraflar örnek amaçlıdır; sitenizde kendi pastalarınızın fotoğrafları yer alır.","Photos are examples; your site will show photos of your own cakes.","Die Fotos sind Beispiele; auf Ihrer Seite stehen Fotos Ihrer eigenen Torten.","De foto's zijn voorbeelden; op uw site staan foto's van uw eigen taarten.","Les photos sont des exemples ; votre site affichera vos propres gâteaux.","Le foto sono esempi; sul tuo sito ci saranno le foto delle tue torte.","Las fotos son de ejemplo; tu web mostrará fotos de tus propias tartas."],"k4":["Kendi fikriniz mi var?","Got your own idea?","Eine eigene Idee?","Een eigen idee?","Une idée à vous ?","Hai un'idea tua?","¿Tienes tu propia idea?"],"h2c":["İnternette gördüğünüz bir pastayı da gönderebilirsiniz","You can also send a cake you saw online","Sie können auch eine Torte aus dem Internet schicken","U kunt ook een taart sturen die u online zag","Vous pouvez aussi envoyer un gâteau vu en ligne","Puoi anche inviarci una torta vista online","También puedes enviar una tarta que viste en internet"],"lead3":["Pinterest'te, Instagram'da ya da bir düğünde gördüğünüz pastanın fotoğrafı yeterli. Bakar, sizin için yapıp yapamayacağımızı dürüstçe söyleriz.","A photo of a cake from Pinterest, Instagram or a wedding is enough. We'll take a look and tell you honestly whether we can make it.","Ein Foto von Pinterest, Instagram oder einer Hochzeit genügt. Wir schauen es uns an und sagen Ihnen ehrlich, ob wir die Torte backen können.","Een foto van Pinterest, Instagram of een bruiloft is genoeg. We kijken ernaar en zeggen eerlijk of we hem kunnen maken.","Une photo vue sur Pinterest, Instagram ou à un mariage suffit. Nous regardons et vous disons honnêtement si nous pouvons le réaliser.","Basta la foto di una torta vista su Pinterest, Instagram o a un matrimonio. La guardiamo e ti diciamo sinceramente se possiamo farla.","Basta con la foto de una tarta de Pinterest, Instagram o de una boda. La miramos y te decimos con sinceridad si podemos hacerla."],"ownB":["Mesajınıza şunları ekleyin, hızlıca dönelim:","Add these to your message and we'll reply quickly:","Schreiben Sie uns dazu, dann antworten wir schnell:","Zet dit in uw bericht, dan reageren we snel:","Ajoutez ceci à votre message pour une réponse rapide :","Aggiungi questi dati e ti rispondiamo subito:","Añade esto a tu mensaje y te respondemos rápido:"],"li1":["Pastanın fotoğrafı ya da fikriniz","A photo of the cake or your idea","Ein Foto der Torte oder Ihre Idee","Een foto van de taart of uw idee","La photo du gâteau ou votre idée","La foto della torta o la tua idea","La foto de la tarta o tu idea"],"li2":["Kaç kişilik olacağı","How many people it's for","Für wie viele Personen","Voor hoeveel personen","Pour combien de personnes","Per quante persone","Para cuántas personas"],"li3":["İstediğiniz tarih (en az 1–2 gün sonrası)","The date you need it (at least 1–2 days ahead)","Ihr Wunschtermin (mindestens 1–2 Tage später)","De gewenste datum (minstens 1–2 dagen later)","La date souhaitée (au moins 1 à 2 jours après)","La data che desideri (almeno 1–2 giorni dopo)","La fecha que quieres (al menos 1–2 días después)"],"li4":["Özel yazı, isim ya da renk isteğiniz","Any text, name or colour you'd like","Wunschtext, Name oder Farbe","Gewenste tekst, naam of kleur","Texte, prénom ou couleur souhaités","Scritta, nome o colore che desideri","Texto, nombre o color que quieras"],"k5":["Fiyat listesi","Price list","Preisliste","Prijslijst","Tarifs","Listino prezzi","Lista de precios"],"badge":["Örnek fiyatlar","Sample prices","Beispielpreise","Voorbeeldprijzen","Prix indicatifs","Prezzi di esempio","Precios de ejemplo"],"h2d":["Kaç kişilik, ne kadar?","How many people, how much?","Wie viele Personen, welcher Preis?","Hoeveel personen, welke prijs?","Combien de personnes, quel prix ?","Quante persone, quanto costa?","¿Para cuántos y cuánto cuesta?"],"lead4":["Standart pastalarımızın başlangıç fiyatları. Süsleme, kat ve özel tasarım fiyatı değiştirir; net fiyatı fotoğrafa bakıp birlikte konuşuyoruz.","Starting prices for our standard cakes. Decoration, tiers and custom designs change the price; we confirm the exact price together after seeing the photo.","Startpreise unserer Standardtorten. Dekoration, Etagen und Sonderdesigns verändern den Preis; den genauen Preis besprechen wir anhand des Fotos.","Vanafprijzen van onze standaardtaarten. Decoratie, lagen en speciale ontwerpen veranderen de prijs; de exacte prijs bespreken we samen aan de hand van de foto.","Prix de départ de nos gâteaux classiques. Décoration, étages et création sur mesure font varier le prix ; nous fixons le prix exact ensemble d'après la photo.","Prezzi di partenza delle nostre torte classiche. Decorazioni, piani e design su misura cambiano il prezzo; quello esatto lo definiamo insieme guardando la foto.","Precios desde, para nuestras tartas estándar. La decoración, los pisos y los diseños especiales cambian el precio; el precio exacto lo acordamos juntos al ver la foto."],"p4":["4 kişilik","For 4","Für 4 Personen","Voor 4 personen","Pour 4 personnes","Per 4 persone","Para 4 personas"],"p68":["6–8 kişilik","For 6–8","Für 6–8 Personen","Voor 6–8 personen","Pour 6 à 8 personnes","Per 6–8 persone","Para 6–8 personas"],"p1012":["10–12 kişilik","For 10–12","Für 10–12 Personen","Voor 10–12 personen","Pour 10 à 12 personnes","Per 10–12 persone","Para 10–12 personas"],"pKat":["Katlı &amp; düğün","Tiered &amp; wedding","Etagen- &amp; Hochzeitstorten","Stapel- &amp; bruidstaarten","Pièces montées &amp; mariage","A piani &amp; matrimonio","De pisos y boda"],"pOn":["Konuşarak","On request","Auf Anfrage","Op aanvraag","Sur devis","Su richiesta","A consultar"],"d4":["Küçük kutlamalar ve sürpriz için","For small celebrations and surprises","Für kleine Feiern und Überraschungen","Voor kleine feestjes en verrassingen","Pour les petites fêtes et surprises","Per piccole feste e sorprese","Para celebraciones pequeñas y sorpresas"],"d68":["Doğum günü için en çok tercih edilen","Our most popular birthday size","Die beliebteste Größe für Geburtstage","De populairste maat voor verjaardagen","La taille préférée pour les anniversaires","La misura più scelta per i compleanni","El tamaño más pedido para cumpleaños"],"d1012":["Kalabalık aile ve ofis kutlamaları","Big family and office celebrations","Große Familien- und Bürofeiern","Grote familie- en kantoorfeesten","Grandes fêtes de famille et au bureau","Grandi feste in famiglia e in ufficio","Grandes celebraciones familiares y de oficina"],"dKat":["Kişi sayısı ve tasarıma göre fiyat veriyoruz","Priced by number of guests and design","Preis nach Personenzahl und Design","Prijs op basis van aantal personen en ontwerp","Prix selon le nombre de personnes et le design","Prezzo in base a persone e design","Precio según personas y diseño"],"priceNote":["Siparişler en az 1–2 gün önceden alınır. Fiyatlar sitede sizin belirlediğiniz şekilde yazılır ve istediğiniz zaman güncellenir.","Orders are taken at least 1–2 days ahead. Prices on the site are set by you and can be updated any time.","Bestellungen mindestens 1–2 Tage im Voraus. Die Preise auf der Seite legen Sie selbst fest und können sie jederzeit ändern.","Bestellingen minstens 1–2 dagen van tevoren. De prijzen op de site bepaalt u zelf en kunt u altijd aanpassen.","Commandes au moins 1 à 2 jours à l'avance. Les prix du site sont fixés par vous et modifiables à tout moment.","Ordini con almeno 1–2 giorni di anticipo. I prezzi sul sito li decidi tu e puoi aggiornarli quando vuoi.","Los pedidos se hacen con al menos 1–2 días de antelación. Tú decides los precios de la web y puedes cambiarlos cuando quieras."],"k6":["Sık sorulanlar","FAQ","Häufige Fragen","Veelgestelde vragen","Questions fréquentes","Domande frequenti","Preguntas frecuentes"],"h2e":["Aklınıza takılanlar","Your questions","Ihre Fragen","Uw vragen","Vos questions","Le tue domande","Tus dudas"],"q1":["Siparişi ne kadar önceden vermeliyim?","How far ahead should I order?","Wie früh sollte ich bestellen?","Hoe ver van tevoren moet ik bestellen?","Combien de temps à l'avance dois-je commander ?","Con quanto anticipo devo ordinare?","¿Con cuánta antelación debo pedir?"],"a1":["En az 1–2 gün önceden yazmanızı rica ediyoruz. Katlı, düğün ya da çok detaylı tasarımlarda ne kadar erken yazarsanız tarihinizi o kadar rahat ayırırız.","Please write at least 1–2 days ahead. For tiered, wedding or very detailed designs, the earlier you write, the easier it is to hold your date.","Bitte schreiben Sie mindestens 1–2 Tage vorher. Bei Etagen-, Hochzeits- oder sehr aufwendigen Torten gilt: je früher, desto sicherer Ihr Termin.","Schrijf minstens 1–2 dagen van tevoren. Voor stapeltaarten, bruidstaarten of heel gedetailleerde ontwerpen: hoe eerder, hoe makkelijker we uw datum vrijhouden.","Écrivez-nous au moins 1 à 2 jours avant. Pour les pièces montées, mariages ou créations très détaillées, plus tôt vous écrivez, plus facilement nous réservons votre date.","Scrivici almeno 1–2 giorni prima. Per torte a piani, nuziali o molto elaborate, prima scrivi e più facilmente teniamo libera la tua data.","Escríbenos con al menos 1–2 días de antelación. Para tartas de pisos, de boda o muy elaboradas, cuanto antes escribas, más fácil será reservar tu fecha."],"q2":["Gönderdiğim fotoğraftaki pastanın aynısını yapar mısınız?","Can you make exactly the cake in my photo?","Können Sie genau die Torte von meinem Foto backen?","Kunt u precies de taart van mijn foto maken?","Pouvez-vous faire exactement le gâteau de ma photo ?","Potete fare esattamente la torta della mia foto?","¿Podéis hacer exactamente la tarta de mi foto?"],"a2":["Fotoğrafa bakıp yapabileceğimizi, yapamayacağımızı ya da nasıl benzetebileceğimizi açıkça söylüyoruz. Karar vermeden önce hep konuşuyoruz.","We look at the photo and tell you clearly what we can make, what we can't, or how we can get close. We always talk before you decide.","Wir sehen uns das Foto an und sagen Ihnen offen, was machbar ist, was nicht oder wie wir nah herankommen. Vor Ihrer Entscheidung sprechen wir immer.","We bekijken de foto en zeggen eerlijk wat kan, wat niet, of hoe we het kunnen benaderen. We overleggen altijd voordat u beslist.","Nous regardons la photo et vous disons clairement ce qui est faisable, ce qui ne l'est pas, ou comment s'en approcher. On en parle toujours avant votre décision.","Guardiamo la foto e ti diciamo chiaramente cosa possiamo fare, cosa no, o come avvicinarci. Ne parliamo sempre prima che tu decida.","Miramos la foto y te decimos claramente qué podemos hacer, qué no, o cómo acercarnos. Siempre lo hablamos antes de que decidas."],"q3":["Fiyatı nasıl öğrenirim?","How do I find out the price?","Wie erfahre ich den Preis?","Hoe weet ik de prijs?","Comment connaître le prix ?","Come scopro il prezzo?","¿Cómo sé el precio?"],"a3":["Yukarıdaki listede kişi sayısına göre başlangıç fiyatları var. Kat, süsleme ve özel tasarım fiyatı değiştirir; fotoğrafı ve kişi sayısını yazmanız yeterli, size net fiyatı söyleyelim.","The list above shows starting prices by number of people. Tiers, decoration and custom design change the price; just send the photo and the number of people and we'll give you the exact price.","Die Liste oben zeigt Startpreise nach Personenzahl. Etagen, Dekoration und Sonderdesign verändern den Preis; schicken Sie einfach Foto und Personenzahl, dann nennen wir Ihnen den genauen Preis.","De lijst hierboven toont vanafprijzen per aantal personen. Lagen, decoratie en speciaal ontwerp veranderen de prijs; stuur de foto en het aantal personen, dan noemen we de exacte prijs.","La liste ci-dessus indique les prix de départ selon le nombre de personnes. Étages, décoration et création sur mesure font varier le prix ; envoyez la photo et le nombre de personnes, nous vous donnons le prix exact.","La lista qui sopra mostra i prezzi di partenza per numero di persone. Piani, decorazioni e design su misura cambiano il prezzo; mandaci la foto e il numero di persone e ti diamo il prezzo esatto.","La lista de arriba muestra precios desde, según el número de personas. Los pisos, la decoración y el diseño especial cambian el precio; envía la foto y el número de personas y te damos el precio exacto."],"q4":["Şekersiz ya da özel içerikli pasta yapılır mı?","Can you make sugar-free or special-diet cakes?","Gibt es zuckerfreie oder spezielle Torten?","Maakt u suikervrije of speciale taarten?","Faites-vous des gâteaux sans sucre ou adaptés à un régime ?","Fate torte senza zucchero o per diete speciali?","¿Hacéis tartas sin azúcar o para dietas especiales?"],"a4":["Özel isteklerinizi mesajınızda belirtin; yapabildiğimiz seçenekleri birlikte konuşalım.","Mention any special requests in your message, and we'll talk through the options we can offer.","Nennen Sie Ihre Wünsche in der Nachricht, dann besprechen wir die möglichen Optionen.","Zet uw wensen in uw bericht, dan bespreken we samen wat mogelijk is.","Indiquez vos demandes particulières dans votre message, nous verrons ensemble les options possibles.","Indica le tue richieste nel messaggio e vediamo insieme le opzioni possibili.","Indica tus peticiones especiales en el mensaje y vemos juntos las opciones posibles."],"k7":["Sipariş &amp; iletişim","Orders &amp; contact","Bestellung &amp; Kontakt","Bestellen &amp; contact","Commandes &amp; contact","Ordini &amp; contatti","Pedidos y contacto"],"h2f":["Pastanızı konuşmaya hazırız","Ready to talk about your cake","Bereit, über Ihre Torte zu sprechen","Klaar om uw taart te bespreken","Prêts à parler de votre gâteau","Pronti a parlare della tua torta","Listos para hablar de tu tarta"],"cp":["Fotoğrafı gönderin, kaç kişilik ve hangi gün için istediğinizi yazın. Siparişler en az 1–2 gün önceden alınır.","Send the photo and tell us how many people and which day. Orders are taken at least 1–2 days ahead.","Schicken Sie das Foto und schreiben Sie, für wie viele Personen und welchen Tag. Bestellungen mindestens 1–2 Tage im Voraus.","Stuur de foto en laat weten voor hoeveel personen en welke dag. Bestellingen minstens 1–2 dagen van tevoren.","Envoyez la photo, indiquez le nombre de personnes et le jour. Commandes au moins 1 à 2 jours à l'avance.","Mandaci la foto e scrivi per quante persone e per quale giorno. Ordini con almeno 1–2 giorni di anticipo.","Envía la foto y dinos para cuántas personas y qué día. Los pedidos se hacen con al menos 1–2 días de antelación."],"waWrite":["WhatsApp'tan yaz","Message on WhatsApp","Per WhatsApp schreiben","Stuur een WhatsApp","Écrire sur WhatsApp","Scrivi su WhatsApp","Escribir por WhatsApp"],"ig":["Instagram'da gör","See on Instagram","Auf Instagram ansehen","Bekijk op Instagram","Voir sur Instagram","Vedi su Instagram","Ver en Instagram"],"dir":["Yol tarifi","Directions","Route","Route","Itinéraire","Indicazioni","Cómo llegar"],"credit":["Tasarım &amp; geliştirme:","Design &amp; development:","Design &amp; Entwicklung:","Ontwerp &amp; ontwikkeling:","Design &amp; développement :","Design &amp; sviluppo:","Diseño y desarrollo:"],"back":["← EY Studios örnek çalışma","← EY Studios sample work","← EY Studios Beispielprojekt","← EY Studios voorbeeldproject","← Exemple EY Studios","← Esempio EY Studios","← Ejemplo de EY Studios"],"sub":["Butik pasta","Boutique cakes","Boutique-Torten","Taarten op maat","Gâteaux sur mesure","Torte artigianali","Tartas artesanas"],"h1":["Hayalinizdeki pastayı <em>birlikte</em> yapalım.","Let's make your dream cake <em>together</em>.","Lassen Sie uns Ihre Traumtorte <em>gemeinsam</em> backen.","Laten we uw droomtaart <em>samen</em> maken.","Créons <em>ensemble</em> le gâteau de vos rêves.","Creiamo <em>insieme</em> la torta dei tuoi sogni.","Hagamos <em>juntos</em> la tarta de tus sueños."],"tag":["Fotoğraf atın, konuşalım.<span>Yapabileceğimiz her pastayı size özel hazırlıyoruz.</span>","Send a photo, let's talk.<span>Every cake we can make is prepared just for you.</span>","Foto schicken, wir besprechen alles.<span>Jede Torte, die wir backen können, machen wir nur für Sie.</span>","Stuur een foto, dan praten we.<span>Elke taart die we kunnen maken, maken we speciaal voor u.</span>","Envoyez une photo, on en parle.<span>Chaque gâteau réalisable est préparé rien que pour vous.</span>","Mandaci una foto, ne parliamo.<span>Ogni torta che possiamo fare la prepariamo solo per te.</span>","Envía una foto y lo hablamos.<span>Cada tarta que podemos hacer la preparamos solo para ti.</span>"]};
+  var LANGS={tr:{code:'TR',name:'Türkçe',trName:'Türkçe'},en:{code:'EN',name:'English',trName:'İngilizce'},de:{code:'DE',name:'Deutsch',trName:'Almanca'},nl:{code:'NL',name:'Nederlands',trName:'Felemenkçe'},fr:{code:'FR',name:'Français',trName:'Fransızca'},it:{code:'IT',name:'Italiano',trName:'İtalyanca'},es:{code:'ES',name:'Español',trName:'İspanyolca'}};
+  var ORDER=['tr','en','de','nl','fr','it','es'];
+  /* Dil sırası: ?lang=de bağlantısı > daha önce seçilen dil (ey-lang) > Türkçe */
+  var lang='tr';
+  (function(){var p=(q.get('lang')||'').toLowerCase(),st=null;try{st=localStorage.getItem('ey-lang')}catch(e){}
+    if(LANGS[p]){lang=p;try{localStorage.setItem('ey-lang',p)}catch(e){}}else if(st&&LANGS[st])lang=st})();
+  function t(k){var a=T[k];return a?(a[ORDER.indexOf(lang)]||a[0]):k}
+
   function g(k,n){return (q.get(k)||'').trim().slice(0,n)}
-  var NAME=g('m',50)||'Butik Pasta Atölyesi',NOCITY=q.has('c')&&!g('c',30),CITY=g('c',30)||'Girne',IG=g('ig',40).replace(/[^\w.]/g,'');
+  var MNAME=g('m',50),NOCITY=q.has('c')&&!g('c',30),CITY=g('c',30)||'Girne',IG=g('ig',40).replace(/[^\w.]/g,'');
+  var DEFN={tr:'Butik Pasta Atölyesi',en:'Boutique Cake Studio',de:'Boutique-Tortenatelier',nl:'Boutique Taartatelier',fr:'Atelier de Gâteaux',it:'Laboratorio di Torte',es:'Taller de Tartas'};
+  /* WhatsApp mesajı işletmeye hep Türkçe gider (işletme adı da Türkçe varsayılan) */
+  function NAME(l){return MNAME||DEFN[l||lang]}
   var WA=(g('w',20).replace(/\D/g,''))||'905306284284';
-  document.querySelectorAll('.bn').forEach(function(e){e.textContent=NAME});
-  document.querySelectorAll('.cy').forEach(function(e){e.textContent=CITY});
-  document.title=NOCITY?NAME:NAME+' — '+CITY;
   if(NOCITY){document.querySelectorAll('.cy').forEach(function(e){var p=e.previousSibling;if(p&&p.nodeType===3)p.textContent=p.textContent.replace(/\s*·\s*$/,'');e.remove()})}
-  document.getElementById('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(NOCITY?NAME:NAME+' '+CITY);
+  document.querySelectorAll('.cy').forEach(function(e){e.textContent=CITY});
   if(IG){var ig=document.querySelector('.ig');ig.href='https://instagram.com/'+IG;ig.hidden=false}
-  var MSG={
-    intro:'Merhaba '+NAME+', pasta siparişi hakkında bilgi almak istiyorum.',
-    photo:'Merhaba '+NAME+', bu pastanın benzerini yaptırmak istiyorum. Fotoğrafını şimdi gönderiyorum.\nKaç kişilik: \nİstediğim tarih: '
-  };
-  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
-  document.querySelectorAll('.wa').forEach(function(a){a.href=wa(MSG[a.getAttribute('data-msg')]||MSG.intro);a.target='_blank';a.rel='noopener'});
+  function note(){return lang!=='tr'?'\n(Müşteri dili: '+LANGS[lang].trName+')':''}
+  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t+note())}
+  function MSG(k){var n=NAME('tr');return k==='photo'?'Merhaba '+n+', bu pastanın benzerini yaptırmak istiyorum. Fotoğrafını şimdi gönderiyorum.\nKaç kişilik: \nİstediğim tarih: ':'Merhaba '+n+', pasta siparişi hakkında bilgi almak istiyorum.'}
+  function likeMsg(c){return 'Merhaba '+NAME('tr')+', sitenizdeki "'+c[1][0]+'" gibi bir pasta istiyorum.\nKaç kişilik: \nİstediğim tarih: '}
 
   var U='media/pastane/',P='-s.webp',PL='.webp';
+  /* ad ve kategori: tr, en, de, nl, fr, it, es */
+  var CAT={
+    dogum:T.fDog,
+    butik:['Butik','Boutique','Boutique','Boutique','Boutique','Artigianale','Artesana'],
+    dugun:T.fDug,
+    meyve:['Meyveli','Fruit','Mit Obst','Met fruit','Aux fruits','Alla frutta','Con fruta'],
+    nisan:['Nişan','Engagement','Verlobung','Verloving','Fiançailles','Fidanzamento','Compromiso']
+  };
   var C=[
-    ['1606983340126-99ab4feaa64a','Çikolatalı doğum günü pastası','dogum','Doğum günü'],
-    ['1617922784605-041e1e1a5d8e','Pastel çiçekli pasta','butik','Butik'],
-    ['1764269710986-0b69be00d7ca','Üç katlı çiçekli düğün pastası','dugun','Düğün & nişan'],
-    ['1559553156-2e97137af16f','Çilekli kremalı pasta','butik','Meyveli'],
-    ['1577998474517-7eeeed4e448a','Maytaplı kutlama pastası','dogum','Doğum günü'],
-    ['1764380746142-b35392fe7428','Vişneli katlı beyaz pasta','dugun','Düğün & nişan'],
-    ['1628509633348-a39defbc44c4','Gül süslemeli çikolatalı pasta','dogum','Doğum günü'],
-    ['1733515371242-2c7f8255fde6','Altın yazılı beyaz pasta','dugun','Nişan'],
-    ['1621434632683-6156a81cafcf','Meyveli beyaz pasta','butik','Meyveli']
+    ['1606983340126-99ab4feaa64a',['Çikolatalı doğum günü pastası','Chocolate birthday cake','Schoko-Geburtstagstorte','Chocolade verjaardagstaart',"Gâteau d'anniversaire au chocolat",'Torta di compleanno al cioccolato','Tarta de cumpleaños de chocolate'],'dogum','dogum'],
+    ['1617922784605-041e1e1a5d8e',['Pastel çiçekli pasta','Pastel floral cake','Torte mit Pastellblüten','Taart met pastelbloemen','Gâteau fleuri pastel','Torta con fiori pastello','Tarta de flores pastel'],'butik','butik'],
+    ['1764269710986-0b69be00d7ca',['Üç katlı çiçekli düğün pastası','Three-tier floral wedding cake','Dreistöckige Hochzeitstorte mit Blüten','Drielaagse bruidstaart met bloemen','Pièce montée florale à trois étages','Torta nuziale a tre piani con fiori','Tarta de boda de tres pisos con flores'],'dugun','dugun'],
+    ['1559553156-2e97137af16f',['Çilekli kremalı pasta','Strawberry cream cake','Erdbeer-Sahnetorte','Aardbeien-slagroomtaart','Gâteau fraises et crème','Torta alla panna e fragole','Tarta de nata y fresas'],'butik','meyve'],
+    ['1577998474517-7eeeed4e448a',['Maytaplı kutlama pastası','Sparkler celebration cake','Feiertorte mit Wunderkerzen','Feesttaart met sterretjes','Gâteau de fête aux cierges magiques','Torta da festa con stelline','Tarta de celebración con bengalas'],'dogum','dogum'],
+    ['1764380746142-b35392fe7428',['Vişneli katlı beyaz pasta','Tiered white cake with cherries','Weiße Etagentorte mit Kirschen','Witte stapeltaart met kersen','Gâteau blanc à étages aux cerises','Torta bianca a piani con ciliegie','Tarta blanca de pisos con cerezas'],'dugun','dugun'],
+    ['1628509633348-a39defbc44c4',['Gül süslemeli çikolatalı pasta','Chocolate cake with roses','Schokotorte mit Rosen','Chocoladetaart met rozen','Gâteau au chocolat décoré de roses','Torta al cioccolato con rose','Tarta de chocolate con rosas'],'dogum','dogum'],
+    ['1733515371242-2c7f8255fde6',['Altın yazılı beyaz pasta','White cake with gold lettering','Weiße Torte mit goldener Schrift','Witte taart met gouden letters','Gâteau blanc à lettres dorées','Torta bianca con scritta oro','Tarta blanca con letras doradas'],'dugun','nisan'],
+    ['1621434632683-6156a81cafcf',['Meyveli beyaz pasta','White cake with fruit','Weiße Torte mit Obst','Witte taart met fruit','Gâteau blanc aux fruits','Torta bianca con frutta','Tarta blanca con fruta'],'butik','meyve']
   ];
-  var grid=document.getElementById('grid'),h='';
-  C.forEach(function(c,i){
-    h+='<article class="cake" data-c="'+c[2]+'"><div class="ph"><img loading="lazy" src="'+U+c[0]+P+'" alt="'+c[1]+'" width="640" height="640"><button data-i="'+i+'" aria-label="'+c[1]+' — büyüt"></button></div><div class="bd"><span class="cat">'+c[3]+'</span><h3>'+c[1]+'</h3><a class="like" target="_blank" rel="noopener" href="'+wa('Merhaba '+NAME+', sitenizdeki "'+c[1]+'" gibi bir pasta istiyorum.\nKaç kişilik: \nİstediğim tarih: ')+'">Buna benzer istiyorum</a></div></article>';
-  });
-  grid.innerHTML=h;
+  function L(a){return a[ORDER.indexOf(lang)]||a[0]}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+  var grid=document.getElementById('grid'),curF='all',curC=null;
+  var ZOOM={tr:'büyüt',en:'enlarge',de:'vergrößern',nl:'vergroten',fr:'agrandir',it:'ingrandisci',es:'ampliar'};
+  function renderGrid(){
+    var h='';
+    C.forEach(function(c,i){var n=esc(L(c[1]));
+      h+='<article class="cake" data-c="'+c[2]+'"'+(curF==='all'||curF===c[2]?'':' hidden')+'><div class="ph"><img loading="lazy" src="'+U+c[0]+P+'" alt="'+n+'" width="640" height="640"><button data-z="'+i+'" aria-label="'+n+' — '+ZOOM[lang]+'"></button></div><div class="bd"><span class="cat">'+L(CAT[c[3]])+'</span><h3>'+n+'</h3><a class="like" target="_blank" rel="noopener" href="'+esc(wa(likeMsg(c)))+'">'+t('like')+'</a></div></article>';
+    });
+    grid.innerHTML=h;
+  }
   document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
-    var f=b.getAttribute('data-f');
+    var f=curF=b.getAttribute('data-f');
     document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     document.querySelectorAll('.cake').forEach(function(k){k.hidden=!(f==='all'||k.getAttribute('data-c')===f)});
   })});
   var lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap'),lw=document.getElementById('lbwa');
-  grid.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var c=C[+b.getAttribute('data-i')];li.src=U+c[0]+PL;li.alt=c[1];lc.textContent=c[1];lw.href=wa('Merhaba '+NAME+', sitenizdeki "'+c[1]+'" gibi bir pasta istiyorum.\nKaç kişilik: \nİstediğim tarih: ');lb.classList.add('on');document.body.style.overflow='hidden'});
+  function fillLb(){if(!curC)return;li.alt=L(curC[1]);lc.textContent=L(curC[1]);lw.href=wa(likeMsg(curC))}
+  grid.addEventListener('click',function(e){var b=e.target.closest('button[data-z]');if(!b)return;curC=C[+b.getAttribute('data-z')];li.src=U+curC[0]+PL;fillLb();lb.classList.add('on');document.body.style.overflow='hidden'});
   function close(){lb.classList.remove('on');document.body.style.overflow=''}
   document.getElementById('lbx').addEventListener('click',close);
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
   addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  function applyLang(){
+    document.documentElement.lang=lang;
+    var n=NAME();
+    document.querySelectorAll('.bn').forEach(function(e){e.textContent=n});
+    document.title=NOCITY?n:n+' — '+CITY;
+    document.getElementById('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(NOCITY?NAME('tr'):NAME('tr')+' '+CITY);
+    document.querySelectorAll('[data-i]').forEach(function(el){el.innerHTML=t(el.getAttribute('data-i'))});
+    document.querySelectorAll('.wa').forEach(function(a){a.href=wa(MSG(a.getAttribute('data-msg')));a.target='_blank';a.rel='noopener'});
+    document.getElementById('langC').textContent=LANGS[lang].code;
+    document.getElementById('langT').setAttribute('aria-label','Dil / Language: '+LANGS[lang].name);
+    document.querySelectorAll('#langM [data-lang]').forEach(function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-lang')===lang))});
+    renderGrid();fillLb();
+  }
+  /* Dil menüsü (kuafor.html ile aynı davranış) */
+  var langBtn=document.getElementById('langT'),langM=document.getElementById('langM');
+  langM.innerHTML=ORDER.map(function(c){return '<li role="none"><button type="button" role="menuitemradio" lang="'+c+'" data-lang="'+c+'" aria-checked="false">'+LANGS[c].name+'<small>'+LANGS[c].code+'</small></button></li>'}).join('');
+  function langMenu(open,focus){langM.classList.toggle('show',open);langBtn.setAttribute('aria-expanded',String(open));if(open&&focus)(langM.querySelector('[aria-checked="true"]')||langM.querySelector('button')).focus()}
+  langBtn.addEventListener('click',function(){langMenu(langBtn.getAttribute('aria-expanded')!=='true',true)});
+  langBtn.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();langMenu(true,true)}});
+  langM.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(!b)return;lang=b.getAttribute('data-lang');try{localStorage.setItem('ey-lang',lang)}catch(e2){}applyLang();langMenu(false);langBtn.focus()});
+  langM.addEventListener('keydown',function(e){var items=[].slice.call(langM.querySelectorAll('button')),i=items.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()}
+    else if(e.key==='Escape'){e.preventDefault();langMenu(false);langBtn.focus()}else if(e.key==='Tab')langMenu(false)});
+  document.addEventListener('click',function(e){if(!e.target.closest('.lang-w'))langMenu(false)});
+  applyLang();
 
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
