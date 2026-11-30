@@ -22,8 +22,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Defne &amp; Kaya Hukuk Bürosu · Aydın</title>
-<link rel="preload" as="image" href="media/avukat/terazi-m.webp" media="(max-width:899px)">
-<link rel="preload" as="image" href="media/avukat/terazi-d.webp" media="(min-width:900px)">
+<link rel="preload" as="image" href="media/avukat/adalet-m.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="media/avukat/adalet-d.webp" media="(min-width:900px)">
 <meta name="description" content="Çalışma alanları, ön görüşme süreci ve genel bilgi notları. Bu sayfa yalnızca bilgilendirme amaçlıdır.">
 <meta name="theme-color" content="#0a101c">
 <meta name="color-scheme" content="dark light">
@@ -87,6 +87,9 @@ em{font-style:italic;color:var(--brass2)}
 .gl-on canvas{opacity:1}
 .poster{position:absolute;inset:0;transition:opacity .8s ease}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.poster img{object-position:50% 100%;transform-origin:55% 60%;will-change:transform;filter:saturate(.92) contrast(1.04)}
+.poster{top:34%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%);mask-image:linear-gradient(180deg,transparent 0,#000 28%)}
+@media (min-width:900px){.poster{top:0;left:30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}.poster img{object-position:50% 50%;transform-origin:62% 45%}}
 .gl-on .poster{opacity:0}
 .gl-done .poster{visibility:hidden}
 .poster .pb,.poster .pp,.poster .rw{transition:transform 1.4s cubic-bezier(.3,.7,.2,1),opacity 1s}
@@ -278,9 +281,8 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
 <section class="film" id="top" aria-label="Giriş">
   <div class="stage" id="stage">
     <div class="poster" id="poster" aria-hidden="true">
-      <picture><source media="(max-width:899px)" srcset="media/avukat/terazi-m.webp"><img src="media/avukat/terazi-d.webp" alt="" width="1440" height="900" fetchpriority="high" decoding="async"></picture>
+      <picture><source media="(max-width:899px)" srcset="media/avukat/adalet-m.webp"><img src="media/avukat/adalet-d.webp" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"></picture>
     </div>
-    <canvas id="gl" aria-hidden="true"></canvas>
     <div class="shade" aria-hidden="true"></div>
     <div class="chs">
       <div class="ch c0" data-i="0">
@@ -548,15 +550,15 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
 </script>
 <script>
 /* =========================================================================
-   Kaydırma filmi + 3B terazi (three.js r128, isteğe bağlı yüklenir).
-   WebGL yoksa / yüklenemezse / azaltılmış hareket tercihinde: SVG poster.
+   Kaydırma filmi: üç bölüm metni + gerçek fotoğraf (adalet heykeli), kaydırdıkça yavaşça yakınlaşır.
+   Fotoğraf: Unsplash (ücretsiz lisans), aynalanmış ve kırpılmış.
    ========================================================================= */
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement;
   var film = D.getElementById('top'), stage = D.getElementById('stage'), cv = D.getElementById('gl'), hdr = D.getElementById('hdr');
   var chs = Array.prototype.slice.call(D.querySelectorAll('.ch')), ticks = Array.prototype.slice.call(D.querySelectorAll('.rail i'));
-  var railN = D.getElementById('railN'), hint = D.getElementById('hint');
+  var railN = D.getElementById('railN'), hint = D.getElementById('hint'), pImg = D.querySelector('#poster img');
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = W.matchMedia && W.matchMedia('(pointer: fine)').matches;
   var P = { t: 0, c: 0 }, filmTop = 0, span = 1, stH = 1, visible = true, running = false, last = 0, idleUntil = 0, GL = null;
@@ -580,6 +582,7 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
   }
 
   function ui(p) {
+    if (pImg && !RM) pImg.style.transform = 'scale(' + (1.02 + .16 * p).toFixed(4) + ') translate3d(0,' + (-3 * p).toFixed(2) + '%,0)';
     for (var i = 0; i < 3; i++) {
       var a = i / 3, b = (i + 1) / 3, op;
       if (i === 0) op = 1 - ss(b - .085, b - .015, p);
@@ -631,296 +634,6 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
   if (FINE) W.addEventListener('pointermove', function (e) { MX = e.clientX / W.innerWidth * 2 - 1; MY = e.clientY / W.innerHeight * 2 - 1; if (GL) kick(); }, { passive: true });
   if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); }).observe(film);
 
-  /* ---------------- three.js yükleme ---------------- */
-  function no3d() { stage.classList.remove('gl-on'); stage.classList.add('no3d'); }
-  if (RM || !W.WebGLRenderingContext) { no3d(); return; }
-  var done = false, sc = D.createElement('script');
-  var to = setTimeout(function () { if (!done) { done = true; no3d(); } }, 9000);
-  sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  sc.async = true;
-  sc.onload = function () { if (done) return; done = true; clearTimeout(to); try { GL = init(W.THREE); if (!GL) no3d(); else kick(); } catch (e) { GL = null; no3d(); } };
-  sc.onerror = function () { if (done) return; done = true; clearTimeout(to); no3d(); };
-  D.head.appendChild(sc);
-
-  function init(T) {
-    if (!T || !T.WebGLRenderer) return null;
-    /* ---- kademe: cihaz ipuçları + GPU adı ---- */
-    var nav = navigator, cores = nav.hardwareConcurrency || 4, mem = nav.deviceMemory || 4;
-    var coarse = W.matchMedia && W.matchMedia('(pointer: coarse)').matches;
-    var tier = (cores <= 2 || mem <= 2) ? 'low' : (coarse || Math.min(screen.width, screen.height) < 600) ? 'mid' : 'high';
-    var renderer;
-    try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: tier !== 'low', alpha: false, stencil: false, powerPreference: 'high-performance' }); } catch (e) { return null; }
-    var gl = renderer.getContext(), gpu = '';
-    try { var dbg = gl.getExtension('WEBGL_debug_renderer_info'); if (dbg) gpu = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)); } catch (e) {}
-    if (/swiftshader|llvmpipe|softpipe|mali-4|mali-t|mali-g(31|51|52)\b|adreno[^0-9]*[345]\d\d\b|powervr|sgx|hd graphics( [2-5]\d{2,3})?\b/i.test(gpu)) tier = 'low';
-    var Q = { high: { dpr: 1.75, px: 2.4e6, seg: 72, dust: 320, sh: true, tex: 1024 }, mid: { dpr: 1.5, px: 1.2e6, seg: 48, dust: 170, sh: false, tex: 512 }, low: { dpr: 1, px: .75e6, seg: 32, dust: 90, sh: false, tex: 512 } }[tier];
-    var adapt = 1;
-
-    renderer.outputEncoding = T.sRGBEncoding;
-    renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    renderer.setClearColor(0x05080e, 1);
-    if (Q.sh) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; }
-
-    var scene = new T.Scene();
-    var cam = new T.PerspectiveCamera(30, 1, .1, 90);
-    var SEG = Q.seg, V3 = T.Vector3, V2 = T.Vector2;
-    function lin(h) { return new T.Color(h).convertSRGBToLinear(); }
-
-    /* ---- yardımcılar: torna profili, sert köşe, birleştirme ---- */
-    function prof(list) { var o = []; for (var i = 0; i < list.length; i++) { var e = list[i]; if (e.length === undefined) { o.push.apply(o, e.pts); continue; } var v = new V2(e[0], e[1]); o.push(v); if (e[2]) o.push(v.clone()); } return o; }
-    function arc(cx, cy, r, a0, a1, n) { var pts = []; for (var i = 1; i < n; i++) { var a = a0 + (a1 - a0) * i / n; pts.push(new V2(cx + Math.cos(a) * r, cy + Math.sin(a) * r)); } return { pts: pts }; }
-    function wind(g) {
-      var p = g.attributes.position.array, ix = g.index.array, vol = 0, i;
-      for (i = 0; i < ix.length; i += 3) { var a = ix[i] * 3, b = ix[i + 1] * 3, c = ix[i + 2] * 3; vol += p[a] * (p[b + 1] * p[c + 2] - p[b + 2] * p[c + 1]) - p[a + 1] * (p[b] * p[c + 2] - p[b + 2] * p[c]) + p[a + 2] * (p[b] * p[c + 1] - p[b + 1] * p[c]); }
-      if (vol < 0) { for (i = 0; i < ix.length; i += 3) { var t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; } var n = g.attributes.normal.array; for (i = 0; i < n.length; i++) n[i] = -n[i]; }
-      return g;
-    }
-    function lathe(list, seg) { return wind(new T.LatheGeometry(prof(list), seg || SEG)); }
-    var M4 = T.Matrix4;
-    function part(g, tint, m) { g = g.index ? g.toNonIndexed() : g; if (m) g.applyMatrix4(m); g.userData.tint = tint || 1; return g; }
-    function merge(list) {
-      var n = 0, i, k; for (i = 0; i < list.length; i++) n += list[i].attributes.position.count;
-      var P3 = new Float32Array(n * 3), N3 = new Float32Array(n * 3), U2 = new Float32Array(n * 2), C3 = new Float32Array(n * 3), o = 0;
-      for (i = 0; i < list.length; i++) {
-        var g = list[i], c = g.attributes.position.count, t = g.userData.tint;
-        P3.set(g.attributes.position.array, o * 3); N3.set(g.attributes.normal.array, o * 3);
-        if (g.attributes.uv) U2.set(g.attributes.uv.array, o * 2);
-        for (k = 0; k < c; k++) { C3[(o + k) * 3] = t; C3[(o + k) * 3 + 1] = t * (t < 1 ? .96 : 1); C3[(o + k) * 3 + 2] = t * (t < 1 ? .9 : 1); }
-        o += c; g.dispose();
-      }
-      var m = new T.BufferGeometry();
-      m.setAttribute('position', new T.BufferAttribute(P3, 3)); m.setAttribute('normal', new T.BufferAttribute(N3, 3));
-      m.setAttribute('uv', new T.BufferAttribute(U2, 2)); m.setAttribute('color', new T.BufferAttribute(C3, 3));
-      m.computeBoundingSphere(); return m;
-    }
-    function rod(a, b, r, seg) { var d = new V3().subVectors(b, a), L = d.length(); var g = new T.CylinderGeometry(r, r, L, seg || 6, 1, true); var m = new M4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.normalize())); m.setPosition(a.clone().add(b).multiplyScalar(.5)); return part(g, 1, m); }
-
-    /* ---- dokular (kodla üretilir) ---- */
-    function rnd(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
-    var R = rnd(7);
-    function canvas(w, h) { var c = D.createElement('canvas'); c.width = w; c.height = h; return c; }
-    /* pirinç: tornalama izleri (profil boyunca halkalar) + hafif aşınma */
-    var rc = canvas(16, 512), rx = rc.getContext('2d'), y;
-    for (y = 0; y < 512; y++) { var v = 150 + R() * 60 + (R() < .08 ? -40 : 0); rx.fillStyle = 'rgb(' + (v | 0) + ',' + (v | 0) + ',' + (v | 0) + ')'; rx.fillRect(0, y, 16, 1); }
-    for (y = 0; y < 220; y++) { var w = 230 + R() * 25; rx.fillStyle = 'rgba(' + (w | 0) + ',' + (w | 0) + ',' + (w | 0) + ',.55)'; rx.fillRect(R() * 16, R() * 512, 1 + R() * 2, 1 + R() * 3); }
-    var roughTex = new T.CanvasTexture(rc); roughTex.wrapS = roughTex.wrapT = T.RepeatWrapping;
-    /* koyu damarlı mermer (Nero Marquina) — kenarlarda sarmal (dikişsiz) */
-    var S = Q.tex, mc = canvas(S, S), mx = mc.getContext('2d'), i, j, dx, dy;
-    mx.fillStyle = '#0e121a'; mx.fillRect(0, 0, S, S);
-    for (i = 0; i < 70; i++) {
-      var gx = R() * S, gy = R() * S, gr = S * (.06 + R() * .26), dark = R() < .5;
-      for (dx = -1; dx <= 1; dx++) for (dy = -1; dy <= 1; dy++) {
-        var cx = gx + dx * S, cy = gy + dy * S; if (cx + gr < 0 || cx - gr > S || cy + gr < 0 || cy - gr > S) continue;
-        var gg = mx.createRadialGradient(cx, cy, 0, cx, cy, gr);
-        gg.addColorStop(0, dark ? 'rgba(2,3,6,.35)' : 'rgba(42,50,66,.22)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
-        mx.fillStyle = gg; mx.fillRect(cx - gr, cy - gr, gr * 2, gr * 2);
-      }
-    }
-    function vein(x0, y0, ang, len, wd, al) {
-      var pts = [x0, y0], x = x0, yy = y0, a = ang, st = S / 70;
-      for (var k = 0; k < len; k++) { a += (R() - .5) * .5; x += Math.cos(a) * st; yy += Math.sin(a) * st; pts.push(x, yy); }
-      var pass = [[wd * 5, al * .06], [wd * 2.2, al * .16], [wd, al * .55], [Math.max(.6, wd * .4), al]];
-      for (var p = 0; p < pass.length; p++) {
-        mx.lineWidth = pass[p][0] * S / 512; mx.strokeStyle = 'rgba(214,198,168,' + pass[p][1] + ')'; mx.lineCap = 'round'; mx.lineJoin = 'round';
-        for (var ox = -1; ox <= 1; ox++) for (var oy = -1; oy <= 1; oy++) { mx.beginPath(); mx.moveTo(pts[0] + ox * S, pts[1] + oy * S); for (var q = 2; q < pts.length; q += 2) mx.lineTo(pts[q] + ox * S, pts[q + 1] + oy * S); mx.stroke(); }
-      }
-      return pts;
-    }
-    for (i = 0; i < 7; i++) {
-      var pts = vein(R() * S, R() * S, .55 + (R() - .5) * .8, 50 + R() * 50, 1.1 + R() * 1.3, .38 + R() * .3);
-      for (j = 0; j < 3; j++) { var at = (2 + (R() * (pts.length / 2 - 4) | 0)) * 2; vein(pts[at], pts[at + 1], .55 + (R() - .5) * 2.2, 10 + R() * 25, .5 + R() * .7, .35 + R() * .3); }
-    }
-    for (i = 0; i < 26; i++) vein(R() * S, R() * S, R() * 6.28, 6 + R() * 18, .35, .22);
-    var marbleTex = new T.CanvasTexture(mc); marbleTex.encoding = T.sRGBEncoding; marbleTex.wrapS = marbleTex.wrapT = T.RepeatWrapping;
-    marbleTex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-    function radial(stops, size) { var c = canvas(size, size), x = c.getContext('2d'), g = x.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2); for (var k = 0; k < stops.length; k += 2) g.addColorStop(stops[k], stops[k + 1]); x.fillStyle = g; x.fillRect(0, 0, size, size); return new T.CanvasTexture(c); }
-
-    /* ---- ortam haritası: stüdyo softbox'ları (PMREM) ---- */
-    var es = new T.Scene();
-    es.add(new T.Mesh(new T.SphereGeometry(10, 24, 12), new T.MeshBasicMaterial({ color: new T.Color(.012, .016, .03), side: T.BackSide })));
-    function panel(w, h, col, x, y, z) { var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: col, side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 1, 0); es.add(m); }
-    panel(5.5, 3, new T.Color(5.2, 4.5, 3.6), -5, 6, 4.5);
-    panel(1.1, 8, new T.Color(2.1, 2.5, 3.3), 6.5, 3, -4);
-    panel(.9, 7, new T.Color(1.7, 1.45, 1.1), -6.5, 2.5, -4.5);
-    panel(3.5, 3.5, new T.Color(1.3, 1.25, 1.2), 0, 9, 0);
-    panel(9, 9, new T.Color(.55, .4, .26), 0, -6, 0);
-    panel(2.4, 1.2, new T.Color(1.4, 1.3, 1.2), 5, 1.5, 6);
-    var pm = new T.PMREMGenerator(renderer), envRT = pm.fromScene(es, .035);
-    scene.environment = envRT.texture; pm.dispose();
-    es.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
-
-    /* ---- malzemeler ---- */
-    var brass = new T.MeshStandardMaterial({ color: lin('#cf9f58'), metalness: 1, roughness: .4, roughnessMap: roughTex, vertexColors: true, envMapIntensity: 1.2 });
-    var wMat = new T.MeshStandardMaterial({ color: lin('#ddb26c'), metalness: 1, roughness: .3, roughnessMap: roughTex, envMapIntensity: 1.25 });
-    var marble = new T.MeshStandardMaterial({ map: marbleTex, roughness: .24, metalness: 0, envMapIntensity: .5 });
-    marble.onBeforeCompile = function (s) {
-      s.vertexShader = 'varying float vWY;\n' + s.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWY = (modelMatrix * vec4(transformed, 1.0)).y;');
-      s.fragmentShader = 'varying float vWY;\n' + s.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb *= mix(.03, 1.0, smoothstep(-2.4, -.2, vWY));\n#include <tonemapping_fragment>');
-    };
-
-    /* ---- kaide (mermer, iki kademe) ---- */
-    var plG = lathe([[0, -3], [1.42, -3, 1], [1.42, -.38, 1], [1.4, -.36, 1], [1.215, -.36, 1], [1.2, -.345, 1], [1.2, -.022, 1], [1.178, 0, 1], [0, 0]], Math.max(48, SEG));
-    (function () { var p = plG.attributes.position, n = plG.attributes.normal, u = plG.attributes.uv; for (var k = 0; k < p.count; k++) { if (Math.abs(n.getY(k)) > .7) u.setXY(k, p.getX(k) * .36 + .5, p.getZ(k) * .36 + .5); else u.setXY(k, u.getX(k) * 3, p.getY(k) * .36); } })();
-    var plinth = new T.Mesh(plG, marble); plinth.receiveShadow = Q.sh; scene.add(plinth);
-    var blob = new T.Mesh(new T.PlaneGeometry(1.5, 1.5), new T.MeshBasicMaterial({ map: radial([0, 'rgba(0,0,0,.62)', .45, 'rgba(0,0,0,.3)', 1, 'rgba(0,0,0,0)'], 128), transparent: true, depthWrite: false, toneMapped: false }));
-    blob.rotation.x = -Math.PI / 2; blob.position.y = .002; scene.add(blob);
-    var pool = new T.Mesh(new T.PlaneGeometry(1.5, 1.1), new T.MeshBasicMaterial({ map: radial([0, 'rgba(255,214,150,.55)', .5, 'rgba(255,200,130,.18)', 1, 'rgba(255,200,130,0)'], 128), transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false }));
-    pool.rotation.x = -Math.PI / 2; pool.rotation.z = .5; pool.position.set(.28, .003, .22); scene.add(pool);
-
-    /* ---- terazi ---- */
-    var root = new T.Group(); scene.add(root);
-    var PIV = new V3(0, 1.95, 0);
-    var colProf = [[0, 0], [.4, 0, 1], [.42, .014, 1], [.42, .046, 1], [.404, .062, 1], [.362, .062, 1], [.356, .072, 1], arc(.356, .112, .04, -Math.PI / 2, 0, 5), [.396, .112, 1], [.39, .118, 1],
-      arc(.39, .16, .042, -Math.PI / 2, -Math.PI, 6), [.30, .16], [.2, .166], [.15, .178, 1], [.15, .19, 1], [.12, .19, 1], [.11, .205, 1], [.078, .215, 1], [.078, .255, 1], [.062, .268, 1],
-      [.043, .28, 1], [.037, .9], [.05, .975], [.062, 1.02], [.062, 1.05], [.05, 1.095], [.036, 1.14], [.034, 1.66, 1],
-      [.054, 1.68, 1], [.064, 1.7, 1], [.064, 1.75, 1], [.054, 1.77, 1], [.03, 1.775, 1], [.03, 2.08], [.022, 2.1, 1], [.02, 2.12, 1], arc(0, 2.17, .052, -Math.PI / 2 + .4, Math.PI / 2 - .25, 10), [.012, 2.226], [.005, 2.3], [0, 2.33]];
-    var st = [part(lathe(colProf))];
-    /* gösterge yayı + taksimat */
-    var sh = new T.Shape(), r0 = .30, r1 = .345, a0 = -Math.PI / 2 - .36, a1 = -Math.PI / 2 + .36;
-    sh.absarc(0, 0, r1, a0, a1, false); sh.absarc(0, 0, r0, a1, a0, true);
-    st.push(part(new T.ExtrudeGeometry(sh, { depth: .012, bevelEnabled: true, bevelThickness: .003, bevelSize: .003, bevelSegments: 1, curveSegments: 18 }), .8, new M4().makeTranslation(0, PIV.y, .072)));
-    for (i = -4; i <= 4; i++) { var ta = -Math.PI / 2 + i * .075, tl = i === 0 ? .03 : .018; st.push(part(new T.BoxGeometry(.004, tl, .006), .6, new M4().makeRotationZ(ta + Math.PI / 2).setPosition(Math.cos(ta) * (r0 + .004 + tl / 2), PIV.y + Math.sin(ta) * (r0 + .004 + tl / 2), .089))); }
-    st.push(part(new T.BoxGeometry(.02, .02, .06), .8, new M4().makeTranslation(0, PIV.y - .31, .045)));
-    var stat = new T.Mesh(merge(st), brass); root.add(stat);
-
-    /* kiriş: torna profili x eksenine yatırılır */
-    var bl = [], hb = [[0, -.865], arc(0, -.835, .03, -Math.PI / 2, .97, 8), [.017, -.81, 1], [.024, -.79, 1], [.024, -.765, 1], [.017, -.75, 1], [.018, -.6], [.026, -.3], [.032, -.13, 1], [.046, -.115, 1], [.046, -.085, 1], [.034, -.075, 1]];
-    for (i = 0; i < hb.length; i++) bl.push(hb[i]);
-    for (i = hb.length - 1; i >= 0; i--) { var e = hb[i]; if (e.pts) bl.push({ pts: e.pts.map(function (v) { return new V2(v.x, -v.y); }).reverse() }); else bl.push([e[0], -e[1], e[2]]); }
-    var bp = [part(lathe(bl), 1, new M4().makeRotationZ(-Math.PI / 2))];
-    bp.push(part(lathe([[0, -.075], [.046, -.075, 1], [.056, -.065, 1], [.056, .065, 1], [.046, .075, 1], [0, .075]], 32), .75, new M4().makeRotationX(Math.PI / 2)));
-    bp.push(part(lathe([[0, -.09], [.02, -.09, 1], [.026, -.084, 1], [.026, .084, 1], [.02, .09, 1], [0, .09]], 24), 1, new M4().makeRotationX(Math.PI / 2)));
-    var AX = .79, AY = -.08;
-    bp.push(part(new T.TorusGeometry(.03, .0065, 8, 28), .8, new M4().makeTranslation(-AX, AY + .03, 0)));
-    bp.push(part(new T.TorusGeometry(.03, .0065, 8, 28), .8, new M4().makeTranslation(AX, AY + .03, 0)));
-    bp.push(part(lathe([[0, -.34], [.004, -.3], [.009, -.06, 1], [.016, -.05, 1], [.016, -.03, 1], [0, -.02]], 12), 1.05, new M4().makeTranslation(0, 0, .1)));
-    var beamPiv = new T.Group(); beamPiv.position.copy(PIV); root.add(beamPiv);
-    var beam = new T.Mesh(merge(bp), brass); beamPiv.add(beam);
-
-    /* askı + kefe */
-    var L = .9, hp = [];
-    hp.push(part(new T.SphereGeometry(.016, 12, 8)));
-    hp.push(rod(new V3(0, 0, 0), new V3(0, -.12, 0), .0055, 8));
-    hp.push(part(new T.TorusGeometry(.024, .006, 6, 20), .8, new M4().makeRotationX(Math.PI / 2).setPosition(0, -.12, 0)));
-    for (i = 0; i < 3; i++) { var aa = Math.PI / 2 + i * Math.PI * 2 / 3; hp.push(rod(new V3(0, -.12, 0), new V3(Math.cos(aa) * .3, -L + .012, Math.sin(aa) * .3), .0045, 6)); }
-    hp.push(part(lathe([[0, -.075], [.08, -.072], [.17, -.06], [.25, -.037], [.3, -.015], [.322, -.003, 1], [.33, .004], [.332, .012], [.326, .018, 1], [.31, .012, 1], [.29, -.002], [.24, -.024], [.16, -.045], [.08, -.056], [0, -.059]]), 1, new M4().makeTranslation(0, -L, 0)));
-    var hG = merge(hp), hL = new T.Mesh(hG, brass), hR = new T.Mesh(hG, brass); root.add(hL); root.add(hR);
-
-    /* ağırlıklar (tek InstancedMesh) */
-    var wG = lathe([[0, 0], [.05, 0, 1], [.055, .005, 1], [.055, .074, 1], [.05, .08, 1], [.025, .084, 1], [.019, .09], [.018, .1], arc(0, .118, .025, -Math.PI / 2 + .75, Math.PI / 2, 8), [0, .143]], Math.max(24, SEG >> 1));
-    var WN = 6, wI = new T.InstancedMesh(wG, wMat, WN); wI.instanceMatrix.setUsage(T.DynamicDrawUsage); wI.frustumCulled = false; scene.add(wI);
-    var WS = [1.1, .92, .78], WA = [Math.PI * .5, Math.PI * 1.17, Math.PI * 1.83];
-    if (Q.sh) { [stat, beam, hL, hR, wI].forEach(function (m) { m.castShadow = true; }); }
-
-    /* ---- ışık ---- */
-    var key = new T.DirectionalLight(lin('#ffe2b8'), 1.5); key.position.set(-2.6, 5.2, 3.4); key.target.position.set(0, .9, 0); scene.add(key); scene.add(key.target);
-    var rim = new T.DirectionalLight(lin('#9fb6ff'), .9); rim.position.set(3.2, 2.6, -4); scene.add(rim);
-    if (Q.sh) { key.castShadow = true; key.shadow.mapSize.set(1024, 1024); var sc2 = key.shadow.camera; sc2.left = -1.6; sc2.right = 1.6; sc2.top = 1.8; sc2.bottom = -1.4; sc2.near = 2; sc2.far = 11; key.shadow.bias = -.0006; key.shadow.normalBias = .015; key.shadow.radius = 4; }
-
-    /* ---- arka plan küresi (ekran uzayında renk + dither) ---- */
-    var bg = new T.Mesh(new T.SphereGeometry(40, 32, 16), new T.ShaderMaterial({
-      side: T.BackSide, depthWrite: false, depthTest: false,
-      uniforms: { gd: { value: new V3(-.25, .18, -1).normalize() } },
-      vertexShader: 'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: 'uniform vec3 gd;varying vec3 vD;void main(){vec3 d=normalize(vD);float y=d.y;vec3 c=mix(vec3(.045,.067,.118),vec3(.062,.09,.16),smoothstep(.0,.8,y));c=mix(c,vec3(.018,.026,.045),smoothstep(.02,-.45,y));float g=pow(max(dot(d,gd),0.),5.);c+=vec3(.2,.15,.085)*g*.55;float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);c+=(n-.5)/255.*2.;gl_FragColor=vec4(c,1.);}'
-    }));
-    bg.renderOrder = -10; bg.frustumCulled = false; scene.add(bg);
-
-    /* ---- ışık huzmesi + toz ---- */
-    var SRC = new V3(-2.9, 6.2, -1.7), GND = new V3(.28, 0, .22), AXD = new V3().subVectors(GND, SRC), LEN = AXD.length(); AXD.normalize();
-    var shaftM = new T.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { t: { value: 0 } },
-      vertexShader: 'varying vec2 vU;varying float vF;void main(){vU=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vF=abs(dot(n,normalize(-mv.xyz)));gl_Position=projectionMatrix*mv;}',
-      fragmentShader: 'uniform float t;varying vec2 vU;varying float vF;void main(){float a=smoothstep(1.,.78,vU.y)*smoothstep(0.,.4,vU.y);float e=pow(vF,2.2);float s=.72+.28*sin(vU.x*43.98+t*.12)*sin(vU.x*18.85-t*.07+vU.y*2.);gl_FragColor=vec4(vec3(1.,.84,.6)*a*e*s*.085,1.);}'
-    });
-    var shaft = new T.Mesh(new T.CylinderGeometry(.16, .95, LEN, 40, 1, true), shaftM);
-    shaft.position.copy(SRC).add(GND).multiplyScalar(.5); shaft.quaternion.setFromUnitVectors(new V3(0, 1, 0), new V3().subVectors(SRC, GND).normalize()); scene.add(shaft);
-    var DN = Q.dust, dP = new Float32Array(DN * 3), dS = new Float32Array(DN * 4);
-    for (i = 0; i < DN; i++) {
-      var s = .18 + R() * .8, rad = (.16 + (.95 - .16) * s) * Math.sqrt(R()) * 1.1, an = R() * 6.283;
-      var px = new V3(1, 0, 0).cross(AXD).normalize(), py = new V3().crossVectors(AXD, px);
-      var pp = SRC.clone().addScaledVector(AXD, s * LEN).addScaledVector(px, Math.cos(an) * rad).addScaledVector(py, Math.sin(an) * rad);
-      dP[i * 3] = pp.x; dP[i * 3 + 1] = pp.y; dP[i * 3 + 2] = pp.z;
-      dS[i * 4] = R(); dS[i * 4 + 1] = .5 + R(); dS[i * 4 + 2] = 1.2 + R() * R() * 4.5; dS[i * 4 + 3] = .35 + R() * .65;
-    }
-    var dG = new T.BufferGeometry(); dG.setAttribute('position', new T.BufferAttribute(dP, 3)); dG.setAttribute('seed', new T.BufferAttribute(dS, 4));
-    var dustM = new T.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-      uniforms: { t: { value: 0 }, pr: { value: 1 }, k: { value: 1 }, A: { value: SRC }, Dd: { value: AXD }, len: { value: LEN } },
-      vertexShader: 'attribute vec4 seed;uniform float t,pr,k,len;uniform vec3 A,Dd;varying float vA;void main(){vec3 p=position;p+=vec3(sin(t*.13*seed.y+seed.x*6.28),sin(t*.09*seed.y+seed.x*3.1)*.6,cos(t*.11*seed.y+seed.x*4.))*.08;float f=fract(seed.x+t*.006*seed.y);p.y-=(f-.5)*.45;float life=sin(3.14159*f);vec3 q=p-A;float s=dot(q,Dd);float rad=mix(.16,.95,clamp(s/len,0.,1.));float ins=smoothstep(rad,rad*.3,length(q-Dd*s));vA=life*ins*seed.w*(.75+.25*sin(t*1.7*seed.y+seed.x*20.));vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=seed.z*pr*k*(5.5/-mv.z);gl_Position=projectionMatrix*mv;}',
-      fragmentShader: 'varying float vA;void main(){vec2 c=gl_PointCoord-.5;float a=1.-dot(c,c)*4.;if(a<=0.)discard;gl_FragColor=vec4(vec3(1.,.88,.66)*a*a*vA*.9,1.);}'
-    });
-    var dust = new T.Points(dG, dustM); dust.frustumCulled = false; scene.add(dust);
-
-    /* ---- boyut / kadraj (setViewOffset ile özneyi metinden uzağa kaydır) ---- */
-    var fitD = 7, cssW = 1, cssH = 1;
-    function resize() {
-      cssW = Math.max(1, stage.clientWidth); cssH = Math.max(1, stage.clientHeight);
-      var pr = Math.min(W.devicePixelRatio || 1, Q.dpr) * adapt;
-      if (cssW * cssH * pr * pr > Q.px) pr = Math.sqrt(Q.px / (cssW * cssH));
-      pr = Math.max(.5, pr);
-      var bw = Math.round(cssW * pr), bh = Math.round(cssH * pr);
-      renderer.setPixelRatio(1); renderer.setSize(bw, bh, false);
-      var port = cssW / cssH < .9, fullW = bw, fullH = bh, fw, fh, tn = Math.tan(cam.fov * Math.PI / 360), HX = 1.22, HY = 1.48;
-      if (port) { fullH = Math.round(bh * 1.46); fw = .9; fh = .45; } else { fullW = Math.round(bw * 1.4); fw = .48; fh = .8; }
-      cam.aspect = fullW / fullH; cam.setViewOffset(fullW, fullH, 0, 0, bw, bh); cam.updateProjectionMatrix();
-      var vh = bh / fullH;
-      fitD = Math.max(HY / (fh * tn * vh), HX / (fw * tn * vh * (bw / bh)));
-      dustM.uniforms.pr.value = pr; dustM.uniforms.k.value = Math.sqrt(fitD / 7);
-    }
-    resize();
-
-    /* ---- durum ---- */
-    var TH = .2, th = TH - .07, om = 0, ph = 0, phv = 0, time = 0, wk = [0, 0, 0];
-    var K = [{ az: .14, el: .04, d: 1, ty: 1.14 }, { az: .8, el: .17, d: .88, ty: 1.02 }, { az: -.44, el: .3, d: .98, ty: 1.06 }];
-    var TG = new V3(), tmpV = new V3(), tmpQ = new T.Quaternion(), yQ = new T.Quaternion(), tmpS = new V3(), tmpM = new M4(), YA = new V3(0, 1, 0);
-    var smx = 0, smy = 0, frames = 0, acc = 0, adapts = 0, first = true;
-    function key3(p, f) { var a, b, u; if (p < .45) { a = K[0]; b = K[1]; u = ss(0, .45, p); } else { a = K[1]; b = K[2]; u = ss(.45, .92, p); } return a[f] + (b[f] - a[f]) * u; }
-    function ease(x) { return 1 - Math.pow(1 - x, 3); }
-
-    function frame(dt, p, now) {
-      time += dt;
-      /* kamera */
-      smx += (MX - smx) * Math.min(1, dt * 2.5); smy += (MY - smy) * Math.min(1, dt * 2.5);
-      var az = key3(p, 'az') + smx * .07 + Math.sin(time * .11) * .025, el = key3(p, 'el') - smy * .03, dd = key3(p, 'd') * fitD;
-      TG.set(0, key3(p, 'ty'), 0);
-      cam.position.set(TG.x + Math.sin(az) * Math.cos(el) * dd, TG.y + Math.sin(el) * dd, TG.z + Math.cos(az) * Math.cos(el) * dd);
-      cam.lookAt(TG);
-      bg.position.copy(cam.position);
-      /* ağırlıklar iner → denge */
-      var landed = 0;
-      for (var j = 0; j < 3; j++) { var s0 = .4 + j * .115; wk[j] = clamp((p - s0) / .13, 0, 1); landed += ss(.9, 1, wk[j]); }
-      var tgt = TH * (1 - landed / 3);
-      var a = -15 * (th - tgt) - 2.1 * om; om += a * dt; th += om * dt;
-      var sa = -13 * ph - 1.9 * phv - .9 * a; phv += sa * dt; ph = clamp(ph + phv * dt, -.18, .18);
-      var moving = Math.abs(om) > 6e-4 || Math.abs(th - tgt) > 6e-4 || Math.abs(phv) > 6e-4;
-      root.position.y = .14 + Math.sin(time * .8) * .022;
-      beamPiv.rotation.z = th;
-      var c = Math.cos(th), sn = Math.sin(th);
-      hL.position.set(PIV.x - AX * c - AY * sn, PIV.y - AX * sn + AY * c, 0);
-      hR.position.set(PIV.x + AX * c - AY * sn, PIV.y + AX * sn + AY * c, 0);
-      hL.rotation.z = hR.rotation.z = ph;
-      blob.material.opacity = .85 - Math.sin(time * .8) * .1;
-      root.updateMatrixWorld(true);
-      for (var i = 0; i < WN; i++) {
-        var side = i < 3 ? hL : hR, k = i % 3, sc = WS[k], drop = 0, spin = 0;
-        if (i >= 3) { var w = wk[k]; drop = (1 - ease(w)) * 2.2; spin = (1 - w) * 2.4; sc *= w <= 0 ? 1e-4 : ss(0, .3, w); }
-        tmpV.set(Math.cos(WA[k]) * .13, -L - .052, Math.sin(WA[k]) * .13).applyMatrix4(side.matrixWorld); tmpV.y += drop;
-        yQ.setFromAxisAngle(YA, k * 1.3 + spin); tmpQ.copy(side.quaternion).multiply(yQ);
-        tmpS.set(sc, sc, sc); tmpM.compose(tmpV, tmpQ, tmpS); wI.setMatrixAt(i, tmpM);
-      }
-      wI.instanceMatrix.needsUpdate = true;
-      shaftM.uniforms.t.value = time; dustM.uniforms.t.value = time;
-      renderer.render(scene, cam);
-      if (first) { first = false; stage.classList.add('gl-on'); setTimeout(function () { stage.classList.add('gl-done'); }, 1200); }
-      /* uyarlanır çözünürlük: yavaşsa piksel oranını düşür */
-      if (adapt > .6 && adapts < 3 && dt > 0) { frames++; acc += dt; if (frames >= 50) { if (acc / frames > .026) { adapt *= .8; adapts++; resize(); } frames = 0; acc = 0; } }
-      return moving;
-    }
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); GL = null; no3d(); }, false);
-    return { frame: frame, resize: resize };
-  }
 })();
 </script>
 <a class="ey-skip hide" id="eySkip" href="#alanlar">Girişi atla ↓</a>
