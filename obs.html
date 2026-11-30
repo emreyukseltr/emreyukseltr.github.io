@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#f5f6fb">
 <script>window.__route=(location.hash||'').slice(1);</script>
 <script>
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
 <script>
@@ -264,7 +264,7 @@ textarea.inp{min-height:84px;resize:vertical}
 </style>
 </head>
 <body>
-<a class="demo-back" href="index.html">← EY Studios örnek çalışma</a>
+<a class="demo-back" href="/">← EY Studios örnek çalışma</a>
 
 <section id="login" aria-label="Giriş">
   <div class="proto" role="note">Bu bir tasarım önerisi / prototiptir — gerçek veriler içermez.</div>
@@ -284,7 +284,7 @@ textarea.inp{min-height:84px;resize:vertical}
       </ul>
     </div>
   </div>
-  <footer class="foot">Örnek Meslek Yüksekokulu · OBS tasarım prototipi · Tasarım &amp; geliştirme: <a href="index.html">EY Studios</a></footer>
+  <footer class="foot">Örnek Meslek Yüksekokulu · OBS tasarım prototipi · Tasarım &amp; geliştirme: <a href="/">EY Studios</a></footer>
 </section>
 
 <div id="app">
@@ -310,7 +310,7 @@ textarea.inp{min-height:84px;resize:vertical}
     </header>
     <main id="main" tabindex="-1">
       <div id="view" class="view"></div>
-      <footer class="foot">Örnek Meslek Yüksekokulu · OBS tasarım prototipi, tüm veriler kurgusaldır · Tasarım &amp; geliştirme: <a href="index.html">EY Studios</a></footer>
+      <footer class="foot">Örnek Meslek Yüksekokulu · OBS tasarım prototipi, tüm veriler kurgusaldır · Tasarım &amp; geliştirme: <a href="/">EY Studios</a></footer>
     </main>
   </div>
   <nav class="tabs" id="tabs" aria-label="Alt menü"></nav>

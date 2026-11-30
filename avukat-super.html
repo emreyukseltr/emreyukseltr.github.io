@@ -28,7 +28,7 @@
 <meta name="theme-color" content="#0a101c">
 <meta name="color-scheme" content="dark light">
 <script>
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
 <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
@@ -451,7 +451,7 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
   </div>
 </footer>
 
-<a class="demo-back" href="index.html">← EY Studios örnek çalışma</a>
+<a class="demo-back" href="/">← EY Studios örnek çalışma</a>
 
 <script>
 (function () {

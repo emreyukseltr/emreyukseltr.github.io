@@ -22,12 +22,12 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Diş Kliniği — örnek site</title>
 <script>
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
-location.replace('dis-klinigi.html'+location.search);
+location.replace('/dis-klinigi'+location.search);
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=dis-klinigi.html"></noscript>
+<noscript><meta http-equiv="refresh" content="0;url=/dis-klinigi"></noscript>
 <style>body{background:#f7f4ef;font:16px system-ui,sans-serif;color:#14212b;padding:40px 16px}</style>
 </head>
-<body><p><a href="dis-klinigi.html">Diş kliniği örneğine gidin →</a></p></body>
+<body><p><a href="/dis-klinigi">Diş kliniği örneğine gidin →</a></p></body>
 </html>

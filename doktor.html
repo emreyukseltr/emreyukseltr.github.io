@@ -19,7 +19,7 @@
 <noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
 <!-- /ey-guard -->
 <script>
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -378,7 +378,7 @@ footer a{text-decoration:none;color:#DDE6E5}
   </div>
 </footer>
 
-<a class="demo-back" id="demoBack" href="index.html" data-i18n="back">← EY Studios örnek çalışma</a>
+<a class="demo-back" id="demoBack" href="/" data-i18n="back">← EY Studios örnek çalışma</a>
 
 <!-- Satış önizlemesi: ?m=Dr.+Ad+Soyad&c=Adres&s=estetik|burun|dis|gastro|cocukcerrahi|pediatri|psikiyatri|cocukpsikiyatri|noroloji (işletme bilgisi repoya girmez, yalnızca linkte durur) -->
 <script>

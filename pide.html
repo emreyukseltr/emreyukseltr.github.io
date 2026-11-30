@@ -24,7 +24,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1c1210">
 <script>
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,7 +225,7 @@ footer a{color:var(--ink);font-weight:700}
     <button class="btn wa" type="submit">WhatsApp'tan siparişi gönder</button>
   </form>
 </div>
-<a class="demo-back" href="index.html">← EY Studios örnek çalışma</a>
+<a class="demo-back" href="/">← EY Studios örnek çalışma</a>
 
 <script>
 (function(){

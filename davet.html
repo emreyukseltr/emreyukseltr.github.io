@@ -24,7 +24,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F7F3EC">
 <script>
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F3EC'/%3E%3Ccircle cx='32' cy='30' r='12' fill='none' stroke='%23B08D57' stroke-width='3'/%3E%3Cpath d='M32 8v10' stroke='%23B08D57' stroke-width='3'/%3E%3C/svg%3E">
@@ -343,7 +343,7 @@ footer{background:var(--dark);color:var(--bg);padding:70px 0 calc(34px + env(saf
   </div>
 </footer>
 
-<a class="demo-back" href="index.html">← EY Studios örnek çalışma</a>
+<a class="demo-back" href="/">← EY Studios örnek çalışma</a>
 
 <script>
 (function () {

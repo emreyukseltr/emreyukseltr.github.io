@@ -19,7 +19,7 @@
 <noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
 <!-- /ey-guard -->
 <script>
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -276,7 +276,7 @@ footer .wrap{border-top:1px solid var(--hair);padding-top:16px;display:flex;flex
 </main>
 
 <footer id="ft"><div class="wrap"><span>© <span id="yr">2026</span> <span class="bn">Berrak Optik</span> · <span data-i="ftx">Fiyatlar ve fotoğraflar temsilidir.</span></span><span>Tasarım &amp; geliştirme: EY Studios</span></div></footer>
-<a class="demo-back" id="demoBack" href="index.html" data-i="back">← EY Studios örnek çalışma</a>
+<a class="demo-back" id="demoBack" href="/" data-i="back">← EY Studios örnek çalışma</a>
 
 <!-- Satış önizlemesi: ?m=Mağaza+Adı&c=Adres (işletme bilgisi repoya girmez, yalnızca linkte durur) -->
 <script>

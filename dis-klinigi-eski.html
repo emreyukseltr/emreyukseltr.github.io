@@ -315,7 +315,7 @@ body.hcta .wa,body.hcta .demo-back{opacity:0;transform:translateY(24px);visibili
 </section>
 
 <section id="j"><h2 data-j="jh">Yolculuğun</h2><ol class="jr" id="jr"><li><b data-j="j1">Tanışma</b></li><li><b data-j="j2">Dijital plan</b></li><li><b data-j="j3">Tedavi</b></li><li><b data-j="j4">Takip</b></li></ol></section>
-<a class="wa" href="https://wa.me/905306284284" target="_blank" rel="noopener"><i class="dot"></i>WhatsApp</a><a class="demo-back" href="index.html">← EY Studios örnek çalışma</a>
+<a class="wa" href="https://wa.me/905306284284" target="_blank" rel="noopener"><i class="dot"></i>WhatsApp</a><a class="demo-back" href="/">← EY Studios örnek çalışma</a>
 <section class="stats" id="s">
   <div><strong data-n="18000">0</strong><small data-i="s1">mutlu hasta</small></div>
   <div><strong data-n="22">0</strong><small data-i="s2">yıllık deneyim</small></div>
@@ -515,7 +515,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){lang.classList.remove('open'
 const BA_IMG={before:'',after:''}; /* örn. 'img/before.jpg' */
 const MAP_EMBED='';
 const CL=CLINIC;
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 const top0=()=>scrollTo({top:0,left:0,behavior:'instant'});top0();addEventListener('pageshow',top0);
 if(PV){const ad=encodeURIComponent(PV.m+' '+PV.c);$('#mg').href='https://www.google.com/maps/search/?api=1&query='+ad;$('#mapl').href='https://maps.apple.com/?q='+ad;$('#myx').href='https://yandex.com/maps/?text='+ad}else{$('#mg').href='https://www.google.com/maps/dir/?api=1&destination='+CL.lat+','+CL.lng;$('#mapl').href='https://maps.apple.com/?daddr='+CL.lat+','+CL.lng;$('#myx').href='https://yandex.com/maps/?rtext=~'+CL.lat+','+CL.lng+'&rtt=auto'}$('#mapv').href=$('#mg').href;
 if(MAP_EMBED)$('#mapv').outerHTML='<div class="mapv"><iframe src="'+MAP_EMBED+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe></div>';

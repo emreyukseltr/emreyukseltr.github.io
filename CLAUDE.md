@@ -8,10 +8,13 @@ self-contained HTML file in the repo root.
 - **Reload always starts at the top.** Every page must include, inside `<head>`:
   ```html
   <script>
-  try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
   addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
   </script>
   ```
+- **Clean URLs.** Links between pages never end in `.html`: use `/` for the home page and `/berber`,
+  `/masa?masa=7` etc. for pages (GitHub Pages serves the file without the extension). The head script above also
+  strips `.html` from the address bar when an old link is opened. Share demo links as `eystudios.com.tr/berber?m=..`.
 - **Resilience block.** Every page carries the `<!-- ey-guard -->` block right after `<meta charset>` (copy it from
   any page): IntersectionObserver fallback for old browsers, image retry after a connection blip, service worker
   registration, and a `<noscript>` style that un-hides `.rv` reveals and preloaders. `/sw.js` retries page loads for
@@ -26,7 +29,7 @@ self-contained HTML file in the repo root.
 - **Performance.** Keep WebGL/canvas pages smooth on phones: integer canvas sizes, a low pixel
   budget, no `backdrop-filter` over animated canvases, and pause rendering when off-screen.
 - **Demo conventions.** Demo pages are `noindex`. They have the fixed `← EY Studios örnek çalışma` link
-  to `index.html`, which hides while the footer is visible so it never covers the footer credit
+  to `/`, which hides while the footer is visible so it never covers the footer credit
   "Tasarım & geliştirme: EY Studios". WhatsApp number is `905306284284`. The language choice is
   stored in localStorage under `ey-lang`, and the default language is Turkish. Booking messages go
   to the business in Turkish.

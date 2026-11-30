@@ -19,7 +19,7 @@
 <noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
 <!-- /ey-guard -->
 <script>
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -379,7 +379,7 @@ footer{background:var(--carbon);color:var(--white);padding:56px 0}
     <div class="fbot"><span>© <span id="yr">2026</span> <span class="bn">Kuzey Otomotiv</span> · <span data-i="ftx">Fiyatlar ve fotoğraflar temsilidir.</span></span><span>Tasarım &amp; geliştirme: EY Studios</span></div>
   </div>
 </footer>
-<a class="demo-back" id="demoBack" href="index.html" data-i="back">← EY Studios örnek çalışma</a>
+<a class="demo-back" id="demoBack" href="/" data-i="back">← EY Studios örnek çalışma</a>
 
 <div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="shName" aria-hidden="true">
   <div class="shbar"><div class="wrap"><span id="shNo"></span><button type="button" id="shClose" data-i="sh_c">Kapat ✕</button></div></div>
