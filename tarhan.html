@@ -371,6 +371,10 @@ footer a:hover,footer button.lk:hover{color:var(--gold)}
   .js .rv{opacity:1;transform:none;transition:none}
   .tc img{transition:none}
 }
+/* Koruma: fotoğraf kaydetme/sürükleme ve metin seçme kapalı; adres, iletişim, sözleşmeler ve form alanları seçilebilir */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],#magaza,footer,#ovLg{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -800,6 +804,12 @@ if('IntersectionObserver' in window){
   $$('.rv,.tc').forEach(function(e){io.observe(e)});
 }else{$$('.rv,.tc').forEach(function(e){e.classList.add('in')})}
 })();
+</script>
+<script>
+/* Fotoğraf ve videolarda sağ tık / uzun basma menüsü ve sürükleme kapalı */
+(function(){function m(e){return e.target&&e.target.closest&&e.target.closest('img,video,picture,svg image,[style*="background"]')}
+document.addEventListener('contextmenu',function(e){if(m(e))e.preventDefault()});
+document.addEventListener('dragstart',function(e){if(m(e))e.preventDefault()});})();
 </script>
 </body>
 </html>
