@@ -26,6 +26,8 @@
 <link rel="icon" href="onizleme/tarhan/icon.png">
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
+/* Sayfa içi linkler (#urunler gibi) adrese # eklemeden kaydırır; adres hep sade kalır */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;var id=a.getAttribute('href').slice(1),t=id==='top'?document.body:document.getElementById(id);if(!t||(id&&id.indexOf('i-')===0))return;e.preventDefault();var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(id==='top')scrollTo({top:0,behavior:rm?'auto':'smooth'});else{var hh=(document.querySelector('header')||{}).offsetHeight||0;scrollTo({top:t.getBoundingClientRect().top+scrollY-hh-8,behavior:rm?'auto':'smooth'})}});
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
 <script>document.documentElement.className='js'</script>
