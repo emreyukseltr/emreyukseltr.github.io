@@ -384,7 +384,6 @@ footer a:hover,footer button.lk:hover{color:var(--gold)}
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.3l.9-1.3-1.8-.9-.8.8a4.3 4.3 0 0 1-2-2l.8-.8-.9-1.8z"/></symbol>
 </svg>
-<div class="note">Önizleme · ürün adları, fiyatlar ve metinler örnektir. Ödeme test modunda, gerçek ödeme alınmaz.</div>
 
 <header>
   <div class="wrap">
@@ -614,7 +613,7 @@ var CFG={
   wa:'905340359781',               /* işletmenin WhatsApp numarası */
   ig:'https://www.instagram.com/meshuroglu_1926/', fb:'',                    /* Instagram ve Facebook sayfa linkleri (gelince yazılacak) */
   kargo:120, ucretsizEsik:1500,    /* örnek kargo ücreti ve ücretsiz kargo sınırı */
-  odeme:{mod:'test', api:''}       /* 'paytr': PayTR hesabı ve sunucu tarafı bağlanınca; 'test': gerçek ödeme alınmaz */
+  odeme:{mod:'whatsapp', api:''}   /* 'whatsapp': sipariş WhatsApp'tan iletilir, ödeme bilgisi işletmeden gelir; 'paytr': PayTR bağlanınca; 'test': deneme */
 };
 var CATS=[['tahin','Tahin & Susam'],['helva','Tahin Helvası'],['kopuk','Gencer Macunu'],['susamli','Susamlı Helva & Sıra Helvası'],['hashas','Haşhaş'],['baklava','Baklava'],['lokum','Lokum'],['bal','Bal'],['kurabiye','Kurabiye']];
 var DESC={susamli:'Susamlı helva ve çikolatalı sıra helvası; çayın yanına.',hashas:'Haşhaş ezmesi; ekmeğe sürmelik ya da tatlılarda.',baklava:'Baklavalarımızın hepsi cevizli ve el açmasıdır.',helva:'Kalıp tahin helvası. Kahvaltıda, çayın yanında ya da tatlı niyetine.',kopuk:'İpeksi kıvamlı köpük helva. Kaşıkla ya da tahinle.',tahin:'Kahvaltıda pekmezle, tatlılarda ve yemeklerde.',kurabiye:'Çayın ve kahvenin yanına.',lokum:'Geleneksel lokum; ikramlık ve hediyelik.',bal:'Kahvaltıların vazgeçilmezi.'};
@@ -717,8 +716,16 @@ function openLg(i){lgI=i;drawLg();openOv('ovLg')}
 var IL=null;
 function loadIl(){if(IL)return;fetch('onizleme/tarhan/il-ilce.json').then(function(r){return r.json()}).then(function(d){IL={};var o='<option value="">İl seçin</option>';d.iller.forEach(function(x){IL[x[0]]=x[1];o+='<option>'+x[0]+'</option>'});var cur=$('#cIl').value;$('#cIl').innerHTML=o;if(cur)$('#cIl').value=cur;restoreForm()}).catch(function(){})}
 $('#cIl').addEventListener('change',function(){var l=IL&&IL[this.value],s=$('#cIlce');s.innerHTML='<option value="">'+(l?'İlçe seçin':'Önce il seçin')+'</option>'+(l?l.map(function(x){return '<option>'+x+'</option>'}).join(''):'');s.disabled=!l;mark('il',false)});
+var WAMODE=CFG.odeme.mod==='whatsapp';
+/* WhatsApp sipariş modu: ödeme adımı yok, sipariş hazır mesajla WhatsApp'a gider */
+if(WAMODE){(function(){$('#coH').textContent='Sipariş';$('#st2').textContent='WhatsApp';
+  var b=$('#payBtn');b.classList.remove('gold');b.classList.add('wa');b.querySelector('use').setAttribute('href','#i-wa');
+  var sc=document.querySelector('#stepForm .secure');if(sc)sc.innerHTML='Siparişiniz WhatsApp üzerinden bize iletilir. Ödeme bilgilerini (havale/EFT) size WhatsApp\'tan yazılı olarak gönderiyoruz.';
+  var h=document.querySelector('#stepDone h2');if(h)h.textContent='Siparişiniz hazır.';
+  var p=document.querySelector('#stepDone p');if(p)p.textContent='WhatsApp açıldı. Mesajı gönderdiğinizde siparişiniz bize ulaşır; ödeme bilgilerini size WhatsApp\'tan iletiyoruz. WhatsApp açılmadıysa aşağıdaki butona dokunun.';
+  var w=$('#dWa');if(w)w.lastChild.textContent='Siparişi WhatsApp\'tan gönder';})()}
 function step(n){['stepForm','stepPay','stepDone'].forEach(function(id,i){$('#'+id).hidden=i!==n});['st1','st2','st3'].forEach(function(id,i){$('#'+id).classList.toggle('on',i<=n)});$('#coPage').scrollTop=0;$('#coBack').style.visibility=n===2?'hidden':'visible'}
-function drawSummary(){var ks=Object.keys(cart);$('#coLines').innerHTML=ks.map(function(k){return lineHTML(k,true)}).join('');$('#coTot').innerHTML=totHTML();$('#payTxt').textContent='Güvenle öde · '+tl(grand());$('#payBtn').disabled=!ks.length}
+function drawSummary(){var ks=Object.keys(cart);$('#coLines').innerHTML=ks.map(function(k){return lineHTML(k,true)}).join('');$('#coTot').innerHTML=totHTML();$('#payTxt').textContent=(WAMODE?'WhatsApp\'tan sipariş ver · ':'Güvenle öde · ')+tl(grand());$('#payBtn').disabled=!ks.length}
 function openCo(){closeOv('ovCart');loadIl();drawSummary();step(0);openOv('ovCo')}
 $('#coBack').addEventListener('click',function(){if(!$('#stepPay').hidden){step(0);$('#payArea').innerHTML='';return}closeOv('ovCo')});
 var FK=['cAd','cSoyad','cTel','cMail','cAdres','cNot'];
@@ -740,6 +747,7 @@ $('#payBtn').addEventListener('click',function(){
   var v=validate();if(!v||!count())return;
   var o={no:orderNo(),urunler:Object.keys(cart).map(function(k){return [k,cart[k]]}),araToplam:sub(),kargo:ship(),toplam:grand(),musteri:v,tarih:new Date().toISOString()};
   store('tarhan-order',o);step(1);
+  if(WAMODE){var u='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(waOrder(o));window.open(u,'_blank','noopener');finish(o,false);$('#dWa').href=u;return}
   if(CFG.odeme.mod==='paytr'&&CFG.odeme.api){payPaytr(o)}else{payTest(o)}
 });
 /* Test modu: kart bilgisi istenmez, ödeme alınmaz */
@@ -747,9 +755,10 @@ function payTest(o){$('#payArea').innerHTML='<div class="test"><b>Ödeme ekranı
 /* PayTR: sunucu tarafı (token üretimi ve bildirim doğrulaması) bağlanınca kullanılır */
 function payPaytr(o){$('#payArea').innerHTML='<p>Ödeme ekranı hazırlanıyor…</p>';
   fetch(CFG.odeme.api+'/odeme/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(!j||!j.token)throw 0;$('#payArea').innerHTML='<iframe src="https://www.paytr.com/odeme/guvenli/'+encodeURIComponent(j.token)+'" title="PayTR güvenli ödeme" allow="payment"></iframe>'}).catch(function(){$('#payArea').innerHTML='<p>Ödeme ekranı açılamadı. Lütfen tekrar deneyin ya da WhatsApp\'tan bize yazın.</p>'})}
+function waOrder(o){return waText(o,false).replace('siparişimin ödemesini yaptım.','sipariş vermek istiyorum.').replace('\nÖdeme: Kartla ödendi','\nÖdeme: Havale/EFT bilgilerini bekliyorum')}
 function waText(o,test){var m=o.musteri;return 'Merhaba Tarhan Gıda, siparişimin ödemesini yaptım.\n\nSipariş no: '+o.no+'\nÖdeme: Kartla ödendi'+(test?' (TEST, gerçek ödeme alınmadı)':'')+'\n\n'+o.urunler.map(function(u){var p=BY[base(u[0])];return u[1]+' x '+p[2]+' ('+wOf(u[0])+') - '+tl(u[1]*prOf(u[0]))}).join('\n')+'\n\nAra toplam: '+tl(o.araToplam)+'\nKargo: '+(o.kargo?tl(o.kargo):'Ücretsiz')+'\nToplam: '+tl(o.toplam)+'\n\nAd soyad: '+m.ad+' '+m.soyad+'\nTelefon: '+m.tel.replace(/^(\d{4})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4')+'\nE-posta: '+m.mail+'\nAdres: '+m.adres+', '+m.ilce+' / '+m.il+(m.not?'\nNot: '+m.not:'')}
 function finish(o,test){
-  $('#dNo').textContent='Sipariş no: '+o.no;$('#dWa').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(waText(o,test));
+  $('#dNo').textContent='Sipariş no: '+o.no;$('#dWa').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(WAMODE?waOrder(o):waText(o,test));
   var m=o.musteri;$('#dSum').innerHTML=o.urunler.map(function(u){var p=BY[base(u[0])];return '<div class="ln" style="grid-template-columns:52px 1fr auto"><img src="'+img(base(u[0]))+'" alt="" width="52" height="52" style="width:52px;height:52px"><div><b>'+esc(p[2])+'</b><span>'+wOf(u[0])+'</span></div><span style="font-weight:600">'+u[1]+' × '+tl(prOf(u[0]))+'</span></div>'}).join('')+'<div class="tot"><div class="g"><span>Toplam</span><span>'+tl(o.toplam)+'</span></div><small>Teslimat: '+esc(m.ad+' '+m.soyad)+', '+esc(m.adres)+', '+esc(m.ilce)+' / '+esc(m.il)+'</small></div>';
   cart={};sync();step(2);if(!$('#ovCo').classList.contains('on'))openOv('ovCo');
 }
