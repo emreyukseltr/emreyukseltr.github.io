@@ -177,7 +177,13 @@ section.cs{padding:16px 0 6px;scroll-margin-top:calc(var(--hh) + 62px)}
 .sp{width:min(560px,100%);max-height:88svh;overflow-y:auto;background:linear-gradient(180deg,#12361f,#0a2214);border:1px solid rgba(212,176,113,.25);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .35s var(--ease)}
 .sheet.on .sp{transform:none}
 .grab{width:42px;height:5px;border-radius:9px;background:rgba(201,210,196,.3);margin:4px auto 14px}
-.art{height:180px;border-radius:18px;background:#0c2716 center/cover;margin-bottom:16px}
+.art{border-radius:18px;background:#163a26;margin-bottom:16px;overflow:hidden;display:flex;justify-content:center}
+.art img{width:100%;height:auto;max-height:min(46svh,440px);object-fit:contain}
+.cr{display:grid!important;grid-template-columns:48px 1fr auto;align-items:center;gap:12px}
+.cr img{width:48px;height:48px;border-radius:10px;object-fit:cover}
+.cr b{display:block;font-weight:700;font-size:14.5px}
+.cr small{color:var(--gold2);font-weight:700}
+.cr .qty button{width:30px;height:30px;font-size:17px}
 .art svg{width:64px;height:64px;opacity:.9}
 .sp h3{font:600 1.7rem/1.1 var(--ser)}
 .sp .d{color:var(--mut);margin:8px 0 12px}
@@ -245,7 +251,7 @@ footer a{color:var(--sage);font-weight:700}
 <footer><div class="wrap">© TACH Garden Bistro Lounge<br>Tasarım & geliştirme: <a href="https://eystudios.com.tr">EY Studios</a></div></footer>
 
 <div class="dock" id="dock">
-  <button class="mine" id="mineBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Seçimlerim<span class="cnt" id="cnt" hidden>0</span></button>
+  <button class="mine" id="mineBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sepetim<span class="cnt" id="cnt" hidden>0</span></button>
   <button class="call" id="callBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Garson çağır</button>
 </div>
 
@@ -291,7 +297,7 @@ footer a{color:var(--sage);font-weight:700}
     ['karisim','Karışım İçecekler','','i',[['Redbull Kokteyl','','240',['g'],'g-rb-kokteyl'],['Cool Lime','TACH usulü','130',[],'g-coollime'],['Ballı Süt','Sıcak süt, biraz bal','100',[],'g-ballisut'],['Muzlu Ballı Süt','Soğuk süt, 1 muz, biraz bal','110',[],'g-muzlu-ballisut']]],
     ['vitamin','Vitamin Bar','Taze sıkım','i',[['Taze Sıkma Portakal Suyu','','115',['v'],'g-portakal'],['Churchill','','85',[],'g-churchill']]],
     ['icecek','İçecekler','Soğuk içecekler','i',[['Coca Cola','','90',[],'g-kola'],['Fanta','','90',[],'g-fanta'],['Sprite','','90',[],'g-sprite'],['Fuse Tea','Mango, karpuz-çilek, limon, şeftali, kavun-çilek','90',[],'g-fusetea'],['Meyveli Soda','Karpuz-çilek, limon, elma, karadut, nar, guava, bisküvi','60',[],'g-meyvelisoda'],['Sade Soda','','40',[],'g-soda'],['Ayran','','40',[],'g-ayran'],['Su','','20',[],'g-su'],['Red Bull Energy','','120',[],'g-redbull']]],
-    ['cay','Sıcak Çaylar','Demli, bitki ve toz çaylar','i',[['Çay','','30',[],'g-cay'],['Kupa Çay','','45',[],'g-kupacay'],['Kış Çayı','','90',[],'g-kiscayi'],['Nane Limon','','90',[],'g-nanelimon'],['Adaçayı','','90',[],'g-adacayi'],['Ihlamur','','90',[],'g-ihlamur'],['Yeşil Çay','','90',[],'g-yesilcay'],['Kuşburnu (toz)','','35',[],'g-kusburnu'],['Nane Limon (toz)','','35',[]],['Oralet Portakal','','35',[]],['Kako','','35',[]],['Şeftali','','35',[]],['Muz Çikolata','','35',[]],['Muz','','35',[]],['Çilek','','35',[]],['Kivi','','35',[]],['Kara Dut','','35',[]]]],
+    ['cay','Sıcak Çaylar','Demli, bitki ve toz çaylar','i',[['Çay','','30',[],'g-cay'],['Kupa Çay','','45',[],'g-kupacay'],['Kış Çayı','','90',[],'g-kiscayi'],['Nane Limon','','90',[],'g-nanelimon'],['Adaçayı','','90',[],'g-adacayi'],['Ihlamur','','90',[],'g-ihlamur'],['Yeşil Çay','','90',[],'g-yesilcay'],['Kuşburnu (toz)','','35',[],'g-kusburnu'],['Nane Limon (toz)','','35',[],'g-t-nanelimon'],['Oralet Portakal','','35',[],'g-t-oralet'],['Kako','','35',[],'g-t-kako'],['Şeftali','','35',[],'g-t-seftali'],['Muz Çikolata','','35',[],'g-t-muzcik'],['Muz','','35',[],'g-t-muz'],['Çilek','','35',[],'g-t-cilek'],['Kivi','','35',[],'g-t-kivi'],['Kara Dut','','35',[],'g-t-karadut']]],
     ['turk-kahvesi','Türk Kahveleri','','i',[['Türk Kahvesi','','85',[]],['Double Türk Kahvesi','','120',[]],['Sütlü Türk Kahvesi','Fincan 100 ₺ · double 130 ₺','100',[]],['Dibek Kahvesi','','90',[]],['Menengiç Kahvesi','','90',[]],['Damla Sakızlı Türk Kahvesi','','90',[]],['Fındık Aromalı Türk Kahvesi','','90',[]],['Süvari','','120',[]]]],
     ['sicak-kahve','Sıcak Kahveler','','i',[['Espresso','Fincan 85 ₺ · double 90 ₺','85',[]],['Americano','','100',[]],['Sütlü Americano','','105',[]],['Latte','','110',[]],['Vanilyalı Latte','','115',[]],['Karamelli Latte','','120',[]],['Fındıklı Latte','','120',[]],['Latte Macchiato','','120',[]],['Karamelli Latte Macchiato','','120',[]],['Çikolatalı Latte Macchiato','','120',[]],['Beyaz Çikolatalı Latte Macchiato','','120',[]],['Cappuccino','','110',[]],['Çikolatalı Cappuccino','','120',[]],['Vanilyalı Cappuccino','','120',[]],['Fındıklı Cappuccino','','120',[]],['Mocha','','110',[]],['Vanilyalı Mocha','','120',[]],['Çilekli Mocha','','120',[]],['Karamelli Mocha','','120',[]],['Sade Nescafe','','70',[]],['Sütlü Nescafe','','100',[]],['Nescafe 3\'ü 1 Arada','Süt tozu ile','80',[]],['3\'ü 1 Arada (çay bardağında)','','45',[]]]],
     ['filtre','Filtre Kahveler','Demleme','i',[['Filtre Kahve','','95',[]],['Karamelli Filtre Kahve','','100',[]],['Fındıklı Filtre Kahve','','100',[]],['Vanilyalı Filtre Kahve','','100',[]],['Süt Potu Filtre Kahve','','110',[]]]],
@@ -374,21 +380,23 @@ footer a{color:var(--sage);font-weight:700}
   function toast(t){var x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove('on')},2000)}
 
   function item(id){var it=BY[id],q=1;
-    open('<div class="art" style="background-image:url('+it.img+')"></div><h3 id="shT">'+esc(it.n)+'</h3>'+(it.d?'<p class="d">'+esc(it.d)+'</p>':'')+''+
+    open('<div class="art"><img src="'+it.img+'" alt=""></div><h3 id="shT">'+esc(it.n)+'</h3>'+(it.d?'<p class="d">'+esc(it.d)+'</p>':'')+''+
       (it.t.length?'<div class="tags" style="margin:0">'+it.t.map(function(t){return '<span class="tag '+TAG[t][0]+'">'+TAG[t][1]+'</span>'}).join('')+'</div>':'')+
-      '<div class="row"><div class="qty"><button data-q="-1" aria-label="Azalt">−</button><span id="qv">1</span><button data-q="1" aria-label="Artır">+</button></div><button class="btn" id="add">Seçimlerime ekle'+(it.p?' · <span id="qp">'+tl(num(it.p))+'</span>':'')+'</button></div>'+
-      '<p class="note">Seçimlerin garsona göstermen için kaydedilir; siparişini garsonuna iletebilirsin.</p>');
+      '<div class="row"><div class="qty"><button data-q="-1" aria-label="Azalt">−</button><span id="qv">1</span><button data-q="1" aria-label="Artır">+</button></div><button class="btn" id="add">Sepete ekle'+(it.p?' · <span id="qp">'+tl(num(it.p))+'</span>':'')+'</button></div>'+
+      '<p class="note">Sepete ekledikten sonra diğer kategorilerden de ekleyebilirsin; siparişini Sepetim\'den garsona iletirsin.</p>');
     sp.onclick=function(e){var b=e.target.closest('[data-q]');if(b){q=Math.max(1,Math.min(20,q+ +b.getAttribute('data-q')));$('#qv').textContent=q;if(it.p)$('#qp').textContent=tl(num(it.p)*q)}
-      if(e.target.closest('#add')){mine[id]=(mine[id]||0)+q;save();close();toast(it.n+' eklendi')}}}
+      if(e.target.closest('#add')){mine[id]=(mine[id]||0)+q;save();close();toast(it.n+' sepete eklendi')}}}
   document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o)item(o.getAttribute('data-open'))});
 
-  $('#mineBtn').addEventListener('click',function(){var ks=Object.keys(mine),t=0;
-    if(!ks.length){open('<h3 id="shT">Seçimlerim</h3><p class="d">Henüz bir şey eklemedin. Menüden beğendiğin ürüne dokunarak ekleyebilirsin.</p><button class="btn o" data-x style="width:100%">Menüye dön</button>');return}
-    var rows=ks.map(function(k){var it=BY[k];t+=num(it.p)*mine[k];return '<div><span>'+mine[k]+' × '+esc(it.n)+'</span><b>'+(it.p?tl(num(it.p)*mine[k]):'sorulacak')+'</b></div>'}).join('');
-    open('<h3 id="shT">Seçimlerim'+(MASA?' · Masa '+MASA:'')+'</h3><div class="ml">'+rows+'</div><div class="tot"><span>Toplam</span><span>'+tl(t)+'</span></div>'+
-      '<div class="row"><button class="btn o" id="clr">Temizle</button><button class="btn" id="cw">Garsona ilet</button></div><p class="note">Bu listeyi garsonuna gösterebilir ya da "Garsona ilet" ile bildirebilirsin.</p>');
-    sp.onclick=function(e){if(e.target.closest('#clr')){mine={};save();close();toast('Liste temizlendi')}
-      if(e.target.closest('#cw')){var msg='TACH Garden'+(MASA?' · Masa '+MASA:'')+' sipariş:\n'+ks.map(function(k){return mine[k]+' × '+BY[k].n}).join('\n')+'\nToplam: '+tl(t);window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')}}});
+  function cart(){var ks=Object.keys(mine),t=0;
+    if(!ks.length){open('<h3 id="shT">Sepetim</h3><p class="d">Sepetin boş. Menüden beğendiğin ürüne dokunup "Sepete ekle" diyebilirsin.</p><button class="btn" data-x style="width:100%">Menüye dön</button>');sp.onclick=null;return}
+    var rows=ks.map(function(k){var it=BY[k];t+=num(it.p)*mine[k];return '<div class="cr"><img src="'+it.img+'" alt=""><span><b>'+esc(it.n)+'</b><small>'+(it.p?tl(num(it.p)*mine[k]):'fiyat sorulacak')+'</small></span><span class="qty"><button data-c="'+k+'" data-d="-1" aria-label="Azalt">−</button><span>'+mine[k]+'</span><button data-c="'+k+'" data-d="1" aria-label="Artır">+</button></span></div>'}).join('');
+    open('<h3 id="shT">Sepetim'+(MASA?' · Masa '+MASA:'')+'</h3><div class="ml">'+rows+'</div><div class="tot"><span>Toplam</span><span>'+tl(t)+'</span></div>'+
+      '<div class="row"><button class="btn o" data-x>+ Ürün ekle</button><button class="btn" id="cw">Garsona ilet</button></div><p class="note">Başka kategorilere girip sepete eklemeye devam edebilirsin. Hazır olunca "Garsona ilet" ile siparişini gönder. <button id="clr" style="text-decoration:underline;color:var(--sage)">Sepeti boşalt</button></p>');
+    sp.onclick=function(e){var d=e.target.closest('[data-d]');if(d){var k=d.getAttribute('data-c');mine[k]=(mine[k]||0)+ +d.getAttribute('data-d');if(mine[k]<1)delete mine[k];save();cart();return}
+      if(e.target.closest('#clr')){mine={};save();close();toast('Sepet boşaltıldı')}
+      if(e.target.closest('#cw')){var msg='TACH Garden'+(MASA?' · Masa '+MASA:'')+' sipariş:\n'+ks.map(function(k){return mine[k]+' × '+BY[k].n}).join('\n')+'\nToplam: '+tl(t);window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')}}}
+  $('#mineBtn').addEventListener('click',cart);
 
   $('#callBtn').addEventListener('click',function(){
     open('<h3 id="shT">Garson çağır'+(MASA?' · Masa '+MASA:'')+'</h3><p class="d">Ne için çağırıyorsun?</p><div class="ml" style="gap:8px;border:0">'+
