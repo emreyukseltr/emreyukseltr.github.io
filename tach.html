@@ -76,12 +76,25 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .feat{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,320px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 14px 14px;margin:8px calc(50% - 50vw) 0;scrollbar-width:none}
 .feat::-webkit-scrollbar{display:none}
 .fc{scroll-snap-align:center;position:relative;border-radius:22px;padding:20px;min-height:170px;overflow:hidden;background:linear-gradient(150deg,#16452a,#0c2716);border:1px solid rgba(212,176,113,.25);text-align:left}
+.fc{background-size:cover;background-position:center}
 .fc::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(212,176,113,.28),transparent 70%)}
 .fc .t{font:700 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
 .fc h3{font:600 1.55rem/1.1 var(--ser);margin:10px 0 6px}
 .fc p{color:var(--mut);font-size:13.5px;max-width:85%}
 .fc .pr{position:absolute;right:18px;bottom:16px;font:700 1.05rem var(--sans);color:var(--gold2)}
 
+/* kategori ızgarası */
+.gh{font:600 1.05rem/1 var(--disp);letter-spacing:.14em;color:var(--gold);margin:26px 0 12px;text-transform:uppercase}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cc{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:16/11;border:1px solid var(--line);text-decoration:none;background:var(--card)}
+.cc img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cc:hover img{transform:scale(1.06)}
+.cc span{position:absolute;inset:auto 0 0;padding:28px 12px 10px;background:linear-gradient(0deg,rgba(6,21,12,.92),transparent);font:600 1.02rem/1.15 var(--ser);letter-spacing:.02em}
+@media (min-width:640px){.cg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.cg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ban{height:150px;border-radius:20px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;margin-bottom:12px;border:1px solid var(--line)}
+.ban h2{font:600 1.5rem/1.05 var(--disp);letter-spacing:.04em}
+.ban p{font:italic 500 1.05rem/1.2 var(--ser);color:var(--sage)}
 /* kategori şeridi */
 .cats{position:sticky;top:var(--hh);z-index:30;background:rgba(6,21,12,.95);border-bottom:1px solid var(--line)}
 .cats .in{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;max-width:860px;margin:0 auto}
@@ -140,7 +153,7 @@ section.cs{padding:26px 0 6px;scroll-margin-top:calc(var(--hh) + 62px)}
 .sp{width:min(560px,100%);max-height:88svh;overflow-y:auto;background:linear-gradient(180deg,#12361f,#0a2214);border:1px solid rgba(212,176,113,.25);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .35s var(--ease)}
 .sheet.on .sp{transform:none}
 .grab{width:42px;height:5px;border-radius:9px;background:rgba(201,210,196,.3);margin:4px auto 14px}
-.art{height:150px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,rgba(212,176,113,.3),transparent 60%),linear-gradient(150deg,#1a4c2f,#0c2716);color:var(--gold2);margin-bottom:16px}
+.art{height:180px;border-radius:18px;background:#0c2716 center/cover;margin-bottom:16px}
 .art svg{width:64px;height:64px;opacity:.9}
 .sp h3{font:600 1.7rem/1.1 var(--ser)}
 .sp .d{color:var(--mut);margin:8px 0 12px}
@@ -183,6 +196,7 @@ footer a{color:var(--sage);font-weight:700}
     <div class="tbl" id="tbl" hidden><i></i><span></span></div>
   </div>
   <div class="feat" id="feat"></div>
+  <div id="grid"></div>
 </main>
 
 <nav class="cats" aria-label="Kategoriler"><div class="in" id="cats"></div></nav>
@@ -226,62 +240,47 @@ footer a{color:var(--sage);font-weight:700}
     imza:'<path d="M8 3h8l-4 9zM12 12v8M8 21h8"/>'};
   function ic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>'}
   /* [kod, ad, alt başlık, [[ad, açıklama, fiyat, etiketler]]] — etiketler: g=şefin önerisi, v=vejetaryen, h=acı, y=yeni */
+  /* [kod, ad, alt başlık, grup, [[ad, açıklama, fiyat, etiketler]]] — g=şefin önerisi, v=vejetaryen, h=acı, y=yeni */
   var M=[
-    ['kahvalti','Kahvaltı','Saat 14:00\'e kadar',[
-      ['Garden Serpme Kahvaltı','İki kişilik; peynir tabağı, bal-kaymak, sıcaklar, sınırsız çay','1.150',['g']],
-      ['Avokadolu Ekşi Maya Tost','Ezilmiş avokado, poşe yumurta, çeri domates, nar ekşisi','340',['v']],
-      ['Tereyağlı Menemen','Köy yumurtası, közlenmiş biber, isteğe göre kaşar','260',['v']],
-      ['Pancake Tabağı','Akçaağaç şurubu, mevsim meyveleri, mascarpone','290',['v']]]],
-    ['baslangic','Başlangıçlar','Paylaşmalık',[
-      ['Trüflü Parmesanlı Patates','El kesimi patates, trüf yağı, rende parmesan','220',['v']],
-      ['Çıtır Tavuk Sepeti','Ballı hardal ve acı mayonez sos ile','310',['h']],
-      ['Nachos Supreme','Cheddar sos, jalapeño, guacamole, salsa','290',['v','h']],
-      ['Garden Tabağı','Humus, haydari, falafel, közlenmiş sebze, lavaş','360',['v','y']]]],
-    ['ana','Ana Yemekler','Odun ateşinde ve tavada',[
-      ['TACH Burger','180 g dana köfte, karamelize soğan, cheddar, trüf mayonez, patates','520',['g']],
-      ['Izgara Köfte','Közlenmiş domates-biber, bulgur pilavı, yoğurt','480',[]],
-      ['Tavuk Fajita','Renkli biberler, soğan, tortilla, guacamole, ekşi krema','460',['h']],
-      ['Mantarlı Kremalı Fettuccine','Kestane mantarı, parmesan, taze kekik','410',['v']],
-      ['Dana Bonfile','200 g, kremalı patates püresi, demi-glace sos','890',['g']]]],
-    ['salata','Salatalar','Hafif ve taze',[
-      ['Sezar Salata','Izgara tavuk, kruton, parmesan, sezar sos','360',[]],
-      ['Akdeniz Salata','Beyaz peynir, zeytin, roka, kurutulmuş domates','310',['v']],
-      ['Kinoalı Bowl','Avokado, nar, edamame, susamlı yeşillik','340',['v','y']]]],
-    ['pizza','Pizzalar','İnce hamur, taş fırın',[
-      ['Margherita','San Marzano domates, fior di latte, fesleğen','380',['v']],
-      ['Pepperoni & Bal','Acı pepperoni, mozzarella, bal damlası','450',['h']],
-      ['Trüflü Mantar','Kremalı taban, mantar karışımı, trüf yağı, roka','470',['v','g']]]],
-    ['tatli','Tatlılar','Kahvenin yanına',[
-      ['San Sebastian Cheesecake','Akışkan çikolata sos ile','260',['g']],
-      ['Sıcak Çikolatalı Sufle','Vanilyalı dondurma ile','240',[]],
-      ['Lotus Waffle','Lotus krem, muz, çilek, karamel','290',['y']]]],
-    ['sicak','Sıcak İçecekler','Taze çekilmiş çekirdekten',[
-      ['Türk Kahvesi','Lokum ile','110',[]],
-      ['Latte','Çift shot espresso, ipeksi süt','150',[]],
-      ['Flat White','Yoğun espresso, az süt köpüğü','155',[]],
-      ['Demlik Çay','2 kişilik','90',[]],
-      ['Sıcak Çikolata','Belçika çikolatası, marshmallow','170',[]]]],
-    ['soguk','Soğuk İçecekler','Bahçe için serinlik',[
-      ['Iced Latte','Buzlu, isteğe göre karamel ya da vanilya','165',[]],
-      ['Ev Yapımı Limonata','Taze nane ile','130',['v']],
-      ['Frozen Çilek','Çilek, limon, buz','160',[]],
-      ['Milkshake','Çikolata, çilek ya da Lotus','190',[]]]],
-    ['imza','İmza Mocktailler','Alkolsüz, bize özel',[
-      ['Garden Mule','Zencefil, lime, salatalık, soda','210',['g']],
-      ['Velvet Berry','Orman meyveleri, fesleğen, tonik','220',['y']],
-      ['Passion Sunset','Çarkıfelek, portakal, nar şurubu','220',[]]]]];
+    ['kahvalti','Kahvaltılıklar','Saat 14:00\'e kadar','y',[['Garden Serpme Kahvaltı','İki kişilik; peynir tabağı, bal-kaymak, sıcaklar, sınırsız çay','1.150',['g']],['Kahvaltı Tabağı','Tek kişilik; peynirler, zeytin, yumurta, domates-salatalık','420',[]],['Menemen','Köy yumurtası, közlenmiş biber, isteğe göre kaşar','260',['v']],['Sucuklu Yumurta','Bakır sahanda','290',[]]]],
+    ['tost','Tost Çeşitleri','Ekşi maya ekmekle','y',[['Kaşarlı Tost','Bol kaşar','190',['v']],['Karışık Tost','Sucuk, kaşar, domates','230',[]],['Avokadolu Tost','Avokado, poşe yumurta, çeri domates','320',['v','y']]]],
+    ['burger','Burger Çeşitleri','Patates ile servis edilir','y',[['TACH Burger','180 g dana köfte, karamelize soğan, cheddar, trüf mayonez','520',['g']],['Cheese Burger','Çift cheddar, turşu, özel sos','460',[]],['Crispy Chicken Burger','Çıtır tavuk, coleslaw, acı mayonez','430',['h']]]],
+    ['ekmekarasi','Ekmek Arası Ürünler','Doyurucu ve hızlı','y',[['Köfte Ekmek','Izgara köfte, közlenmiş biber, soğan','380',[]],['Sucuk Ekmek','Kasap sucuk, domates, biber','340',[]],['Tavuk Dürüm','Marine tavuk, lavaş, patates','350',['h']]]],
+    ['chicken','Chicken Menü','Tavuk sevenlere','y',[['Tavuk Fajita','Renkli biberler, tortilla, guacamole','460',['h']],['Köri Soslu Tavuk','Pilav ve salata ile','440',[]],['Çıtır Tavuk Sepeti','Ballı hardal ve acı mayonez sos ile','310',['h']]]],
+    ['makarna','Makarna','Taze sos ile','y',[['Mantarlı Kremalı Fettuccine','Kestane mantarı, parmesan','410',['v']],['Penne Arrabbiata','Acı domates sos, fesleğen','360',['v','h']],['Tavuklu Penne','Tavuk, krema, mantar','420',[]]]],
+    ['salata','Salatalar','Hafif ve taze','y',[['Sezar Salata','Izgara tavuk, kruton, parmesan','360',[]],['Akdeniz Salata','Beyaz peynir, zeytin, roka','310',['v']],['Ton Balıklı Salata','Ton balığı, mısır, yeşillik','350',[]]]],
+    ['aperatif','Aperatif Tabaklar','Paylaşmalık','y',[['Garden Aperatif Tabağı','Patates, soğan halkası, nugget, sosis','420',['g']],['Cips & Kuruyemiş Tabağı','Karışık atıştırmalık','260',['v']],['Trüflü Patates','Trüf yağı, parmesan','220',['v']]]],
+    ['frappe','Frappes','Buzlu ve köpüklü','i',[['Karamel Frappe','Krema ve karamel sos ile','190',['g']],['Çikolatalı Frappe','Belçika çikolatası','190',[]],['Vanilyalı Frappe','Bourbon vanilya','180',[]]]],
+    ['soguk-kahve','Soğuk Kahveler','Buz gibi','i',[['Iced Latte','Çift shot espresso, süt, buz','165',[]],['Iced Americano','Yoğun ve ferah','140',[]],['Iced Caramel Macchiato','Vanilya, süt, karamel','185',['y']]]],
+    ['milkshake','Milkshakes','Dondurmalı','i',[['Çilekli Milkshake','Taze çilek','190',[]],['Lotus Milkshake','Lotus bisküvi ve krem','210',['g']],['Oreo Milkshake','Oreo parçacıkları','200',[]]]],
+    ['sut','Aromalı Soğuk Sütler','Çocuklar da sever','i',[['Çilekli Süt','Soğuk süt, çilek aroması','120',[]],['Muzlu Süt','Soğuk süt, muz','120',[]],['Kakaolu Süt','Soğuk süt, kakao','120',[]]]],
+    ['limonata','Limonatalar','Ev yapımı','i',[['Klasik Limonata','Taze nane ile','130',[]],['Çilekli Limonata','Taze çilek püresi','150',[]],['Mango Limonata','Mango ve lime','150',['y']]]],
+    ['mojito','Mojitos','Alkolsüz, ferahlatıcı','i',[['Klasik Mojito','Lime, nane, soda','170',[]],['Çilekli Mojito','Çilek, nane, lime','180',['g']],['Kavunlu Mojito','Kavun, nane, soda','180',[]]]],
+    ['karisim','Karışım İçecekler','İmza tarifler','i',[['Garden Mule','Zencefil, lime, salatalık, soda','210',['g']],['Velvet Berry','Orman meyveleri, fesleğen, tonik','220',['y']],['Passion Sunset','Çarkıfelek, portakal, nar','220',[]]]],
+    ['vitamin','Vitamin Bar','Taze sıkım','i',[['Portakal Suyu','Taze sıkım','140',['v']],['Havuç-Portakal','Taze sıkım','150',['v']],['Detoks Yeşil','Elma, ıspanak, salatalık, limon','170',['v','y']]]],
+    ['icecek','İçecekler','Soğuk içecekler','i',[['Kola / Fanta / Sprite','33 cl','70',[]],['Soda','Sade ya da meyveli','45',[]],['Ayran','Yayık ayranı','50',[]],['Su','50 cl','25',[]]]],
+    ['cay','Sıcak Çaylar','Demli ve bitki çayları','i',[['Çay','İnce belli bardakta','30',[]],['Demlik Çay','2 kişilik','90',[]],['Bitki Çayı','Ihlamur, kuşburnu, adaçayı','80',[]]]],
+    ['turk-kahvesi','Türk Kahveleri','Lokum ile','i',[['Türk Kahvesi','Sade, orta, şekerli','110',[]],['Damla Sakızlı Türk Kahvesi','Lokum ile','120',[]],['Dibek Kahvesi','Yumuşak içim','120',[]]]],
+    ['sicak-kahve','Sıcak Kahveler','Taze çekilmiş çekirdek','i',[['Latte','Çift shot espresso, ipeksi süt','150',[]],['Cappuccino','Yoğun süt köpüğü','150',[]],['Flat White','Az süt, yoğun espresso','155',[]],['Espresso','Tek / double','90',[]]]],
+    ['filtre','Filtre Kahveler','Demleme','i',[['Filtre Kahve','Günün çekirdeği','120',[]],['Sütlü Filtre Kahve','Sıcak süt ile','135',[]]]],
+    ['sicak-icecek','Sıcak İçecekler','Kış favorileri','i',[['Sıcak Çikolata','Belçika çikolatası, marshmallow','170',['g']],['Salep','Tarçın ile','160',[]],['Chai Tea Latte','Baharatlı, sütlü','160',[]]]],
+    ['nargile','Nargile','18 yaş üstü','n',[['Klasik Nargile','Elma, nane, üzüm','350',[]],['Premium Nargile','Karışım aromalar, buzlu hortum','450',['g']]]],
+    ['extra','Extra Ürünler','Eklemeler','n',[['Ekstra Shot Espresso','','40',[]],['Bitki Bazlı Süt','Badem ya da yulaf','35',[]],['Ekstra Sos','Karamel, çikolata, vanilya','30',[]]]]];
+  var GR=[['y','Yiyecekler'],['i','İçecekler'],['n','Nargile & Ekstralar']];
+  function ph(k){return 'onizleme/tach/'+k+'.webp'}
   var TAG={g:['g','Şefin önerisi'],v:['v','Vejetaryen'],h:['h','Acı'],y:['','Yeni']};
   var BY={};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
   /* öne çıkanlar */
-  var F=[['ana',0,'Şefin imzası'],['tatli',0,'En çok sevilen'],['imza',0,'Bahçenin favorisi'],['kahvalti',0,'Hafta sonu klasiği']];
-  $('#feat').innerHTML=F.map(function(f){var c=M.filter(function(x){return x[0]===f[0]})[0],it=c[3][f[1]];return '<button class="fc" data-open="'+f[0]+'-'+f[1]+'"><div class="t">'+f[2]+'</div><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><div class="pr">'+it[2]+' ₺</div></button>'}).join('');
+  var F=[['burger',0,'Şefin imzası'],['frappe',0,'En çok sevilen'],['karisim',0,'Bahçenin favorisi'],['kahvalti',0,'Hafta sonu klasiği']];
+  $('#feat').innerHTML=F.map(function(f){var c=M.filter(function(x){return x[0]===f[0]})[0],it=c[4][f[1]];return '<button class="fc" data-open="'+f[0]+'-'+f[1]+'" style="background-image:linear-gradient(90deg,rgba(7,26,15,.95) 35%,rgba(7,26,15,.35)),url('+ph(f[0])+')"><div class="t">'+f[2]+'</div><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><div class="pr">'+it[2]+' ₺</div></button>'}).join('');
 
-  $('#cats').innerHTML=M.map(function(c){return '<a class="cat" href="#c-'+c[0]+'" data-c="'+c[0]+'">'+ic(c[0])+c[1]+'</a>'}).join('');
+  $('#cats').innerHTML=M.map(function(c){return '<a class="cat" href="#c-'+c[0]+'" data-c="'+c[0]+'">'+c[1]+'</a>'}).join('');
+  $('#grid').innerHTML=GR.map(function(g){return '<h2 class="gh">'+g[1]+'</h2><div class="cg">'+M.filter(function(c){return c[3]===g[0]}).map(function(c){return '<a class="cc" href="#c-'+c[0]+'" data-c="'+c[0]+'"><img src="'+ph(c[0])+'" alt="" loading="lazy"><span>'+c[1]+'</span></a>'}).join('')+'</div>'}).join('');
   $('#menu').innerHTML=M.map(function(c){
-    return '<section class="cs" id="c-'+c[0]+'"><div class="sh"><div class="ic">'+ic(c[0])+'</div><div><h2>'+c[1]+'</h2><p>'+c[2]+'</p></div></div><div class="list">'+
-      c[3].map(function(it,i){var id=c[0]+'-'+i;BY[id]={n:it[0],d:it[1],p:it[2],t:it[3],c:c[0]};
+    return '<section class="cs" id="c-'+c[0]+'"><div class="ban" style="background-image:linear-gradient(0deg,rgba(6,21,12,.92),rgba(6,21,12,.15) 70%),url('+ph(c[0])+')"><h2>'+c[1]+'</h2><p>'+c[2]+'</p></div><div class="list">'+
+      c[4].map(function(it,i){var id=c[0]+'-'+i;BY[id]={n:it[0],d:it[1],p:it[2],t:it[3],c:c[0]};
         return '<button class="it" data-open="'+id+'" data-s="'+esc((it[0]+' '+it[1]+' '+c[1]).toLocaleLowerCase('tr'))+'"><h3>'+esc(it[0])+'</h3><span class="p">'+it[2]+' ₺</span><p class="d">'+esc(it[1])+'</p>'+
           (it[3].length?'<div class="tags">'+it[3].map(function(t){return '<span class="tag '+TAG[t][0]+'">'+TAG[t][1]+'</span>'}).join('')+'</div>':'')+'</button>'}).join('')+'</div></section>'}).join('');
 
@@ -289,17 +288,18 @@ footer a{color:var(--sage);font-weight:700}
   if(MASA){var tb=$('#tbl');tb.hidden=false;tb.querySelector('span').textContent='Masa '+MASA+' · Hoş geldiniz'}
 
   /* kategori takibi */
-  var links=[].slice.call(document.querySelectorAll('.cat')),secs=M.map(function(c){return document.getElementById('c-'+c[0])}),cur='';
+  var links=[].slice.call(document.querySelectorAll('.cat[data-c]')),secs=M.map(function(c){return document.getElementById('c-'+c[0])}),cur='';
   function spy(){var y=innerHeight*.3,act=M[0][0];secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y)act=M[i][0]});
     if(act!==cur){cur=act;links.forEach(function(l){var on=l.getAttribute('data-c')===act;l.setAttribute('aria-current',on);if(on){var p=l.parentNode;p.scrollTo({left:l.offsetLeft-p.offsetWidth/2+l.offsetWidth/2,behavior:'smooth'})}})}}
   addEventListener('scroll',spy,{passive:true});spy();
-  $('#cats').addEventListener('click',function(e){var a=e.target.closest('[data-c]');if(!a)return;e.preventDefault();var s=document.getElementById('c-'+a.getAttribute('data-c'));scrollTo({top:s.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+document.querySelector('.cats').offsetHeight)+2,behavior:'smooth'})});
+  function jump(e){var a=e.target.closest('[data-c]');if(!a)return;e.preventDefault();var s=document.getElementById('c-'+a.getAttribute('data-c'));scrollTo({top:s.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+document.querySelector('.cats').offsetHeight)+2,behavior:'smooth'})}
+  $('#cats').addEventListener('click',jump);$('#grid').addEventListener('click',jump);
 
   /* arama */
   $('#sBtn').addEventListener('click',function(){var s=$('#search');s.classList.toggle('on');if(s.classList.contains('on'))$('#q').focus();else{$('#q').value='';filter('')}});
   function filter(v){v=v.trim().toLocaleLowerCase('tr');var any=false;
     document.querySelectorAll('.it').forEach(function(b){var ok=!v||b.getAttribute('data-s').indexOf(v)>-1;b.hidden=!ok;if(ok)any=true});
-    secs.forEach(function(s){s.hidden=!s.querySelector('.it:not([hidden])')});$('#empty').style.display=any?'none':'block';$('#feat').hidden=!!v}
+    secs.forEach(function(s){s.hidden=!s.querySelector('.it:not([hidden])')});$('#empty').style.display=any?'none':'block';$('#feat').hidden=!!v;$('#grid').hidden=!!v}
   $('#q').addEventListener('input',function(){filter(this.value)});
 
   /* seçimler */
@@ -316,7 +316,7 @@ footer a{color:var(--sage);font-weight:700}
   function toast(t){var x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove('on')},2000)}
 
   function item(id){var it=BY[id],q=1;
-    open('<div class="art">'+ic(it.c)+'</div><h3 id="shT">'+esc(it.n)+'</h3><p class="d">'+esc(it.d)+'</p>'+
+    open('<div class="art" style="background-image:url('+ph(it.c)+')"></div><h3 id="shT">'+esc(it.n)+'</h3><p class="d">'+esc(it.d)+'</p>'+
       (it.t.length?'<div class="tags" style="margin:0">'+it.t.map(function(t){return '<span class="tag '+TAG[t][0]+'">'+TAG[t][1]+'</span>'}).join('')+'</div>':'')+
       '<div class="row"><div class="qty"><button data-q="-1" aria-label="Azalt">−</button><span id="qv">1</span><button data-q="1" aria-label="Artır">+</button></div><button class="btn" id="add">Seçimlerime ekle · <span id="qp">'+tl(num(it.p))+'</span></button></div>'+
       '<p class="note">Seçimlerin garsona göstermen için kaydedilir; siparişini garsonuna iletebilirsin.</p>');
