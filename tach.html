@@ -96,7 +96,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .cc span{position:absolute;inset:auto 0 0;padding:28px 12px 10px;background:linear-gradient(0deg,rgba(6,21,12,.92),transparent);font:600 1.02rem/1.15 var(--ser);letter-spacing:.02em}
 @media (min-width:640px){.cg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:900px){.cg{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.ban{height:150px;border-radius:20px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;margin-bottom:12px;border:1px solid var(--line)}
+.ban{position:relative;border-radius:20px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line);background:var(--card)}
+.ban img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.ban .bt{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(0deg,rgba(6,21,12,.94),transparent)}
+@media (min-width:640px){.ban{display:grid;grid-template-columns:1fr 52%;align-items:center}.ban img{order:2}.ban .bt{position:static;background:none;padding:24px 28px}.ban h2{font-size:2rem!important}}
 .ban h2{font:600 1.5rem/1.05 var(--disp);letter-spacing:.04em}
 .ban p{font:italic 500 1.05rem/1.2 var(--ser);color:var(--sage)}
 /* görünümler */
@@ -323,7 +326,7 @@ footer a{color:var(--sage);font-weight:700}
   $('#feat').innerHTML=F.map(function(f){var c=M.filter(function(x){return x[0]===f[0]})[0],it=c[4][f[1]];return '<button class="fc" data-open="'+f[0]+'-'+f[1]+'" style="background-image:linear-gradient(90deg,rgba(7,26,15,.95) 35%,rgba(7,26,15,.35)),url('+ip(it,f[0])+')"><div class="t">'+f[2]+'</div><h3>'+esc(it[0])+'</h3><p>'+esc(it[1]||c[1])+'</p><div class="pr">'+fp(it[2])+'</div></button>'}).join('');
 
   $('#menu').innerHTML=M.map(function(c){
-    return '<section class="cs" id="c-'+c[0]+'"><div class="ban" style="background-image:linear-gradient(0deg,rgba(6,21,12,.92),rgba(6,21,12,.15) 70%),url('+ph(c[0])+')"><h2>'+c[1]+'</h2><p>'+c[2]+'</p></div><div class="list">'+
+    return '<section class="cs" id="c-'+c[0]+'"><div class="ban"><img src="'+ph(c[0])+'" alt="" loading="lazy"><div class="bt"><h2>'+c[1]+'</h2>'+(c[2]?'<p>'+c[2]+'</p>':'')+'</div></div><div class="list">'+
       c[4].map(function(it,i){var id=c[0]+'-'+i;BY[id]={n:it[0],d:it[1],p:it[2],t:it[3],c:c[0],img:ip(it,c[0])};
         return '<div role="button" tabindex="0" class="it'+(it[4]?' im':'')+'" data-open="'+id+'" data-s="'+esc((it[0]+' '+it[1]+' '+c[1]).toLocaleLowerCase('tr'))+'">'+(it[4]?'<img class="th" src="'+ip(it)+'" alt="" loading="lazy">':'')+'<h3>'+esc(it[0])+'</h3><span class="p'+(it[2]?'':' q')+'">'+fp(it[2])+'</span>'+(it[1]?'<p class="d">'+esc(it[1])+'</p>':'')+
           (it[3].length?'<div class="tags">'+it[3].map(function(t){return '<span class="tag '+TAG[t][0]+'">'+TAG[t][1]+'</span>'}).join('')+'</div>':'')+'<button class="qa" data-add="'+id+'" aria-label="'+esc(it[0])+' sepete ekle">+</button></div>'}).join('')+'</div></section>'}).join('');
