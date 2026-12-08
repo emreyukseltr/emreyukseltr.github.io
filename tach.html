@@ -176,6 +176,7 @@ section.cs{padding:16px 0 6px;scroll-margin-top:calc(var(--hh) + 62px)}
 .dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:50;display:flex;gap:8px;padding:7px;border-radius:99px;background:rgba(10,34,20,.96);border:1px solid rgba(212,176,113,.3);box-shadow:0 16px 40px rgba(0,0,0,.5);width:max-content;max-width:calc(100% - 24px)}
 .dock button{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;font-weight:800;font-size:13.5px;white-space:nowrap}
 .dock .call{background:var(--gold);color:#13210f}
+.dock .call.ok{background:#5fd38a}
 .dock .mine{color:var(--sage)}
 .dock svg{width:18px;height:18px}
 @media (max-width:359px){.dock button{padding:10px 12px;font-size:12.5px;gap:6px}.dock svg{width:16px;height:16px}}
@@ -410,11 +411,13 @@ footer a{color:var(--sage);font-weight:700}
       if(e.target.closest('#cw')){var msg='TACH Garden'+(MASA?' · Masa '+MASA:'')+' sipariş:\n'+ks.map(function(k){return mine[k]+' × '+BY[k].n}).join('\n')+'\nToplam: '+tl(t);window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')}}}
   $('#mineBtn').addEventListener('click',cart);
 
-  $('#callBtn').addEventListener('click',function(){
-    open('<h3 id="shT">Garson çağır'+(MASA?' · Masa '+MASA:'')+'</h3><p class="d">Ne için çağırıyorsun?</p><div class="ml" style="gap:8px;border:0">'+
-      ['Sipariş vermek istiyorum','Hesap lütfen','Su / peçete','Bir sorum var'].map(function(t){return '<button class="btn o" data-w="'+t+'" style="width:100%;justify-content:flex-start">'+t+'</button>'}).join('')+'</div>');
-    sp.onclick=function(e){var b=e.target.closest('[data-w]');if(!b)return;close();toast('Garsonun yolda · '+b.getAttribute('data-w'));
-      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('TACH Garden'+(MASA?' · Masa '+MASA:'')+': '+b.getAttribute('data-w')),'_blank','noopener')}});
+  /* olay hattı: şimdilik demo (aynı tarayıcı), Firebase kurulunca buradan gönderilecek */
+  function send(ev){ev.masa=MASA||'?';ev.t=Date.now();try{var a=JSON.parse(localStorage.getItem('tach-bus')||'[]');a.push(ev);localStorage.setItem('tach-bus',JSON.stringify(a.slice(-200)))}catch(e){}}
+  var callT=0;
+  $('#callBtn').addEventListener('click',function(){var bt=this;
+    if(Date.now()-callT<30000){toast('Garsonun haberdar, birazdan masanda');return}
+    callT=Date.now();send({tip:'cagri'});toast('Garson çağrıldı'+(MASA?' · Masa '+MASA:'')+' · birazdan masanda');
+    bt.classList.add('ok');bt.lastChild.textContent='Çağrıldı ✓';setTimeout(function(){bt.classList.remove('ok');bt.lastChild.textContent='Garson çağır'},30000)});
 
   function wifi(){var done=function(){toast('Wi-Fi şifresi kopyalandı: '+WIFI)};try{navigator.clipboard.writeText(WIFI).then(done,done)}catch(e){done()}}
   $('#wBtn').addEventListener('click',wifi);$('#wifi2').addEventListener('click',wifi);
