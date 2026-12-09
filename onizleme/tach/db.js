@@ -40,7 +40,7 @@
     /* menü: veritabanında varsa o, yoksa varsayılan */
     menu:function(){return TDB.get('menu','main').then(function(m){return m&&m.cats?m:clone(window.TACH_MENU)})},
     ayar:function(){return TDB.get('ayar','main').then(function(a){return T.ayarVars(a)})},
-    ayarVars:function(a){a=a||{};if(!a.masa)a.masa=20;if(a.wifi==null)a.wifi='tach2026';if(a.web==null)a.web=true;return a},
+    ayarVars:function(a){a=a||{};if(!a.masa)a.masa=40;if(a.wifi==null)a.wifi='tach2026';if(a.web==null)a.web=true;return a},
     /* "db:<id>" ile saklanan yüklenmiş fotoğraflar */
     img:function(src){if(src&&src.indexOf('db:')===0){var d=TDB.getSync('img',src.slice(3));return d?d.u:''}if(src&&src.indexOf('onizleme/')===0)return '/'+src;return src||''},
     /* fotoğrafı küçült: en uzun kenar 640px, webp (yoksa jpeg) */
