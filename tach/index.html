@@ -233,13 +233,13 @@ footer a{color:var(--sage);font-weight:700}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div><img class="lg" src="onizleme/tach/logo.png" alt=""><p>Bistro · Lounge</p></div></div>
+<div id="intro" aria-hidden="true"><div><img class="lg" src="/onizleme/tach/logo.png" alt=""><p>Bistro · Lounge</p></div></div>
 <div class="bgfx" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".8"><path d="M100 60 70 30 60 5M100 60l30-30 10-25M70 30 50 25M130 30l20-5M100 60 85 75 100 140l15-65zM85 75l-20-5 20 20M115 75l20-5-20 20M100 140l-8 25 8 20 8-20z"/></svg><svg class="r" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".8"><path d="M100 60 70 30 60 5M100 60l30-30 10-25M70 30 50 25M130 30l20-5M100 60 85 75 100 140l15-65zM85 75l-20-5 20 20M115 75l20-5-20 20M100 140l-8 25 8 20 8-20z"/></svg></div>
 
 <div class="duyuru" id="duyuru" hidden><span></span><button aria-label="Duyuruyu kapat">×</button></div>
 <div class="kmp" id="kmp" role="dialog" aria-modal="true" aria-labelledby="kmpT"><div class="bx"><button class="x" aria-label="Kapat">×</button><div id="kmpB"></div></div></div>
 <header><div class="wrap">
-  <a class="brand" href="" data-home><img src="onizleme/tach/logo.png" alt="TACH Garden logo"><span><b>TACH GARDEN</b><small>Bistro · Lounge</small></span></a>
+  <a class="brand" href="" data-home><img src="/onizleme/tach/logo.png" alt="TACH Garden logo"><span><b>TACH GARDEN</b><small>Bistro · Lounge</small></span></a>
   <div class="hb">
     <button class="ib" id="sBtn" aria-label="Menüde ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="ib" id="wBtn" aria-label="Wi-Fi bilgisi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></button>
@@ -289,8 +289,8 @@ footer a{color:var(--sage);font-weight:700}
 <button class="top" id="top" aria-label="Yukarı çık"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <a class="demo-back" href="/">← EY Studios örnek çalışma</a>
 
-<script src="onizleme/tach/menu.js?v=1"></script>
-<script src="onizleme/tach/db.js?v=1"></script>
+<script src="/onizleme/tach/menu.js?v=2"></script>
+<script src="/onizleme/tach/db.js?v=2"></script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search),MASA=(q.get('masa')||'').replace(/\D/g,'').slice(0,3);
@@ -426,7 +426,7 @@ footer a{color:var(--sage);font-weight:700}
   kmp.addEventListener('click',function(e){var g=e.target.closest('[data-kp]');if(g){kClose();item(g.getAttribute('data-kp'));return}if(e.target===kmp||e.target.closest('.x'))kClose()});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&kmp.classList.contains('on'))kClose()});
   function promo(){var D=AY.duyuru,K=AY.kampanya;
-    if(/[?&]ornek=1/.test(location.search)){K={id:'ornek',baslik:'Waffle + 2 içecek 450 ₺',metin:'Hafta içi 14:00–17:00 arası bahçede paylaşmalık waffle ve iki soğuk içecek bir arada.',img:'onizleme/tach/waffle.webp',urun:'waffle-0'};D={id:'ornek',metin:'Cumartesi akşamı canlı müzik · 21:00'}}
+    if(/[?&]ornek=1/.test(location.search)){K={id:'ornek',baslik:'Waffle + 2 içecek 450 ₺',metin:'Hafta içi 14:00–17:00 arası bahçede paylaşmalık waffle ve iki soğuk içecek bir arada.',img:'/onizleme/tach/waffle.webp',urun:'waffle-0'};D={id:'ornek',metin:'Cumartesi akşamı canlı müzik · 21:00'}}
     if(T.live(D)&&ss('tach-dy')!==(D.id||D.metin)){var dy=$('#duyuru');dy.querySelector('span').textContent=D.metin;dy.hidden=false;
       dy.querySelector('button').onclick=function(){dy.hidden=true;ss('tach-dy',D.id||D.metin)}}
     if(T.live(K)&&ss('tach-kmp')!==(K.id||K.baslik)){KID=K.id||K.baslik;var im=T.img(K.img);

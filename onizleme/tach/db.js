@@ -42,7 +42,7 @@
     ayar:function(){return TDB.get('ayar','main').then(function(a){return T.ayarVars(a)})},
     ayarVars:function(a){a=a||{};if(!a.masa)a.masa=20;if(a.wifi==null)a.wifi='tach2026';if(a.web==null)a.web=true;return a},
     /* "db:<id>" ile saklanan yüklenmiş fotoğraflar */
-    img:function(src){if(src&&src.indexOf('db:')===0){var d=TDB.getSync('img',src.slice(3));return d?d.u:''}return src||''},
+    img:function(src){if(src&&src.indexOf('db:')===0){var d=TDB.getSync('img',src.slice(3));return d?d.u:''}if(src&&src.indexOf('onizleme/')===0)return '/'+src;return src||''},
     /* fotoğrafı küçült: en uzun kenar 640px, webp (yoksa jpeg) */
     shrink:function(file,max){max=max||640;return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var u=c.toDataURL('image/webp',.72);if(u.indexOf('data:image/webp')!==0)u=c.toDataURL('image/jpeg',.75);ok(u)};im.src=r.result};r.readAsDataURL(file)})},
     live:function(o){return !!(o&&o.aktif!==false&&(o.baslik||o.metin)&&(!o.bitis||new Date()<=new Date(o.bitis+'T23:59:59')))},
