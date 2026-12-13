@@ -23,9 +23,14 @@
 <meta name="description" content="TACH Garden Bistro Lounge online sipariş: gel-al veya paket servis.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#071a0f">
+<link rel="icon" href="/onizleme/tach/logo.png" type="image/png">
 <script>
-try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
-addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+try {
+  if (location.protocol !== 'file:' && /\.html$/.test(location.pathname)) {
+    var cleanPath = location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+    history.replaceState(history.state, '', cleanPath + location.search + location.hash);
+  }
+} catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
@@ -174,13 +179,13 @@ label.f span{display:block;font-size:12.5px;font-weight:700;color:var(--mut);mar
 .note{color:var(--mut);font-size:12.5px;margin:10px 0 0}
 .err{color:#ffb6a6;font-weight:700;font-size:13.5px;margin:8px 0 0}
 .st{display:grid;margin:16px 0}
-.st div{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:0 0 18px;position:relative;color:var(--mut)}
-.st div::before{content:'';position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
-.st div:last-child::before{display:none}
+.st li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:0 0 18px;position:relative;color:var(--mut)}
+.st li::before{content:'';position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+.st li:last-child::before{display:none}
 .st i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;background:var(--bg2)}
-.st div.on{color:var(--ink)}
-.st div.on i{border-color:var(--gold);background:var(--gold);color:#16230f}
-.st div.cur b{color:var(--gold2)}
+.st li.on{color:var(--ink)}
+.st li.on i{border-color:var(--gold);background:var(--gold);color:#16230f}
+.st li.cur b{color:var(--gold2)}
 .st b,.st small{display:block}.st small{font-size:12.5px}
 .toast{position:fixed;left:50%;top:16px;translate:-50% -20px;z-index:90;background:var(--ink);color:#0b2215;font-weight:800;padding:11px 18px;border-radius:99px;opacity:0;transition:opacity .3s,translate .3s;pointer-events:none;max-width:calc(100% - 28px);text-align:center}
 .toast.on{opacity:1;translate:-50% 0}
@@ -197,25 +202,55 @@ html{touch-action:manipulation}
 html,body{max-width:100%;overflow-x:hidden}
 #app,main,header,footer,section,.wrap{max-width:100%}
 input,select,textarea{font-size:16px}
+
+/* Müşteri kontrolleri ve klavye odağı */
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+:disabled{cursor:not-allowed;opacity:.6}
+.skip-link{position:absolute;z-index:120;top:8px;left:8px;translate:0 -180%;background:var(--gold);color:#13210f;border-radius:9px;padding:10px 14px;font-weight:800}
+.skip-link:focus{translate:0}
+.demo-notice{color:var(--sage,var(--mut));font-size:13px;text-align:center;padding:10px 0;border-bottom:1px solid var(--line)}
+dialog.sheet,dialog.kmp{margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;color:var(--ink)}
+dialog.sheet:not([open]),dialog.kmp:not([open]){display:none}
+dialog.sheet::backdrop,dialog.kmp::backdrop{background:transparent}
+.sp{position:relative;overscroll-behavior:contain}
+.sp h3{padding-right:45px}
+.sheet-close{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--bg2);color:var(--gold2);font-size:23px;line-height:1}
+.price-options{display:grid;gap:0;margin:12px 0;padding:0}
+.price-options div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.price-options dt{color:var(--mut)}
+.price-options dd{margin:0;color:var(--gold2);white-space:nowrap;font-weight:700}
+.price-options del{color:var(--mut);font-size:.85em;margin-right:4px}
+.pc .product-subtitle,.sp .product-subtitle{color:var(--sage,var(--ink));font-weight:600}
+.sp select{width:100%;min-height:45px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);color:var(--ink)}
+.demo-back{position:static;display:inline-block;translate:none;box-shadow:none;margin-top:9px}
+
+.st{padding-left:0}
+#side [data-go],.submit-order,.return-menu{width:100%}
+.return-menu{margin-top:10px}
+#side .note{margin-bottom:9px}
+#demo-notice{text-align:left;padding:10px 0}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Menüye geç</a>
 <header class="hero">
   <div class="top"><div class="wrap">
     <img src="/onizleme/tach/logo.png" alt="">
     <span class="nm">TACH GARDEN<small>Bistro &amp; Lounge</small></span>
     <a class="pill ptel" id="tel" hidden></a>
-    <span class="pill" id="open"><i></i><span>Sipariş alıyoruz</span></span>
+    <span class="pill" id="open"><i></i><span>Durum yükleniyor</span></span>
   </div></div>
   <div class="mos" id="mos" aria-hidden="true"></div>
   <div class="wrap"><div class="hx">
     <h1>TACH<span>Bahçenin mutfağı, sofrana gelsin.</span></h1>
-    <p>Burgerden waffle'a, soğuk kahveden limonataya tüm menü burada. Seç, sipariş ver; mutfağımız hemen hazırlamaya başlasın.</p>
+    <p>Gel al veya adrese teslim seçeneklerini kullanarak menüden ürün seç.</p>
     <div class="modes" id="modes" role="group" aria-label="Teslim şekli">
-      <button type="button" class="mode" data-tur="gelal" aria-pressed="true"><b>Gel al</b><small>Hazır olunca haber veririz</small></button>
-      <button type="button" class="mode" data-tur="paket" aria-pressed="false"><b>Adrese teslim</b><small id="pmin">Kapıda nakit ya da kart</small></button>
+      <button type="button" class="mode" data-tur="gelal" aria-pressed="true"><b>Gel al</b><small>Hazırlık durumunu takip et</small></button>
+      <button type="button" class="mode" data-tur="paket" aria-pressed="false"><b>Adrese teslim</b><small id="pmin">Teslimat ve ödeme seçimi</small></button>
     </div>
-    <div class="closed" id="closed" hidden>Şu an online sipariş alamıyoruz. Menüye göz atabilir, bizi telefonla arayabilirsin.</div>
+    <p class="demo-notice" id="demo-notice" hidden>Deneme siparişleri yalnızca bu tarayıcıda kaydedilir.</p>
+    <noscript><p>Menüyü açmak için tarayıcında JavaScript’i etkinleştir.</p></noscript>
+    <div class="closed" id="closed" hidden>Sipariş kapalı. Menüye göz atabilirsin.</div>
   </div></div>
 </header>
 
@@ -227,134 +262,19 @@ input,select,textarea{font-size:16px}
 </div>
 <nav class="cats" aria-label="Kategoriler"><div class="sc" id="cats"></div></nav>
 <div class="wrap lay">
-  <main id="menu"></main>
+  <main id="main-content" tabindex="-1"><div id="menu"></div></main>
   <aside class="side" id="side" aria-label="Sepet"></aside>
 </div>
 
-<footer><div class="wrap"><span><b>TACH GARDEN</b><br>Bistro &amp; Lounge</span><span id="ftel"></span><span>Tasarım &amp; geliştirme: <a href="https://eystudios.com.tr">EY Studios</a></span></div></footer>
+<footer><div class="wrap"><span><b>TACH GARDEN</b><br>Bistro &amp; Lounge</span><span id="ftel"></span><span>Tasarım &amp; geliştirme: <a href="https://eystudios.com.tr">EY Studios</a><br><a class="demo-back" href="/">← EY Studios örnek çalışma</a></span></div></footer>
 
 <button class="bar" id="bar" hidden><span><b id="bn">0 ürün</b><br><small id="bm">Sepeti gör</small></span><b id="bt">0 ₺</b></button>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sp" id="sp"></div></div>
+<dialog class="sheet" id="sheet" aria-labelledby="shT"><div class="sp" id="sp"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<a class="demo-back" href="/">← EY Studios örnek çalışma</a>
 
-<script src="/onizleme/tach/menu.js?v=2"></script>
-<script src="/onizleme/tach/db.js?v=3"></script>
-<script>
-(function(){
-  var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},T=TU,esc=T.esc,num=T.num,tl=T.tl;
-  var MN=null,AY=T.ayarVars(null),BY={},cart={},tur='gelal',odeme='nakit',GRP=null,Q='';
-  try{cart=JSON.parse(localStorage.getItem('tach-web-sepet')||'{}')}catch(e){}
-  try{tur=localStorage.getItem('tach-web-tur')||'gelal'}catch(e){}
-  function toast(t){var x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove('on')},2000)}
-  /* nargile (tütün) ve servis ücreti online satılmaz */
-  function webOk(c,i){return !/nargile|servis ücreti/i.test(i?i.n:c.k+' '+c.t)}
-  /* fiyatsız ürünler online siparişte gösterilmez */
-  function items(c){return c.items.filter(function(i){return !i.gizli&&num(i.p)>0&&webOk(c,i)})}
-  function vis(c){return !c.gizli&&webOk(c)&&items(c).length}
-  function gname(g){return g.k==='n'?'Ekstralar':g.t}
-
-  function ctl(id){var i=BY[id];if(!i||!i.p)return '';var n=cart[id];if(!AY.web)return '<button class="ad" disabled>Ekle</button>';
-    return n?'<span class="stp"><button data-c="'+esc(id)+'" data-d="-1" aria-label="'+esc(i.n)+' azalt">−</button><b>'+n+'</b><button data-c="'+esc(id)+'" data-d="1" aria-label="'+esc(i.n)+' artır">+</button></span>':'<button class="ad" data-c="'+esc(id)+'" data-d="1" aria-label="'+esc(i.n)+' sepete ekle">Ekle</button>'}
-  function price(i){return i.p?'<span class="pr">'+esc(i.p)+' ₺'+(i.kcal?'<small>'+esc(i.kcal)+' kcal</small>':'')+'</span>':'<span class="pr q">Fiyat için arayın</span>'}
-
-  function index(){BY={};MN.cats.filter(vis).forEach(function(c){items(c).forEach(function(i){BY[i.id]={n:i.n,p:num(i.p),img:T.img(i.img)||T.img(c.img),i:i,c:c}})});
-    for(var k in cart)if(!BY[k]||!BY[k].p)delete cart[k]}
-  function render(){index();var cats=MN.cats.filter(vis),gs=(MN.gr||[]).filter(function(g){return cats.some(function(c){return c.g===g.k})});
-    if(!GRP||!gs.some(function(g){return g.k===GRP}))GRP=gs.length?gs[0].k:null;
-    $('#grp').innerHTML=gs.map(function(g){return '<button type="button" data-g="'+esc(g.k)+'" aria-pressed="'+(g.k===GRP)+'">'+esc(gname(g))+'</button>'}).join('');
-    /* hero mozaik + öne çıkanlar */
-    var F=(MN.feat||[]).map(function(f){return BY[f.id]?{b:BY[f.id],id:f.id,t:f.t}:null}).filter(Boolean);
-    var FH=F.length>=3?[F[2],F[1],F[0]].concat(F.slice(3)):F;var pics=FH.map(function(f){return f.b.img}).concat(cats.map(function(c){return T.img(c.img)})).filter(function(u,ix,a){return u&&a.indexOf(u)===ix}).slice(0,3);
-    if(!$('#mos').children.length||$('#mos').getAttribute('data-k')!==pics.join('|')){$('#mos').setAttribute('data-k',pics.join('|'));$('#mos').innerHTML=pics.map(function(u,ix){return '<img src="'+esc(u)+'" alt=""'+(ix?' loading="lazy"':' fetchpriority="high"')+'>'}).join('')}
-    $('#featW').hidden=!F.length;
-    $('#feat').innerHTML=F.map(function(f){return '<article class="fc"><img src="'+esc(f.b.img)+'" alt="" loading="lazy"><div><em>'+esc(f.t||'')+'</em><h3>'+esc(f.b.n)+'</h3><div class="pf">'+price(f.b.i)+'<span data-ctl="'+esc(f.id)+'">'+ctl(f.id)+'</span></div></div></article>'}).join('');
-    list();save()}
-  function list(){var q=Q.toLocaleLowerCase('tr'),cats=MN.cats.filter(vis).filter(function(c){return q||c.g===GRP});
-    var html=cats.map(function(c){var its=items(c).filter(function(i){return !q||(i.n+' '+(i.d||'')+' '+c.t).toLocaleLowerCase('tr').indexOf(q)>=0});if(!its.length)return '';
-      return '<section class="c" id="c-'+esc(c.k)+'"><h3 class="ct">'+esc(c.t)+'</h3><p class="s">'+esc(c.s||'')+'</p><div class="grid">'+its.map(function(i){var b=BY[i.id];
-        return '<article class="pc"><div class="ph"><img src="'+esc(b.img)+'" alt="" loading="lazy"></div><div class="pb"><h4>'+esc(i.n)+'</h4>'+(i.d?'<p>'+esc(i.d)+'</p>':'')+'<div class="pf">'+price(i)+'<span data-ctl="'+esc(i.id)+'">'+ctl(i.id)+'</span></div></div></article>'}).join('')+'</div></section>'}).join('');
-    $('#menu').innerHTML=html||'<p class="empty">“'+esc(Q)+'” için ürün bulunamadı. Başka bir kelime dene.</p>';
-    var shown=cats.filter(function(c){return document.getElementById('c-'+c.k)});
-    $('#cats').innerHTML=shown.map(function(c){return '<a href="#c-'+esc(c.k)+'" data-k="'+esc(c.k)+'">'+esc(c.t)+'</a>'}).join('');$('.cats').hidden=!shown.length;spy()}
-
-  function sum(){var n=0,t=0;for(var k in cart){n+=cart[k];t+=BY[k].p*cart[k]}return {n:n,t:t}}
-  function save(){try{localStorage.setItem('tach-web-sepet',JSON.stringify(cart))}catch(e){}var s=sum(),min=+AY.min||0;
-    $('#bar').hidden=!s.n;$('#bn').textContent=s.n+' ürün';$('#bt').textContent=tl(s.t);
-    $('#bm').textContent=tur==='paket'&&min&&s.t<min?'Adrese teslim için '+tl(min-s.t)+' daha':'Sepeti gör';
-    $$('[data-ctl]').forEach(function(x){x.innerHTML=ctl(x.getAttribute('data-ctl'))});side()}
-  function rows(){return Object.keys(cart).map(function(k){var i=BY[k];return '<div class="cr"><img src="'+esc(i.img)+'" alt=""><span><b>'+esc(i.n)+'</b><small>'+tl(i.p*cart[k])+'</small></span>'+ctl(k)+'</div>'}).join('')}
-  function side(){var s=sum(),min=+AY.min||0,az=tur==='paket'&&min&&s.t<min;
-    $('#side').innerHTML='<h3>Sepetin</h3><p class="note" style="margin:0 0 6px">'+(tur==='paket'?'Adrese teslim':'Gel al')+'</p>'+(s.n?'<div class="lst">'+rows()+'</div><div class="tot"><span>Toplam</span><span>'+tl(s.t)+'</span></div>'+(az?'<p class="err" style="margin:0 0 10px">Adrese teslim için en az '+tl(min)+'.</p>':'')+'<button class="btn" data-go style="width:100%"'+(AY.web?'':' disabled')+'>Siparişi tamamla</button>':'<p class="empty" style="padding:18px 0">Sepetin boş. Beğendiğin ürünün yanındaki “Ekle”ye dokun.</p>')}
-
-  function setTur(t){if(t==='paket'&&AY.paket===false)t='gelal';tur=t;try{localStorage.setItem('tach-web-tur',t)}catch(e){}
-    $$('.mode').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tur')===tur)});save()}
-  function state(){var on=!!AY.web;$('#closed').hidden=on;var o=$('#open');o.classList.toggle('off',!on);o.querySelector('span').textContent=on?'Sipariş alıyoruz':'Şu an kapalı';
-    var pk=AY.paket!==false,pb=$('.mode[data-tur=paket]');pb.disabled=!pk;$('#pmin').textContent=!pk?'Şu an kapalı':(+AY.min?'En az '+tl(+AY.min)+' · kapıda ödeme':'Kapıda nakit ya da kart');
-    var t=$('#tel'),ft=$('#ftel');if(AY.tel){var h='tel:'+AY.tel.replace(/[^\d+]/g,'');t.hidden=false;t.href=h;t.textContent=AY.tel;ft.innerHTML='Sipariş hattı: <a href="'+esc(h)+'">'+esc(AY.tel)+'</a>'}else{t.hidden=true;ft.textContent=''}
-    setTur(tur)}
-
-  document.addEventListener('click',function(e){
-    var d=e.target.closest('[data-d]');if(d&&!d.disabled){var k=d.getAttribute('data-c'),was=cart[k]||0;cart[k]=was+ +d.getAttribute('data-d');if(cart[k]<1)delete cart[k];save();if(!was)toast(BY[k].n+' sepette');if(sheet.classList.contains('on')&&!unW)sepet();return}
-    var m=e.target.closest('.mode');if(m&&!m.disabled){setTur(m.getAttribute('data-tur'));return}
-    var g=e.target.closest('[data-g]');if(g){GRP=g.getAttribute('data-g');$$('#grp button').forEach(function(b){b.setAttribute('aria-pressed',b===g)});list();var mh=$('.mh');if(mh.getBoundingClientRect().top<0)scrollTo({top:scrollY+mh.getBoundingClientRect().top-8});return}
-    if(e.target.closest('[data-go]')){sepet();return}});
-  var qt;$('#q').addEventListener('input',function(e){clearTimeout(qt);qt=setTimeout(function(){Q=e.target.value.trim();list()},150)});
-
-  var io=null;function spy(){if(io)io.disconnect();if(!('IntersectionObserver' in window))return;
-    io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var k=en.target.id.slice(2);$$('#cats a').forEach(function(a){var on=a.getAttribute('data-k')===k;a.classList.toggle('on',on);if(on){var p=a.parentNode;p.scrollTo({left:a.offsetLeft-p.offsetWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}})},{rootMargin:'-70px 0px -70% 0px'});
-    $$('#menu section').forEach(function(s){io.observe(s)})}
-
-  var sheet=$('#sheet'),sp=$('#sp');
-  function open(h){sp.innerHTML=h;sheet.classList.add('on');document.body.style.overflow='hidden'}
-  function close(){sheet.classList.remove('on');document.body.style.overflow='';if(unW){unW();unW=null}}
-  sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.closest('[data-x]'))close()});
-  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-
-  function sepet(){var s=sum();if(!s.n){close();return}var keep={},of0=$('#of');if(of0)['ad','tel','adres','not'].forEach(function(n){if(of0[n])keep[n]=of0[n].value});
-    var pk=AY.paket!==false;if(!pk)tur='gelal';var min=+AY.min||0,az=tur==='paket'&&min&&s.t<min;
-    open('<h3 id="shT">Siparişin</h3>'+rows()+'<div class="tot"><span>Toplam</span><span>'+tl(s.t)+'</span></div>'+
-      '<div class="seg" role="group" aria-label="Teslim şekli"><button type="button" data-st="gelal" aria-pressed="'+(tur==='gelal')+'">Gel al</button>'+(pk?'<button type="button" data-st="paket" aria-pressed="'+(tur==='paket')+'">Adrese teslim</button>':'<button type="button" disabled>Teslimat kapalı</button>')+'</div>'+
-      (az?'<p class="err">Adrese teslim için en az '+tl(min)+' sipariş gerekiyor. '+tl(min-s.t)+' daha ekle ya da gel al seç.</p>':'')+
-      '<form id="of" novalidate><label class="f"><span>Adın soyadın</span><input name="ad" autocomplete="name" maxlength="60" required></label>'+
-      '<label class="f"><span>Telefon</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="05xx xxx xx xx" required></label>'+
-      (tur==='paket'?'<label class="f"><span>Teslimat adresi</span><textarea name="adres" autocomplete="street-address" maxlength="240" required></textarea></label><div class="seg" role="group" aria-label="Ödeme"><button type="button" data-od="nakit" aria-pressed="'+(odeme==='nakit')+'">Kapıda nakit</button><button type="button" data-od="kart" aria-pressed="'+(odeme==='kart')+'">Kapıda kart</button></div>':'')+
-      '<label class="f"><span>Not (isteğe bağlı)</span><input name="not" maxlength="140" placeholder="Örn. soğansız olsun"></label>'+
-      '<button class="btn" style="width:100%"'+(az||!AY.web?' disabled':'')+'>Siparişi gönder · '+tl(s.t)+'</button><p class="err" id="oe" role="alert"></p>'+
-      '<p class="note">Ödeme '+(tur==='paket'?'teslimatta':'gel-al sırasında kasada')+' yapılır. Adın, telefonun'+(tur==='paket'?' ve adresin':'')+' yalnızca bu siparişi hazırlamak ve teslim etmek için kullanılır.</p></form>'+
-      '<button class="btn o" data-x style="width:100%;margin-top:10px">Menüye dön</button>');
-    var f=$('#of');try{var me=JSON.parse(localStorage.getItem('tach-web-ben')||'{}');if(me.ad)f.ad.value=me.ad;if(me.tel)f.tel.value=me.tel;if(me.adres&&f.adres)f.adres.value=me.adres}catch(e){}for(var kk in keep)if(f[kk]&&keep[kk])f[kk].value=keep[kk];
-    f.oninput=function(e){e.target.classList.remove('bad')};
-    f.onsubmit=function(e){e.preventDefault();var bad=null;
-      [].forEach.call(f.querySelectorAll('[required]'),function(x){var ok=x.value.trim().length>1;if(x.name==='tel')ok=x.value.replace(/\D/g,'').length>=10;x.classList.toggle('bad',!ok);if(!ok&&!bad)bad=x});
-      if(bad){$('#oe').textContent='Lütfen işaretli alanları doldur.';bad.focus();return}
-      var btn=f.querySelector('.btn');btn.disabled=true;
-      var its=Object.keys(cart).map(function(k){return {id:k,n:BY[k].n,p:BY[k].p,q:cart[k]}}),tot=its.reduce(function(a,i){return a+i.p*i.q},0);
-      var o={ad:f.ad.value.trim(),tel:f.tel.value.trim(),tur:tur,adres:f.adres?f.adres.value.trim():'',odeme:tur==='paket'?odeme:'',not:f.not.value.trim(),items:its,toplam:tot,t:Date.now(),durum:'yeni'};
-      try{localStorage.setItem('tach-web-ben',JSON.stringify({ad:o.ad,tel:o.tel,adres:o.adres}))}catch(_){}
-      TDB.add('web',o).then(function(id){cart={};save();try{localStorage.setItem('tach-web-son',id)}catch(_){}takip(id)},function(){btn.disabled=false;$('#oe').textContent='Sipariş gönderilemedi. Bağlantını kontrol edip tekrar dene ya da bizi ara.'})}}
-  sp.addEventListener('click',function(e){var tr=e.target.closest('[data-st]');if(tr){setTur(tr.getAttribute('data-st'));sepet();return}
-    var od=e.target.closest('[data-od]');if(od){odeme=od.getAttribute('data-od');$$('#sp [data-od]').forEach(function(b){b.setAttribute('aria-pressed',b===od)})}});
-  $('#bar').addEventListener('click',sepet);
-
-  /* sipariş takibi: panelde durum değiştikçe canlı güncellenir */
-  var unW=null;
-  function takip(id){if(unW)unW();
-    unW=TDB.watchDoc('web',id,function(w){if(!w){close();return}var pk=w.tur==='paket',S=[['yeni','Sipariş alındı','Mutfağa iletildi'],['hazir','Hazırlanıyor','Mutfakta hazırlanıyor'],pk?['yolda','Yolda','Kuryemiz çıktı']:['gelal','Hazır','Gelip alabilirsin'],['teslim','Teslim edildi','Afiyet olsun']];
-      var ix=S.map(function(s){return s[0]}).indexOf(w.durum);
-      open('<h3 id="shT">'+(w.durum==='iptal'?'Sipariş iptal edildi':'Siparişin alındı')+'</h3>'+
-        (w.durum==='iptal'?'<p class="err">Siparişin iptal edildi. Ayrıntı için bizi arayabilirsin.</p>':'<div class="st">'+S.map(function(s,i){return '<div class="'+(i<=ix?'on':'')+(i===ix?' cur':'')+'"><i>'+(i<ix?'✓':i+1)+'</i><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span></div>'}).join('')+'</div>')+
-        '<div class="cr" style="grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--line)"><span><b>'+(pk?'Adrese teslim':'Gel al')+', '+T.saat(w.t)+'</b><small>'+(w.items||[]).map(function(i){return i.q+'× '+esc(i.n)}).join(', ')+'</small></span><b>'+tl(w.toplam)+'</b></div>'+
-        '<p class="note">Bu sayfa açık kaldıkça durum kendiliğinden güncellenir.</p><button class="btn o" data-x style="width:100%;margin-top:12px">Kapat</button>')});}
-
-  Promise.all([T.menu(),T.ayar()]).then(function(r){MN=r[0];AY=r[1];render();state();
-    var son=null;try{son=localStorage.getItem('tach-web-son')}catch(e){}
-    if(son)TDB.get('web',son).then(function(w){if(w&&['teslim','iptal'].indexOf(w.durum)<0)takip(son)});
-    TDB.watchDoc('menu','main',function(d){if(d&&d.cats){MN=d;render()}});
-    TDB.watchDoc('ayar','main',function(d){AY=T.ayarVars(d);state();render()})});
-})();
-(function(){var b=document.querySelector('.demo-back'),f=document.querySelector('footer');if(!b||!f||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(e){var on=e[0].isIntersecting;b.style.opacity=on?'0':'';b.style.pointerEvents=on?'none':''}).observe(f)})();
-</script>
+<script src="/onizleme/tach/menu.js?v=3" defer></script>
+<script src="/onizleme/tach/db.js?v=4" defer></script>
+<script src="/tach/customer.js?v=2" defer></script>
+<script src="/tach/order-page.js?v=2" defer></script>
 </body>
 </html>
