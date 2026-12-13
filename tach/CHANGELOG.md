@@ -1,5 +1,14 @@
 # T.A.C.H. Garden değişiklik günlüğü
 
+## 13 Aralık 2026 · Tezgâh kiosku
+
+- Yeni [kiosk ekranı](https://eystudios.com.tr/tach/kiosk): müşteri "Burada" ya da "Paket" seçer, kategorilerden ürünleri dokunarak sepete ekler, porsiyonlu ürünlerde seçenek penceresi açılır.
+- Ödeme ekrandan alınmaz. Müşteri "Nakit" ya da "Kart (kasadaki POS)" seçer, günlük sıra numarası alır (1, 2, 3…) ve kasaya gider.
+- Sipariş panelde **Web sipariş** listesine `KIOSK` etiketiyle düşer. İlk düğme "Ödeme alındı, hazırla" olur, ardından Hazırlık ekranına "Kiosk burada · No 12" başlığıyla gider.
+- 75 saniye dokunulmazsa "Devam ediyor musunuz?" sorusu çıkar, 20 saniye içinde cevap yoksa sepet boşalır ve ekran başa döner. Sipariş sonrası ekran 25 saniyede başa döner.
+- Dokunmatik cihazda ilk dokunuşta tam ekran açılır, destekleyen tarayıcıda ekran kapanmaz. Nargile ve servis ücreti kioskta listelenmez.
+- Veriler şimdilik web siparişi gibi aynı tarayıcı profilinde kalır. Kiosk tableti ile kasa paneli ayrı cihazlarda olacaksa ortak sunucu (Firebase vb.) gerekir.
+
 ## 13 Aralık 2026
 
 Bu sürüm [QR menüyü](https://eystudios.com.tr/tach/), [web siparişini](https://eystudios.com.tr/tach/siparis), [garson panelini](https://eystudios.com.tr/tach/garson) ve [yönetim panelini](https://eystudios.com.tr/tach/yonetim) günceller.

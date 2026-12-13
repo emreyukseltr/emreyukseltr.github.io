@@ -524,7 +524,7 @@
   /* ---------- WEB SİPARİŞLERİ ---------- */
   var WF='aktif',DUR={yeni:['Yeni','blue'],hazir:['Hazırlanıyor','gold'],yolda:['Yolda','gold'],gelal:['Hazır, alınmayı bekliyor','gold'],teslim:['Teslim edildi','grn'],iptal:['İptal','red']};
   function nextStatus(w){
-    if(w.durum==='yeni')return [['hazir','Onayla, hazırlamaya başla','g'],['iptal','İptal','r s']];
+    if(w.durum==='yeni')return [['hazir',w.tur==='kiosk'?'Ödeme alındı, hazırla':'Onayla, hazırlamaya başla','g'],['iptal','İptal','r s']];
     if(w.durum==='hazir')return [w.tur==='paket'?['yolda','Yola çıktı','']:['gelal','Hazır, müşteri alabilir',''],['iptal','İptal','r s']];
     if(w.durum==='yolda'||w.durum==='gelal')return [['teslim','Teslim edildi','g'],['iptal','İptal','r s']];
     return [];
@@ -533,13 +533,13 @@
     el.innerHTML=head('Web siparişleri','<div class="tabs"><button data-wf="aktif" aria-pressed="'+(WF==='aktif')+'">Aktif ('+akt.length+')</button><button data-wf="bitti" aria-pressed="'+(WF!=='aktif')+'">Tamamlanan</button></div>')+
       (AY.web?'':'<div class="demo" style="border-color:rgba(235,108,84,.5);background:rgba(235,108,84,.06)">Web siparişi şu an <b>kapalı</b>. Ayarlar\'dan açabilirsiniz.</div>')+
       (l.length?l.map(woCard).join(''):'<div class="empty">'+(WF==='aktif'?'Aktif web siparişi yok.':'Henüz tamamlanan sipariş yok.')+'</div>')};
-  function woCard(w){var d=DUR[w.durum]||DUR.yeni,pk=w.tur==='paket',nx=nextStatus(w);
+  function woCard(w){var d=DUR[w.durum]||DUR.yeni,pk=w.tur==='paket',ks=w.tur==='kiosk',nx=nextStatus(w);
     var phone=String(w.tel||'').replace(/[^\d+]/g,''),details=[];
     if(!w.ornek&&/^\+?\d{7,15}$/.test(phone))details.push('<a href="tel:'+esc(phone)+'">'+esc(w.tel)+'</a>');
     if(pk&&w.adres)details.push(esc(w.adres));
     if(w.not)details.push('<span class="mut">Not: '+esc(w.not)+'</span>');
-    if(w.odeme)details.push('<span class="mut">Ödeme tercihi: '+(w.odeme==='kart'?'kapıda kart':'kapıda nakit')+'</span>');
-    return '<div class="ev wo'+(w.durum==='yeni'?' new':'')+'"><div class="no"><span><small>WEB</small>'+(pk?'Paket':'Gel-al')+'</span></div><div><div class="hd"><b>'+esc(w.ad)+' · #'+esc(String(w.id).slice(-8).toUpperCase())+'</b><span class="pill '+d[1]+'">'+d[0]+'</span><span class="pill">'+T.saat(w.t)+'</span>'+(w.ornek?'<span class="pill">örnek</span>':'')+'</div>'+
+    if(w.odeme)details.push('<span class="mut">Ödeme tercihi: '+({kart:'kapıda kart','kasa-kart':'kasada kart (POS)','kasa-nakit':'kasada nakit'}[w.odeme]||'kapıda nakit')+'</span>');
+    return '<div class="ev wo'+(w.durum==='yeni'?' new':'')+'"><div class="no"><span><small>'+(ks?'KIOSK':'WEB')+'</small>'+(ks?(w.yer==='paket'?'Paket':'Burada'):pk?'Paket':'Gel-al')+'</span></div><div><div class="hd"><b>'+(ks?'Kiosk No '+esc(w.no):esc(w.ad)+' · #'+esc(String(w.id).slice(-8).toUpperCase()))+'</b><span class="pill '+d[1]+'">'+d[0]+'</span><span class="pill">'+T.saat(w.t)+'</span>'+(w.ornek?'<span class="pill">örnek</span>':'')+'</div>'+
       (details.length?'<div class="info">'+details.join('<br>')+'</div>':'')+
       '<ul>'+(w.items||[]).map(function(i){return '<li><span>'+esc(i.q)+' × '+esc(i.n)+'</span><span>'+(i.p?tl(i.p*i.q):'')+'</span></li>'}).join('')+'<li><b>Toplam</b><b>'+tl(w.toplam||0)+'</b></li></ul>'+
       (nx.length?'<div class="ac">'+nx.map(function(n){return '<button class="btn '+n[2]+'" data-wo="'+esc(w.id)+'" data-st="'+n[0]+'">'+n[1]+'</button>'}).join('')+'</div>':'')+'</div></div>'}

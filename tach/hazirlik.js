@@ -56,7 +56,7 @@
 
   function updateWeb(tx, menu, id, order, stage, time = Date.now()) {
     if (stage === 'hazir') {
-      enqueue(tx, menu, { tur: 'web', kaynakId: id, kanal: order.tur === 'paket' ? 'Adrese teslim' : 'Gel al', t: order.t }, order.items || [], time);
+      enqueue(tx, menu, { tur: 'web', kaynakId: id, kanal: order.tur === 'kiosk' ? 'Kiosk ' + (order.yer === 'paket' ? 'paket' : 'burada') : order.tur === 'paket' ? 'Adrese teslim' : 'Gel al', no: order.no || null, t: order.t }, order.items || [], time);
       return;
     }
     for (const ticket of tx.all('hazirlik')) {
@@ -87,7 +87,7 @@
   function ticketCard(ticket) {
     const stage = stages[ticket.durum];
     const title = ticket.tur === 'masa' ? 'Masa ' + ticket.masa :
-      'Web · ' + ticket.kanal + ' · #' + String(ticket.kaynakId).slice(-8).toUpperCase();
+      ticket.no ? ticket.kanal + ' · No ' + ticket.no : 'Web · ' + ticket.kanal + ' · #' + String(ticket.kaynakId).slice(-8).toUpperCase();
     const items = ticket.kalemler.map((line) => '<li' + (line.iptal ? ' class="prep-removed"' : '') + '>' +
       TU.esc(line.q) + ' × ' + TU.esc(line.n) + (line.iptal ? ' <small>İptal</small>' : '') + '</li>').join('');
     const times = timestamps.filter(([key]) => Number(ticket[key]) > 0).map(([key, label]) => '<div><dt>' + label +

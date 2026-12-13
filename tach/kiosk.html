@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>TACH Garden — Kiosk</title>
+<meta name="description" content="TACH Garden tezgâh kiosku: ekrandan seç, kasada öde.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071a0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="/onizleme/tach/logo.png" type="image/png">
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07170e;--bg2:#0b2215;--card:#0f2a1a;--card2:#143521;--ink:#f1efe6;--mut:#a8b4a5;--sage:#cbd3c5;--gold:#d4b071;--gold2:#ecd29a;--line:rgba(203,211,197,.13);--disp:'Cinzel',Georgia,serif;--ser:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;height:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 16px/1.45 var(--sans);overflow:hidden;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+img{-webkit-user-drag:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{border:0;border-radius:99px;padding:14px 24px;font-weight:800;font-size:17px;background:var(--gold);color:#16230f;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
+.btn.o{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 1.5px rgba(212,176,113,.5)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mut{color:var(--mut)}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+
+/* başlangıç */
+.start{justify-content:center;align-items:center;text-align:center;isolation:isolate;overflow:hidden;padding-inline:16px}
+.start .bgm{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;opacity:.38}
+.start .bgm img{width:100%;height:100%;object-fit:cover;min-height:0}
+.start::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(7,23,14,.72),rgba(7,23,14,.96) 70%)}
+.start .logo{width:clamp(84px,16vmin,132px);height:auto;border-radius:50%;box-shadow:0 0 0 2px rgba(212,176,113,.45)}
+.start h1{font:600 clamp(36px,9vmin,86px)/.95 var(--disp);letter-spacing:.04em;color:var(--gold2);margin:18px 0 6px}
+.start h1 span{display:block;font:500 italic clamp(20px,4.4vmin,36px)/1.2 var(--ser);color:var(--ink);letter-spacing:0;margin-top:8px}
+.start .lead{font-size:clamp(17px,2.6vmin,22px);color:var(--sage);margin:14px 0 0}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(640px,100%);margin-top:clamp(22px,5vmin,44px)}
+.choice{border:1.5px solid rgba(212,176,113,.45);background:rgba(11,34,21,.88);border-radius:26px;padding:clamp(18px,3.4vmin,30px) 14px;display:grid;justify-items:center;gap:10px;min-height:clamp(150px,24vmin,220px);align-content:center}
+.choice svg{width:clamp(44px,8vmin,64px);height:auto;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.choice b{font-size:clamp(19px,3.2vmin,26px);line-height:1.2}
+.choice small{color:var(--mut);font-size:clamp(13px,1.9vmin,16px)}
+.choice:active{background:linear-gradient(160deg,rgba(212,176,113,.28),rgba(11,34,21,.95))}
+.choice:disabled{opacity:.5}
+.foot{position:absolute;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.foot a{color:var(--sage)}
+#serr,#demo{margin:16px 0 0;font-size:14px}
+#serr{color:#ffd5cb}
+
+/* menü */
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg2);flex:none}
+.top img{width:42px;height:42px;border-radius:50%}
+.top .nm{font:600 16px/1.1 var(--disp);letter-spacing:.08em;color:var(--gold2);margin-right:auto;min-width:0;overflow-wrap:normal}
+.top .nm small{display:block;font:600 12px/1.3 var(--sans);letter-spacing:0;color:var(--sage)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 14px;font-weight:800;font-size:14px;min-height:44px;white-space:nowrap}
+.chip.r{color:#ffcabd}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none;overscroll-behavior:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail .rg{display:none}
+.rail button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px 6px 6px;min-height:48px;text-align:left}
+.rail button img,.rail button span{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--card2)}
+.rail button b{font-size:14.5px;white-space:nowrap}
+.rail button[aria-pressed=true]{background:var(--gold);color:#16230f;border-color:var(--gold)}
+.content{min-height:0;display:flex;flex-direction:column}
+.content h2{font:600 clamp(26px,4vmin,34px)/1.1 var(--ser);color:var(--gold2);margin:0;padding:14px 16px 4px}
+#grid{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px calc(96px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start;grid-auto-rows:max-content}
+.tile{position:relative;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.tile:active{transform:scale(.98)}
+.tile .ph{display:block;aspect-ratio:4/3;background:var(--card2);flex:none}
+.tile .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .tb{display:flex;flex-direction:column;gap:3px;padding:10px 12px 14px;flex:1}
+.tile b{font-size:16px;line-height:1.25}
+.tile small{color:var(--mut);font-size:13px}
+.tile .pr{margin-top:auto;padding-top:6px;color:var(--gold2);font-weight:800;font-size:16px;padding-right:44px}
+.tile .add{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#16230f;display:grid;place-items:center;font-weight:800;font-size:20px;line-height:1}
+.empty{color:var(--mut);padding:18px 0;grid-column:1/-1}
+
+/* sepet */
+.cart{position:fixed;inset:0;z-index:40;background:var(--bg2);display:flex;flex-direction:column;translate:0 100%;transition:translate .28s cubic-bezier(.2,.7,.2,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+.cart-open .cart{translate:0 0}
+.cart .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cart h2{font:600 28px/1.1 var(--ser);color:var(--gold2);margin:0}
+.cart .ch small{display:block;color:var(--mut);font-size:13.5px}
+#lines{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px}
+.ln{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ln>span:first-child{flex:1;min-width:0}
+.ln b{display:block;font-size:16px;line-height:1.3}
+.ln small{color:var(--gold2);font-weight:700}
+.stp{display:flex;align-items:center;gap:4px;background:var(--card);border-radius:99px;padding:4px;flex:none}
+.stp button{width:44px;height:44px;border:0;border-radius:50%;background:var(--card2);font-size:22px;font-weight:800;line-height:1}
+.stp b{min-width:24px;text-align:center;font-size:17px}
+.cf{padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.cf .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800}
+.cf .tot span:last-child{color:var(--gold2)}
+#go{width:100%;min-height:62px;font-size:19px}
+.closeCart{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:24px;line-height:1;color:var(--gold2);flex:none}
+#mbar{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;border:0;border-radius:22px;background:var(--gold);color:#16230f;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;min-height:64px;font-weight:800;box-shadow:0 14px 40px rgba(0,0,0,.45);text-align:left}
+#mbar small{display:block;font-weight:700;font-size:13px}
+#mbar>b{font-size:20px;white-space:nowrap}
+
+@media (min-width:760px){
+  .body{grid-template-columns:200px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .rail{flex-direction:column;overflow-x:hidden;overflow-y:auto;border-bottom:0;border-right:1px solid var(--line);padding:12px}
+  .rail .rg{display:block;margin:10px 4px 2px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .rail .rg:first-child{margin-top:0}
+  .rail button{border-radius:16px;width:100%}
+  .rail button b{white-space:normal;line-height:1.2}
+  #grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+}
+@media (min-width:1100px){
+  .body{grid-template-columns:220px minmax(0,1fr) 360px}
+  .cart{position:static;translate:none;transition:none;border-left:1px solid var(--line);z-index:auto;padding-bottom:0}
+  .closeCart,#mbar{display:none!important}
+  #grid{padding-bottom:20px}
+}
+
+/* ödeme + bitti */
+.mid{justify-content:center;align-items:center;text-align:center;padding:24px 16px;overflow-y:auto}
+.mid h2{font:600 clamp(30px,6vmin,52px)/1.1 var(--ser);color:var(--gold2);margin:0}
+.mid .sum{font-size:clamp(34px,7vmin,60px);font-weight:800;margin:10px 0 4px}
+.mid .lead{color:var(--sage);font-size:clamp(16px,2.4vmin,20px);max-width:560px;margin:6px auto 0}
+.pays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(620px,100%);margin:26px 0 18px}
+.pays .choice{min-height:clamp(140px,22vmin,200px)}
+#payerr{min-height:24px;color:#ffd5cb;font-weight:700;margin:0 0 12px}
+.dno{font:700 clamp(96px,26vmin,220px)/1 var(--disp);color:var(--gold2);margin:8px 0}
+.dlbl{font-size:clamp(16px,2.4vmin,20px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.dpl{display:inline-block;margin-top:10px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:800}
+.mid .btn{margin-top:22px}
+
+dialog{border:0;border-radius:26px;background:var(--bg2);color:var(--ink);padding:24px;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}
+dialog::backdrop{background:rgba(3,10,6,.75)}
+dialog h2{font:600 30px/1.1 var(--ser);color:var(--gold2);margin:0 0 6px}
+.ops{display:grid;gap:10px;margin:16px 0}
+.ops button{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;min-height:60px;text-align:left;font-size:17px;font-weight:700}
+.ops b{color:var(--gold2);white-space:nowrap}
+dialog .btn{width:100%}
+#idleDlg{text-align:center}
+#idleDlg p{font-size:18px}
+#idleDlg .btn+.btn{margin-top:10px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));translate:-50% -160%;z-index:60;background:var(--ink);color:#0b2215;border-radius:18px;padding:12px 20px;font-weight:800;max-width:calc(100% - 32px);transition:translate .25s;text-align:center}
+.toast.on{translate:-50% 0}
+@media (max-width:559px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile b{font-size:15px}.tile .tb{padding:9px 10px 12px}.top .nm{display:none}.top{justify-content:flex-end}.top img{margin-right:auto}}
+@media (max-width:359px){.choices,.pays{gap:10px}.choice{padding-inline:8px}.chip{padding:8px 11px;font-size:13px}}
+</style>
+</head>
+<body class="kiosk">
+
+<section class="scr start" data-screen="start" aria-labelledby="sT">
+  <div class="bgm" aria-hidden="true"><img src="/onizleme/tach/kahvalti.webp" alt=""><img src="/onizleme/tach/burger.webp" alt=""><img src="/onizleme/tach/soguk-kahve.webp" alt=""></div>
+  <img class="logo" src="/onizleme/tach/logo.png" alt="TACH Garden" width="132" height="132">
+  <h1 id="sT">TACH GARDEN<span>Ekrandan seç, kasada öde</span></h1>
+  <p class="lead">Başlamak için birini seçin</p>
+  <div class="choices">
+    <button type="button" class="choice" data-start="ici" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32M12 20v18M36 20v18M10 14h28"/><path d="M18 20v-6M30 20v-6"/></svg><b>Burada yiyeceğim</b><small>Masaya getirilir ya da tezgâhtan alınır</small></button>
+    <button type="button" class="choice" data-start="paket" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-3 24H13z"/><path d="M18 16a6 6 0 0 1 12 0"/></svg><b>Paket alacağım</b><small>Hazır olunca tezgâhtan alırsınız</small></button>
+  </div>
+  <p id="serr" hidden>Menü yüklenemedi. Lütfen kasaya danışın.</p>
+  <p id="demo" class="mut" hidden>Deneme modu: siparişler yalnızca bu cihazdaki panele düşer.</p>
+  <div class="foot"><a href="/">← EY Studios örnek çalışma</a><span>Tasarım &amp; geliştirme: <a href="https://eystudios.com.tr">EY Studios</a></span></div>
+</section>
+
+<section class="scr" data-screen="menu" hidden aria-label="Menü">
+  <header class="top">
+    <img src="/onizleme/tach/logo.png" alt="">
+    <span class="nm">TACH GARDEN<small>Kiosk sipariş</small></span>
+    <button type="button" class="chip" data-place aria-label="Sipariş türünü değiştir"><span id="place">Burada</span> ⇄</button>
+    <button type="button" class="chip r" data-reset>Baştan başla</button>
+  </header>
+  <div class="body">
+    <nav class="rail" id="rail" aria-label="Kategoriler"></nav>
+    <main class="content"><h2 id="ctitle"></h2><div id="grid"></div></main>
+    <aside class="cart" aria-labelledby="cT">
+      <div class="ch"><div><h2 id="cT">Sepetiniz</h2><small id="ccount">0 ürün</small></div><button type="button" class="closeCart" data-cart-close aria-label="Sepeti kapat">×</button></div>
+      <div id="lines"></div>
+      <div class="cf"><div class="tot"><span>Toplam</span><span id="ctotal">0 ₺</span></div><button type="button" class="btn" id="go" disabled>Siparişi tamamla</button></div>
+    </aside>
+  </div>
+  <button type="button" id="mbar" hidden><span><span id="mcount">0 ürün</span><small>Sepeti gör ve tamamla</small></span><b id="mtotal">0 ₺</b></button>
+</section>
+
+<section class="scr mid" data-screen="pay" hidden aria-labelledby="pT">
+  <h2 id="pT">Ödemeyi kasada yapacaksınız</h2>
+  <p class="sum" id="paytotal">0 ₺</p>
+  <p class="lead">Bu ekrandan ödeme alınmaz. Nasıl ödeyeceğinizi seçin, siparişiniz mutfağa iletilsin.</p>
+  <div class="pays">
+    <button type="button" class="choice" data-pay="kasa-nakit"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="20" rx="3"/><circle cx="24" cy="24" r="5"/></svg><b>Nakit</b><small>Kasada ödeyeceğim</small></button>
+    <button type="button" class="choice" data-pay="kasa-kart"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="3"/><path d="M6 20h36M12 29h8"/></svg><b>Kart</b><small>Kasadaki POS cihazıyla</small></button>
+  </div>
+  <p id="payerr" role="alert"></p>
+  <button type="button" class="btn o" data-back>← Sepete dön</button>
+</section>
+
+<section class="scr mid" data-screen="done" hidden aria-labelledby="dT">
+  <p class="dlbl" id="dT">Sipariş numaranız</p>
+  <p class="dno" id="dno">0</p>
+  <span class="dpl" id="dplace"></span>
+  <p class="lead" id="dmsg"></p>
+  <p class="lead">Siparişiniz hazır olunca numaranız çağrılacak.</p>
+  <button type="button" class="btn" data-reset>Yeni sipariş</button>
+  <p class="mut">Ekran <span id="dleft">25</span> saniye sonra başa döner.</p>
+</section>
+
+<dialog id="optDlg" aria-labelledby="optT"><div id="opt"></div></dialog>
+<dialog id="idleDlg" aria-labelledby="iT"><h2 id="iT">Devam ediyor musunuz?</h2><p><span id="ileft">20</span> saniye içinde ekran başa dönecek ve sepet boşalacak.</p><button type="button" class="btn" data-stay>Devam et</button><button type="button" class="btn o" data-reset>Baştan başla</button></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/onizleme/tach/menu.js?v=3" defer></script>
+<script src="/onizleme/tach/db.js?v=4" defer></script>
+<script src="/tach/customer.js?v=2" defer></script>
+<script src="/tach/kiosk.js?v=1" defer></script>
+</body>
+</html>
