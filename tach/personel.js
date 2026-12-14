@@ -122,7 +122,14 @@
     TDB.watch('olay',function(l){OL=l.sort(function(a,b){return b.t-a.t});alerts();if(VIEW==='canli'||VIEW==='masa')draw()});
     TDB.watch('masa',function(l){MS=Object.create(null);l.forEach(function(d){MS[d.id]=d});if(VIEW==='masa'||VIEW==='canli'||VIEW==='gun')draw();if(openMasa&&!onPick&&!tableMoveOpen&&$('#md').classList.contains('on'))adisyon(openMasa,true)});
     TDB.watch('web',function(l){WB=l.sort(function(a,b){return b.t-a.t});alerts();if(VIEW==='web'||VIEW==='canli'||VIEW==='gun')draw()});
-    TDB.watch('hazirlik',function(l){HS=l;badge('hazirlik',l.filter(H.active).length);if(VIEW==='hazirlik')draw()});
+    TDB.watch('hazirlik',function(l){
+      var bill=openMasa&&!onPick&&!tableMoveOpen&&MS[openMasa],before=HS;
+      HS=l;badge('hazirlik',l.filter(H.active).length);if(VIEW==='hazirlik')draw();
+      if(bill){
+        var prior=deliveredKeys(before),next=deliveredKeys(l);
+        if(bill.kalemler.some(function(item){return prior.has(item.k)!==next.has(item.k)}))adisyon(openMasa,true);
+      }
+    });
     if(ROLE==='yonetim')TDB.watch('gecmis',function(){if(VIEW==='gun')draw()});
     if(ROLE!=='yonetim'&&['canli','masa','web','hazirlik'].indexOf(VIEW)<0)VIEW='canli';
     go(VIEW)}
@@ -168,6 +175,35 @@
       return o.tip==='bolum'||String(o.not||'').indexOf('eşit bölüşüm')===0;
     });
   }
+  function deliveredKeys(tickets){
+    var keys=new Set();
+    // Aktarılan adisyonda teslim edilmiş fiş eski masa numarasını korur.
+    tickets.forEach(function(ticket){
+      if(ticket.tur!=='masa'||ticket.durum!=='teslim'||ticket.masaKapanis)return;
+      (ticket.kalemler||[]).forEach(function(line){if(line.k&&!line.iptal)keys.add(line.k)});
+    });
+    return keys;
+  }
+  function canCancelAll(bill,delivered){
+    return bill.kalemler.length&&!(bill.odemeler||[]).length&&!bill.bolum?.kalan&&
+      bill.kalemler.every(function(line){return line.k&&!line.o&&!delivered.has(line.k)});
+  }
+  function cancelItems(tx,no,expected,key){
+    var current=tx.get('masa',no);
+    if(!current||TachTableMove.signature(current)!==expected)throw Error('Adisyon değişti. Ürünleri tekrar kontrol edin.');
+    var delivered=deliveredKeys(tx.all('hazirlik'));
+    var items=key===null?current.kalemler:current.kalemler.filter(function(line){return line.k===key});
+    if(items.some(function(line){return delivered.has(line.k)}))throw Error('Teslim edilen ürünler iptal edilemez.');
+    var allowed=key===null?canCancelAll(current,delivered):
+      items.length===1&&key&&!items[0].o&&!splitPayment(current)&&!current.bolum?.kalan;
+    if(!allowed)throw Error('Bu ürünler artık iptal edilemiyor.');
+    var keys=items.map(function(line){return line.k});
+    current.kalemler=key===null?[]:current.kalemler.filter(function(line){return line.k!==key});
+    if(billTotal(current)<paidTotal(current))throw Error('İptal sonrası toplam alınan ödemeden az olamaz.');
+    H.cancelLine(tx,no,keys);
+    if(!current.kalemler.length&&!paidTotal(current))tx.del('masa',no);
+    else tx.set('masa',no,current);
+  }
   function checkTable(tx,no){
     if(tx.get('masa',String(no)))return;
     if(!/^[1-9]\d{0,2}$/.test(String(no)))throw Error('Masa numarası geçersiz.');
@@ -179,14 +215,15 @@
     var now=Date.now(),d=tx.get('masa',no)||{acilis:now,kalemler:[],odemeler:[]},prepared=[];
     if(splitPayment(d))throw Error('Bölüşüm başlayan adisyonu kapatıp yeni adisyon açın.');
     if(!Array.isArray(items)||!items.length)throw Error('Siparişte ürün yok.');
+    var delivered=source?null:deliveredKeys(tx.all('hazirlik'));
     items.forEach(function(i){
       if(!i||!i.id||!i.n||!Number.isSafeInteger(i.q)||i.q<1||i.q>999||
           !Number.isSafeInteger(cents(i.p))||cents(i.p)<1){
         throw Error('Siparişte geçersiz fiyat veya adet var.');
       }
       var variantId=i.variantId||null,price=cents(i.p)/100;
-      var k=d.kalemler.find(function(x){return x.id===i.id&&(x.variantId||null)===variantId&&x.p===price&&!x.o&&!x.kay});
-      if(k&&!source)k.q+=i.q;
+      var k=!source&&d.kalemler.find(function(x){return x.id===i.id&&(x.variantId||null)===variantId&&x.p===price&&!x.o&&!x.kay&&!delivered.has(x.k)});
+      if(k)k.q+=i.q;
       else{
         k={k:TDB.uid(),id:i.id,variantId:variantId,n:i.n,p:price,q:i.q,o:0,t:now,kay:source||''};
         d.kalemler.push(k);
@@ -274,6 +311,8 @@
     var d=MS[no]||{kalemler:[],odemeler:[]},t=mt(d),od=mp(d),kal=balance(d);
     var split=splitPayment(d),remaining=d.bolum&&d.bolum.kalan,n=remaining||shares(people);
     var move=ROLE==='yonetim'&&d.kalemler.length?'<button class="btn o s" data-table-move>Masayı aktar / birleştir</button>':'';
+    var delivered=deliveredKeys(HS);
+    var cancelAll=canCancelAll(d,delivered)?'<button class="btn r s" data-cancel-order>Siparişi iptal et</button>':'';
     var selected=0;
     d.kalemler.forEach(function(k){
       SEL[k.k]=Math.min(SEL[k.k]||0,Math.max(0,k.q-(k.o||0)));
@@ -285,7 +324,7 @@
       var select='<input type="checkbox" aria-label="'+esc(k.n)+' kalemini ödemeye ekle" data-sel="'+key+'"'+(q?' checked':'')+(left&&!split?'':' disabled')+'>';
       var amount='<b>'+tl(cents(k.p)*k.q/100)+'</b>';
       if(left>1&&!split)amount='<span class="qs"><button data-sq="'+key+'" data-d="-1" aria-label="Seçilen adedi azalt">−</button><b>'+q+'/'+left+'</b><button data-sq="'+key+'" data-d="1" aria-label="Seçilen adedi artır">+</button></span>';
-      var remove=left&&!k.o&&!split?'<button class="del" data-dk="'+key+'" aria-label="'+esc(k.n)+' kalemini sil">×</button>':'<span></span>';
+      var remove=left&&k.k&&!k.o&&!split&&!remaining&&!delivered.has(k.k)?'<button class="del" data-dk="'+key+'" aria-label="'+esc(k.n)+' kalemini sil">×</button>':'<span></span>';
       return '<div class="kl'+(left?'':' paid')+'">'+select+line+amount+remove+'</div>';
     }).join(''):'<div class="empty">Masa boş. Ürün ekleyerek adisyon açabilirsiniz.</div>';
     var pays=(d.odemeler||[]).map(function(o){
@@ -297,7 +336,7 @@
       '<div class="mut">Seçilen ürünlerin tutarı</div><div class="big">'+tl(selected/100)+'</div>'+
         '<div class="row"><button class="btn g" data-pay="nakit"'+(selected?'':' disabled')+'>Nakit alındı</button><button class="btn g" data-pay="kart"'+(selected?'':' disabled')+'>Kart alındı</button></div>';
     modal('<div class="mh"><h3>Masa '+esc(no)+'</h3><button class="x" data-close aria-label="Kapat">×</button></div>'+
-      '<div class="ad"><div><div class="actions">'+(split?'':'<button class="btn s" data-pick>+ Ürün ekle</button><button class="btn o s" data-all>Kalan ürünleri seç</button><button class="btn o s" data-none>Seçimi temizle</button>')+move+'</div>'+rows+'</div>'+
+      '<div class="ad"><div><div class="actions">'+(split?'':'<button class="btn s" data-pick>+ Ürün ekle</button><button class="btn o s" data-all>Kalan ürünleri seç</button><button class="btn o s" data-none>Seçimi temizle</button>')+move+cancelAll+'</div>'+rows+'</div>'+
       '<div class="sum"><div class="ln"><span class="mut">Toplam</span><b>'+tl(t)+'</b></div><div class="ln"><span class="mut">Ödenen</span><b>'+tl(od)+'</b></div><div class="ln"><span>Kalan</span><b>'+tl(kal/100)+'</b></div><hr>'+
       itemPayment+'<hr><div class="mut">Eşit bölüşüm</div><div class="split">'+
       (remaining?'<span>'+remaining+' ödeme kaldı</span>':'<input type="number" min="2" max="30" value="'+esc(people)+'" id="nk" aria-label="Kişi sayısı"><span>kişi</span>')+
@@ -427,18 +466,17 @@
       adisyon(no,true);return;
     }
     if(e.target.closest('[data-none]')){SEL=Object.create(null);adisyon(no,true);return}
-    var remove=e.target.closest('[data-dk]');
-    if(remove&&confirm('Bu kalem adisyondan silinsin mi?')){
-      act(remove,function(){return TDB.batch(function(tx){
-        var current=tx.get('masa',no),key=remove.dataset.dk;
-        var item=current&&current.kalemler.find(function(k){return k.k===key});
-        if(TachTableMove.signature(current)!==TachTableMove.signature(d))throw Error('Adisyon değişti. Kalemi tekrar kontrol edin.');
-        if(!item||item.o||splitPayment(current))throw Error('Kalem artık silinemiyor.');
-        current.kalemler=current.kalemler.filter(function(k){return k.k!==key});
-        H.cancelLine(tx,no,key);
-        if(!current.kalemler.length&&!paidTotal(current))tx.del('masa',no);
-        else tx.set('masa',no,current);
-      })},function(){toast('Kalem silindi')});
+    var remove=e.target.closest('[data-dk],[data-cancel-order]');
+    if(remove&&d){
+      var cancelKey=remove.dataset.dk??null,expectedBill=TachTableMove.signature(d);
+      var lines=d.kalemler.filter(function(k){return cancelKey===null||k.k===cancelKey});
+      var question='Masa '+no+' · '+(cancelKey===null?'Adisyondaki tüm ürünler':'Bu kalem')+' iptal edilsin mi?';
+      var names=lines.map(function(k){return k.q+' × '+k.n}).join('\n');
+      if(!lines.length||!confirm(question+'\n\n'+names+'\n\nİptal ilgili hazırlık ekranlarına bildirilecek.'))return;
+      act(remove,function(){return TDB.batch(function(tx){cancelItems(tx,no,expectedBill,cancelKey)})},function(){
+        if(cancelKey===null&&openMasa===no&&!MS[no])closeModal();
+        toast(cancelKey===null?'Sipariş iptal edildi':'Kalem iptal edildi');
+      });
       return;
     }
     var button=e.target.closest('[data-pay],[data-eq],[data-rest]');
@@ -568,7 +606,9 @@
   /* ---------- MUTFAK VE BAR ---------- */
   var prepStation='tumu',prepHistory=false;
   V.hazirlik=function(el){
-    el.innerHTML=head('Hazırlık','<button type="button" class="btn o s" id="prepPrint">Yazdır</button>')+
+    el.innerHTML=head('Hazırlık','<a class="btn o s" href="/tach/istasyon.html?alan=bar" target="_blank" rel="noopener">Bar ekranı</a>'+
+      '<a class="btn o s" href="/tach/istasyon.html?alan=mutfak" target="_blank" rel="noopener">Mutfak ekranı</a>'+
+      '<button type="button" class="btn o s" id="prepPrint">Yazdır</button>')+
       H.view(HS,prepStation,prepHistory);
     $('#prepPrint').onclick=function(){window.print()};
   };
@@ -577,7 +617,7 @@
     var filter=e.target.closest('[data-h-station],[data-h-history]');
     if(filter){
       if(filter.dataset.hStation)prepStation=filter.dataset.hStation;
-      else prepHistory=filter.dataset.hHistory==='gecmis';
+      else prepHistory=filter.dataset.hHistory==='iptal'?'iptal':filter.dataset.hHistory==='gecmis';
       draw();
       var group=filter.dataset.hStation?'data-h-station':'data-h-history';
       $('#view ['+group+'][aria-pressed="true"]').focus({preventScroll:true});
@@ -586,7 +626,7 @@
     var button=e.target.closest('[data-h-ticket]');
     if(!button)return;
     var {hTicket,hStage}=button.dataset;
-    act(button,function(){return TDB.batch(function(tx){return H.advance(tx,hTicket,hStage)})},function(title){
+    act(button,function(){return TDB.batch(function(tx){return H.advance(tx,hTicket,hStage,Date.now(),button.dataset.hSignature)})},function(title){
       toast(title);
       if(VIEW!=='hazirlik')return;
       var next=$$('#view [data-h-ticket]').find(function(item){return item.dataset.hTicket===hTicket});

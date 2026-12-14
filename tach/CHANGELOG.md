@@ -1,5 +1,15 @@
 # T.A.C.H. Garden değişiklik günlüğü
 
+## 14 Aralık 2026 · Bar ve mutfak tabletleri
+
+- Garson ve yönetim panellerindeki **Hazırlık** sayfasına ayrı Bar ve Mutfak ekranları eklendi. İstasyon bağlantıları `/tach/istasyon.html?alan=bar` ve `/tach/istasyon.html?alan=mutfak`.
+- QR ve web siparişleri personel onayından sonra, kiosk siparişleri kasadaki onaydan sonra istasyonlara ayrılıyor. Personelin adisyona eklediği ürünler doğrudan hazırlığa gidiyor.
+- Her istasyon bekleyen, hazırlanan ve hazır ürünleri ayrı sütunlarda gösteriyor. Masalar ve kiosk sıra numaraları, adetler, sipariş kanalı ve onaydan beri geçen süre görünüyor. Destekleyen tarayıcılarda tam ekran, ekranı açık tutma ve isteğe bağlı sesli bildirim var.
+- Adisyonda uygun kalemler tek tek veya topluca iptal edilebiliyor. Ödeme, teslim ve eşit bölüşüm kayıtları denetleniyor. Aynı anda değişen bir fişte eski işlem uygulanmıyor.
+- Ürün iptalleri ilgili istasyonda **Gördüm** seçilene kadar ekranda kalıyor. İptal saati, ürün ve adet saklanıyor. Personel panelinde **Hazırlık → İptaller** üzerinden görülme durumu izlenebiliyor.
+- **Örneklerle dene** seçeneği geçici prova fişleri oluşturuyor. Bu veriler adisyon, hazırlık veya günlük rapor kayıtlarına yazılmıyor.
+- Bu sürüm aynı site adresindeki aynı tarayıcı profilini kullanan bir demodur. Cihazlar arası sipariş aktarımı ile elektrik ve bağlantı kesintisi sonrası eşitleme için ortak bir servis gerekir.
+
 ## 13 Aralık 2026 · Tezgâh kiosku
 
 - Yeni [kiosk ekranı](https://eystudios.com.tr/tach/kiosk): müşteri "Burada" ya da "Paket" seçer, kategorilerden ürünleri dokunarak sepete ekler, porsiyonlu ürünlerde seçenek penceresi açılır.
