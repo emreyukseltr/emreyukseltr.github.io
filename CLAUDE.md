@@ -33,10 +33,10 @@ self-contained HTML file in the repo root.
   "Tasarım & geliştirme: EY Studios". WhatsApp number is `905306284284`. The language choice is
   stored in localStorage under `ey-lang`, and the default language is Turkish. Booking messages go
   to the business in Turkish.
-- `zeynep_alkoc.html` uses CRLF line endings — preserve them. It is a client preview (noindex,
-  not in the sitemap) until the client's own domain is bought. Her requests (13 Nov): no quotes/aphorisms, no script
-  signature of her name, title written as "Arabulucu Avukat", address "1. Noterliğin yanı, No: 2". She buys the .av.tr domain
-  herself (isimtescil); a professional photo is coming to replace zeynep.jpg.
+- `zeynep_alkoc.html` is now only a redirect to https://zeynepalkoc.av.tr (live since 14 Dec, CRLF line endings — preserve
+  them). Her site lives in the separate repo `emreyukseltr/zeynepalkoc` (CNAME zeynepalkoc.av.tr); make her changes there.
+  Her requests (13 Nov): no quotes/aphorisms, no script signature of her name, title written as "Arabulucu Avukat", address
+  "1. Noterliğin yanı, No: 2". A professional photo is coming to replace zeynep.jpg.
 - Luna Bijuteri's shop lives only at lunabijuteri.com, served from the separate repo `emreyukseltr/lunabijuteri`
   (index.html, images in `img/`). Make every Luna change there. Products live in `products.json` (index.html keeps an inline
   fallback list); Yağmur edits them herself at lunabijuteri.com/panel.html, which writes to the repo through the GitHub API with a
