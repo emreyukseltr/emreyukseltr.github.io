@@ -38,8 +38,8 @@ self-contained HTML file in the repo root.
   Her requests (13 Nov): no quotes/aphorisms, no script signature of her name, title written as "Arabulucu Avukat", address
   "1. Noterliğin yanı, No: 2". A professional photo is coming to replace zeynep.jpg.
 - Luna Bijuteri's shop lives only at lunabijuteri.com, served from the separate repo `emreyukseltr/lunabijuteri`
-  (index.html, images in `img/`). Make every Luna change there. Products live in `products.json` (index.html keeps an inline
-  fallback list); Yağmur edits them herself at lunabijuteri.com/panel.html, which writes to the repo through the GitHub API with a
+  (index.html, images in `img/`). Make every Luna change there. Products live in `products.json` (deleted ones go to `trash.json`, restorable in the panel; index.html keeps an inline
+  fallback list, used only if products.json fails to load); Yağmur edits them herself at lunabijuteri.com/panel.html, which writes to the repo through the GitHub API with a
   fine-grained token (never handle or store that token). The owner locks the token with Yağmur's own password at
   panel.html?kurulum (`panel-key.json` holds only the AES-GCM ciphertext); she logs in with the password. Her IBAN for
   havale/EFT lives in `settings.json`, editable in the panel. She paid the 2.000 TL panel fee on 15 Dec 2026. `luna.html` here is just a redirect to
