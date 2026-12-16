@@ -6,7 +6,8 @@
   const T = TU, C = TachCustomer, esc = T.esc, tl = T.tl;
   const demo = TDB.mode === 'demo';
   const tags = {g: ['g', 'Şefin önerisi'], v: ['v', 'Vejetaryen'], h: ['h', 'Acı'], y: ['', 'Yeni']};
-  const cartKey = 'tach-mine', tableKey = 'tach-masa';
+  const cartKey = 'tach-mine', tableKey = 'tach-masa', tokenKey = 'tach-masa-oturum', MAX_AGE = 6 * 3600 * 1000;
+  let token = null, stopSession = null;
   const sheet = $('#sheet'), sheetBody = $('#sp'), sheetControl = C.dialog(sheet);
   const campaign = $('#kmp'), campaignControl = C.dialog(campaign);
   const searchInput = $('#q'), searchButton = $('#sBtn'), searchBox = $('#search');
@@ -49,7 +50,7 @@
 
   function route(category = currentCategory) {
     const url = new URL(location.href);
-    if (table) url.searchParams.set('masa', table); else url.searchParams.delete('masa');
+    url.searchParams.delete('masa'); // masa adres çubuğunda kalmaz; yenileyince eski QR bağlantısı yeniden masaya bağlanmaz
     if (category) url.searchParams.set('k', category); else url.searchParams.delete('k');
     return url;
   }
@@ -61,6 +62,38 @@
     $('#tbl span').textContent = table ? 'Masa ' + table + ' · Hoş geldiniz' : '';
     if (warn && candidate && !table) toast('QR bağlantısındaki masa numarası geçersiz. İşlem sırasında masanızı seçin.');
   }
+
+  /* Masa oturumu: QR okutulunca açılır; kasada hesap kapatılınca (oturum sayacı artınca) anında biter */
+  const sessionNo = (doc) => (doc && Number(doc.n)) || 0;
+  async function bindSession(fresh) {
+    if (stopSession) { stopSession(); stopSession = null; }
+    if (!table) { token = null; session(tokenKey, null); return; }
+    let saved = null;
+    try { saved = JSON.parse(session(tokenKey) || 'null'); } catch (_) {}
+    let current = 0;
+    try { current = sessionNo(await TDB.get('oturum', table)); } catch (_) {}
+    if (fresh || !saved || saved.masa !== table) {
+      token = {masa: table, n: current, t: Date.now()};
+      session(tokenKey, JSON.stringify(token));
+    } else token = saved;
+    if (!sessionAlive(current)) { endSession(); return; }
+    const watched = table;
+    stopSession = TDB.watchDoc('oturum', watched, (doc) => { if (token && token.masa === watched && !sessionAlive(sessionNo(doc))) endSession(); });
+  }
+  function sessionAlive(current) {
+    return !!token && token.masa === table && token.n === current && Date.now() - Number(token.t) < MAX_AGE;
+  }
+  function endSession() {
+    if (stopSession) { stopSession(); stopSession = null; }
+    const had = !!table;
+    token = null; session(tokenKey, null);
+    updateTable('', false);
+    history.replaceState(history.state, '', route());
+    if (had) openSheet('<h3 id="shT" tabindex="-1">Hesabınız kapatıldı</h3><p class="d">Bizi tercih ettiğiniz için teşekkür ederiz. Yeniden sipariş vermek ya da garson çağırmak için masanızdaki QR kodu okutun.</p><button class="btn" type="button" data-x>Tamam</button>', 'ended');
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && token && Date.now() - Number(token.t) >= MAX_AGE) endSession();
+  });
 
   function go(y) { window.scrollTo({top: y, behavior: 'instant'}); }
 
@@ -273,25 +306,9 @@
   }
 
   function needTable(then, trigger) {
-    if (C.safeTable(table, settings.masa)) { then(); return; }
-    openSheet('<h3 id="shT" tabindex="-1">Masa numaran nedir?</h3><p class="d">Masandaki QR etikette yazan numarayı kullan.</p>' +
-      '<form id="table-form"><label for="mn">Masa numarası</label><input id="mn" class="mn" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" required>' +
-      '<p id="mn-error" class="note" role="alert"></p><button class="btn" type="submit">Devam et</button></form>', 'table', trigger);
+    if (C.safeTable(table, settings.masa) && token) { then(); return; }
+    openSheet('<h3 id="shT" tabindex="-1">Masanızdaki QR kodu okutun</h3><p class="d">Sipariş vermek ve garson çağırmak için masanızdaki QR kodu telefonunuzun kamerasıyla okutun. Menüye bu sayfadan göz atmaya devam edebilirsiniz.</p><button class="btn" type="button" data-x>Tamam</button>', 'table', trigger);
     sheetBody.onclick = null;
-    $('#table-form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const input = $('#mn'), next = C.safeTable(input.value, settings.masa);
-      if (!next) {
-        input.setAttribute('aria-invalid', 'true');
-        $('#mn-error').textContent = '1 ile ' + settings.masa + ' arasında bir masa numarası girin.';
-        input.focus();
-        return;
-      }
-      updateTable(next, false);
-      history.replaceState(history.state, '', route());
-      sheetControl.close();
-      then();
-    });
   }
 
   function currentLines() {
@@ -344,6 +361,7 @@
     try {
       await TDB.batch((tx) => {
         if (!C.safeTable(tableAtSend, T.ayarVars(tx.get('ayar', 'main')).masa)) throw new Error('table-changed');
+        if (!sessionAlive(sessionNo(tx.get('oturum', tableAtSend)))) throw new Error('session-ended');
         if (!C.currentPricing(T.menuVars(tx.get('menu', 'main')), snapshot, () => true)) throw new Error('price-changed');
         return tx.add('olay', {tip: 'siparis', masa: tableAtSend, items: snapshot.map((entry) => entry.payload),
           toplam: snapshot.reduce((total, entry) => total + entry.cents, 0) / 100, t: Date.now(), durum: 'yeni'});
@@ -355,7 +373,8 @@
       saveCart();
       toast(demo ? 'Deneme siparişi kaydedildi · Masa ' + tableAtSend : 'Sipariş iletildi · Masa ' + tableAtSend);
     } catch (error) {
-      if (error.message === 'price-changed') toast('Menü veya fiyat değişti. Sepetini kontrol edip tekrar dene.');
+      if (error.message === 'session-ended') endSession();
+      else if (error.message === 'price-changed') toast('Menü veya fiyat değişti. Sepetini kontrol edip tekrar dene.');
       else if (error.message === 'table-changed') toast('Masa numarası değişti. Tekrar masa seç.');
       else toast('Sipariş kaydedilemedi. Sepetindeki ürünler duruyor.');
     } finally {
@@ -375,13 +394,15 @@
       const record = {tip: 'cagri', masa: currentTable, t: now, durum: 'yeni'};
       const duplicate = await TDB.batch((tx) => {
         if (!C.safeTable(currentTable, T.ayarVars(tx.get('ayar', 'main')).masa)) throw new Error('table-changed');
+        if (!sessionAlive(sessionNo(tx.get('oturum', currentTable)))) throw new Error('session-ended');
         if (tx.all('olay').some((event) => event.tip === 'cagri' && String(event.masa) === currentTable && now - Number(event.t) < 30000)) return true;
         tx.add('olay', record);
         return false;
       });
       toast(duplicate ? 'Bu masa için yakın zamanda çağrı kaydedildi.' : demo ? 'Deneme çağrısı kaydedildi · Masa ' + currentTable : 'Garson çağrıldı · Masa ' + currentTable);
-    } catch (_) {
-      toast('Çağrı kaydedilemedi. Tekrar deneyebilirsiniz.');
+    } catch (error) {
+      if (error && error.message === 'session-ended') endSession();
+      else toast('Çağrı kaydedilemedi. Tekrar deneyebilirsiniz.');
     } finally {
       button.disabled = false;
       inFlightCall = false;
@@ -548,6 +569,7 @@
     updateTable(params.has('masa') ? params.get('masa') : session(tableKey), params.has('masa'));
     currentCategory = params.get('k') || '';
     history.replaceState(history.state, '', route());
+    bindSession(params.has('masa'));
     render(catalog);
     if (currentCategory) go(0);
     $('#demo-notice').hidden = !demo;

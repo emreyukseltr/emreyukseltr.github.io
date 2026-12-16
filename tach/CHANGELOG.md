@@ -1,5 +1,12 @@
 # T.A.C.H. Garden değişiklik günlüğü
 
+## 16 Aralık 2026 · QR masa oturumu
+
+- QR okutulunca telefona o masaya ait bir oturum açılıyor. Kasada masa **kapatıldığı anda** oturum bitiyor: müşterinin telefonunda "Hesabınız kapatıldı" ekranı çıkıyor, masa bilgisi siliniyor, o telefondan artık sipariş verilemiyor ve garson çağrılamıyor.
+- Masa numarası adres çubuğunda tutulmuyor; sayfayı yenilemek ya da geri gelmek masaya yeniden bağlamıyor. Oturum en geç 6 saatte kendiliğinden bitiyor.
+- Sipariş ve çağrı gönderilirken oturum yeniden denetleniyor; kapanmış masaya giden istek kaydedilmiyor.
+- Menüde elle masa numarası yazma kaldırıldı. Sipariş ve çağrı için masadaki QR kodun okutulması gerekiyor.
+
 ## 16 Aralık 2026 · Garson ürün ekleme
 
 - Garson ve yönetim panellerinde **+ Ürün ekle** artık ürünü dokunur dokunmaz adisyona yazmıyor. Seçilen ürünler ekranın altındaki **Seçilenler** listesinde adetleri ve toplamıyla birikiyor; ürün kartında da kaç adet seçildiği görünüyor.

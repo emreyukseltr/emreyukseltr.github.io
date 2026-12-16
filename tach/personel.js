@@ -506,6 +506,7 @@
         tx.add('gecmis',{masa:no,acilis:current.acilis,kapanis:Date.now(),kalemler:current.kalemler,
           odemeler:current.odemeler||[],aktarimlar:current.aktarimlar||[],toplam:mt(current),odenen:mp(current),by:ROLE,personel:TachTeam.name()});
         H.closeTable(tx,no,current.kalemler.map(function(k){return k.k}),Date.now());
+        var os=tx.get('oturum',no);tx.set('oturum',no,{n:((os&&Number(os.n))||0)+1,kapanis:Date.now()});
         tx.del('masa',no);
       })},function(){closeModal();toast('Masa '+no+' kapatıldı')});
       return;
