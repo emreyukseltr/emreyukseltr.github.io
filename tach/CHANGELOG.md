@@ -1,5 +1,11 @@
 # T.A.C.H. Garden değişiklik günlüğü
 
+## 16 Aralık 2026 · Garson ürün ekleme
+
+- Garson ve yönetim panellerinde **+ Ürün ekle** artık ürünü dokunur dokunmaz adisyona yazmıyor. Seçilen ürünler ekranın altındaki **Seçilenler** listesinde adetleri ve toplamıyla birikiyor; ürün kartında da kaç adet seçildiği görünüyor.
+- Listeden adet artırılıp azaltılabiliyor. **Adisyona gönder** önce bir kontrol ekranı açıyor; ürünler ancak **Onayla, adisyona ekle** ile adisyona ve hazırlığa gidiyor.
+- Gönderilmemiş seçim varken geri çıkılırsa seçimin silineceği soruluyor.
+
 ## 14 Aralık 2026 · Bar ve mutfak tabletleri
 
 - Garson ve yönetim panellerindeki **Hazırlık** sayfasına ayrı Bar ve Mutfak ekranları eklendi. İstasyon bağlantıları `/tach/istasyon.html?alan=bar` ve `/tach/istasyon.html?alan=mutfak`.
