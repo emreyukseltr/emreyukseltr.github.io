@@ -204,6 +204,42 @@ footer a:hover{color:var(--ink)}
 #gate .y{background:var(--red);color:#fff}
 #gate .n{background:var(--card);border:1px solid var(--line);color:var(--mut)}
 #gate small{display:block;color:var(--dim);margin-top:18px;font-size:11.5px}
+
+/* içerik bildir / kaldırma talebi */
+.pill.flag{color:var(--mut)}.pill.flag:hover{color:var(--red2)}
+#rep{margin:auto;width:min(560px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:0;overscroll-behavior:contain}
+#rep::backdrop{background:rgba(0,0,0,.72)}
+#rep .rh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2);z-index:1}
+#rep h2{font:600 1.15rem/1.2 var(--head);letter-spacing:.02em}
+#rep .x{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--mut);font-size:22px;flex:none}
+#rep .x:hover{background:var(--card);color:var(--ink)}
+#rep .rb{padding:16px 18px 18px}
+#rep .tabs{display:flex;gap:6px;margin-bottom:14px}
+#rep .tabs button{flex:1;padding:9px 8px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--mut)}
+#rep .tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#rep .lead{color:var(--mut);font-size:13px;margin-bottom:12px}
+#rep fieldset{border:0;display:grid;gap:6px;margin-bottom:12px}
+#rep legend,#rep label.l{display:block;font-weight:600;font-size:13px;margin:10px 0 6px}
+#rep .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:13.5px}
+#rep .opt:has(input:checked){border-color:var(--red);background:var(--card2)}
+#rep .opt input{margin-top:3px;accent-color:var(--red);flex:none}
+#rep .opt small{display:block;color:var(--mut);font-size:12px}
+#rep input[type=text],#rep input[type=email],#rep textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;color:var(--ink)}
+#rep textarea{min-height:84px;resize:vertical;font-family:inherit}
+#rep .ck{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--mut);margin-top:12px}
+#rep .ck input{margin-top:2px;accent-color:var(--red);flex:none}
+#rep .err{color:var(--red2);font-size:13px;min-height:1.2em;margin-top:8px}
+#rep .send{width:100%;margin-top:8px;padding:12px;border-radius:10px;background:var(--red);color:#fff;font-weight:700}
+#rep .send:hover{background:var(--red2)}
+#rep .note{font-size:12px;color:var(--dim);margin-top:10px}
+#rep .ok{text-align:center;padding:10px 0 4px}
+#rep .ok b{display:block;font:600 1.2rem var(--head);margin-bottom:6px}
+#rep .ok code{display:inline-block;margin:10px 0;padding:6px 12px;border-radius:8px;background:var(--card);font-size:15px;letter-spacing:.08em}
+#rep .ok p{color:var(--mut);font-size:13.5px}
+#rep .ok a{color:var(--red2);text-decoration:underline}
+.player .held{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:20px;background:#0b0b0c;color:var(--mut);font-size:14px}
+.player .held b{display:block;color:var(--ink);font:600 1.1rem var(--head);margin-bottom:6px}
+.vc.held .th,.rv.held .th{filter:grayscale(1) brightness(.35)}
 </style>
 </head>
 <body class="lock">
@@ -257,7 +293,7 @@ footer a:hover{color:var(--ink)}
       <h1 id="wTitle">Video başlığı</h1>
       <div class="wbar">
         <div class="chn"><i></i><div><b id="wCh">Kanal adı</b><small>128 B abone</small></div><button class="sub" id="subBtn">Abone ol</button></div>
-        <div class="acts"><button class="pill" id="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 1H7"/></svg><span id="lkN">94%</span></button><button class="pill" id="fv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>Favori</button><button class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg>Paylaş</button></div>
+        <div class="acts"><button class="pill" id="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 1H7"/></svg><span id="lkN">94%</span></button><button class="pill" id="fv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>Favori</button><button class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg>Paylaş</button><button class="pill flag" id="repBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Bildir</button></div>
       </div>
       <div class="desc"><b id="wMeta">1,2 M görüntülenme · 3 gün önce</b><br>Video açıklaması bu alanda yer alır. Yükleyen kanalın eklediği metin, bağlantılar ve bilgiler burada gösterilir.<div class="tags" id="wTags"></div></div>
       <div class="cm"><h3 class="sec" style="margin-bottom:0"><span>Yorumlar <b>(248)</b></span></h3>
@@ -268,7 +304,12 @@ footer a:hover{color:var(--ink)}
   </div>
 </main>
 
-<footer><a class="logo" href="#"><span class="e">Emily</span><span class="t">Tube</span></a><a href="#">Hakkında</a><a href="#">Kullanım şartları</a><a href="#">Gizlilik</a><a href="#">İçerik bildir</a><a href="#">İletişim</a><span>© 2026</span></footer>
+
+<dialog id="rep" aria-labelledby="repT">
+  <div class="rh"><h2 id="repT">İçerik bildir</h2><button class="x" type="button" data-rx aria-label="Kapat">×</button></div>
+  <div class="rb" id="repB"></div>
+</dialog>
+<footer><a class="logo" href="#"><span class="e">Emily</span><span class="t">Tube</span></a><a href="#">Hakkında</a><a href="#">Kullanım şartları</a><a href="#">Gizlilik</a><a href="#" data-rep="report">İçerik bildir</a><a href="#" data-rep="takedown">Kaldırma talebi</a><a href="#">İletişim</a><span>© 2026</span></footer>
 
 <script>
 (function(){
@@ -299,20 +340,96 @@ footer a:hover{color:var(--ink)}
   $('#pager').onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;var p=b.getAttribute('data-p');if(p==='‹')page=Math.max(1,page-1);else if(p==='›')page++;else if(+p)page=+p;draw();pager();scrollTo({top:0,behavior:'smooth'})};
 
   /* izleme sayfası */
-  function watch(n){var v=vid(n);document.body.classList.add('w');$('#wTitle').textContent=v.t;$('#wCh').textContent=v.ch;$('#lkN').textContent=v.r;$('#wMeta').textContent=v.v+' görüntülenme · '+v.ago;$('#tm').textContent='0:00 / '+v.d;
+  function watch(n){var v=vid(n);cur=n;document.body.classList.add('w');$('#wTitle').textContent=v.t;$('#wCh').textContent=v.ch;$('#lkN').textContent=v.r;$('#wMeta').textContent=v.v+' görüntülenme · '+v.ago;$('#tm').textContent='0:00 / '+v.d;
     $('#player .ph').style.cssText='--x:'+v.x+'%;--y:'+v.y+'%;--a:'+v.a;
     $('#wTags').innerHTML=['#etiket1','#etiket2','#etiket3','#'+v.ch.replace(' ','').toLowerCase()].map(function(t){return '<span>'+t+'</span>'}).join('');
     $('#rel').innerHTML=[1,2,3,4,5,6,7,8].map(function(i){var r=vid(n*7+i+100);return '<div class="rv" data-v="'+r.n+'">'+thumb(r)+'<div><h4>'+r.t+'</h4><p>'+r.ch+'</p><p>'+r.v+' · '+r.ago+'</p></div></div>'}).join('');
     $('#cms').innerHTML=[1,2,3,4].map(function(i){return '<div class="c"><i></i><div><b>kullanici'+(n+i)+'</b><small>'+i+' gün önce</small><p>Yorum metni burada görünür.</p></div></div>'}).join('')+'<div class="c"><i></i><div><div class="sk" style="width:40%"></div><div class="sk" style="width:85%"></div></div></div>';
-    prog(0);scrollTo(0,0)}
+    prog(0);holdPlayer();markHeld();scrollTo(0,0)}
   function prog(p){$('#pf').style.width=p+'%';$('#pk').style.left=p+'%'}
   document.addEventListener('click',function(e){var c=e.target.closest('[data-v]');if(c){e.preventDefault();watch(+c.getAttribute('data-v'));closeSide()}});
   $('#hero').onclick=function(){watch(1)};
-  $('#back').onclick=function(){document.body.classList.remove('w');scrollTo(0,0)};
+  $('#back').onclick=function(){cur=0;document.body.classList.remove('w');scrollTo(0,0)};
   $('#home-link').onclick=function(e){e.preventDefault();document.body.classList.remove('w');scrollTo(0,0)};
-  var pt=null;$('#player').onclick=function(){var big=this.querySelector('.big');if(pt){clearInterval(pt);pt=null;big.style.display='';return}big.style.display='none';var p=0;pt=setInterval(function(){p=Math.min(100,p+.4);prog(p);if(p>=100){clearInterval(pt);pt=null;big.style.display=''}},100)};
+  var pt=null;$('#player').onclick=function(){if(held[cur])return;var big=this.querySelector('.big');if(pt){clearInterval(pt);pt=null;big.style.display='';return}big.style.display='none';var p=0;pt=setInterval(function(){p=Math.min(100,p+.4);prog(p);if(p>=100){clearInterval(pt);pt=null;big.style.display=''}},100)};
   $('#subBtn').onclick=function(){this.classList.toggle('on');this.textContent=this.classList.contains('on')?'Abone olundu':'Abone ol'};
   $('#lk').onclick=function(){this.classList.toggle('on')};$('#fv').onclick=function(){this.classList.toggle('on')};
+
+
+  /* içerik bildir ve kaldırma talebi (şablon: talepler gönderilmez, ekranda örneklenir) */
+  var cur=0,held={},rep=$('#rep');
+  var REASONS=[
+    ['minor','Reşit olmayan birini içerdiği şüphesi','Video inceleme bitene kadar hemen yayından kaldırılır.',1],
+    ['consent','Rızam olmadan çekilmiş ya da paylaşılmış','Videoda siz varsanız ve izin vermediyseniz.',1],
+    ['violence','Şiddet, zorlama ya da istismar içeriyor','',0],
+    ['copyright','Telif hakkı ihlali','İçeriğin hak sahibiyseniz Kaldırma talebi formunu kullanın.',0],
+    ['private','Kişisel bilgilerimi paylaşıyor','İsim, adres, telefon gibi bilgiler.',0],
+    ['spam','Yanıltıcı başlık, spam ya da reklam','',0],
+    ['other','Diğer','',0]];
+  var TYPES=[['image','Görüntüm iznim olmadan yayınlanıyor'],['copyright','Telif hakkı bana ait içerik'],['private','Kişisel bilgilerim paylaşılıyor'],['other','Diğer']];
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function refNo(){return 'ET-'+Date.now().toString(36).toUpperCase().slice(-6)}
+  function tabs(m){return '<div class="tabs"><button type="button" data-rm="report" aria-pressed="'+(m==='report')+'">Video bildir</button><button type="button" data-rm="takedown" aria-pressed="'+(m==='takedown')+'">Kaldırma talebi</button></div>'}
+  function formReport(){
+    var v=cur?vid(cur):null;
+    $('#repT').textContent='İçerik bildir';
+    $('#repB').innerHTML=tabs('report')+(v?'<p class="lead">Bildirilen video: <b>'+esc(v.t)+'</b></p>':'<p class="lead">Bildirmek istediğiniz videonun bağlantısını yazın.</p>')+
+      '<form id="rf" novalidate>'+(v?'':'<label class="l" for="rUrl">Video bağlantısı</label><input type="text" id="rUrl" placeholder="https://…" autocomplete="off">')+
+      '<fieldset><legend>Neden bildiriyorsunuz?</legend>'+REASONS.map(function(r){return '<label class="opt"><input type="radio" name="rr" value="'+r[0]+'"><span>'+r[1]+(r[2]?'<small>'+r[2]+'</small>':'')+'</span></label>'}).join('')+'</fieldset>'+
+      '<label class="l" for="rTxt">Açıklama (isteğe bağlı)</label><textarea id="rTxt" maxlength="1000" placeholder="Dakika, kişi ya da durum hakkında bilgi verebilirsiniz."></textarea>'+
+      '<label class="l" for="rMail">E-posta (isteğe bağlı)</label><input type="email" id="rMail" placeholder="Sonuç hakkında bilgi almak için" autocomplete="email">'+
+      '<p class="err" id="rErr" role="alert"></p><button class="send" type="submit">Bildir</button>'+
+      '<p class="note">Bildirimler gizli tutulur; videoyu yükleyen kişiye kimin bildirdiği söylenmez. Şablon önizlemesi: form şu an bir yere gönderilmez.</p></form>';
+    $('#rf').onsubmit=function(e){e.preventDefault();
+      var r=(this.querySelector('[name=rr]:checked')||{}).value,u=$('#rUrl');
+      if(u&&!/^https?:\/\/\S+$/i.test(u.value.trim()))return err('Geçerli bir video bağlantısı yazın.',u);
+      if(!r)return err('Bir neden seçin.');
+      var m=$('#rMail').value.trim();if(m&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return err('E-posta adresini kontrol edin.',$('#rMail'));
+      var urgent=REASONS.some(function(x){return x[0]===r&&x[3]});
+      if(urgent&&cur){held[cur]=1;holdPlayer();markHeld()}
+      done(urgent?'Video inceleme süresince yayından kaldırıldı. Ekibimiz bildirimi öncelikli olarak inceleyecek.':'Ekibimiz bildirimi en geç 24 saat içinde inceleyecek.',r==='minor')};
+  }
+  function formTakedown(){
+    $('#repT').textContent='Kaldırma talebi';
+    $('#repB').innerHTML=tabs('takedown')+'<p class="lead">Size ait bir görüntünün ya da içeriğin sitemizden kaldırılmasını isteyebilirsiniz. Bilgileriniz yalnızca talebinizi incelemek için kullanılır.</p>'+
+      '<form id="tf" novalidate><fieldset><legend>Talep türü</legend>'+TYPES.map(function(t){return '<label class="opt"><input type="radio" name="tt" value="'+t[0]+'"><span>'+t[1]+'</span></label>'}).join('')+'</fieldset>'+
+      '<label class="l" for="tName">Ad soyad</label><input type="text" id="tName" autocomplete="name" maxlength="80">'+
+      '<label class="l" for="tMail">E-posta</label><input type="email" id="tMail" autocomplete="email" maxlength="120">'+
+      '<label class="l" for="tUrls">Kaldırılmasını istediğiniz içeriklerin bağlantıları</label><textarea id="tUrls" placeholder="Her satıra bir bağlantı" maxlength="3000">'+(cur?location.origin+location.pathname+'#v'+cur:'')+'</textarea>'+
+      '<label class="l" for="tTxt">Açıklama</label><textarea id="tTxt" maxlength="2000" placeholder="İçeriğin size ait olduğunu ya da neden kaldırılması gerektiğini kısaca anlatın."></textarea>'+
+      '<label class="ck"><input type="checkbox" id="tOk"><span>Verdiğim bilgilerin doğru olduğunu ve bu talebi kendim ya da yetkili olduğum kişi adına yaptığımı beyan ederim.</span></label>'+
+      '<p class="err" id="rErr" role="alert"></p><button class="send" type="submit">Talebi gönder</button>'+
+      '<p class="note">Şablon önizlemesi: form şu an bir yere gönderilmez.</p></form>';
+    $('#tf').onsubmit=function(e){e.preventDefault();
+      var t=(this.querySelector('[name=tt]:checked')||{}).value,n=$('#tName').value.trim(),m=$('#tMail').value.trim(),u=$('#tUrls').value.split(/\s+/).filter(Boolean);
+      if(!t)return err('Talep türünü seçin.');
+      if(n.length<3)return err('Adınızı ve soyadınızı yazın.',$('#tName'));
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return err('Geçerli bir e-posta adresi yazın; sonucu bu adrese bildiririz.',$('#tMail'));
+      if(!u.length||u.some(function(x){return !/^https?:\/\/\S+$/i.test(x)}))return err('En az bir geçerli bağlantı yazın (https:// ile başlayan).',$('#tUrls'));
+      if(!$('#tOk').checked)return err('Devam etmek için beyanı onaylayın.',$('#tOk'));
+      done(t==='image'?'İzinsiz görüntü taleplerinde içerik, inceleme süresince erişime kapatılır. Sonucu '+esc(m)+' adresine bildireceğiz.':'Talebiniz en geç 48 saat içinde incelenir; sonucu '+esc(m)+' adresine bildireceğiz.',false)};
+  }
+  function err(t,el){$('#rErr').textContent=t;if(el)el.focus();return false}
+  function done(t,minor){
+    $('#repB').innerHTML='<div class="ok"><b>Teşekkürler, talebiniz alındı</b><p>Talep numaranız</p><code>'+refNo()+'</code><p>'+t+'</p>'+
+      (minor?'<p style="margin-top:10px">Çocukların istismarına ilişkin içerikleri ayrıca resmi ihbar hattına da bildirebilirsiniz: <a href="https://www.ihbarweb.org.tr" target="_blank" rel="noopener">ihbarweb.org.tr</a></p>':'')+
+      '<button class="send" type="button" data-rx style="margin-top:16px">Kapat</button></div>';
+  }
+  function openRep(m){(m==='takedown'?formTakedown:formReport)();
+    if(rep.showModal){if(!rep.open)rep.showModal()}else rep.setAttribute('open','');
+    document.body.classList.add('lock');rep.scrollTop=0}
+  function closeRep(){if(rep.close)rep.close();else rep.removeAttribute('open')}
+  rep.addEventListener('close',function(){if(!$('#gate'))document.body.classList.remove('lock')});
+  rep.addEventListener('click',function(e){
+    if(e.target===rep||e.target.closest('[data-rx]')){closeRep();return}
+    var t=e.target.closest('[data-rm]');if(t)(t.getAttribute('data-rm')==='takedown'?formTakedown:formReport)();
+  });
+  $('#repBtn').onclick=function(){openRep('report')};
+  document.querySelectorAll('[data-rep]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openRep(a.getAttribute('data-rep'))})});
+  function holdPlayer(){var p=$('#player'),h=p.querySelector('.held');if(!held[cur]){if(h)h.remove();return}
+    if(!h){h=document.createElement('div');h.className='held';p.appendChild(h)}
+    h.innerHTML='<div><b>Bu video incelemede</b>Bildirim üzerine inceleme süresince yayından kaldırıldı.</div>'}
+  function markHeld(){document.querySelectorAll('[data-v]').forEach(function(c){c.classList.toggle('held',!!held[+c.getAttribute('data-v')])})}
 
   /* menü ve arama */
   function closeSide(){$('#side').classList.remove('on');$('#scrim').classList.remove('on')}
