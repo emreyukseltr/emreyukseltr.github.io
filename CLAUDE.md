@@ -42,10 +42,10 @@ self-contained HTML file in the repo root.
   fallback list, used only if products.json fails to load); Yağmur edits them herself at lunabijuteri.com/panel.html, which writes to the repo through the GitHub API with a
   fine-grained token (never handle or store that token). The owner locks the token with Yağmur's own password at
   panel.html?kurulum (`panel-key.json` holds only the AES-GCM ciphertext); she logs in with the password. Her IBAN for
-  havale/EFT lives in `settings.json`, editable in the panel. She paid the 2.000 TL panel fee on 15 Dec 2026. `luna.html` here is just a redirect to
+  havale/EFT lives in `settings.json`, editable in the panel. She paid the 2.000 TL panel fee on 15 Dec 2026. Both free revisions are now used (2nd on 18 Dec: order codes + Facebook link); every further change is 500 TL. `luna.html` here is just a redirect to
   lunabijuteri.com (noindex). Deal: 8.500 TL total, fully paid (last 3.000 on 10 Nov 2026); 2 free bulk
   updates (one used on 10 Nov), then 500 TL per bulk update, or a one-time 2.000 TL self-service product panel. Products follow
-  Yağmur's stock table: each has a code (e.g. ELK003KK) kept in the data only; customers and WhatsApp messages see product names, never codes. Product names come from Yağmur herself.
+  Yağmur's stock table: each has a code (e.g. ELK003KK). Since 18 Dec 2026, at Yağmur's request, WhatsApp order and product-question messages show the code as "[Kod: ...]" after the name; product cards still show names only. Product names come from Yağmur herself.
 
 ## Workflow
 
