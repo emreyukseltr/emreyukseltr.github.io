@@ -485,6 +485,26 @@
   footer .flinks a { color: inherit; }
 
   footer { border-top: 1px solid var(--line); padding-top: 2rem; color: var(--muted); font-size: .95rem; overflow: hidden; }
+  /* Seçilen paket rozeti */
+  .pkpick { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; margin: .2rem 0 0; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: .92rem; color: var(--muted); }
+  .pkpick[hidden] { display: none; }
+  .pkpick b { color: var(--ink); font-weight: 650; }
+  .pkpick button { margin-left: auto; font: inherit; font-size: .85rem; color: var(--accent); background: none; border: 0; padding: .2rem .1rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  /* Mobil alt bar */
+  .mbar { display: none; }
+  @media (max-width: 760px) {
+    .mbar { display: grid; grid-template-columns: auto 1fr 1fr; gap: .45rem; position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 55;
+      padding: .4rem; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(5, 8, 20, .22);
+      transform: translateY(140%); opacity: 0; visibility: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s, visibility 0s .35s; }
+    .mbar.on { transform: none; opacity: 1; visibility: visible; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+    .mbar a { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 46px; padding: 0 .8rem; border-radius: 13px; font-weight: 650; font-size: .95rem; text-decoration: none; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-tap-highlight-color: transparent; }
+    .mbar a svg { width: 18px; height: 18px; flex: none; }
+    .mbar .bb-call { border: 1px solid var(--line); }
+    .mbar .bb-wa { background: #0E8A4F; color: #fff; }
+    .mbar .bb-q { background: var(--accent); color: var(--on-accent, #fff); }
+  }
+  @media (max-width: 349px) { .mbar .bb-call span { display: none; } .mbar a { padding: 0 .55rem; font-size: .9rem; } }
+  @media (prefers-reduced-motion: reduce) { .mbar, .mbar.on { transition: none; } }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; }
   .mega { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 12.5vw, 17rem); line-height: .82; letter-spacing: -0.05em; text-align: center; color: var(--line); margin-top: 1.5rem; white-space: nowrap; user-select: none; }
 
@@ -1203,7 +1223,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
             <li>Arama, WhatsApp ve harita düğmeleri</li>
             <li>Google’da bulunmak için temel ayarlar</li>
           </ul>
-          <a class="pbtn" href="#iletisim" data-i18n="pk_b">Bu paketi konuşalım</a>
+          <a class="pbtn" href="#iletisim" data-pk="0" data-i18n="pk_b">Bu paketi konuşalım</a>
         </div>
         <div class="pack hot reveal">
           <span class="pbadge" data-i18n="pk_hot">En çok tercih edilen</span>
@@ -1217,7 +1237,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
             <li>Gün, saat ve hizmet seçimi</li>
             <li>Google Haritalar ve yerel arama ayarları</li>
           </ul>
-          <a class="pbtn on" href="#iletisim" data-i18n="pk_b">Bu paketi konuşalım</a>
+          <a class="pbtn on" href="#iletisim" data-pk="1" data-i18n="pk_b">Bu paketi konuşalım</a>
         </div>
         <div class="pack reveal">
           <h3 data-i18n="pk3_t">Panelli site</h3>
@@ -1230,7 +1250,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
             <li>Telefondan kolay kullanım</li>
             <li>Katalog, menü ya da ürün sayfaları</li>
           </ul>
-          <a class="pbtn" href="#iletisim" data-i18n="pk_b">Bu paketi konuşalım</a>
+          <a class="pbtn" href="#iletisim" data-pk="2" data-i18n="pk_b">Bu paketi konuşalım</a>
         </div>
       </div>
       <p class="ptrust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="pk_trust">Alan adı (.com / .com.tr) ve ilk yıl barındırma dahil. Alan adı işletmenizin adına kaydedilir.</span></p>
@@ -1295,6 +1315,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 
       <form id="form" novalidate>
         <div class="fs-top" aria-hidden="true"><span id="fsCount">1 / 3</span><i><b id="fsBar"></b></i></div>
+        <p class="pkpick" id="pkPick" hidden><span><span data-fs="pkSel">Seçilen paket</span>:</span> <b id="pkName"></b> <button type="button" id="pkClr" data-fs="pkClr">Kaldır</button></p>
 
         <fieldset class="fs-step" data-step="1">
           <legend data-fs="q1">Ne tür bir işletmeniz var?</legend>
@@ -1347,7 +1368,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           <label><span data-i18n="fm5">Ne istiyorsunuz?</span>
             <textarea id="mesaj" name="mesaj" placeholder="Örnek: Yeni açtığım işletme için tanıtım sitesi istiyorum."></textarea>
           </label>
-          <label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk" required><span data-fs="kv">Bilgilerimin teklif için işlenmesine ve form altyapısı nedeniyle yurt dışındaki sunuculara aktarılmasına <a href="/kvkk" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında açık rıza veriyorum.</span></label>
+          <label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk" required><span data-fs="kv"><a href="/kvkk" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum. Bilgilerimin teklif için işlenmesine ve form altyapısı nedeniyle yurt dışındaki sunuculara aktarılmasına <a href="/acik-riza" target="_blank" rel="noopener">Açık Rıza Metni</a> kapsamında onay veriyorum.</span></label>
           <input type="text" name="_gotcha" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         </fieldset>
 
@@ -1363,11 +1384,34 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   </section>
 </main>
 
+<nav class="mbar" id="mbar" aria-label="Hızlı iletişim">
+  <a class="bb-call" href="tel:+905306284284"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fs="bbCall">Ara</span></a>
+  <a class="bb-wa" href="https://wa.me/905306284284?text=Merhaba%2C%20web%20sitesi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3"/></svg><span data-fs="bbWa">WhatsApp</span></a>
+  <a class="bb-q" href="#iletisim"><span data-fs="bbQ">Teklif al</span></a>
+</nav>
+<script>
+/* Mobil alt bar: hero geçilince görünür, iletişim formu ya da footer ekrandayken gizlenir */
+(function () {
+  var bar = document.getElementById('mbar'); if (!bar) return;
+  var hide = {}, past = false;
+  function upd() { var on = past && !hide.f && !hide.c; bar.classList.toggle('on', on); }
+  function onScroll() { var p = scrollY > innerHeight * .7; if (p !== past) { past = p; upd(); } }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { hide[e.target.tagName === 'FOOTER' ? 'f' : 'c'] = e.isIntersecting; });
+      upd();
+    }, { rootMargin: '0px 0px -10% 0px' });
+    var f = document.querySelector('footer'), c = document.getElementById('iletisim') || document.getElementById('form');
+    if (f) io.observe(f); if (c) io.observe(c);
+  }
+})();
+</script>
 <footer>
   <div class="wrap">
     <span data-i18n="foot1">© 2026 EY Studios TR. Tüm hakları saklıdır.</span>
     <span data-i18n="foot2">Türkiye geneli, uzaktan hizmet</span>
-    <span class="flinks"><a href="/kvkk" data-fs="kvl">KVKK Aydınlatma Metni</a></span>
+    <span class="flinks"><a href="/kvkk" data-fs="kvl">KVKK Aydınlatma Metni</a><a href="/acik-riza" data-fs="arl">Açık Rıza Metni</a><a href="/cerez-politikasi" data-fs="cpl">Çerez Politikası</a></span>
   </div>
   <div class="mega" aria-hidden="true">EY Studios TR</div>
 </footer>
@@ -1758,7 +1802,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     if (document.getElementById('hp').value) { form.reset(); show(window.eyMsg('ok'), false); return; }
 
     var text = 'Merhaba, ' + tur + ' için web sitesi teklifi almak istiyorum.\n' +
-               'Ad soyad: ' + ad + '\nTelefon: ' + tel + '\nE-posta: ' + email + (need ? '\nİhtiyaç: ' + need : '') + (zaman ? '\nZaman: ' + zaman : '') + (mesaj ? '\nİstek: ' + mesaj : '');
+               'Ad soyad: ' + ad + '\nTelefon: ' + tel + '\nE-posta: ' + email + (need ? '\nİhtiyaç: ' + need : '') + (zaman ? '\nZaman: ' + zaman : '') + (window.eyPaket ? '\nPaket: ' + window.eyPaket : '') + (mesaj ? '\nİstek: ' + mesaj : '');
 
     if (FORM_ENDPOINT) {
       sending = true;
@@ -1768,7 +1812,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'Yeni Proje Talebi - ' + tur, _replyto: email, email: email, Ad_Soyad: ad, Telefon: tel, Sektor: tur, Ihtiyac: need, Zaman: zaman, Detay: mesaj, KVKK_acik_riza: 'Evet (' + new Date().toISOString() + ')', Dil: document.documentElement.lang })
+        body: JSON.stringify({ _subject: 'Yeni Proje Talebi - ' + tur, _replyto: email, email: email, Ad_Soyad: ad, Telefon: tel, Sektor: tur, Ihtiyac: need, Zaman: zaman, Paket: window.eyPaket || '', Detay: mesaj, KVKK_acik_riza: 'Evet (' + new Date().toISOString() + ')', Dil: document.documentElement.lang })
       }).then(function (r) {
         if (!r.ok) throw new Error('fail');
         form.reset();
@@ -2457,7 +2501,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 /* Adım adım teklif formu + çevirileri */
 (function () {
   var F = {
-    tr: { q1: 'Ne tür bir işletmeniz var?', q2: 'Neye ihtiyacınız var?', q2n: 'Birden fazla seçebilirsiniz.', n1: 'Tanıtım sitesi', n2: 'Online randevu / rezervasyon', n3: 'Online satış (e-ticaret)', n4: 'Mevcut sitemi yenilemek', n5: 'Emin değilim, önerinizi isterim', q3: 'Ne zaman yayında olsun?', z1: 'Hemen (1-2 hafta)', z2: 'Bu ay içinde', z3: 'Acelem yok', q4: 'Size nasıl ulaşalım?', back: 'Geri', next: 'Devam', pick: 'Devam etmek için işletme türünüzü seçin.', kvErr: 'Devam etmek için KVKK onay kutusunu işaretleyin.', kv: 'Bilgilerimin teklif için işlenmesine ve form altyapısı nedeniyle yurt dışındaki sunuculara aktarılmasına <a href="/kvkk" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında açık rıza veriyorum.', kvl: 'KVKK Aydınlatma Metni' },
+    tr: { q1: 'Ne tür bir işletmeniz var?', q2: 'Neye ihtiyacınız var?', q2n: 'Birden fazla seçebilirsiniz.', n1: 'Tanıtım sitesi', n2: 'Online randevu / rezervasyon', n3: 'Online satış (e-ticaret)', n4: 'Mevcut sitemi yenilemek', n5: 'Emin değilim, önerinizi isterim', q3: 'Ne zaman yayında olsun?', z1: 'Hemen (1-2 hafta)', z2: 'Bu ay içinde', z3: 'Acelem yok', q4: 'Size nasıl ulaşalım?', back: 'Geri', next: 'Devam', pick: 'Devam etmek için işletme türünüzü seçin.', kvErr: 'Devam etmek için KVKK onay kutusunu işaretleyin.', kv: '<a href="/kvkk" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum. Bilgilerimin teklif için işlenmesine ve form altyapısı nedeniyle yurt dışındaki sunuculara aktarılmasına <a href="/acik-riza" target="_blank" rel="noopener">Açık Rıza Metni</a> kapsamında onay veriyorum.', kvl: 'KVKK Aydınlatma Metni' },
     en: { q1: 'What kind of business do you have?', q2: 'What do you need?', q2n: 'You can pick more than one.', n1: 'Showcase website', n2: 'Online booking', n3: 'Online shop', n4: 'Redesign my current site', n5: 'Not sure, I would like your advice', q3: 'When should it go live?', z1: 'Right away (1-2 weeks)', z2: 'This month', z3: 'No rush', q4: 'How can we reach you?', back: 'Back', next: 'Next', pick: 'Please choose your business type to continue.', kvErr: 'Please tick the privacy consent box to continue.', kv: 'I consent to my details being processed for this quote and transferred to servers abroad by the form service, as described in the <a href="/kvkk" target="_blank" rel="noopener">privacy notice</a> (in Turkish).', kvl: 'Privacy notice (KVKK)' },
     de: { q1: 'Was für ein Unternehmen haben Sie?', q2: 'Was brauchen Sie?', q2n: 'Mehrfachauswahl möglich.', n1: 'Präsentationswebsite', n2: 'Online-Terminbuchung', n3: 'Onlineshop', n4: 'Bestehende Website erneuern', n5: 'Unsicher, ich möchte eine Empfehlung', q3: 'Wann soll sie online gehen?', z1: 'Sofort (1-2 Wochen)', z2: 'Diesen Monat', z3: 'Keine Eile', q4: 'Wie erreichen wir Sie?', back: 'Zurück', next: 'Weiter', pick: 'Bitte wählen Sie Ihre Branche, um fortzufahren.', kvErr: 'Bitte bestätigen Sie die Datenschutz-Einwilligung.', kv: 'Ich willige ein, dass meine Angaben für das Angebot verarbeitet und vom Formulardienst an Server im Ausland übermittelt werden, gemäß der <a href="/kvkk" target="_blank" rel="noopener">Datenschutzerklärung</a> (auf Türkisch).', kvl: 'Datenschutz (KVKK)' },
     es: { q1: '¿Qué tipo de negocio tiene?', q2: '¿Qué necesita?', q2n: 'Puede elegir varias opciones.', n1: 'Web de presentación', n2: 'Reservas online', n3: 'Tienda online', n4: 'Renovar mi web actual', n5: 'No estoy seguro, quiero su consejo', q3: '¿Cuándo debe estar lista?', z1: 'Ya (1-2 semanas)', z2: 'Este mes', z3: 'Sin prisa', q4: '¿Cómo le contactamos?', back: 'Atrás', next: 'Siguiente', pick: 'Elija el tipo de negocio para continuar.', kvErr: 'Marque la casilla de privacidad para continuar.', kv: 'Doy mi consentimiento para que mis datos se traten para este presupuesto y se transfieran a servidores en el extranjero por el servicio del formulario, según el <a href="/kvkk" target="_blank" rel="noopener">aviso de privacidad</a> (en turco).', kvl: 'Aviso de privacidad (KVKK)' },
@@ -2466,12 +2510,25 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     it: { q1: 'Che tipo di attività ha?', q2: 'Di cosa ha bisogno?', q2n: 'Può sceglierne più di una.', n1: 'Sito vetrina', n2: 'Prenotazioni online', n3: 'Negozio online', n4: 'Rinnovare il sito attuale', n5: 'Non so, vorrei un consiglio', q3: 'Quando deve essere online?', z1: 'Subito (1-2 settimane)', z2: 'Questo mese', z3: 'Nessuna fretta', q4: 'Come possiamo contattarla?', back: 'Indietro', next: 'Avanti', pick: 'Scelga il tipo di attività per continuare.', kvErr: 'Spunti la casella sulla privacy per continuare.', kv: 'Acconsento al trattamento dei miei dati per questo preventivo e al loro trasferimento su server all’estero da parte del servizio del modulo, come da <a href="/kvkk" target="_blank" rel="noopener">informativa privacy</a> (in turco).', kvl: 'Privacy (KVKK)' },
     ru: { q1: 'Какой у вас бизнес?', q2: 'Что вам нужно?', q2n: 'Можно выбрать несколько.', n1: 'Сайт-визитка', n2: 'Онлайн-запись', n3: 'Интернет-магазин', n4: 'Обновить текущий сайт', n5: 'Не уверен, нужен совет', q3: 'Когда запустить?', z1: 'Сразу (1-2 недели)', z2: 'В этом месяце', z3: 'Не срочно', q4: 'Как с вами связаться?', back: 'Назад', next: 'Далее', pick: 'Выберите тип бизнеса, чтобы продолжить.', kvErr: 'Отметьте согласие на обработку данных, чтобы продолжить.', kv: 'Я согласен на обработку моих данных для этого предложения и их передачу на зарубежные серверы сервисом формы согласно <a href="/kvkk" target="_blank" rel="noopener">уведомлению о конфиденциальности</a> (на турецком).', kvl: 'Конфиденциальность (KVKK)' }
   };
+  var FX = {
+    tr: { arl: 'Açık Rıza Metni', cpl: 'Çerez Politikası', pkSel: 'Seçilen paket', pkClr: 'Kaldır', bbWa: 'WhatsApp', bbQ: 'Teklif al', bbCall: 'Ara' },
+    en: { arl: 'Explicit consent', cpl: 'Cookie policy', pkSel: 'Selected package', pkClr: 'Remove', bbWa: 'WhatsApp', bbQ: 'Get a quote', bbCall: 'Call' },
+    de: { arl: 'Einwilligungserklärung', cpl: 'Cookie-Richtlinie', pkSel: 'Gewähltes Paket', pkClr: 'Entfernen', bbWa: 'WhatsApp', bbQ: 'Angebot', bbCall: 'Anrufen' },
+    es: { arl: 'Consentimiento expreso', cpl: 'Política de cookies', pkSel: 'Paquete elegido', pkClr: 'Quitar', bbWa: 'WhatsApp', bbQ: 'Presupuesto', bbCall: 'Llamar' },
+    nl: { arl: 'Uitdrukkelijke toestemming', cpl: 'Cookiebeleid', pkSel: 'Gekozen pakket', pkClr: 'Verwijderen', bbWa: 'WhatsApp', bbQ: 'Offerte', bbCall: 'Bellen' },
+    fr: { arl: 'Consentement explicite', cpl: 'Politique de cookies', pkSel: 'Formule choisie', pkClr: 'Retirer', bbWa: 'WhatsApp', bbQ: 'Devis', bbCall: 'Appeler' },
+    it: { arl: 'Consenso esplicito', cpl: 'Cookie policy', pkSel: 'Pacchetto scelto', pkClr: 'Rimuovi', bbWa: 'WhatsApp', bbQ: 'Preventivo', bbCall: 'Chiama' },
+    ru: { arl: 'Явное согласие', cpl: 'Политика cookie', pkSel: 'Выбранный пакет', pkClr: 'Убрать', bbWa: 'WhatsApp', bbQ: 'Заявка', bbCall: 'Позвонить' }
+  };
+  Object.keys(FX).forEach(function (l) { if (F[l]) Object.assign(F[l], FX[l]); });
+  F.tr.kv = '<a href="/kvkk" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum. Bilgilerimin teklif için işlenmesine ve form altyapısı nedeniyle yurt dışındaki sunuculara aktarılmasına <a href="/acik-riza" target="_blank" rel="noopener">Açık Rıza Metni</a> kapsamında onay veriyorum.';
   function L() { var l = document.documentElement.lang; return F[l] ? l : (l === 'tr' ? 'tr' : 'en'); }
   window.eyFs = function (k) { return F[L()][k] || F.en[k]; };
   function tr() {
     var d = F[L()];
     Array.prototype.forEach.call(document.querySelectorAll('[data-fs]'), function (el) { var v = d[el.getAttribute('data-fs')]; if (v !== undefined && el.innerHTML !== v) el.innerHTML = v; });
     draw();
+    if (typeof pkAt !== 'undefined' && pkAt >= 0 && pkName) pkName.textContent = pkLabel();
   }
 
   var form = document.getElementById('form'), sel = document.getElementById('tur'), box = document.getElementById('turChips');
@@ -2513,7 +2570,27 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   document.addEventListener('submit', function (e) {
     if (e.target === form && form.classList.contains('fs-on') && at < 3) { e.preventDefault(); e.stopPropagation(); go(at + 1); }
   }, true);
-  form.addEventListener('reset', function () { setTimeout(function () { picked = -1; chips(); go(1, false); }, 0); });
+  form.addEventListener('reset', function () { setTimeout(function () { picked = -1; chips(); go(1, false); setPk(-1); }, 0); });
+
+  /* "Bu paketi konuşalım" → paketi forma işle, ilgili ihtiyacı işaretle */
+  var PKTR = ['Tanıtım sayfası (7.500 TL)', 'Randevulu site (15.000 TL)', 'Panelli site (20.000 TL)'];
+  var PKNEED = ['Tanıtım sitesi', 'Online randevu / rezervasyon', ''];
+  var pkBox = document.getElementById('pkPick'), pkName = document.getElementById('pkName'), pkAt = -1;
+  function pkLabel() { var b = document.querySelectorAll('.packs .pack h3')[pkAt]; return b ? b.textContent : PKTR[pkAt]; }
+  function setPk(n) {
+    pkAt = n; window.eyPaket = n < 0 ? '' : PKTR[n];
+    if (!pkBox) return;
+    pkBox.hidden = n < 0;
+    if (n >= 0) pkName.textContent = pkLabel();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pk]'), function (a) {
+    a.addEventListener('click', function () {
+      var n = +a.getAttribute('data-pk'); setPk(n);
+      if (PKNEED[n]) { var c = form.querySelector('input[name="need"][value="' + PKNEED[n] + '"]'); if (c) c.checked = true; }
+    });
+  });
+  var clr = document.getElementById('pkClr');
+  if (clr) clr.addEventListener('click', function () { setPk(-1); });
 
   sel.selectedIndex = -1;
   chips();

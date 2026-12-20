@@ -38,8 +38,8 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   @font-face { font-family: 'Hanken Grotesk'; font-weight: 400 600; font-display: swap; src: url(media/fonts/hanken.woff2) format('woff2'); }
   :root { --bg: #F4F5F8; --surface: #FFFFFF; --ink: #0C1020; --muted: #4B546A; --line: #D5D9E3; --accent: #2B3DF5; --hero: #2B3DF5;
     --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; --body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color-scheme: light; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0B0E17; --surface: #131828; --ink: #ECEFF8; --muted: #A3ACC2; --line: #252C42; --accent: #8F9BFF; --hero: #111950; color-scheme: dark; } }
-  :root[data-theme="dark"] { --bg: #0B0E17; --surface: #131828; --ink: #ECEFF8; --muted: #A3ACC2; --line: #252C42; --accent: #8F9BFF; --hero: #111950; color-scheme: dark; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #05060B; --surface: #0C0F18; --ink: #ECEFF8; --muted: #9EA7BD; --line: #1A1F2E; --accent: #8F9BFF; --hero: #0A0F33; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #05060B; --surface: #0C0F18; --ink: #ECEFF8; --muted: #9EA7BD; --line: #1A1F2E; --accent: #8F9BFF; --hero: #0A0F33; color-scheme: dark; }
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); }
@@ -62,6 +62,9 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
   li { margin-bottom: .35rem; }
   .box { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; color: var(--muted); }
+  .lnav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+  .lnav a { display: inline-block; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .92rem; }
+  .lnav a[aria-current] { color: var(--ink); border-color: var(--accent); }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; padding-block: 1.6rem 2.2rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
   footer a { color: inherit; }
@@ -72,6 +75,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 <main class="wrap">
   <h1>KVKK Aydınlatma Metni</h1>
   <p class="upd">Son güncelleme: 20 Aralık 2026</p>
+  <ul class="lnav"><li><a href="/kvkk" aria-current="page">KVKK Aydınlatma Metni</a></li><li><a href="/acik-riza">Açık Rıza Metni</a></li><li><a href="/cerez-politikasi">Çerez Politikası</a></li></ul>
   <article>
     <h2>1. Veri sorumlusu</h2>
     <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu <b>EY Studios TR</b>’dir (Emre Yüksel). Bize <a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a> adresinden ya da <a href="tel:+905306284284">0530 628 42 84</a> numarasından ulaşabilirsiniz.</p>
@@ -80,6 +84,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     <ul>
       <li><b>Teklif ve iletişim formu:</b> ad soyad, telefon, e-posta adresi, işletme türü, ihtiyaç ve zamanlama seçimleri, mesajınızda yazdıklarınız ve onay zamanı.</li>
       <li><b>Bize kendiniz ulaştığınızda:</b> WhatsApp, telefon, e-posta veya Instagram üzerinden paylaştığınız bilgiler ve yazışmalar.</li>
+      <li><b>Ücretsiz site analizi:</b> analiz için yazdığınız web sitesi adresi. Bu adres kişisel veri değildir; ancak adresinizi ve sonuçları “Raporu ekibimiz yorumlasın” düğmesiyle bize gönderirseniz, WhatsApp yazışmasının bir parçası olarak işlenir.</li>
       <li><b>Teknik kayıtlar:</b> sitenin barındırıldığı sunucunun güvenlik amacıyla tuttuğu IP adresi, tarayıcı ve ziyaret zamanı gibi kayıtlar.</li>
     </ul>
     <p class="box">Sitemizde reklam veya takip çerezi, ziyaretçi istatistiği aracı kullanılmaz. Dil ve açık/koyu tema tercihiniz yalnızca kendi tarayıcınızda saklanır, bize gönderilmez. Sayfaların bağlantı kopsa da açılabilmesi için tarayıcınız sitenin bir kopyasını önbellekte tutabilir.</p>
@@ -93,12 +98,13 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     </ul>
 
     <h2>4. Hukuki sebep ve toplama yöntemi</h2>
-    <p>Verileriniz, form, e-posta, telefon ve mesajlaşma uygulamaları üzerinden elektronik ortamda, sizin tarafınızdan iletilerek toplanır. KVKK m.5/2 kapsamında; bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (c), hukuki yükümlülüğümüzün yerine getirilmesi (ç), bir hakkın tesisi, kullanılması veya korunması (e) ve temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz (f) hukuki sebeplerine dayanır. Yurt dışına aktarım için formdaki onay kutusuyla verdiğiniz açık rızaya (KVKK m.9) dayanırız.</p>
+    <p>Verileriniz, form, e-posta, telefon ve mesajlaşma uygulamaları üzerinden elektronik ortamda, sizin tarafınızdan iletilerek toplanır. KVKK m.5/2 kapsamında; bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (c), hukuki yükümlülüğümüzün yerine getirilmesi (ç), bir hakkın tesisi, kullanılması veya korunması (e) ve temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz (f) hukuki sebeplerine dayanır. Yurt dışına aktarım için formdaki onay kutusuyla verdiğiniz açık rızaya (KVKK m.9) dayanırız; ayrıntılar <a href="/acik-riza">Açık Rıza Metni</a>’ndedir. Çerez ve tarayıcı depolaması için <a href="/cerez-politikasi">Çerez Politikası</a>’na bakabilirsiniz.</p>
 
     <h2>5. Verileri kimlere aktarıyoruz?</h2>
     <ul>
       <li><b>Form altyapısı:</b> Form mesajları, sunucuları yurt dışında (ABD) bulunan Formspree hizmeti üzerinden e-posta kutumuza iletilir.</li>
       <li><b>Barındırma:</b> Site, sunucuları yurt dışında bulunan GitHub Pages üzerinde yayınlanır; teknik kayıtlar bu sağlayıcıda oluşur.</li>
+      <li><b>Site analizi:</b> Analiz aracına yazdığınız adres, testin yapılması için tarayıcınızdan doğrudan Google PageSpeed Insights ve Google Public DNS hizmetlerine (sunucuları yurt dışında) gönderilir. Bu bilgi bizim sunucumuza ulaşmaz ve tarafımızca saklanmaz.</li>
       <li><b>İletişim kanalları:</b> WhatsApp veya Instagram üzerinden yazarsanız, yazışma ilgili platformun (Meta) altyapısında gerçekleşir.</li>
       <li><b>Ekibimiz:</b> Talebinizi yanıtlamak için gereken bilgiler, yalnızca işle ilgili ekip üyelerimizle paylaşılır.</li>
       <li><b>Kamu kurumları:</b> Yalnızca kanunen yetkili kurum ve kuruluşların talebi halinde, gerektiği ölçüde.</li>
@@ -115,6 +121,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     <p>Taleplerinizi, kimliğinizi doğrulamamıza yetecek bilgilerle birlikte <a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a> adresine yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Yanıtımızı yeterli bulmazsanız Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz.</p>
   </article>
 </main>
-<footer><div class="wrap"><span>© 2026 EY Studios TR</span><a href="/">eystudios.com.tr</a></div></footer>
+<footer><div class="wrap"><span>© 2026 EY Studios TR</span><span style="display:flex;flex-wrap:wrap;gap:.4rem 1.2rem"><a href="/kvkk">KVKK Aydınlatma Metni</a><a href="/acik-riza">Açık Rıza Metni</a><a href="/cerez-politikasi">Çerez Politikası</a><a href="/">eystudios.com.tr</a></span></div></footer>
 </body>
 </html>
