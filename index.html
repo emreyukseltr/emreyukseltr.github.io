@@ -27,7 +27,7 @@
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2B3DF5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0E17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#05060B" media="(prefers-color-scheme: dark)">
 <meta name="google-site-verification" content="c4HIWb7nwjMsuN1VyCU3hOdzS-oNmRjyN4XFIVIuv20">
 <link rel="canonical" href="https://eystudios.com.tr/">
 
@@ -95,13 +95,13 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0B0E17; --surface: #131828; --ink: #ECEFF8; --muted: #A3ACC2;
-      --line: #252C42; --accent: #8F9BFF; --on-accent: #0B0E17; --hero: #101745; --hero-bg: radial-gradient(900px circle at 78% 26%, #2B3AD0 0%, #111950 42%, #070A1C 100%); --cta-bg: #8F9BFF; --cta-ink: #0B0E17; --tick-bg: #8F9BFF; --tick-ink: #0B0E17; --tick-dot: #0B0E17; color-scheme: dark;
+      --bg: #05060B; --surface: #0C0F18; --ink: #ECEFF8; --muted: #9EA7BD;
+      --line: #1A1F2E; --accent: #8F9BFF; --on-accent: #05060B; --hero: #0A0F33; --hero-bg: radial-gradient(900px circle at 78% 26%, #1F2B9C 0%, #0A0F36 45%, #03040A 100%); --cta-bg: #8F9BFF; --cta-ink: #05060B; --tick-bg: #8F9BFF; --tick-ink: #05060B; --tick-dot: #05060B; color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0B0E17; --surface: #131828; --ink: #ECEFF8; --muted: #A3ACC2;
-    --line: #252C42; --accent: #8F9BFF; --on-accent: #0B0E17; --hero: #101745; --hero-bg: radial-gradient(900px circle at 78% 26%, #2B3AD0 0%, #111950 42%, #070A1C 100%); --cta-bg: #8F9BFF; --cta-ink: #0B0E17; --tick-bg: #8F9BFF; --tick-ink: #0B0E17; --tick-dot: #0B0E17; color-scheme: dark;
+    --bg: #05060B; --surface: #0C0F18; --ink: #ECEFF8; --muted: #9EA7BD;
+    --line: #1A1F2E; --accent: #8F9BFF; --on-accent: #05060B; --hero: #0A0F33; --hero-bg: radial-gradient(900px circle at 78% 26%, #1F2B9C 0%, #0A0F36 45%, #03040A 100%); --cta-bg: #8F9BFF; --cta-ink: #05060B; --tick-bg: #8F9BFF; --tick-ink: #05060B; --tick-dot: #05060B; color-scheme: dark;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -394,6 +394,55 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status.err { color: #FFB4AB; } }
   :root[data-theme="dark"] .status.err { color: #FFB4AB; }
   .hint { margin: 0; color: var(--muted); font-size: .92rem; }
+  /* ---------- Site analizi ---------- */
+  .an-wrap { display: grid; gap: 1.4rem; }
+  .an-head .sub { margin-bottom: .4rem; }
+  .an-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem; max-width: 720px; background: none; border: 0; padding: 0; }
+  .an-form input { min-height: 54px; font-size: 1.05rem; background: var(--surface); }
+  .an-form .btn { min-height: 54px; }
+  .an-note { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .85rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .an-out { border: 1px solid var(--line); background: var(--surface); border-radius: calc(var(--radius) * 1.6); padding: clamp(1.1rem, 3.5vw, 2rem); display: grid; gap: 1.6rem; }
+  .an-out[hidden] { display: none; }
+  .an-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+  .an-top h3 { margin: 0; font: 700 1.3rem/1.2 var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .an-top span { color: var(--muted); font-size: .9rem; }
+  .an-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .an-steps li { display: flex; align-items: center; gap: .6rem; color: var(--muted); }
+  .an-steps li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
+  .an-steps li.run { color: var(--ink); }
+  .an-steps li.run::before { border-color: var(--accent); border-right-color: transparent; animation: anSpin .8s linear infinite; }
+  .an-steps li.ok::before { background: var(--accent); border-color: var(--accent); }
+  @keyframes anSpin { to { transform: rotate(360deg); } }
+  .an-rings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .an-ring { display: grid; justify-items: center; gap: .5rem; text-align: center; font-size: .88rem; font-weight: 600; color: var(--muted); }
+  .an-ring svg { width: min(96px, 100%); height: auto; }
+  .an-ring circle { fill: none; stroke-width: 9; }
+  .an-ring .bg { stroke: var(--line); }
+  .an-ring .fg { stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1s ease; }
+  .an-ring text { font: 800 26px/1 var(--display); fill: var(--ink); }
+  .g { color: #0F8A4F; stroke: #0F8A4F; } .o { color: #C26A00; stroke: #C26A00; } .r { color: #C62828; stroke: #C62828; }
+  :root[data-theme="dark"] .g { color: #3DDC97; stroke: #3DDC97; } :root[data-theme="dark"] .o { color: #FFB547; stroke: #FFB547; } :root[data-theme="dark"] .r { color: #FF7A70; stroke: #FF7A70; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .g { color: #3DDC97; stroke: #3DDC97; } :root:not([data-theme="light"]) .o { color: #FFB547; stroke: #FFB547; } :root:not([data-theme="light"]) .r { color: #FF7A70; stroke: #FF7A70; } }
+  .an-sec h4 { margin: 0 0 .7rem; font: 700 1.05rem/1.3 var(--display); }
+  .an-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; }
+  .an-metrics div { border: 1px solid var(--line); border-radius: 10px; padding: .7rem .85rem; display: grid; gap: .15rem; }
+  .an-metrics b { font: 800 1.25rem/1.2 var(--display); }
+  .an-metrics span { color: var(--muted); font-size: .82rem; line-height: 1.3; }
+  .an-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .an-list li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .5rem; align-items: start; overflow-wrap: anywhere; }
+  .an-list li i { font-style: normal; font-weight: 800; text-align: center; }
+  .an-list small { display: block; color: var(--muted); font-size: .85rem; }
+  .an-warn { margin: 0; padding: .8rem 1rem; border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+  .an-cta { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .an-cta .btn { flex: 1 1 14rem; }
+  .an-err { color: #C62828; margin: 0; font-weight: 500; }
+  :root[data-theme="dark"] .an-err { color: #FFB4AB; }
+  @media (max-width: 620px) {
+    .an-form { grid-template-columns: minmax(0, 1fr); }
+    .an-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .an-steps li.run::before { animation: none; } .an-ring .fg { transition: none; } }
   /* Adım adım teklif formu (JS yoksa tüm adımlar görünür, klasik form gibi çalışır) */
   .fs-step { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 1.1rem; }
   .fs-step legend { padding: 0; font: 700 1.25rem/1.25 var(--display); letter-spacing: -.01em; margin-bottom: .2rem; float: left; width: 100%; }
@@ -650,6 +699,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
          <li><a href="#surec" data-i18n="nav1">Süreç</a></li>
          <li><a href="#calismalar" data-i18n="nav2">Çalışmalar</a></li>
          <li><a href="#projeler" data-i18n="nav5">Projeler</a></li>
+         <li><a href="#analiz" data-an="nav">Analiz</a></li>
          <li><a href="#paketler" data-i18n="nav3">Paketler</a></li>
           <li class="keep"><button class="tbtn" id="themeBtn" type="button" aria-label="Açık ya da koyu temayı değiştir"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g></svg></button></li>
           
@@ -666,6 +716,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         <a href="#surec" data-i18n="nav1">Süreç</a>
         <a href="#calismalar" data-i18n="nav2">Çalışmalar</a>
         <a href="#projeler" data-i18n="nav5">Projeler</a>
+        <a href="#analiz" data-an="nav">Analiz</a>
         <a href="#paketler" data-i18n="nav3">Paketler</a>
         <a href="#iletisim" class="mcta" data-i18n="nav_cta">Teklif iste</a>
       </div>
@@ -1060,6 +1111,24 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="analiz" aria-labelledby="analiz-baslik">
+    <div class="wrap an-wrap">
+      <div class="an-head">
+        <p class="eyebrow" data-an="k">Ücretsiz site analizi</p>
+        <h2 id="analiz-baslik" data-an="h">Siteniz ne durumda?</h2>
+        <p class="sub" data-an="s">Adresinizi yazın; hız, Google uyumu, alan adı ve e-posta kayıtlarını birkaç saniyede kontrol edelim. Kayıt gerekmez.</p>
+      </div>
+      <form class="an-form" id="anForm" novalidate>
+        <label class="an-in"><span class="sr" data-an="lab">Site adresiniz</span>
+          <input type="text" id="anUrl" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="ornekisletme.com" required>
+        </label>
+        <button type="submit" class="btn" id="anBtn" data-an="btn">Analiz et</button>
+        <p class="an-note" data-an="note">Adres yalnızca ölçüm için Google’ın hız testine ve DNS servisine gönderilir; bizde kayıt tutulmaz.</p>
+      </form>
+      <div class="an-out" id="anOut" aria-live="polite" hidden></div>
     </div>
   </section>
 
@@ -2457,5 +2526,147 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   tr();
 })();
 </script>
+<script>
+/* ---------- Ücretsiz site analizi ----------
+   Google PageSpeed (mobil ölçüm) + dns.google (alan adı / e-posta kayıtları), tamamen tarayıcıda.
+   Anahtarsız kullanımda Google'ın ortak kotası çabuk dolar: Google Cloud'dan ücretsiz bir
+   "PageSpeed Insights API" anahtarı alıp yalnızca eystudios.com.tr'ye kısıtlayarak aşağıya yazın. */
+(function () {
+  var PSI_KEY = '';
+  var WA = '905306284284';
+  var S = {
+    tr: { k: 'Ücretsiz site analizi', h: 'Siteniz ne durumda?', s: 'Adresinizi yazın; hız, Google uyumu, alan adı ve e-posta kayıtlarını birkaç saniyede kontrol edelim. Kayıt gerekmez.', lab: 'Site adresiniz', btn: 'Analiz et', note: 'Adres yalnızca ölçüm için Google’ın hız testine ve DNS servisine gönderilir; bizde kayıt tutulmaz.', nav: 'Analiz',
+      bad: 'Geçerli bir site adresi yazın (örnek: ornekisletme.com).', st1: 'Alan adı ve e-posta kayıtları kontrol ediliyor', st2: 'Google mobil hız testi çalışıyor (20-40 sn sürebilir)', st3: 'Rapor hazırlanıyor',
+      mob: 'Telefonda ölçüldü', perf: 'Hız', acc: 'Erişilebilirlik', bp: 'En iyi uygulamalar', seo: 'Google uyumu (SEO)',
+      met: 'Ölçümler', lcp: 'Ana içeriğin görünmesi', fcp: 'İlk görüntü', tbt: 'Takılma süresi', cls: 'Kayma (CLS)', si: 'Hız endeksi',
+      opp: 'Öncelikli iyileştirmeler', none: 'Belirgin bir sorun görünmüyor.', dns: 'Alan adı ve e-posta',
+      d1: 'Alan adı çalışıyor', d1n: 'Alan adı bir sunucuya yönlenmiyor.', d2: 'www adresi tanımlı', d2n: 'www ile yazanlar siteye ulaşamayabilir.',
+      d3: 'Kurumsal e-posta', d3n: 'Alan adınıza bağlı e-posta yok. info@alanadiniz gibi bir adres güven verir.', d4: 'SPF kaydı', d4n: 'Gönderdiğiniz e-postalar spam’e düşebilir.', d5: 'DMARC kaydı', d5n: 'Adınıza sahte e-posta gönderilmesine karşı koruma yok.',
+      d6: 'Güvenli bağlantı (HTTPS)', d6n: 'Site güvenli bağlantıyla açılmıyor; tarayıcı “güvenli değil” uyarısı gösterebilir.',
+      busy: 'Google hız testi şu an yanıt vermedi (yoğunluk ya da site çok yavaş). Ölçümü ekibimiz yapıp size ayrıntılı rapor göndersin.',
+      wa: 'Raporu ekibimiz yorumlasın', quote: 'Teklif iste', again: 'Başka site', waT: 'Merhaba, sitenizdeki analiz aracıyla {d} adresini ölçtüm. Sonuçları birlikte değerlendirebilir miyiz?', score: 'Puanlar' },
+    en: { k: 'Free website check', h: 'How is your website doing?', s: 'Enter your address and we’ll check speed, Google readiness, domain and email records in seconds. No sign-up.', lab: 'Your website address', btn: 'Analyse', note: 'The address is only sent to Google’s speed test and DNS service for the check; we keep no record.', nav: 'Check',
+      bad: 'Enter a valid website address (e.g. example.com).', st1: 'Checking domain and email records', st2: 'Running Google’s mobile speed test (may take 20-40 s)', st3: 'Preparing the report',
+      mob: 'Measured on mobile', perf: 'Speed', acc: 'Accessibility', bp: 'Best practices', seo: 'Google readiness (SEO)',
+      met: 'Measurements', lcp: 'Main content visible', fcp: 'First paint', tbt: 'Blocking time', cls: 'Layout shift (CLS)', si: 'Speed index',
+      opp: 'Top improvements', none: 'No major issue found.', dns: 'Domain and email',
+      d1: 'Domain resolves', d1n: 'The domain does not point to a server.', d2: 'www address set up', d2n: 'Visitors typing www may not reach the site.',
+      d3: 'Business email', d3n: 'No email on your domain. An address like info@yourdomain builds trust.', d4: 'SPF record', d4n: 'Your emails may land in spam.', d5: 'DMARC record', d5n: 'No protection against fake emails sent in your name.',
+      d6: 'Secure connection (HTTPS)', d6n: 'The site does not open over HTTPS; browsers may show a “not secure” warning.',
+      busy: 'Google’s speed test did not respond right now (busy, or the site is very slow). Let our team run it and send you a detailed report.',
+      wa: 'Have our team review it', quote: 'Get a quote', again: 'Another site', waT: 'Hello, I checked {d} with the tool on your website. Could we go over the results together?', score: 'Scores' }
+  };
+  function L() { return S[document.documentElement.lang] || (document.documentElement.lang === 'tr' ? S.tr : S.en); }
+  function t(k) { return L()[k]; }
+  function tr() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-an]'), function (el) { var v = t(el.getAttribute('data-an')); if (v && el.textContent !== v) el.textContent = v; });
+    if (last) render(last);
+  }
+
+  var form = document.getElementById('anForm'), inp = document.getElementById('anUrl'), out = document.getElementById('anOut'), btn = document.getElementById('anBtn');
+  if (!form) return;
+  var last = null, busy = false;
+
+  function host(v) {
+    v = (v || '').trim(); if (!v) return null;
+    if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+    try { var u = new URL(v); var h = u.hostname.toLowerCase().replace(/\.$/, ''); if (!/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(h)) return null; return h; } catch (e) { return null; }
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function dns(name, type) {
+    return fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type, { headers: { Accept: 'application/dns-json' } })
+      .then(function (r) { return r.json(); }).then(function (j) { return (j.Answer || []).map(function (a) { return { t: a.type, d: String(a.data).replace(/^"|"$/g, '').replace(/"\s*"/g, '') }; }); })
+      .catch(function () { return null; });
+  }
+  function apex(h) { return h.replace(/^www\./, ''); }
+  function mxName(list) {
+    var s = list.map(function (x) { return x.d.toLowerCase(); }).join(' ');
+    if (/google|googlemail/.test(s)) return 'Google Workspace';
+    if (/outlook|microsoft/.test(s)) return 'Microsoft 365';
+    if (/yandex/.test(s)) return 'Yandex';
+    if (/zoho/.test(s)) return 'Zoho';
+    if (/hostinger/.test(s)) return 'Hostinger';
+    if (/icloud|apple/.test(s)) return 'iCloud';
+    return null;
+  }
+  function checks(h) {
+    var a = apex(h);
+    return Promise.all([dns(a, 'A'), dns('www.' + a, 'A'), dns(a, 'MX'), dns(a, 'TXT'), dns('_dmarc.' + a, 'TXT')]).then(function (r) {
+      var A = r[0], W = r[1], MX = r[2], TXT = r[3], DM = r[4];
+      var mx = (MX || []).filter(function (x) { return x.t === 15 && !/^0 \.$/.test(x.d); });
+      return { a: A && A.some(function (x) { return x.t === 1 || x.t === 5; }), www: W && W.length > 0, mx: mx.length > 0, mxp: mxName(mx),
+        spf: (TXT || []).some(function (x) { return /^v=spf1/i.test(x.d); }), dmarc: (DM || []).some(function (x) { return /^v=dmarc1/i.test(x.d); }), failed: !A };
+    });
+  }
+  function psi(h) {
+    var u = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=' + encodeURIComponent('https://' + h + '/') + '&strategy=mobile&locale=' + (document.documentElement.lang === 'tr' ? 'tr' : 'en') +
+      '&category=PERFORMANCE&category=ACCESSIBILITY&category=BEST_PRACTICES&category=SEO' + (PSI_KEY ? '&key=' + PSI_KEY : '');
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 70000);
+    return fetch(u, ctl ? { signal: ctl.signal } : {}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        clearTimeout(to);
+        var lr = j.lighthouseResult || {}, c = lr.categories || {}, au = lr.audits || {};
+        function sc(k) { return c[k] && c[k].score != null ? Math.round(c[k].score * 100) : null; }
+        function dv(k) { return au[k] && au[k].displayValue ? au[k].displayValue : '–'; }
+        var opp = Object.keys(au).map(function (k) { return au[k]; }).filter(function (x) {
+          return x && x.score != null && x.score < 0.9 && x.details && (x.details.type === 'opportunity' || x.scoreDisplayMode === 'metricSavings') && x.title;
+        }).sort(function (x, y) { return (x.score || 0) - (y.score || 0); }).slice(0, 5).map(function (x) { return x.title.replace(/\s*\[[^\]]*\]\([^)]+\)/g, '').replace(/[`*]/g, '').trim(); });
+        var https = au['is-on-https'] ? au['is-on-https'].score === 1 : /^https:/.test(lr.finalDisplayedUrl || lr.finalUrl || '');
+        return { perf: sc('performance'), acc: sc('accessibility'), bp: sc('best-practices'), seo: sc('seo'),
+          m: { lcp: dv('largest-contentful-paint'), fcp: dv('first-contentful-paint'), tbt: dv('total-blocking-time'), cls: dv('cumulative-layout-shift'), si: dv('speed-index') }, opp: opp, https: https };
+      }).catch(function () { clearTimeout(to); return null; });
+  }
+  function cls(v) { return v == null ? '' : v >= 90 ? 'g' : v >= 50 ? 'o' : 'r'; }
+  function ring(v, label) {
+    var C = 2 * Math.PI * 42, off = v == null ? C : C * (1 - v / 100);
+    return '<div class="an-ring"><svg viewBox="0 0 100 100" role="img" aria-label="' + esc(label) + ': ' + (v == null ? '–' : v) + '"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg ' + cls(v) + '" cx="50" cy="50" r="42" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/><text x="50" y="59" text-anchor="middle">' + (v == null ? '–' : v) + '</text></svg><span>' + esc(label) + '</span></div>';
+  }
+  function item(ok, title, note, extra) {
+    return '<li><i class="' + (ok ? 'g' : 'o') + '" aria-hidden="true">' + (ok ? '✓' : '!') + '</i><div>' + esc(title) + (extra ? ' · <b>' + esc(extra) + '</b>' : '') + (ok ? '' : '<small>' + esc(note) + '</small>') + '</div></li>';
+  }
+  function steps(n) {
+    return '<div class="an-top"><h3>' + esc(last ? last.h : '') + '</h3></div><ul class="an-steps">' + ['st1', 'st2', 'st3'].map(function (k, i) { return '<li class="' + (i < n ? 'ok' : i === n ? 'run' : '') + '">' + esc(t(k)) + '</li>'; }).join('') + '</ul>';
+  }
+  function render(R) {
+    if (R.stage != null) { out.innerHTML = steps(R.stage); return; }
+    var p = R.p, d = R.d, html = '<div class="an-top"><h3>' + esc(R.h) + '</h3><span>' + esc(t('mob')) + '</span></div>';
+    if (p) {
+      html += '<div class="an-rings">' + ring(p.perf, t('perf')) + ring(p.acc, t('acc')) + ring(p.bp, t('bp')) + ring(p.seo, t('seo')) + '</div>';
+      html += '<div class="an-sec"><h4>' + esc(t('met')) + '</h4><div class="an-metrics">' + ['lcp', 'fcp', 'tbt', 'cls', 'si'].map(function (k) { return '<div><b>' + esc(p.m[k]) + '</b><span>' + esc(t(k)) + '</span></div>'; }).join('') + '</div></div>';
+      html += '<div class="an-sec"><h4>' + esc(t('opp')) + '</h4>' + (p.opp.length ? '<ul class="an-list">' + p.opp.map(function (o) { return '<li><i class="o" aria-hidden="true">!</i><div>' + esc(o) + '</div></li>'; }).join('') + '</ul>' : '<p class="an-note">' + esc(t('none')) + '</p>') + '</div>';
+    } else {
+      html += '<p class="an-warn">' + esc(t('busy')) + '</p>';
+    }
+    html += '<div class="an-sec"><h4>' + esc(t('dns')) + '</h4><ul class="an-list">' + item(d.a, t('d1'), t('d1n')) + item(d.www, t('d2'), t('d2n')) +
+      (p ? item(p.https, t('d6'), t('d6n')) : '') + item(d.mx, t('d3'), t('d3n'), d.mxp) + item(d.spf, t('d4'), t('d4n')) + item(d.dmarc, t('d5'), t('d5n')) + '</ul></div>';
+    var sum = p ? ' (' + t('perf') + ' ' + p.perf + ', SEO ' + p.seo + ')' : '';
+    var waText = t('waT').replace('{d}', R.h) + sum;
+    html += '<div class="an-cta"><a class="btn" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener">' + esc(t('wa')) + '</a><a class="btn ghost" href="#iletisim">' + esc(t('quote')) + '</a></div>';
+    out.innerHTML = html;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var h = host(inp.value);
+    if (!h) { out.hidden = false; out.innerHTML = '<p class="an-err">' + esc(t('bad')) + '</p>'; inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
+    inp.removeAttribute('aria-invalid');
+    busy = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    last = { h: h, stage: 0 }; out.hidden = false; render(last);
+    var dP = checks(h).then(function (d) { if (last && last.stage === 0) { last.stage = 1; render(last); } return d; });
+    var pP = psi(h);
+    Promise.all([dP, pP]).then(function (r) {
+      last.stage = 2; render(last);
+      setTimeout(function () { last = { h: h, d: r[0], p: r[1] }; render(last); done(); }, 350);
+    }).catch(function () { last = null; out.innerHTML = '<p class="an-err">' + esc(t('busy')) + '</p>'; done(); });
+  });
+  function done() { busy = false; btn.disabled = false; btn.removeAttribute('aria-busy'); }
+
+  if (window.MutationObserver) new MutationObserver(tr).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  tr();
+})();
+</script>
+
 </body>
 </html>
