@@ -422,6 +422,29 @@
   }
 
   @media (max-width: 860px) { nav ul li:not(:last-child):not(.keep) { display: none; } }
+  /* Mobil menü */
+  .mli, .mnav { display: none; }
+  .mbtn { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.7); background: transparent; color: #fff; display: grid; place-content: center; gap: 4px; cursor: pointer; padding: 0; flex: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .mbtn span { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s ease, opacity .2s ease; }
+  .mbtn[aria-expanded="true"] { background: #fff; color: #1B2BD0; }
+  .mbtn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .mbtn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .mbtn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  @media (max-width: 860px) {
+    nav ul li.mli { display: block; }
+    .mnav { display: flex; flex-direction: column; position: absolute; top: calc(100% - .35rem); left: 0; right: 0; background: #fff; color: #0C1020; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.35); padding: .4rem; z-index: 102; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .mnav.show { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease, visibility 0s; }
+    .mnav a { display: flex; align-items: center; min-height: 50px; padding: .2rem 1rem; text-decoration: none; color: #0C1020; font: 700 1.15rem/1.2 var(--display); letter-spacing: -.01em; border-radius: 0; overflow-wrap: anywhere; }
+    .mnav a + a { border-top: 1px solid #eceef4; }
+    .mnav a:active, .mnav a:focus-visible { background: #f4f5f8; }
+    .mnav a.mcta { justify-content: center; margin-top: .4rem; border-top: 0; border-radius: 10px; background: #1B2BD0; color: #fff; font-family: var(--body); font-size: 1rem; }
+    .mnav a.mcta:active { background: #0C1020; }
+    .mnav :focus-visible { outline-offset: -3px; outline-color: #1B2BD0; }
+  }
+  @media (max-width: 349px) {
+    nav ul { gap: .4rem !important; }
+    .lang-btn img { display: none; }
+  }
   @media (max-width: 620px) {
     nav ul li:not(:last-child):not(.keep) { display: none; }
     nav ul li.keep { display: block; }
@@ -435,7 +458,7 @@
     .lang-dropdown { min-width: 190px; }
     .btn.head { padding: .4rem .7rem; font-size: .85rem; min-height: 38px; }
 
-    .tbtn { width: 36px; height: 36px; }
+    .tbtn, .mbtn { width: 36px; height: 36px; }
     .tbtn svg { width: 16px; height: 16px; }
 
     .works { grid-template-columns: minmax(0, 1fr); }
@@ -592,8 +615,16 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </li>
 
           <li class="keep"><a href="#iletisim" class="btn light head" data-i18n="nav_cta">Teklif iste</a></li>
+          <li class="keep mli"><button class="mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menü"><span></span><span></span><span></span></button></li>
         </ul>
       </nav>
+      <div class="mnav" id="mnav">
+        <a href="#surec" data-i18n="nav1">Süreç</a>
+        <a href="#calismalar" data-i18n="nav2">Çalışmalar</a>
+        <a href="#projeler" data-i18n="nav5">Projeler</a>
+        <a href="#paketler" data-i18n="nav3">Paketler</a>
+        <a href="#iletisim" class="mcta" data-i18n="nav_cta">Teklif iste</a>
+      </div>
     </div>
   </header>
 
@@ -731,21 +762,18 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
                 </div>
                 <div class="real theme-dental">
                   <img class="sshot" src="media/vitrin/d-inci.webp?v=8" alt="" width="960" height="600" loading="lazy" decoding="async">
-                  </div>
                 </div>
                 <div class="scan"></div>
               </div>
 
               <div class="layer live theme-dental" id="lLive">
                 <img class="sshot" src="media/vitrin/d-inci.webp?v=8" alt="" width="960" height="600" loading="lazy" decoding="async">
-                </div>
               </div>
 
               <div class="badge" id="sBadge">Yayında</div>
 
               <div class="sphone theme-dental" id="sPhone">
                 <img class="sshot" src="media/hero/m-3.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
-                </div>
               </div>
 
               <div class="layer notes" id="lNotes">
@@ -2130,6 +2158,26 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     var f = b.getAttribute('data-f');
     Array.prototype.forEach.call(cards, function (c) { c.classList.toggle('off', f !== 'all' && c.getAttribute('data-g') !== f); });
   });
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('menuBtn'), m = document.getElementById('mnav');
+  if (!b || !m) return;
+  var lb = document.getElementById('langBtn'), ld = document.getElementById('langDropdown');
+  function set(on, focus) {
+    m.classList.toggle('show', on);
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on && ld && ld.classList.contains('show')) { ld.classList.remove('show'); if (lb) lb.setAttribute('aria-expanded', 'false'); }
+    if (on && focus) { var a = m.querySelector('a'); if (a) a.focus(); }
+    if (!on && focus) b.focus();
+  }
+  b.addEventListener('click', function (e) { e.stopPropagation(); set(!m.classList.contains('show'), e.detail === 0); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  if (lb) lb.addEventListener('click', function () { if (m.classList.contains('show')) set(false); });
+  document.addEventListener('click', function (e) { if (m.classList.contains('show') && !m.contains(e.target) && !b.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('show')) set(false, true); });
+  addEventListener('resize', function () { if (innerWidth > 860 && m.classList.contains('show')) set(false); }, { passive: true });
 })();
 </script>
 </body>
