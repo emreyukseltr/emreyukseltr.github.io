@@ -392,6 +392,46 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status.err { color: #FFB4AB; } }
   :root[data-theme="dark"] .status.err { color: #FFB4AB; }
   .hint { margin: 0; color: var(--muted); font-size: .92rem; }
+  /* Adım adım teklif formu (JS yoksa tüm adımlar görünür, klasik form gibi çalışır) */
+  .fs-step { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 1.1rem; }
+  .fs-step legend { padding: 0; font: 700 1.25rem/1.25 var(--display); letter-spacing: -.01em; margin-bottom: .2rem; float: left; width: 100%; }
+  .fs-step legend + * { clear: both; }
+  .fs-step .fs-sub { font: 700 1.05rem/1.25 var(--display); margin: .4rem 0 0; }
+  .fs-note { margin: -.6rem 0 0; color: var(--muted); font-size: .92rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip { display: inline-flex; position: relative; font-weight: 500; font-size: .95rem; cursor: pointer; -webkit-tap-highlight-color: transparent; max-width: 100%; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span { display: block; padding: .6rem .95rem; border: 1.5px solid var(--line); border-radius: 99px; background: var(--bg); line-height: 1.25; overflow-wrap: anywhere; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+  .chip:hover span { border-color: var(--accent); }
+  .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .fs-err { margin: 0; min-height: 0; color: #B3261E; font-weight: 500; }
+  .fs-err:empty { display: none; }
+  :root[data-theme="dark"] .fs-err { color: #FFB4AB; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fs-err { color: #FFB4AB; } }
+  .kvkk { display: flex; gap: .65rem; align-items: flex-start; font-weight: 400; font-size: .9rem; line-height: 1.45; color: var(--muted); cursor: pointer; }
+  .kvkk input { width: 20px; height: 20px; flex: none; margin: .1rem 0 0; accent-color: var(--accent); padding: 0; }
+  .kvkk input[aria-invalid="true"] { outline: 2px solid #B3261E; outline-offset: 2px; }
+  .kvkk span { overflow-wrap: anywhere; }
+  .kvkk a { color: var(--accent); font-weight: 600; }
+  .fs-top, .chips#turChips, #fsBack, #fsNext { display: none; }
+  .fs-nav { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .fs-nav .btn { flex: 1 1 8rem; }
+  .fs-on .fs-sel { display: none; }
+  .fs-on .chips#turChips { display: flex; }
+  .fs-on .fs-step:not(.cur) { display: none; }
+  .fs-on .fs-top { display: flex; align-items: center; gap: .8rem; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .fs-top i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .fs-top b { display: block; height: 100%; width: 33.4%; background: var(--accent); border-radius: 4px; transition: width .3s ease; }
+  .fs-on #fsNext { display: inline-flex; }
+  .fs-on.at2 #fsBack, .fs-on.at3 #fsBack { display: inline-flex; }
+  .fs-on:not(.at3) #sendBtn { display: none; }
+  .fs-on.at3 #fsNext { display: none; }
+  .fs-on .fs-step.cur { animation: fsIn .3s ease; }
+  @keyframes fsIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fs-on .fs-step.cur { animation: none; } }
+  footer .flinks { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  footer .flinks a { color: inherit; }
 
   footer { border-top: 1px solid var(--line); padding-top: 2rem; color: var(--muted); font-size: .95rem; overflow: hidden; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; }
@@ -1163,18 +1203,11 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       </div>
 
       <form id="form" novalidate>
-        <div class="row2">
-          <label><span data-i18n="fm1">Adınız soyadınız</span>
-            <input type="text" id="ad" name="name" autocomplete="name" required>
-          </label>
-          <label><span data-i18n="fm2">Telefon</span>
-            <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" required>
-          </label>
-        </div>
-        <label><span data-i18n="fm3">E-posta adresi</span>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </label>
-        <label><span data-i18n="fm4">İşletme türü</span>
+        <div class="fs-top" aria-hidden="true"><span id="fsCount">1 / 3</span><i><b id="fsBar"></b></i></div>
+
+        <fieldset class="fs-step" data-step="1">
+          <legend data-fs="q1">Ne tür bir işletmeniz var?</legend>
+          <label class="fs-sel"><span data-i18n="fm4">İşletme türü</span>
           <select id="tur" name="tur">
             <option>Avukat / hukuk bürosu</option>
             <option>Doktor / klinik</option>
@@ -1184,12 +1217,54 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
             <option>Kuaför / güzellik salonu</option>
             <option>Diğer</option>
           </select>
-        </label>
-        <label><span data-i18n="fm5">Ne istiyorsunuz?</span>
-          <textarea id="mesaj" name="mesaj" placeholder="Örnek: Yeni açtığım işletme için tanıtım sitesi istiyorum."></textarea>
-        </label>
-        <input type="text" name="_gotcha" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <button type="submit" class="btn" id="sendBtn" data-i18n="fm_btn">Gönder</button>
+          </label>
+          <div class="chips" id="turChips" role="radiogroup"></div>
+          <p class="fs-err" id="fsErr1" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="fs-step" data-step="2">
+          <legend data-fs="q2">Neye ihtiyacınız var?</legend>
+          <p class="fs-note" data-fs="q2n">Birden fazla seçebilirsiniz.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="need" value="Tanıtım sitesi"><span data-fs="n1">Tanıtım sitesi</span></label>
+            <label class="chip"><input type="checkbox" name="need" value="Online randevu / rezervasyon"><span data-fs="n2">Online randevu / rezervasyon</span></label>
+            <label class="chip"><input type="checkbox" name="need" value="Online satış (e-ticaret)"><span data-fs="n3">Online satış (e-ticaret)</span></label>
+            <label class="chip"><input type="checkbox" name="need" value="Mevcut siteyi yenileme"><span data-fs="n4">Mevcut sitemi yenilemek</span></label>
+            <label class="chip"><input type="checkbox" name="need" value="Emin değil, önerinizi istiyor"><span data-fs="n5">Emin değilim, önerinizi isterim</span></label>
+          </div>
+          <p class="fs-sub" data-fs="q3">Ne zaman yayında olsun?</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="zaman" value="Hemen (1-2 hafta)"><span data-fs="z1">Hemen (1-2 hafta)</span></label>
+            <label class="chip"><input type="radio" name="zaman" value="Bu ay içinde"><span data-fs="z2">Bu ay içinde</span></label>
+            <label class="chip"><input type="radio" name="zaman" value="Acelesi yok"><span data-fs="z3">Acelem yok</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs-step" data-step="3">
+          <legend data-fs="q4">Size nasıl ulaşalım?</legend>
+          <div class="row2">
+            <label><span data-i18n="fm1">Adınız soyadınız</span>
+              <input type="text" id="ad" name="name" autocomplete="name" required>
+            </label>
+            <label><span data-i18n="fm2">Telefon</span>
+              <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" required>
+            </label>
+          </div>
+          <label><span data-i18n="fm3">E-posta adresi</span>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </label>
+          <label><span data-i18n="fm5">Ne istiyorsunuz?</span>
+            <textarea id="mesaj" name="mesaj" placeholder="Örnek: Yeni açtığım işletme için tanıtım sitesi istiyorum."></textarea>
+          </label>
+          <label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk" required><span data-fs="kv">Bilgilerimin teklif için işlenmesine ve form altyapısı nedeniyle yurt dışındaki sunuculara aktarılmasına <a href="/kvkk" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında açık rıza veriyorum.</span></label>
+          <input type="text" name="_gotcha" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        </fieldset>
+
+        <div class="fs-nav">
+          <button type="button" class="btn ghost" id="fsBack" data-fs="back">Geri</button>
+          <button type="button" class="btn" id="fsNext" data-fs="next">Devam</button>
+          <button type="submit" class="btn" id="sendBtn" data-i18n="fm_btn">Gönder</button>
+        </div>
         <p class="status" id="status" role="status" aria-live="polite"></p>
         <p class="hint" data-i18n="fm_h">Gönder'e bastığınızda doğrudan sistemimize iletilir. İsterseniz WhatsApp üzerinden de ulaşabilirsiniz.</p>
       </form>
@@ -1201,6 +1276,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   <div class="wrap">
     <span data-i18n="foot1">© 2026 EY Studios TR. Tüm hakları saklıdır.</span>
     <span data-i18n="foot2">Türkiye geneli, uzaktan hizmet</span>
+    <span class="flinks"><a href="/kvkk" data-fs="kvl">KVKK Aydınlatma Metni</a></span>
   </div>
   <div class="mega" aria-hidden="true">EY Studios TR</div>
 </footer>
@@ -1579,11 +1655,19 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       telEl.setAttribute('aria-invalid', 'true'); telEl.focus();
       show(window.eyMsg('tel'), true); return;
     }
+    var kv = document.getElementById('kvkk');
+    if (kv) kv.removeAttribute('aria-invalid');
+    if (kv && !kv.checked) {
+      kv.setAttribute('aria-invalid', 'true'); kv.focus();
+      show(window.eyFs ? window.eyFs('kvErr') : 'Devam etmek için KVKK onay kutusunu işaretleyin.', true); return;
+    }
+    var need = Array.prototype.map.call(form.querySelectorAll('input[name="need"]:checked'), function (x) { return x.value; }).join(', ');
+    var zEl = form.querySelector('input[name="zaman"]:checked'), zaman = zEl ? zEl.value : '';
     /* Botlar gizli alanı doldurur; sessizce başarılı göster */
     if (document.getElementById('hp').value) { form.reset(); show(window.eyMsg('ok'), false); return; }
 
     var text = 'Merhaba, ' + tur + ' için web sitesi teklifi almak istiyorum.\n' +
-               'Ad soyad: ' + ad + '\nTelefon: ' + tel + '\nE-posta: ' + email + (mesaj ? '\nİstek: ' + mesaj : '');
+               'Ad soyad: ' + ad + '\nTelefon: ' + tel + '\nE-posta: ' + email + (need ? '\nİhtiyaç: ' + need : '') + (zaman ? '\nZaman: ' + zaman : '') + (mesaj ? '\nİstek: ' + mesaj : '');
 
     if (FORM_ENDPOINT) {
       sending = true;
@@ -1593,7 +1677,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'Yeni Proje Talebi - ' + tur, _replyto: email, email: email, Ad_Soyad: ad, Telefon: tel, Sektor: tur, Detay: mesaj, Dil: document.documentElement.lang })
+        body: JSON.stringify({ _subject: 'Yeni Proje Talebi - ' + tur, _replyto: email, email: email, Ad_Soyad: ad, Telefon: tel, Sektor: tur, Ihtiyac: need, Zaman: zaman, Detay: mesaj, KVKK_acik_riza: 'Evet (' + new Date().toISOString() + ')', Dil: document.documentElement.lang })
       }).then(function (r) {
         if (!r.ok) throw new Error('fail');
         form.reset();
@@ -2178,6 +2262,79 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   document.addEventListener('click', function (e) { if (m.classList.contains('show') && !m.contains(e.target) && !b.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('show')) set(false, true); });
   addEventListener('resize', function () { if (innerWidth > 860 && m.classList.contains('show')) set(false); }, { passive: true });
+})();
+</script>
+<script>
+/* Adım adım teklif formu + çevirileri */
+(function () {
+  var F = {
+    tr: { q1: 'Ne tür bir işletmeniz var?', q2: 'Neye ihtiyacınız var?', q2n: 'Birden fazla seçebilirsiniz.', n1: 'Tanıtım sitesi', n2: 'Online randevu / rezervasyon', n3: 'Online satış (e-ticaret)', n4: 'Mevcut sitemi yenilemek', n5: 'Emin değilim, önerinizi isterim', q3: 'Ne zaman yayında olsun?', z1: 'Hemen (1-2 hafta)', z2: 'Bu ay içinde', z3: 'Acelem yok', q4: 'Size nasıl ulaşalım?', back: 'Geri', next: 'Devam', pick: 'Devam etmek için işletme türünüzü seçin.', kvErr: 'Devam etmek için KVKK onay kutusunu işaretleyin.', kv: 'Bilgilerimin teklif için işlenmesine ve form altyapısı nedeniyle yurt dışındaki sunuculara aktarılmasına <a href="/kvkk" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında açık rıza veriyorum.', kvl: 'KVKK Aydınlatma Metni' },
+    en: { q1: 'What kind of business do you have?', q2: 'What do you need?', q2n: 'You can pick more than one.', n1: 'Showcase website', n2: 'Online booking', n3: 'Online shop', n4: 'Redesign my current site', n5: 'Not sure, I would like your advice', q3: 'When should it go live?', z1: 'Right away (1-2 weeks)', z2: 'This month', z3: 'No rush', q4: 'How can we reach you?', back: 'Back', next: 'Next', pick: 'Please choose your business type to continue.', kvErr: 'Please tick the privacy consent box to continue.', kv: 'I consent to my details being processed for this quote and transferred to servers abroad by the form service, as described in the <a href="/kvkk" target="_blank" rel="noopener">privacy notice</a> (in Turkish).', kvl: 'Privacy notice (KVKK)' },
+    de: { q1: 'Was für ein Unternehmen haben Sie?', q2: 'Was brauchen Sie?', q2n: 'Mehrfachauswahl möglich.', n1: 'Präsentationswebsite', n2: 'Online-Terminbuchung', n3: 'Onlineshop', n4: 'Bestehende Website erneuern', n5: 'Unsicher, ich möchte eine Empfehlung', q3: 'Wann soll sie online gehen?', z1: 'Sofort (1-2 Wochen)', z2: 'Diesen Monat', z3: 'Keine Eile', q4: 'Wie erreichen wir Sie?', back: 'Zurück', next: 'Weiter', pick: 'Bitte wählen Sie Ihre Branche, um fortzufahren.', kvErr: 'Bitte bestätigen Sie die Datenschutz-Einwilligung.', kv: 'Ich willige ein, dass meine Angaben für das Angebot verarbeitet und vom Formulardienst an Server im Ausland übermittelt werden, gemäß der <a href="/kvkk" target="_blank" rel="noopener">Datenschutzerklärung</a> (auf Türkisch).', kvl: 'Datenschutz (KVKK)' },
+    es: { q1: '¿Qué tipo de negocio tiene?', q2: '¿Qué necesita?', q2n: 'Puede elegir varias opciones.', n1: 'Web de presentación', n2: 'Reservas online', n3: 'Tienda online', n4: 'Renovar mi web actual', n5: 'No estoy seguro, quiero su consejo', q3: '¿Cuándo debe estar lista?', z1: 'Ya (1-2 semanas)', z2: 'Este mes', z3: 'Sin prisa', q4: '¿Cómo le contactamos?', back: 'Atrás', next: 'Siguiente', pick: 'Elija el tipo de negocio para continuar.', kvErr: 'Marque la casilla de privacidad para continuar.', kv: 'Doy mi consentimiento para que mis datos se traten para este presupuesto y se transfieran a servidores en el extranjero por el servicio del formulario, según el <a href="/kvkk" target="_blank" rel="noopener">aviso de privacidad</a> (en turco).', kvl: 'Aviso de privacidad (KVKK)' },
+    nl: { q1: 'Wat voor bedrijf heeft u?', q2: 'Wat heeft u nodig?', q2n: 'U kunt meerdere kiezen.', n1: 'Presentatiewebsite', n2: 'Online afspraken', n3: 'Webshop', n4: 'Huidige site vernieuwen', n5: 'Weet ik niet, graag advies', q3: 'Wanneer moet het live?', z1: 'Direct (1-2 weken)', z2: 'Deze maand', z3: 'Geen haast', q4: 'Hoe bereiken we u?', back: 'Terug', next: 'Verder', pick: 'Kies uw type bedrijf om verder te gaan.', kvErr: 'Vink het privacyvakje aan om verder te gaan.', kv: 'Ik geef toestemming dat mijn gegevens voor deze offerte worden verwerkt en door de formulierdienst naar servers in het buitenland worden doorgegeven, volgens de <a href="/kvkk" target="_blank" rel="noopener">privacyverklaring</a> (in het Turks).', kvl: 'Privacyverklaring (KVKK)' },
+    fr: { q1: 'Quel type d’entreprise avez-vous ?', q2: 'De quoi avez-vous besoin ?', q2n: 'Plusieurs choix possibles.', n1: 'Site vitrine', n2: 'Réservation en ligne', n3: 'Boutique en ligne', n4: 'Refaire mon site actuel', n5: 'Je ne sais pas, je veux votre avis', q3: 'Pour quand ?', z1: 'Tout de suite (1-2 semaines)', z2: 'Ce mois-ci', z3: 'Pas pressé', q4: 'Comment vous joindre ?', back: 'Retour', next: 'Suivant', pick: 'Choisissez votre type d’activité pour continuer.', kvErr: 'Cochez la case de confidentialité pour continuer.', kv: 'J’accepte que mes données soient traitées pour ce devis et transférées vers des serveurs à l’étranger par le service de formulaire, selon la <a href="/kvkk" target="_blank" rel="noopener">politique de confidentialité</a> (en turc).', kvl: 'Confidentialité (KVKK)' },
+    it: { q1: 'Che tipo di attività ha?', q2: 'Di cosa ha bisogno?', q2n: 'Può sceglierne più di una.', n1: 'Sito vetrina', n2: 'Prenotazioni online', n3: 'Negozio online', n4: 'Rinnovare il sito attuale', n5: 'Non so, vorrei un consiglio', q3: 'Quando deve essere online?', z1: 'Subito (1-2 settimane)', z2: 'Questo mese', z3: 'Nessuna fretta', q4: 'Come possiamo contattarla?', back: 'Indietro', next: 'Avanti', pick: 'Scelga il tipo di attività per continuare.', kvErr: 'Spunti la casella sulla privacy per continuare.', kv: 'Acconsento al trattamento dei miei dati per questo preventivo e al loro trasferimento su server all’estero da parte del servizio del modulo, come da <a href="/kvkk" target="_blank" rel="noopener">informativa privacy</a> (in turco).', kvl: 'Privacy (KVKK)' },
+    ru: { q1: 'Какой у вас бизнес?', q2: 'Что вам нужно?', q2n: 'Можно выбрать несколько.', n1: 'Сайт-визитка', n2: 'Онлайн-запись', n3: 'Интернет-магазин', n4: 'Обновить текущий сайт', n5: 'Не уверен, нужен совет', q3: 'Когда запустить?', z1: 'Сразу (1-2 недели)', z2: 'В этом месяце', z3: 'Не срочно', q4: 'Как с вами связаться?', back: 'Назад', next: 'Далее', pick: 'Выберите тип бизнеса, чтобы продолжить.', kvErr: 'Отметьте согласие на обработку данных, чтобы продолжить.', kv: 'Я согласен на обработку моих данных для этого предложения и их передачу на зарубежные серверы сервисом формы согласно <a href="/kvkk" target="_blank" rel="noopener">уведомлению о конфиденциальности</a> (на турецком).', kvl: 'Конфиденциальность (KVKK)' }
+  };
+  function L() { var l = document.documentElement.lang; return F[l] ? l : (l === 'tr' ? 'tr' : 'en'); }
+  window.eyFs = function (k) { return F[L()][k] || F.en[k]; };
+  function tr() {
+    var d = F[L()];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fs]'), function (el) { var v = d[el.getAttribute('data-fs')]; if (v !== undefined && el.innerHTML !== v) el.innerHTML = v; });
+    draw();
+  }
+
+  var form = document.getElementById('form'), sel = document.getElementById('tur'), box = document.getElementById('turChips');
+  if (!form || !sel || !box) return;
+  var steps = form.querySelectorAll('.fs-step'), back = document.getElementById('fsBack'), next = document.getElementById('fsNext');
+  var cnt = document.getElementById('fsCount'), bar = document.getElementById('fsBar'), err1 = document.getElementById('fsErr1');
+  var picked = -1, at = 1;
+
+  function chips() {
+    box.innerHTML = '';
+    Array.prototype.forEach.call(sel.options, function (o, i) {
+      var l = document.createElement('label'); l.className = 'chip';
+      var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'turc'; inp.value = i; inp.checked = i === picked;
+      var sp = document.createElement('span'); sp.textContent = o.textContent;
+      l.appendChild(inp); l.appendChild(sp); box.appendChild(l);
+    });
+  }
+  box.addEventListener('change', function (e) {
+    picked = +e.target.value; sel.selectedIndex = picked; err1.textContent = '';
+    setTimeout(function () { if (at === 1) go(2); }, 220);
+  });
+  function draw() {
+    if (cnt) cnt.textContent = at + ' / 3';
+    if (bar) bar.style.width = (at / 3 * 100) + '%';
+  }
+  function go(n, focus) {
+    if (n === 2 && picked < 0) { err1.textContent = window.eyFs('pick'); var f = box.querySelector('input'); if (f) f.focus(); return; }
+    at = n;
+    Array.prototype.forEach.call(steps, function (s) { s.classList.toggle('cur', +s.getAttribute('data-step') === n); });
+    form.classList.remove('at1', 'at2', 'at3'); form.classList.add('at' + n);
+    draw();
+    var top = form.getBoundingClientRect().top;
+    if (focus !== false && (top < 0 || top > innerHeight * .6)) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (focus !== false) { var cur = form.querySelector('.fs-step.cur'); var fi = cur && cur.querySelector(n === 3 ? '#ad' : 'input'); if (fi) try { fi.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  next.addEventListener('click', function () { go(at + 1); });
+  back.addEventListener('click', function () { go(at - 1); });
+  /* Enter tuşu ilk iki adımda formu göndermesin, sonraki adıma geçsin */
+  document.addEventListener('submit', function (e) {
+    if (e.target === form && form.classList.contains('fs-on') && at < 3) { e.preventDefault(); e.stopPropagation(); go(at + 1); }
+  }, true);
+  form.addEventListener('reset', function () { setTimeout(function () { picked = -1; chips(); go(1, false); }, 0); });
+
+  sel.selectedIndex = -1;
+  chips();
+  if (window.MutationObserver) {
+    new MutationObserver(chips).observe(sel, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(tr).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+  form.classList.add('fs-on');
+  go(1, false);
+  tr();
 })();
 </script>
 </body>

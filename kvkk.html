@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVKK Aydınlatma Metni | EY Studios TR</title>
+<meta name="description" content="EY Studios TR kişisel verilerin korunması aydınlatma metni: iletişim ve teklif formu ile hangi verilerin, hangi amaçla işlendiği ve haklarınız.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://eystudios.com.tr/kvkk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preload" href="media/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var _t=localStorage.getItem('ey-theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<style>
+  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 500 800; font-display: swap; src: url(media/fonts/bricolage.woff2) format('woff2'); }
+  @font-face { font-family: 'Hanken Grotesk'; font-weight: 400 600; font-display: swap; src: url(media/fonts/hanken.woff2) format('woff2'); }
+  :root { --bg: #F4F5F8; --surface: #FFFFFF; --ink: #0C1020; --muted: #4B546A; --line: #D5D9E3; --accent: #2B3DF5; --hero: #2B3DF5;
+    --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; --body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0B0E17; --surface: #131828; --ink: #ECEFF8; --muted: #A3ACC2; --line: #252C42; --accent: #8F9BFF; --hero: #111950; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #0B0E17; --surface: #131828; --ink: #ECEFF8; --muted: #A3ACC2; --line: #252C42; --accent: #8F9BFF; --hero: #111950; color-scheme: dark; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(820px, 100% - 2.5rem); margin-inline: auto; }
+  header { background: var(--hero); color: #fff; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+  .logo { color: #fff; text-decoration: none; font: 800 1.7rem/1 var(--display); letter-spacing: -.03em; }
+  .logo span { color: #00E5FF; text-shadow: 0 0 12px rgba(0,229,255,.7); margin-left: -2px; }
+  .home { color: #fff; font-weight: 600; text-decoration: none; border: 1.5px solid rgba(255,255,255,.7); border-radius: 10px; padding: .45rem .9rem; white-space: nowrap; }
+  .home:hover { background: #fff; color: #1B2BD0; }
+  main { padding-block: 2.5rem 3.5rem; }
+  h1 { font: 800 clamp(1.9rem, 6vw, 2.8rem)/1.08 var(--display); letter-spacing: -.03em; margin: 0 0 .6rem; overflow-wrap: anywhere; }
+  .upd { color: var(--muted); margin: 0 0 2rem; font-size: .95rem; }
+  article { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(1.2rem, 4vw, 2.2rem); }
+  h2 { font: 700 1.2rem/1.3 var(--display); letter-spacing: -.01em; margin: 1.9rem 0 .5rem; }
+  h2:first-child { margin-top: 0; }
+  p, li { overflow-wrap: anywhere; }
+  p { margin: 0 0 .8rem; }
+  ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
+  li { margin-bottom: .35rem; }
+  .box { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; padding-block: 1.6rem 2.2rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">E<span>Y</span></a><a class="home" href="/">← Ana sayfa</a></div></header>
+<main class="wrap">
+  <h1>KVKK Aydınlatma Metni</h1>
+  <p class="upd">Son güncelleme: 20 Aralık 2026</p>
+  <article>
+    <h2>1. Veri sorumlusu</h2>
+    <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu <b>EY Studios TR</b>’dir (Emre Yüksel). Bize <a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a> adresinden ya da <a href="tel:+905306284284">0530 628 42 84</a> numarasından ulaşabilirsiniz.</p>
+
+    <h2>2. Hangi verileri işliyoruz?</h2>
+    <ul>
+      <li><b>Teklif ve iletişim formu:</b> ad soyad, telefon, e-posta adresi, işletme türü, ihtiyaç ve zamanlama seçimleri, mesajınızda yazdıklarınız ve onay zamanı.</li>
+      <li><b>Bize kendiniz ulaştığınızda:</b> WhatsApp, telefon, e-posta veya Instagram üzerinden paylaştığınız bilgiler ve yazışmalar.</li>
+      <li><b>Teknik kayıtlar:</b> sitenin barındırıldığı sunucunun güvenlik amacıyla tuttuğu IP adresi, tarayıcı ve ziyaret zamanı gibi kayıtlar.</li>
+    </ul>
+    <p class="box">Sitemizde reklam veya takip çerezi, ziyaretçi istatistiği aracı kullanılmaz. Dil ve açık/koyu tema tercihiniz yalnızca kendi tarayıcınızda saklanır, bize gönderilmez. Sayfaların bağlantı kopsa da açılabilmesi için tarayıcınız sitenin bir kopyasını önbellekte tutabilir.</p>
+
+    <h2>3. Hangi amaçlarla işliyoruz?</h2>
+    <ul>
+      <li>Talebinize uygun teklif hazırlamak ve sizinle iletişime geçmek,</li>
+      <li>Sözleşme öncesi görüşmeleri yürütmek, anlaşma olursa hizmeti sunmak,</li>
+      <li>Yasal yükümlülüklerimizi yerine getirmek ve olası uyuşmazlıklarda hakkımızı korumak,</li>
+      <li>Sitenin güvenliğini sağlamak.</li>
+    </ul>
+
+    <h2>4. Hukuki sebep ve toplama yöntemi</h2>
+    <p>Verileriniz, form, e-posta, telefon ve mesajlaşma uygulamaları üzerinden elektronik ortamda, sizin tarafınızdan iletilerek toplanır. KVKK m.5/2 kapsamında; bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (c), hukuki yükümlülüğümüzün yerine getirilmesi (ç), bir hakkın tesisi, kullanılması veya korunması (e) ve temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz (f) hukuki sebeplerine dayanır. Yurt dışına aktarım için formdaki onay kutusuyla verdiğiniz açık rızaya (KVKK m.9) dayanırız.</p>
+
+    <h2>5. Verileri kimlere aktarıyoruz?</h2>
+    <ul>
+      <li><b>Form altyapısı:</b> Form mesajları, sunucuları yurt dışında (ABD) bulunan Formspree hizmeti üzerinden e-posta kutumuza iletilir.</li>
+      <li><b>Barındırma:</b> Site, sunucuları yurt dışında bulunan GitHub Pages üzerinde yayınlanır; teknik kayıtlar bu sağlayıcıda oluşur.</li>
+      <li><b>İletişim kanalları:</b> WhatsApp veya Instagram üzerinden yazarsanız, yazışma ilgili platformun (Meta) altyapısında gerçekleşir.</li>
+      <li><b>Ekibimiz:</b> Talebinizi yanıtlamak için gereken bilgiler, yalnızca işle ilgili ekip üyelerimizle paylaşılır.</li>
+      <li><b>Kamu kurumları:</b> Yalnızca kanunen yetkili kurum ve kuruluşların talebi halinde, gerektiği ölçüde.</li>
+    </ul>
+    <p>Verileriniz hiçbir şekilde satılmaz, kiralanmaz ve reklam amacıyla üçüncü kişilerle paylaşılmaz.</p>
+
+    <h2>6. Ne kadar süre saklıyoruz?</h2>
+    <p>Anlaşmayla sonuçlanmayan teklif talepleri en geç 1 yıl sonra silinir. Anlaşma olursa, sözleşme ve fatura bilgileri ilgili mevzuatta öngörülen süre boyunca saklanır; süre dolunca silinir, yok edilir veya anonim hale getirilir.</p>
+
+    <h2>7. Haklarınız</h2>
+    <p>KVKK m.11 uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini ve bu işlemlerin aktarılan kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz. Verdiğiniz açık rızayı dilediğiniz zaman geri alabilirsiniz.</p>
+
+    <h2>8. Başvuru</h2>
+    <p>Taleplerinizi, kimliğinizi doğrulamamıza yetecek bilgilerle birlikte <a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a> adresine yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Yanıtımızı yeterli bulmazsanız Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz.</p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 EY Studios TR</span><a href="/">eystudios.com.tr</a></div></footer>
+</body>
+</html>
