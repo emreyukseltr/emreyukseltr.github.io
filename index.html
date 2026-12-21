@@ -732,7 +732,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .browser { box-shadow: 0 30px 70px -20px rgba(4,8,60,.6); }
   .phone { right: 3%; bottom: -5%; width: 22%; transform: none; box-shadow: 0 20px 44px -10px rgba(4,8,60,.6); }
   .picker-link { margin-right: 1.4rem; }
-  @media (min-width: 961px) { .picker-btns button:nth-child(n+8) { display: none; } }
+  @media (min-width: 961px) { .picker-btns button:nth-child(n+7) { display: none; } }
   @media (max-width: 960px) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     .device { max-width: 620px; margin: 0; }
@@ -742,10 +742,22 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
     .picker-btns button { flex: none; min-height: 44px; }
   }
 
-  .block, .story-pin { border-top: 0; padding-block: clamp(4rem, 9vw, 7.5rem); }
+  .block, .story-pin { border-top: 0; padding-block: clamp(3.5rem, 6.4vw, 5.6rem); }
   .alt { background: var(--surface); }
   h2 { font-size: clamp(2.1rem, 5vw, 3.9rem); line-height: 1.02; margin-bottom: 1.1rem; }
   .sub { font-size: 1.12rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+
+  .wrap { width: min(1240px, 100% - 2.5rem); }
+  .pj { background: var(--bg); }
+  .pj-txt { justify-content: center; }
+  @media (min-width: 961px) {
+    /* Başlık solda, vitrin sağda; ikisi de ekran yüksekliğine göre ölçeklenir, sektör düğmeleri ilk ekranda kalır */
+    .hero { padding-block: clamp(.8rem, 3svh, 2.4rem) clamp(1.4rem, 4.5svh, 3.6rem); }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; gap: clamp(1rem, 3svh, 2rem) clamp(2rem, 4vw, 3.6rem); }
+    .hero h1 { grid-column: 1; font-size: clamp(2.6rem, min(5.3vw, 8.4svh), 3.95rem); }
+    .hero .right { grid-column: 2; grid-row: 1 / 3; }
+    .hero .device { margin: 0; max-width: max(400px, calc((100svh - 330px) * 1.6)); }
+  }
 
   /* Müşteriler: kart kutusu yok, her işletmenin kendi rengi */
   .live { gap: clamp(2.6rem, 5vw, 4.2rem) clamp(1.2rem, 3vw, 2.2rem); }
@@ -821,7 +833,13 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .closing form { color: var(--ink); border: 0; border-radius: 18px; padding: clamp(1.3rem, 3vw, 2.2rem); }
   .closing .status { min-height: 0; }
 
+  /* Koyu temada bölümler sert çizgi yerine birbirine karışarak geçer */
+  :root[data-theme="dark"] .alt { background: linear-gradient(to bottom, var(--bg), var(--surface) 9rem, var(--surface) calc(100% - 9rem), var(--bg)); }
+  :root[data-theme="dark"] .hero-shell { background: linear-gradient(to top, var(--bg), transparent 11rem), var(--hero-bg); }
+  :root[data-theme="dark"] .closing { background: linear-gradient(to bottom, var(--bg), transparent 16rem), linear-gradient(to top, var(--bg), transparent 11rem), var(--hero-bg); }
+
   footer { background: #0C1020; color: #C3C9DA; border-top: 0; padding-block: 3rem 2.4rem; }
+  :root[data-theme="dark"] footer { background: var(--bg); }
   footer .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.6rem clamp(2rem, 5vw, 4rem); align-items: baseline; }
   footer .logo { color: #fff; }
   footer .logo .st { display: inline; }
@@ -1327,7 +1345,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     </div>
   </section>
 
-  <section class="block" id="projeler" aria-labelledby="proje-baslik">
+  <section class="block alt" id="projeler" aria-labelledby="proje-baslik">
     <div class="wrap">
       <h2 id="proje-baslik" data-i18n="pj_h">Kendi ürünümüz.</h2>
       <p class="sub" data-i18n="pj_s">Müşteri sitelerinin yanında kendi fikirlerimizi de baştan sona ürüne dönüştürüyoruz. İlki yayında.</p>
@@ -1352,7 +1370,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     </div>
   </section>
 
-  <section class="block alt" id="sss" aria-labelledby="sss-baslik">
+  <section class="block" id="sss" aria-labelledby="sss-baslik">
     <div class="wrap split-l">
       <div>
       <h2 id="sss-baslik" data-i18n="sss_h">Sık sorulan sorular.</h2>
@@ -1395,7 +1413,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     </div>
   </section>
 
-  <section class="block" id="sektorler" aria-labelledby="sektor-baslik">
+  <section class="block alt" id="sektorler" aria-labelledby="sektor-baslik">
     <div class="wrap">
       <h2 id="sektor-baslik" data-i18n="sek_h">Mesleğinize göre web sitesi.</h2>
       <p class="sub" data-i18n="sek_s">Avukat, doktor, diyetisyen, diş hekimi, restoran ya da kuaför için web sitesi yaptırmak istiyorsanız, mesleğinize uygun hazır bir örnekle başlıyoruz. İçerik, renk ve logo işletmenize göre uyarlanır.</p>
@@ -1417,6 +1435,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         <article><h3><a href="/optik" data-i18n="sek14_t">Optik web sitesi</a></h3><p data-i18n="sek14_d">Çerçeveleri büyük fotoğraflarla gösterir; müşteri numarasına göre cam fiyatını görür, reçetesini WhatsApp'tan gönderir.</p></article>
         <article><h3><a href="/emlak" data-i18n="sek13_t">Emlakçı web sitesi</a></h3><p data-i18n="sek13_d">İlanlarınızı fotoğraf ve fiyatlarıyla listeler; müşteri kredi taksitini görür, yerinde görmek için WhatsApp'tan yazar.</p></article>
         <article><h3><a href="/mimar" data-i18n="sek12_t">Mimar ve iç mimar web sitesi</a></h3><p data-i18n="sek12_d">Projelerinizi büyük fotoğraflarla gösterir, müşteri proje türü ve metrekareyle görüşme ister.</p></article>
+        <article><h3><a href="/kuyumcu-super" data-i18n="sek18_t">Kuyumcu web sitesi</a></h3><p data-i18n="sek18_d">Alyans ve takılarınızı fotoğraflarla gösterir; müşteri modelini seçip fiyatını WhatsApp'tan sorar.</p></article>
       </div>
     </div>
   </section>
@@ -1650,7 +1669,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   if (stage && !reduce) {
     cycleTimer = setInterval(function () {
       if (document.hidden) return;
-      cur = (cur + 1) % 7;  /* geniş ekranda görünen ilk 7 sektör */
+      cur = (cur + 1) % 6;  /* geniş ekranda görünen ilk 6 sektör */
       setTheme(cur);
     }, 3800);
   }
@@ -2521,6 +2540,16 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     new MutationObserver(fixLink).observe(pl, { childList: true, characterData: true, subtree: true });
   }
 
+  var KUY = {
+    tr: ['Kuyumcu web sitesi', "Alyans ve takılarınızı fotoğraflarla gösterir; müşteri modelini seçip fiyatını WhatsApp'tan sorar."],
+    en: ['Jewellery store website', 'Shows your rings and jewellery in photos; customers pick a model and ask the price on WhatsApp.'],
+    de: ['Website für Juweliere', 'Zeigt Trauringe und Schmuck in Fotos; Kunden wählen ein Modell und fragen den Preis per WhatsApp an.'],
+    es: ['Web para joyerías', 'Muestra alianzas y joyas en fotos; el cliente elige un modelo y pregunta el precio por WhatsApp.'],
+    nl: ['Website voor juweliers', 'Toont trouwringen en sieraden in foto’s; klanten kiezen een model en vragen de prijs via WhatsApp.'],
+    fr: ['Site web pour bijouterie', 'Présente alliances et bijoux en photos ; le client choisit un modèle et demande le prix sur WhatsApp.'],
+    it: ['Sito web per gioiellerie', 'Mostra fedi e gioielli in foto; il cliente sceglie un modello e chiede il prezzo su WhatsApp.'],
+    ru: ['Сайт для ювелирного магазина', 'Показывает кольца и украшения на фото; клиент выбирает модель и узнаёт цену в WhatsApp.']
+  };
   var HOT = { tr: 'Önerimiz', en: 'Our pick', de: 'Unsere Empfehlung', es: 'Recomendado', nl: 'Onze aanrader', fr: 'Notre conseil', it: 'Consigliato', ru: 'Рекомендуем' };
   var TITLE = { tr: document.title, en: 'Websites for your business | EY Studios TR', de: 'Websites für Ihr Unternehmen | EY Studios TR', es: 'Sitios web para tu negocio | EY Studios TR', nl: 'Websites voor je bedrijf | EY Studios TR', fr: 'Sites web pour votre entreprise | EY Studios TR', it: 'Siti web per la tua attività | EY Studios TR', ru: 'Сайты для вашего бизнеса | EY Studios TR' };
   /* Telif yılı kendiliğinden güncel kalsın */
@@ -2532,6 +2561,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     var d = Object.assign({}, I.tr, I.en, I[lang] || {}, T[lang] || {});
     d.nav_cta = NAVCTA[lang] || d.nav4;
     d.pk_hot = HOT[lang] || HOT.en;
+    d.sek18_t = (KUY[lang] || KUY.en)[0]; d.sek18_d = (KUY[lang] || KUY.en)[1];
     var ex = EX[lang] || EX.en;
 
     document.documentElement.lang = lang;
