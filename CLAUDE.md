@@ -36,10 +36,13 @@ self-contained HTML file in the repo root.
 - **Home page language.** `eyPick()` (head of `index.html`, copied in `404.html`) opens the page in the visitor's browser
   language, with unsupported languages falling back to English. Search engine crawlers and English-language phones in
   Türkiye get Turkish. Never switch on `navigator.language` alone: Googlebot reports en-US and would index the page in English.
-  de/es/nl/fr/it/ru texts live mostly in `media/dil/<lang>.js` (loaded only for that language): when a Turkish or English text
-  changes, update those six files too, otherwise the visitor sees a stale or English line.
+  `index.html` itself is written in Turkish; every language's full texts (Turkish included, for switching back) are in
+  `media/dil/<lang>.js`, downloaded only when needed. When a text changes: edit `index.html`, `tr.js` and the other seven files,
+  then raise `eyDV` in the head. Address visitors formally in every language.
+- **Home page speed.** PageSpeed is 100 on phone and desktop; keep it: no layout reads (`scrollY`, `getBoundingClientRect`, `offset*`)
+  while the page loads, and hero shots need their small phone versions (`media/hero/d-N-s.webp` 680 px, `m-N-s.webp` 240 px).
 - **Home page design.** Flat cobalt opening and closing (`.hero-shell`, `.closing`), two quiet tones in between, real clients
-  first. Headings use Onest 600 (`media/fonts/onest*.woff2`), never 700/800, max. ~4.5rem; hero title and intro live in the `HERO` dict.
+  first. Headings use Onest 600 (`media/fonts/onest*.woff2`), never 700/800, max. ~4.5rem.
   No eyebrow labels above headings, no uppercase labels, no glow, ticker, grid pattern or scroll-reveal. Layout rules are in
   the "Sayfa düzeni" block at the end of the page's `<style>`. The share image is `og-image.jpg` (`og-image.png` is the old one, kept for old links).
 - `zeynep_alkoc.html` is now only a redirect to https://zeynepalkoc.av.tr (live since 14 Dec, CRLF line endings — preserve
