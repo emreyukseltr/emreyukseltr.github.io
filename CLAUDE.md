@@ -36,6 +36,8 @@ self-contained HTML file in the repo root.
 - **Home page language.** `eyPick()` (head of `index.html`, copied in `404.html`) opens the page in the visitor's browser
   language, with unsupported languages falling back to English. Search engine crawlers and English-language phones in
   Türkiye get Turkish. Never switch on `navigator.language` alone: Googlebot reports en-US and would index the page in English.
+  de/es/nl/fr/it/ru texts live mostly in `media/dil/<lang>.js` (loaded only for that language): when a Turkish or English text
+  changes, update those six files too, otherwise the visitor sees a stale or English line.
 - **Home page design.** Flat cobalt opening and closing (`.hero-shell`, `.closing`), two quiet tones in between, real clients
   first. Headings use Onest 600 (`media/fonts/onest*.woff2`), never 700/800, max. ~4.5rem; hero title and intro live in the `HERO` dict.
   No eyebrow labels above headings, no uppercase labels, no glow, ticker, grid pattern or scroll-reveal. Layout rules are in
