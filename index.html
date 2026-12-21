@@ -20,7 +20,8 @@
 <!-- /ey-guard -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(self!==top)top.location=self.location.href}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="disabled-adaptations" content="watch">
 <title>Web Tasarım ve Web Sitesi Yaptırma | 81 İlde Uzaktan | EY Studios TR</title>
 <meta name="description" content="İşletmenize özel web sitesi: 7.500 TL’den başlayan net fiyatlar, 3 iş gününden teslim, alan adı ve ilk yıl barındırma dahil. İstanbul, Ankara, İzmir ve 81 ile uzaktan web tasarım. EY Studios TR.">
 <meta name="keywords" content="web sitesi yaptırma, web tasarım, Emre Yüksel web tasarım, dijital çözümler, kurumsal web sitesi, avukat web sitesi, doktor web sitesi, EY Studios TR, web tasarım adana, web tasarım adıyaman, web tasarım afyonkarahisar, web tasarım ağrı, web tasarım aksaray, web tasarım amasya, web tasarım ankara, web tasarım antalya, web tasarım ardahan, web tasarım artvin, web tasarım aydın, web tasarım balıkesir, web tasarım bartın, web tasarım batman, web tasarım bayburt, web tasarım bilecik, web tasarım bingöl, web tasarım bitlis, web tasarım bolu, web tasarım burdur, web tasarım bursa, web tasarım çanakkale, web tasarım çankırı, web tasarım çorum, web tasarım denizli, web tasarım diyarbakır, web tasarım düzce, web tasarım edirne, web tasarım elazığ, web tasarım erzincan, web tasarım erzurum, web tasarım eskişehir, web tasarım gaziantep, web tasarım giresun, web tasarım gümüşhane, web tasarım hakkari, web tasarım hatay, web tasarım iğdır, web tasarım isparta, web tasarım istanbul, web tasarım izmir, web tasarım kahramanmaraş, web tasarım karabük, web tasarım karaman, web tasarım kars, web tasarım kastamonu, web tasarım kayseri, web tasarım kilis, web tasarım kırıkkale, web tasarım kırklareli, web tasarım kırşehir, web tasarım kocaeli, web tasarım konya, web tasarım kütahya, web tasarım malatya, web tasarım manisa, web tasarım mardin, web tasarım mersin, web tasarım muğla, web tasarım muş, web tasarım nevşehir, web tasarım niğde, web tasarım ordu, web tasarım osmaniye, web tasarım rize, web tasarım sakarya, web tasarım samsun, web tasarım şanlıurfa, web tasarım siirt, web tasarım sinop, web tasarım sivas, web tasarım şırnak, web tasarım tekirdağ, web tasarım tokat, web tasarım trabzon, web tasarım tunceli, web tasarım uşak, web tasarım van, web tasarım yalova, web tasarım yozgat, web tasarım zonguldak">
@@ -864,7 +865,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   @media (max-width: 620px) { .lang-btn { min-height: 36px; } footer .flinks a { padding-block: .3rem; } }
   /* Tam sayfa: masaüstünde her bölüm en az bir ekran, içerik ortada. Ölçüler ekran yüksekliğine göre küçülür */
   @media (min-width: 961px) {
-    :root { --cub: 61px; --bos: clamp(1rem, 3.4svh, 2.6rem); }
+    :root { --cub: calc(61px * var(--zb, 1)); --bos: clamp(1rem, 3.4svh, 2.6rem); }
     .hero-shell { min-height: 100svh; display: flex; flex-direction: column; }
     .hero-shell > .hero { flex: 1; display: grid; align-content: center; padding-block: clamp(.4rem, 1.5svh, 1.4rem) clamp(1.4rem, 6svh, 4.6rem); }
     .hero .wrap { grid-template-rows: 1fr auto auto 1fr; row-gap: 0; align-items: center; }
@@ -892,7 +893,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     #calismalar .dgrid:not(.short) ~ .dmore { display: none; }
     .dgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.9rem, 2.4svh, 1.8rem) 1.4rem; }
     .js .dgrid.short .dcard:nth-child(n+9) { display: none; }
-    .dgrid.short .dshot { aspect-ratio: auto; height: clamp(112px, calc((100svh - 590px) / 2), 230px); }
+    .dgrid.short .dshot { aspect-ratio: auto; height: clamp(112px, calc((100svh / var(--zb, 1) - 590px) / 2), 230px); }
     .dcard h3 { margin: .15rem 0 .2rem; }
     .dfilt { margin-bottom: clamp(.8rem, 2.4svh, 1.6rem); }
 
@@ -922,10 +923,10 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .closing address { gap: clamp(.5rem, 1.5svh, 1.1rem); }
   }
   @media (min-width: 961px) and (max-height: 1079px) { .dgrid.short .dcard p { display: none; } }
-  @media (min-width: 961px) and (min-height: 1080px) { .dgrid.short .dshot { height: clamp(112px, calc((100svh - 690px) / 2), 230px); } }
+  @media (min-width: 961px) and (min-height: 1080px) { .dgrid.short .dshot { height: clamp(112px, calc((100svh / var(--zb, 1) - 690px) / 2), 230px); } }
   /* Türkçe dışındaki dillerde başlık iki satıra çıkar, görseller o kadar kısalır */
-  @media (min-width: 961px) { html:not([lang="tr"]) .dgrid.short .dshot { height: clamp(96px, calc((100svh - 645px) / 2), 230px); } }
-  @media (min-width: 961px) and (min-height: 1080px) { html:not([lang="tr"]) .dgrid.short .dshot { height: clamp(112px, calc((100svh - 775px) / 2), 230px); } }
+  @media (min-width: 961px) { html:not([lang="tr"]) .dgrid.short .dshot { height: clamp(96px, calc((100svh / var(--zb, 1) - 645px) / 2), 230px); } }
+  @media (min-width: 961px) and (min-height: 1080px) { html:not([lang="tr"]) .dgrid.short .dshot { height: clamp(112px, calc((100svh / var(--zb, 1) - 775px) / 2), 230px); } }
   @media (min-width: 961px) and (max-height: 879px) {
     .lcard { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.2rem; }
     .ltxt p { font-size: .92rem; line-height: 1.42; }
@@ -950,6 +951,83 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .js .story-pin { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--cub) + var(--bos)) var(--bos); }
   }
   @media (min-width: 1600px) { .wrap { width: min(1400px, 100% - 2.5rem); } .hero h1 { font-size: clamp(2.6rem, min(5vw, 9.4svh), 5.2rem) !important; } }
+
+  /* Her ekran için ölçek. --zb: büyük ekranda (2K, 4K, televizyon) içerik ekranla birlikte büyür.
+     --zf: bölüm bir ekrana sığmıyorsa sayfa altındaki "sığdır" betiği küçültür (dil ne olursa olsun) */
+  .wrap { zoom: calc(var(--zb, 1) * var(--zf, 1)); }
+  .topbtn { zoom: var(--zb, 1); }
+  @media (min-width: 2100px) and (min-height: 1120px) { :root { --zb: 1.2; } }
+  @media (min-width: 2400px) and (min-height: 1240px) { :root { --zb: 1.35; } }
+  @media (min-width: 3000px) and (min-height: 1500px) { :root { --zb: 1.65; } }
+  @media (min-width: 3600px) and (min-height: 1800px) { :root { --zb: 2; } }
+  @media (min-width: 4800px) and (min-height: 2400px) { :root { --zb: 2.6; } }
+  @media (min-width: 7000px) and (min-height: 3600px) { :root { --zb: 4; } }
+  /* Dik duran büyük tablet: bölümler ekrandan uzun boşluk bırakmasın */
+  @media (min-width: 961px) and (max-aspect-ratio: 1/1) {
+    .hero-shell, .block:not(.story-static), .js .story-pin { min-height: min(100svh, 56rem); }
+    .closing { min-height: 0; }
+  }
+  /* Çentikli telefonlar */
+  @supports (padding: max(0px)) { .wrap { max-width: calc(100% - max(2.5rem, 2 * env(safe-area-inset-left, 0px), 2 * env(safe-area-inset-right, 0px)) ); } }
+  /* Yatay tutulan telefon: başlık solda, vitrin sağda; alt çubuk küçülüp sola yaslanır */
+  @media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+    .hero { padding-block: .4rem 1.6rem; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: .7rem 1.6rem; }
+    .hero h1 { grid-column: 1; font-size: clamp(1.7rem, 5vw, 2.6rem); }
+    .hero .right { grid-column: 2; grid-row: 1 / 3; }
+    .lede { font-size: 1rem; line-height: 1.5; margin-block: 0 1rem; }
+    .hero .btn { min-height: 44px; padding-block: .5rem; }
+    .block, .story-pin { padding-block: 2.6rem; }
+    .live, .an-wrap, .split-l { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .an-us { grid-column: 2; }
+    .mbar { left: max(12px, env(safe-area-inset-left, 0px)); right: auto; width: auto; grid-template-columns: repeat(3, auto); padding: .3rem; }
+    .mbar a { min-height: 44px; padding-inline: .9rem; }
+    .topbtn.lift { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  }
+  /* Katlanır telefonun dar kapağı ve küçük ekranlar */
+  @media (max-width: 319px) {
+    .wrap { width: calc(100% - 1.6rem); max-width: none; }
+    .site-head .wrap { gap: .3rem; }
+    .site-head .btn.head { padding: .5rem .6rem; font-size: .82rem; white-space: nowrap; }
+    .site-head #themeBtn { display: none; }
+    .lang-btn { padding: 6px 9px; }
+    .dfilt, .picker-btns { margin-inline: -.8rem; padding-inline: .8rem; }
+    .contact form, .closing form { padding: 1rem .9rem; }
+    .packs.v2 .pack, .packs.v2 .pack + .pack { padding: 1.1rem 1rem; }
+    .pj-txt { padding: 1.1rem 1rem; }
+    .btn { white-space: normal; }
+  }
+  /* Akıllı saat: tek sütun, büyük dokunma alanı; yalnızca gerekli olan */
+  @media (max-width: 250px) {
+    html { font-size: 14px; }
+    .wrap { width: calc(100% - 1rem); }
+    .site-head .btn.head, .stage, .picker, .proof, .sub, .story-pin, #analiz, .dcard p, .dlab, .ltxt p, .lvis .lm, .strip, .ptrust, .pj-vis, .pj-chips, #sektorler, .fcopy, .topbtn .ring { display: none !important; }
+    .site-head .wrap { padding-block: .5rem; }
+    .logo { font-size: 1.35rem; }
+    .hero { padding-block: .4rem 1.4rem; }
+    .hero h1, .closing h2 { font-size: 1.6rem; line-height: 1.12; }
+    h2, .pin h2 { font-size: 1.4rem; margin-bottom: .7rem; }
+    .lede { font-size: 1rem; line-height: 1.4; margin: .5rem 0 .8rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+    .cta-row { display: grid; gap: .5rem; }
+    .btn { width: 100%; min-height: 44px; padding: .5rem .7rem; justify-content: center; text-align: center; }
+    .block, .closing { padding-block: 1.6rem; }
+    .dgrid, .packs, .sectors, .live { grid-template-columns: minmax(0, 1fr) !important; gap: 1rem; }
+    .js .dgrid.short .dcard:nth-child(n+5) { display: none; }
+    .lvis { padding: 8% 8% 0; }
+    .packs.v2 .pack, .packs.v2 .pack + .pack { padding: 1rem .8rem; }
+    .pack .amt { font-size: 1.7rem; }
+    .pack li { overflow-wrap: anywhere; min-width: 0; hyphens: auto; }
+    .pack ul, .packs.v2 .pack { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+    .mbar { left: 6px; right: 6px; bottom: 4px; padding: .25rem; gap: .3rem; grid-template-columns: 1fr 1fr; }
+    .mbar .bb-q, .mbar span { display: none; }
+    .mbar a { min-height: 40px; }
+    .topbtn { width: 40px; height: 40px; right: 6px; bottom: 6px; }
+    .topbtn.lift { bottom: 58px; }
+    footer { padding-bottom: 3.6rem; }
+    .lang-dropdown { min-width: 0; width: 100%; }
+    .pj-brand > *, .pj-brand span, .pj-brand b { min-width: 0; overflow-wrap: anywhere; }
+    .pj-brand img { width: 40px; height: 40px; }
+  }
 
   /* Üst çubuk (masaüstü): hero geçilince gelir, bulunulan bölümü işaretler */
   .tbar { display: none; }
@@ -2558,6 +2636,37 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   tr();
 })();
 </script>
-
+<script>
+/* Sığdır: masaüstünde ekrana sığmayan bölümün içeriğini ölçüp küçültür. Dil, pencere boyu ya da yazı tipi değişince yeniden ölçer.
+   Ölçüm ResizeObserver içinde yapılır; tarayıcı yerleşimi zaten bitirdiği için yükleme hızını etkilemez. */
+(function () {
+  if (!('ResizeObserver' in window)) return;
+  var root = document.documentElement, mq = matchMedia('(min-width: 961px) and (min-aspect-ratio: 1/1)'), MIN = .8;
+  var list = [].map.call(document.querySelectorAll('.hero-shell > .hero, .block:not(.story-static), .story-pin, .closing'), function (s) { return { s: s, w: s.querySelector('.wrap'), z: 1, n: 0 }; }).filter(function (o) { return o.w; });
+  function box(o) { return o.s.classList.contains('hero') ? o.s.parentNode : o.s; }
+  var ro = new ResizeObserver(function (es) {
+    if (!mq.matches) return;
+    var H = innerHeight, todo = [];
+    es.forEach(function (e) {
+      var o = list.filter(function (x) { return x.w === e.target; })[0];
+      if (!o || o.n > 4) return;
+      var h = box(o).offsetHeight, c = o.w.getBoundingClientRect().height;
+      if (!c) return;
+      if (h > H + 1 && o.z > MIN) { o.n++; o.z = Math.max(MIN, Math.floor(o.z * Math.min(.985, (H - (h - c)) / c) * 1000) / 1000); todo.push(o); }
+      else o.n = 9;  /* sığdı: ziyaretçi soru açınca ya da tüm örnekleri gösterince yeniden küçültme */
+    });
+    if (todo.length) requestAnimationFrame(function () { todo.forEach(function (o) { o.w.style.setProperty('--zf', o.z); }); });
+  });
+  function again() {
+    list.forEach(function (o) { ro.unobserve(o.w); o.n = 0; if (o.z !== 1) { o.z = 1; o.w.style.removeProperty('--zf'); } });
+    requestAnimationFrame(function () { list.forEach(function (o) { ro.observe(o.w); }); });
+  }
+  var t; function soon() { clearTimeout(t); t = setTimeout(again, 120); }
+  addEventListener('resize', soon);
+  if ('MutationObserver' in window) new MutationObserver(soon).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  again();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+})();
+</script>
 </body>
 </html>
