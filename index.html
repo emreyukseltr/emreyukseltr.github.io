@@ -38,7 +38,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EY Studios TR">
 <meta property="og:url" content="https://eystudios.com.tr/">
-<meta property="og:title" content="İşletmenize yakışan web siteleri | EY Studios">
+<meta property="og:title" content="İşiniz kadar iyi bir web sitesi | EY Studios">
 <meta property="og:description" content="7.500 TL’den başlayan net fiyatlar, 3 iş gününden teslim. Yayındaki müşteri sitelerini ve sektörünüze uygun örnekleri inceleyin.">
 <meta property="og:image" content="https://eystudios.com.tr/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -46,7 +46,8 @@
 <meta property="og:image:alt" content="EY Studios: işletmenize yakışan, güven veren web siteleri">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="media/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fonts/onest-tr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* Açılış dili: 1) ziyaretçinin seçtiği, 2) tarayıcısının dili, 3) Türkçe.
@@ -90,9 +91,11 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
 </script>
 <style>
   /* Fontlar sitede barındırılır: Latin + Türkçe karakterler, tek dosya, değişken kalınlık */
-  @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500 800; font-display: swap; src: url(media/fonts/bricolage.woff2) format('woff2'); }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(media/fonts/onest.woff2) format('woff2'); unicode-range: U+0020-007E,U+00A0-00FF,U+0131,U+0152,U+0153,U+2013-2026; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(media/fonts/onest-tr.woff2) format('woff2'); unicode-range: U+011E,U+011F,U+0130,U+015E,U+015F,U+0178; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(media/fonts/onest-ru.woff2) format('woff2'); unicode-range: U+0401,U+0410-044F,U+0451; }
   /* Font gelene kadar ölçüleri eşitlenmiş sistem fontu: yüklenince satırlar kaymasın */
-  @font-face { font-family: 'Bricolage Fallback'; font-weight: 500 800; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('Roboto Bold'), local('Liberation Sans Bold'); size-adjust: 103%; ascent-override: 90.3%; descent-override: 26.2%; line-gap-override: 0%; }
+  @font-face { font-family: 'Onest Fallback'; font-weight: 500 800; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('Roboto Bold'), local('Liberation Sans Bold'); size-adjust: 99.1%; ascent-override: 97.9%; descent-override: 30.8%; line-gap-override: 0%; }
   @font-face { font-family: 'Hanken Fallback'; font-weight: 400 600; src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('Roboto'), local('Liberation Sans'); size-adjust: 100.4%; ascent-override: 99.6%; descent-override: 30.2%; line-gap-override: 0%; }
   @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(media/fonts/hanken.woff2) format('woff2'); }
   :root {
@@ -111,7 +114,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
     --tick-ink: #FFFFFF;
     --tick-dot: #8F9BFF;
     color-scheme: light;
-    --display: 'Bricolage Grotesque', 'Bricolage Fallback', 'Segoe UI', system-ui, sans-serif;
+    --display: 'Onest', 'Onest Fallback', 'Segoe UI', system-ui, sans-serif;
     --body: 'Hanken Grotesk', 'Hanken Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --radius: 12px;
   }
@@ -196,10 +199,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
 
   .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 8vw, 7rem); }
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-  h1 { font-family: var(--display); font-weight: 800; margin: 0 0 1.5rem; font-size: clamp(2.5rem, 5.6vw, 4.9rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
-  h1.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .32em 0 .1em; margin: -.32em 0 -.1em; }
-  h1.split .w > span { display: inline-block; transform: translateY(108%); animation: up .85s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + 150ms); }
-  @keyframes up { to { transform: none; } }
+  h1 { font-family: var(--display); font-weight: 600; margin: 0 0 1.5rem; font-size: clamp(2.5rem, 5.6vw, 4.9rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
   .lede { font-size: 1.22rem; color: rgba(255,255,255,.88); margin: 0 0 2rem; max-width: 46ch; }
   .opt { font-weight: 400; color: var(--muted); }
   .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -232,7 +232,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .site { position: relative; overflow: hidden; flex: 1; display: flex; flex-direction: column; gap: .8rem; padding: 1.2rem 1.4rem; background: var(--s-bg); color: var(--s-ink); transition: background-color .7s ease, color .7s ease; }
   .s-nav { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .8rem; }
   .s-links i { display: inline-block; width: 1.8rem; height: .28rem; background: currentColor; opacity: .25; border-radius: 2px; margin-left: .5rem; }
-  .s-big { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 2.3vw, 1.9rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 13ch; margin-top: auto; }
+  .s-big { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2.3vw, 1.9rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 13ch; margin-top: auto; }
   .s-sub { font-size: .78rem; opacity: .75; }
   .s-btn { align-self: flex-start; background: var(--s-acc); color: var(--s-on); font-size: .75rem; font-weight: 600; padding: .5rem .9rem; border-radius: 6px; transition: background-color .7s ease, color .7s ease; }
   .s-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
@@ -286,12 +286,12 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .strip dd { margin: 0; font-weight: 600; line-height: 1.35; }
 
   .block { padding-block: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--line); }
-  h2 { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 .9rem; max-width: 20ch; text-wrap: balance; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 .9rem; max-width: 20ch; text-wrap: balance; }
   .sub { color: var(--muted); max-width: 58ch; margin: 0 0 2.6rem; }
 
   .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.6rem, 3.5vw, 2.6rem) clamp(1.2rem, 3vw, 2.2rem); }
   .work { display: block; text-decoration: none; }
-  .work h3 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; margin: 1rem 0 .3rem; }
+  .work h3 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.02em; margin: 1rem 0 .3rem; }
   .work p { margin: 0 0 .6rem; color: var(--muted); font-size: 1rem; }
   .tag { font-weight: 600; font-size: .95rem; }
   .work.live .tag { color: var(--accent); }
@@ -302,14 +302,14 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .scr { aspect-ratio: 4 / 3; padding: 1rem 1.1rem; background: var(--s-bg); color: var(--s-ink); display: flex; flex-direction: column; gap: .5rem; overflow: hidden; }
   .scr .n { display: flex; justify-content: space-between; align-items: center; font-size: .7rem; font-weight: 600; }
   .scr .n em { font-style: normal; opacity: .7; font-weight: 500; }
-  .scr .big { font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.05; letter-spacing: -0.02em; margin-top: auto; max-width: 11ch; }
+  .scr .big { font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.05; letter-spacing: -0.02em; margin-top: auto; max-width: 11ch; }
   .scr .t { font-size: .68rem; opacity: .75; max-width: 24ch; line-height: 1.4; }
   .scr .b { align-self: flex-start; font-size: .68rem; font-weight: 600; padding: .4rem .75rem; border-radius: 6px; background: var(--s-acc); color: var(--s-on); }
 
   .packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
   .pack { padding: 1.6rem 1.6rem 1.8rem 0; }
   .pack + .pack { padding-left: 1.6rem; border-left: 1px solid var(--line); }
-  .pack h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 .3rem; }
+  .pack h3 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 .3rem; }
   .pack .for { color: var(--muted); margin: 0 0 1.2rem; }
   .pack ul { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .6rem; }
   .pack li { padding-left: 1.4rem; position: relative; }
@@ -328,7 +328,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .story-steps li:hover h3 { color: var(--ink); }
   .story-steps h3 span:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .story-steps li.on { border-left-color: var(--accent); }
-  .story-steps h3 { margin: 0; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.02em; font-weight: 700; }
+  .story-steps h3 { margin: 0; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.02em; font-weight: 600; }
   .story-steps p { margin: 0; color: var(--muted); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s ease, opacity .3s ease, margin .3s ease; }
   .story-steps li.on p { max-height: 7rem; opacity: 1; margin-top: .3rem; }
   .story-bar { height: 3px; background: var(--line); margin-top: 1.4rem; border-radius: 2px; overflow: hidden; }
@@ -382,7 +382,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
 
   .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; counter-reset: s; }
   .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 1rem; }
-  .steps li::before { content: counter(s); display: block; font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--accent); margin-bottom: .6rem; }
+  .steps li::before { content: counter(s); display: block; font-family: var(--display); font-weight: 600; font-size: 2.6rem; line-height: 1; color: var(--accent); margin-bottom: .6rem; }
   .steps h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 .35rem; }
   .steps p { margin: 0; color: var(--muted); }
 
@@ -424,10 +424,10 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .an-out { border: 1px solid var(--line); background: var(--surface); border-radius: calc(var(--radius) * 1.6); padding: clamp(1.1rem, 3.5vw, 2rem); display: grid; gap: 1.6rem; }
   .an-out[hidden] { display: none; }
   .an-us { display: flex; align-items: center; gap: .9rem; margin: 0; max-width: 720px; color: var(--muted); font-size: .98rem; line-height: 1.5; }
-  .an-us b { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 4px solid #12915A; color: var(--ink); font: 800 1.05rem/1 var(--display); }
+  .an-us b { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 4px solid #12915A; color: var(--ink); font: 600 1.05rem/1 var(--display); }
   .an-us button { border: 0; background: none; padding: .35rem 0; color: var(--accent); font: 600 1em/1.4 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .an-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
-  .an-top h3 { margin: 0; font: 700 1.3rem/1.2 var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .an-top h3 { margin: 0; font: 600 1.3rem/1.2 var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; }
   .an-top span { color: var(--muted); font-size: .9rem; }
   .an-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
   .an-steps li { display: flex; align-items: center; gap: .6rem; color: var(--muted); }
@@ -442,14 +442,14 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .an-ring circle { fill: none; stroke-width: 9; }
   .an-ring .bg { stroke: var(--line); }
   .an-ring .fg { stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1s ease; }
-  .an-ring text { font: 800 26px/1 var(--display); fill: var(--ink); }
+  .an-ring text { font: 600 26px/1 var(--display); fill: var(--ink); }
   .g { color: #0F8A4F; stroke: #0F8A4F; } .o { color: #C26A00; stroke: #C26A00; } .r { color: #C62828; stroke: #C62828; }
   :root[data-theme="dark"] .g { color: #3DDC97; stroke: #3DDC97; } :root[data-theme="dark"] .o { color: #FFB547; stroke: #FFB547; } :root[data-theme="dark"] .r { color: #FF7A70; stroke: #FF7A70; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .g { color: #3DDC97; stroke: #3DDC97; } :root:not([data-theme="light"]) .o { color: #FFB547; stroke: #FFB547; } :root:not([data-theme="light"]) .r { color: #FF7A70; stroke: #FF7A70; } }
-  .an-sec h4 { margin: 0 0 .7rem; font: 700 1.05rem/1.3 var(--display); }
+  .an-sec h4 { margin: 0 0 .7rem; font: 600 1.05rem/1.3 var(--display); }
   .an-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; }
   .an-metrics div { border: 1px solid var(--line); border-radius: 10px; padding: .7rem .85rem; display: grid; gap: .15rem; }
-  .an-metrics b { font: 800 1.25rem/1.2 var(--display); }
+  .an-metrics b { font: 600 1.25rem/1.2 var(--display); }
   .an-metrics span { color: var(--muted); font-size: .82rem; line-height: 1.3; }
   .an-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
   .an-list li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .5rem; align-items: start; overflow-wrap: anywhere; }
@@ -467,9 +467,9 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   @media (prefers-reduced-motion: reduce) { .an-steps li.run::before { animation: none; } .an-ring .fg { transition: none; } }
   /* Adım adım teklif formu (JS yoksa tüm adımlar görünür, klasik form gibi çalışır) */
   .fs-step { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 1.1rem; }
-  .fs-step legend { padding: 0; font: 700 1.25rem/1.25 var(--display); letter-spacing: -.01em; margin-bottom: .2rem; float: left; width: 100%; }
+  .fs-step legend { padding: 0; font: 600 1.25rem/1.25 var(--display); letter-spacing: -.01em; margin-bottom: .2rem; float: left; width: 100%; }
   .fs-step legend + * { clear: both; }
-  .fs-step .fs-sub { font: 700 1.05rem/1.25 var(--display); margin: .4rem 0 0; }
+  .fs-step .fs-sub { font: 600 1.05rem/1.25 var(--display); margin: .4rem 0 0; }
   .fs-note { margin: -.6rem 0 0; color: var(--muted); font-size: .92rem; }
   .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
   .chip { display: inline-flex; position: relative; font-weight: 500; font-size: .95rem; cursor: pointer; -webkit-tap-highlight-color: transparent; max-width: 100%; }
@@ -564,7 +564,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
     nav ul li.mli { display: block; }
     .mnav { display: flex; flex-direction: column; position: absolute; top: calc(100% - .35rem); left: 0; right: 0; background: #fff; color: #0C1020; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.35); padding: .4rem; z-index: 102; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
     .mnav.show { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease, visibility 0s; }
-    .mnav a { display: flex; align-items: center; min-height: 50px; padding: .2rem 1rem; text-decoration: none; color: #0C1020; font: 700 1.15rem/1.2 var(--display); letter-spacing: -.01em; border-radius: 0; overflow-wrap: anywhere; }
+    .mnav a { display: flex; align-items: center; min-height: 50px; padding: .2rem 1rem; text-decoration: none; color: #0C1020; font: 600 1.15rem/1.2 var(--display); letter-spacing: -.01em; border-radius: 0; overflow-wrap: anywhere; }
     .mnav a + a { border-top: 1px solid #eceef4; }
     .mnav a:active, .mnav a:focus-visible { background: #f4f5f8; }
     .mnav a.mcta { justify-content: center; margin-top: .4rem; border-top: 0; border-radius: 10px; background: #1B2BD0; color: #fff; font-family: var(--body); font-size: 1rem; }
@@ -600,7 +600,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
 
   .sectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.2rem; }
   .sectors article { border-top: 2px solid var(--ink); padding-top: 1rem; }
-  .sectors h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 .4rem; }
+  .sectors h3 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 .4rem; }
   .sectors h3 a { text-decoration: none; }
   .sectors h3 a:hover { color: var(--accent); }
   .sectors p { margin: 0; color: var(--muted); }
@@ -611,7 +611,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .pj-brand b { display: block; font-family: var(--display); font-size: 1.35rem; line-height: 1.1; }
   .pj-brand span { font-size: .88rem; color: #1D7355; font-weight: 600; }
   .pj-brand span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #43A585; margin-right: .4rem; vertical-align: middle; }
-  .pj h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.05; letter-spacing: -0.03em; margin: .4rem 0 0; }
+  .pj h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.05; letter-spacing: -0.03em; margin: .4rem 0 0; }
   .pj-txt > p { margin: 0; color: var(--muted); max-width: 52ch; }
   .pj-chips { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 0; padding: 0; }
   .pj-chips li { font-size: .85rem; font-weight: 600; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: 999px; }
@@ -651,7 +651,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .dshot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .dcard:hover .dshot, .dcard:focus-visible .dshot { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(12, 16, 32, .16); }
   .dlab { margin-top: .85rem; font: 600 .74rem/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-  .dcard h3 { font-family: var(--display); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.015em; margin: .25rem 0 .3rem; overflow-wrap: anywhere; }
+  .dcard h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; letter-spacing: -0.015em; margin: .25rem 0 .3rem; overflow-wrap: anywhere; }
   .dcard p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.45; }
   @media (max-width: 520px) { .dcard p { display: none; } .dcard h3 { font-size: 1rem; } .dlab { font-size: .68rem; } }
   .dnote { margin: 2rem 0 0; color: var(--muted); font-size: .88rem; }
@@ -668,7 +668,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .lvis .lm { position: absolute; right: 6%; bottom: -18%; width: 24%; height: auto; border-radius: 18px; border: 5px solid #111; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .55); }
   .ltxt { padding: clamp(1.3rem, 3vw, 2rem); display: flex; flex-direction: column; gap: .5rem; }
   .lsec { font: 600 .78rem/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .ltxt h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.025em; margin: 0; }
+  .ltxt h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.025em; margin: 0; }
   .ltxt p { margin: 0; color: var(--muted); }
   .lgo { align-self: flex-start; margin-top: .4rem; color: var(--accent); font-weight: 600; text-decoration: none; }
   .lgo:hover { text-decoration: underline; }
@@ -678,7 +678,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .packs.v2 .pack + .pack { padding-left: 1.6rem; border-left: 1px solid var(--line); }
   .packs.v2 .pack.hot { border: 2px solid var(--accent); box-shadow: 0 24px 50px -24px rgba(43, 61, 245, .45); }
   .pack .pbadge { position: absolute; z-index: 2; top: -13px; left: 1.4rem; background: var(--accent); color: var(--on-accent, #fff); font: 700 .74rem/1 var(--body); letter-spacing: .04em; padding: .5rem .8rem; border-radius: 99px; }
-  .pack .amt { font-family: var(--display); font-weight: 700; font-size: clamp(2.1rem, 4vw, 2.6rem); letter-spacing: -0.03em; margin: .2rem 0 1.1rem; }
+  .pack .amt { font-family: var(--display); font-weight: 600; font-size: clamp(2.1rem, 4vw, 2.6rem); letter-spacing: -0.03em; margin: .2rem 0 1.1rem; }
   .pack .eta { margin: -.6rem 0 1.1rem; font-weight: 600; color: var(--accent); }
   .pack .amt small { font: 500 .9rem/1 var(--body); color: var(--muted); letter-spacing: 0; margin-left: .3rem; }
   .packs.v2 .pack ul { margin-bottom: 1.4rem; }
@@ -699,7 +699,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .vcard:hover .vshot img { transform: scale(1.035); }
   .vcard:focus-visible { outline: none; }
   .vlab { position: absolute; left: .75rem; top: .75rem; max-width: calc(100% - 1.5rem); background: rgba(12, 16, 32, .8); color: #fff; font: 600 .8rem/1.2 var(--body); padding: .45rem .7rem; border-radius: 99px; }
-  .vcard h3 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; margin: 1.1rem 0 .35rem; }
+  .vcard h3 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.02em; margin: 1.1rem 0 .35rem; }
   .vcard p { margin: 0 0 .7rem; color: var(--muted); }
   .vcard .tag { margin-top: auto; color: var(--accent); }
   /* Telefon ve tablette uzun listeler yerine yana kaydırılan şerit */
@@ -726,7 +726,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
 
   .hero { padding-block: clamp(1.6rem, 4vw, 3.2rem) clamp(2.6rem, 5vw, 4.5rem); }
   .hero .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.6rem, 3vw, 2.6rem) clamp(2rem, 5vw, 4.5rem); align-items: start; }
-  .hero h1 { grid-column: 1 / -1; margin: 0; max-width: 17ch; font-size: clamp(2.6rem, 7.4vw, 6.2rem); line-height: .98; }
+  .hero h1 { grid-column: 1 / -1; margin: 0; max-width: 17ch; font-size: clamp(2.2rem, 10.4vw, 4.4rem); line-height: 1.05; letter-spacing: -.035em; }
   .stage { min-height: 0; padding: 0 0 1.6rem; perspective: none; }
   .device, .device:hover { max-width: none; transform: none; transition: none; animation: none; }
   .browser { box-shadow: 0 30px 70px -20px rgba(4,8,60,.6); }
@@ -744,7 +744,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
 
   .block, .story-pin { border-top: 0; padding-block: clamp(3.5rem, 6.4vw, 5.6rem); }
   .alt { background: var(--surface); }
-  h2 { font-size: clamp(2.1rem, 5vw, 3.9rem); line-height: 1.02; margin-bottom: 1.1rem; }
+  h2 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.1; letter-spacing: -.03em; margin-bottom: 1rem; }
   .sub { font-size: 1.12rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
 
   .wrap { width: min(1240px, 100% - 2.5rem); }
@@ -754,7 +754,7 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
     /* Başlık solda, vitrin sağda; ikisi de ekran yüksekliğine göre ölçeklenir, sektör düğmeleri ilk ekranda kalır */
     .hero { padding-block: clamp(.8rem, 3svh, 2.4rem) clamp(1.4rem, 4.5svh, 3.6rem); }
     .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; gap: clamp(1rem, 3svh, 2rem) clamp(2rem, 4vw, 3.6rem); }
-    .hero h1 { grid-column: 1; font-size: clamp(2.6rem, min(5.3vw, 8.4svh), 3.95rem); }
+    .hero h1 { grid-column: 1; font-size: clamp(2.6rem, min(5vw, 9.4svh), 4.5rem); }
     .hero .right { grid-column: 2; grid-row: 1 / 3; }
     .hero .device { margin: 0; max-width: max(400px, calc((100svh - 330px) * 1.6)); }
   }
@@ -823,13 +823,13 @@ if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeou
   .closing { background: var(--hero-bg); color: #fff; padding-block: clamp(4rem, 9vw, 7.5rem); }
   .closing :focus-visible { outline-color: #fff; }
   .closing form :focus-visible { outline-color: var(--accent); }
-  .closing h2 { grid-column: 1 / -1; font-weight: 800; font-size: clamp(2.8rem, 9vw, 7.4rem); line-height: .94; letter-spacing: -.045em; max-width: 11ch; margin: 0; }
+  .closing h2 { grid-column: 1 / -1; font-weight: 600; font-size: clamp(2.3rem, 6.4vw, 4.8rem); line-height: 1.05; letter-spacing: -.035em; max-width: 14ch; margin: 0; }
   .closing .contact { align-items: start; row-gap: clamp(1.8rem, 4vw, 3.4rem); }
   .closing .sub { color: #fff; margin: 0; }
   .closing address { gap: 1.1rem; }
   .closing address div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .closing address span { color: rgba(255,255,255,.86); font-size: .95rem; }
-  .closing address a, .closing address div > span:nth-child(2) { justify-self: start; color: #fff; font: 700 1.3rem/1.35 var(--display); letter-spacing: -.01em; text-underline-offset: 5px; text-decoration-thickness: 1.5px; overflow-wrap: anywhere; }
+  .closing address a, .closing address div > span:nth-child(2) { justify-self: start; color: #fff; font: 600 1.3rem/1.35 var(--display); letter-spacing: -.01em; text-underline-offset: 5px; text-decoration-thickness: 1.5px; overflow-wrap: anywhere; }
   .closing form { color: var(--ink); border: 0; border-radius: 18px; padding: clamp(1.3rem, 3vw, 2.2rem); }
   .closing .status { min-height: 0; }
 
@@ -901,9 +901,9 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 
   <section class="hero" aria-labelledby="baslik">
     <div class="wrap">
-      <h1 id="baslik" data-i18n="hero1">İşletmenize yakışan, ilk bakışta güven veren web siteleri.</h1>
+      <h1 id="baslik" data-i18n="hero1">İşiniz kadar iyi bir web sitesi.</h1>
       <div>
-        <p class="lede" data-i18n="hero2">Esnaf, klinik ve büro sahipleri için telefonda düzgün açılan, arama sonuçlarında bulunmaya hazır siteler kuruyoruz. Türkiye'nin her yerinden çalışıyoruz: görüşme telefonda, teslim internette.</p>
+        <p class="lede" data-i18n="hero2">İşletmeler, klinikler ve hukuk büroları için kurumsal web siteleri tasarlıyoruz. Tasarımdan alan adına, yayından Google ayarlarına kadar tüm süreci biz yürütüyoruz.</p>
         <div class="cta-row">
           <a class="btn light" href="#iletisim" data-i18n="h_btn1">Teklif iste</a>
           <a class="btn line" href="#musteriler" data-i18n="h_btn2">Çalışmalara bak</a>
@@ -1573,19 +1573,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-  /* ---- Başlığı kelime kelime aç ---- */
-  var h1 = document.getElementById('baslik');
-  if (h1 && !reduce) {
-    var words = h1.textContent.trim().split(/\s+/);
-    h1.innerHTML = '';
-    words.forEach(function (w, i) {
-      var o = document.createElement('span'); o.className = 'w';
-      var n = document.createElement('span'); n.textContent = w; n.style.setProperty('--i', i);
-      o.appendChild(n); h1.appendChild(o); h1.appendChild(document.createTextNode(' '));
-    });
-    h1.classList.add('split');
-  }
-
   /* ---- Canlı vitrin ---- */
   var themes = [
     { url: 'defnekayahukuk.com', name: 'Defne & Kaya Hukuk', big: 'Hakkınızı bilin.', sub: 'Ceza, aile, iş ve gayrimenkul hukuku.', btn: 'Ön görüşme talebi', bg: '#0E1320', ink: '#F3EEE4', acc: '#C9A25E', on: '#0E1320', card: '#1A2132' },
@@ -1974,8 +1961,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   const i18n = {
     "tr": { 
       "nav1": "Süreç", "nav2": "Çalışmalar", "nav3": "Paketler", "nav5": "Projeler", "pj_k": "Projeler", "pj_h": "Kendi ürünümüz.", "pj_s": "Müşteri sitelerinin yanında kendi fikirlerimizi de baştan sona ürüne dönüştürüyoruz. İlki yayında.", "pj1_live": "Yayında · okeybul.com.tr", "pj1_t": "Okeye bir kişi mi eksik?", "pj1_d": "Kahvehane oyunlarında eksik oyuncuyu bulan ücretsiz uygulama. Masanı aç, ilçendeki oyuncular katılsın, kafede buluşun. Fikir, tasarım, logo, sunucu ve tanıtım videosu tamamen EY Studios işi.", "pj1_c1": "81 il", "pj1_c2": "6 oyun", "pj1_c3": "Anlık bildirim", "pj1_c4": "Telefona kurulur", "pj1_c5": "Ücretsiz", "pj1_b1": "Projeyi incele", "pj1_b2": "Uygulamayı aç ↗", "nav4": "Teklif iste",
-      "hero1": "İşletmenize yakışan, ilk bakışta güven veren web siteleri.", 
-      "hero2": "Esnaf, klinik ve büro sahipleri için telefonda düzgün açılan, arama sonuçlarında bulunmaya hazır siteler kuruyoruz. Türkiye'nin her yerinden çalışıyoruz: görüşme telefonda, teslim internette.",
       "h_btn1": "Teklif iste", "h_btn2": "Çalışmalara bak",
       "pck_l": "Sektörünüzü seçin, sitenin nasıl görüneceğine bakın:",
       "p1": "Avukat", "p2": "Doktor", "p3": "Diyetisyen", "p4": "Diş kliniği", "p5": "Restoran", "p6": "Kuaför",
@@ -2020,8 +2005,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     },
     "en": { 
       "nav1": "Process", "nav2": "Portfolio", "nav3": "Packages", "nav5": "Projects", "pj_k": "Projects", "pj_h": "Our own product.", "pj_s": "Alongside client sites, we turn our own ideas into complete products. The first one is live.", "pj1_live": "Live · okeybul.com.tr", "pj1_t": "One player short for okey?", "pj1_d": "A free app that finds the missing player for Turkish café games. Open a table, players in your district join, you meet at the café. Idea, design, logo, server and promo video all by EY Studios.", "pj1_c1": "81 provinces", "pj1_c2": "6 games", "pj1_c3": "Push notifications", "pj1_c4": "Installable app", "pj1_c5": "Free", "pj1_b1": "View the project", "pj1_b2": "Open the app ↗", "nav4": "Get Quote",
-      "hero1": "Websites that suit your business and inspire trust.", 
-      "hero2": "I build mobile-friendly, SEO-ready sites for local businesses, clinics, and firms. Working globally: remote meetings, digital delivery.",
       "h_btn1": "Get Quote", "h_btn2": "View Work",
       "pck_l": "Select your industry to see how your site will look:",
       "p1": "Lawyer", "p2": "Doctor", "p3": "Dietitian", "p4": "Dental Clinic", "p5": "Restaurant", "p6": "Salon",
@@ -2066,8 +2049,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     },
     "de": { 
       "nav1": "Prozess", "nav2": "Portfolio", "nav3": "Pakete", "nav5": "Projekte", "pj_k": "Projekte", "pj_h": "Unser eigenes Produkt.", "pj_s": "Neben Kundenseiten machen wir aus eigenen Ideen komplette Produkte. Das erste ist online.", "pj1_live": "Online · okeybul.com.tr", "pj1_t": "Fehlt beim Okey ein Spieler?", "pj1_d": "Kostenlose App, die den fehlenden Mitspieler für türkische Kaffeehausspiele findet. Tisch öffnen, Spieler aus dem Bezirk machen mit, Treffen im Café. Idee, Design, Logo, Server und Werbevideo komplett von EY Studios.", "pj1_c1": "81 Provinzen", "pj1_c2": "6 Spiele", "pj1_c3": "Push-Nachrichten", "pj1_c4": "Installierbare App", "pj1_c5": "Kostenlos", "pj1_b1": "Projekt ansehen", "pj1_b2": "App öffnen ↗", "nav4": "Angebot",
-      "hero1": "Websites, die passen und Vertrauen schaffen.", 
-      "hero2": "Ich erstelle mobilfreundliche, SEO-bereite Websites für lokale Unternehmen und Kliniken. Weltweite Remote-Arbeit.",
       "h_btn1": "Angebot anfordern", "h_btn2": "Arbeiten ansehen",
       "pck_l": "Wählen Sie Ihre Branche:",
       "p1": "Anwalt", "p2": "Arzt", "p3": "Ernährungsberater", "p4": "Zahnklinik", "p5": "Restaurant", "p6": "Friseur",
@@ -2370,7 +2351,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         ze_s: 'Arabulucu avukat · Aydın', ze_d: 'Çalışma alanları, arabuluculuk süreci, görüşmeye hazırlık notları ve randevu talebi; meslek kurallarına uygun, sade bir tanıtım sitesi.'
       },
       en: {
-        hero2: 'We build mobile-friendly, search-ready websites for local businesses, clinics and firms. We work remotely across Türkiye and beyond: meetings by phone, delivery online.',
         su_2d: 'We show you the design and refine it based on your feedback.', su_4d: 'Need changes after launch? Just message us.',
         sss_faq: faq([['I’m in another city, how do we work?', 'The whole process is remote. We talk by phone or WhatsApp and you see the draft online. No need to meet in person.'], ['Do I pay for hosting and a domain?', 'The domain (.com or .com.tr) and hosting for the first year are included in the package price. The domain is registered in your business’s name, so the site always stays yours; after that there is only a yearly renewal fee.'], ['Will my site rank first on Google?', 'No one can guarantee rankings. We build the technical foundation the way search engines expect; rankings depend on competition and time.'], ['How long does it take?', 'Landing page 3 working days, booking site 5–7 working days, site with admin panel 7–10 working days. The clock starts once we have your logo, photos and details.'], ['What do I need to prepare?', 'Your logo, a few photos, your list of services and contact details. If you don’t have them, we plan it together.'], ['Can I request changes after launch?', 'You can ask us to update texts, photos and phone numbers. What is included is stated in the quote.']]),
         ilet_h: 'Tell us about your project, we’ll prepare a quote.', ilet_s: 'Briefly describe your business and what you need. We aim to reply the same day.',
@@ -2379,7 +2359,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         ze_s: 'Mediator lawyer · Aydın', ze_d: 'Practice areas, the mediation process, preparation notes and appointment requests; a plain, professional site within bar rules.'
       },
       de: {
-        hero2: 'Wir erstellen mobilfreundliche, suchmaschinenfertige Websites für lokale Unternehmen, Kliniken und Kanzleien. Wir arbeiten remote: Gespräche per Telefon, Lieferung online.',
         su_2d: 'Wir zeigen Ihnen den Entwurf und passen ihn nach Ihrem Feedback an.', su_4d: 'Änderungen nach dem Start? Schreiben Sie uns einfach.',
         sss_faq: faq([['Ich bin in einer anderen Stadt, wie arbeiten wir?', 'Alles läuft remote per Telefon oder WhatsApp, den Entwurf sehen Sie online. Ein persönliches Treffen ist nicht nötig.'], ['Zahle ich für Hosting und Domain?', 'Domain (.com oder .com.tr) und Hosting sind im ersten Jahr im Paketpreis enthalten. Die Domain wird auf Ihr Unternehmen registriert, die Website bleibt also immer Ihre; danach fällt nur die jährliche Verlängerung an.'], ['Lande ich bei Google auf Platz 1?', 'Platzierungen kann niemand garantieren. Wir legen die technische Basis für Suchmaschinen; das Ranking hängt von Wettbewerb und Zeit ab.'], ['Wie lange dauert es?', 'Landingpage 3 Werktage, Website mit Terminbuchung 5–7 Werktage, Website mit Verwaltungspanel 7–10 Werktage. Die Frist beginnt, sobald Logo, Fotos und Angaben vorliegen.'], ['Was muss ich vorbereiten?', 'Logo, einige Fotos, Leistungsliste und Kontaktdaten. Fehlt etwas, planen wir gemeinsam.'], ['Kann ich nach dem Start Änderungen verlangen?', 'Texte, Fotos und Telefonnummern aktualisieren wir auf Anfrage. Was enthalten ist, steht im Angebot.']]),
         ilet_h: 'Erzählen Sie uns von Ihrem Projekt, wir erstellen ein Angebot.', ilet_s: 'Beschreiben Sie kurz Ihr Unternehmen und Ihren Bedarf. Wir melden uns möglichst am selben Tag.',
@@ -2388,7 +2367,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         ze_s: 'Anwältin und Mediatorin · Aydın', ze_d: 'Tätigkeitsbereiche, Ablauf der Mediation, Hinweise zur Vorbereitung und Terminanfrage; eine schlichte Website im Rahmen des Berufsrechts.'
       },
       es: {
-        hero2: 'Creamos sitios para comercios, clínicas y despachos que se ven bien en el móvil y están listos para aparecer en las búsquedas. Trabajamos en remoto: reunión por teléfono, entrega por internet.',
         su_2d: 'Te mostramos el diseño y lo ajustamos según tus comentarios.', su_3d: 'Lo conectamos a tu dominio y lo probamos en móvil y ordenador.', su_4d: 'Si necesitas cambios después de publicar, escríbenos.',
         sek_s: 'Si quieres una web para abogado, médico, dietista, dentista, restaurante o peluquería, empezamos con un ejemplo de tu profesión. Contenido, color y logo se adaptan a tu negocio.',
         sss_faq: faq([['Estoy en otra ciudad, ¿cómo trabajamos?', 'Todo el proceso es remoto. Hablamos por teléfono o WhatsApp y ves el borrador por internet. No hace falta vernos.'], ['¿Tendré que pagar hosting y dominio?', 'El dominio (.com o .com.tr) y el hosting del primer año están incluidos en el precio del paquete. El dominio se registra a nombre de tu negocio, así la web siempre es tuya; después solo hay una renovación anual.'], ['¿Saldré primero en Google?', 'Nadie puede garantizar posiciones. Preparamos la base técnica para los buscadores; el ranking depende de la competencia y del tiempo.'], ['¿Cuánto tarda?', 'Página de presentación 3 días laborables, web con reservas 5–7, web con panel 7–10. El plazo empieza cuando tenemos tu logo, fotos y datos.'], ['¿Qué debo preparar?', 'Tu logo, algunas fotos, la lista de servicios y tus datos de contacto. Si no los tienes, lo planificamos juntos.'], ['¿Puedo hacer cambios después de publicar?', 'Puedes pedirnos actualizar textos, fotos o teléfono. Lo incluido en cada paquete se indica en el presupuesto.']]),
@@ -2399,7 +2377,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         ze_s: 'Abogada mediadora · Aydın', ze_d: 'Áreas de práctica, proceso de mediación, notas de preparación y solicitud de cita; una web sobria, dentro de las normas profesionales.'
       },
       nl: {
-        hero2: 'We bouwen websites voor ondernemers, klinieken en kantoren die goed werken op de telefoon en klaar zijn voor zoekmachines. We werken op afstand: gesprek per telefoon, oplevering online.',
         su_2d: 'We laten het ontwerp zien en passen het aan op basis van je feedback.', su_3d: 'We koppelen het aan je domein en testen op telefoon en computer.', su_4d: 'Wijzigingen nodig na livegang? Stuur ons gewoon een bericht.',
         sek_s: 'Wil je een website voor advocaat, arts, diëtist, tandarts, restaurant of kapper, dan starten we met een voorbeeld voor jouw beroep. Inhoud, kleur en logo passen we aan.',
         sss_faq: faq([['Ik woon in een andere stad, hoe werken we samen?', 'Alles gaat op afstand. We bellen of appen en je ziet het ontwerp online. Persoonlijk afspreken hoeft niet.'], ['Betaal ik voor hosting en domein?', 'Het domein (.com of .com.tr) en hosting voor het eerste jaar zitten in de pakketprijs. Het domein staat op naam van je bedrijf, dus de site blijft altijd van jou; daarna betaal je alleen de jaarlijkse verlenging.'], ['Sta ik eerst in Google?', 'Niemand kan posities garanderen. Wij zorgen voor de technische basis; de positie hangt af van concurrentie en tijd.'], ['Hoe lang duurt het?', 'Presentatiepagina 3 werkdagen, site met afspraken 5–7 werkdagen, site met beheerpaneel 7–10 werkdagen. De termijn start zodra we je logo, foto’s en gegevens hebben.'], ['Wat moet ik voorbereiden?', 'Je logo, enkele foto’s, je dienstenlijst en contactgegevens. Heb je die niet, dan plannen we het samen.'], ['Kan ik na livegang wijzigingen laten doen?', 'Teksten, foto’s en telefoonnummer passen we op verzoek aan. Wat inbegrepen is staat in de offerte.']]),
@@ -2409,7 +2386,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         ze_s: 'Advocaat-mediator · Aydın', ze_d: 'Rechtsgebieden, het mediationproces, voorbereidingstips en afspraakverzoek; een sobere site binnen de beroepsregels.'
       },
       fr: {
-        hero2: 'Nous créons des sites pour commerçants, cliniques et cabinets, lisibles sur mobile et prêts pour les moteurs de recherche. Nous travaillons à distance : échange par téléphone, livraison en ligne.',
         su_2d: 'Nous vous montrons le design et l’ajustons selon vos retours.', su_3d: 'Nous le relions à votre domaine et testons sur mobile et ordinateur.', su_4d: 'Pour toute modification après la mise en ligne, écrivez-nous.',
         sek_s: 'Pour un site d’avocat, de médecin, de diététicien, de dentiste, de restaurant ou de coiffeur, nous partons d’un exemple adapté à votre métier. Contenu, couleurs et logo sont personnalisés.',
         sss_faq: faq([['Je suis dans une autre ville, comment travaille-t-on ?', 'Tout se fait à distance. Nous échangeons par téléphone ou WhatsApp et vous voyez la maquette en ligne. Aucune rencontre nécessaire.'], ['Dois-je payer l’hébergement et le domaine ?', 'Le domaine (.com ou .com.tr) et l’hébergement de la première année sont inclus dans le prix du forfait. Le domaine est enregistré au nom de votre entreprise : le site reste toujours le vôtre ; ensuite, seul le renouvellement annuel est payant.'], ['Serai-je premier sur Google ?', 'Personne ne peut garantir un classement. Nous préparons la base technique pour les moteurs de recherche ; le classement dépend de la concurrence et du temps.'], ['Combien de temps cela prend-il ?', 'Page de présentation 3 jours ouvrés, site avec réservation 5 à 7 jours, site avec panneau d’administration 7 à 10 jours. Le délai démarre dès réception de votre logo, de vos photos et de vos informations.'], ['Que dois-je préparer ?', 'Votre logo, quelques photos, la liste de vos services et vos coordonnées. Sinon, nous planifions ensemble.'], ['Puis-je demander des modifications après la mise en ligne ?', 'Vous pouvez nous demander de mettre à jour textes, photos et numéro de téléphone. Ce qui est inclus est précisé dans le devis.']]),
@@ -2420,7 +2396,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         ze_s: 'Avocate médiatrice · Aydın', ze_d: 'Domaines d’activité, déroulé de la médiation, conseils de préparation et demande de rendez-vous ; un site sobre, conforme à la déontologie.'
       },
       it: {
-        hero2: 'Creiamo siti per negozianti, cliniche e studi professionali che si vedono bene sul telefono e sono pronti per i motori di ricerca. Lavoriamo da remoto: incontro per telefono, consegna online.',
         su_2d: 'Ti mostriamo il design e lo correggiamo in base ai tuoi feedback.', su_3d: 'Lo colleghiamo al tuo dominio e lo testiamo su telefono e computer.', su_4d: 'Se dopo la pubblicazione servono modifiche, scrivici.',
         sek_s: 'Se vuoi un sito per avvocato, medico, dietista, dentista, ristorante o parrucchiere, partiamo da un esempio adatto alla tua professione. Contenuti, colori e logo si adattano alla tua attività.',
         sss_faq: faq([['Sono in un’altra città, come lavoriamo?', 'Tutto avviene da remoto. Parliamo per telefono o WhatsApp e vedi la bozza online. Non serve incontrarsi.'], ['Devo pagare hosting e dominio?', 'Il dominio (.com o .com.tr) e l’hosting del primo anno sono inclusi nel prezzo del pacchetto. Il dominio è registrato a nome della tua attività, così il sito resta sempre tuo; dopo c’è solo il rinnovo annuale.'], ['Sarò primo su Google?', 'Nessuno può garantire le posizioni. Prepariamo la base tecnica per i motori di ricerca; la posizione dipende da concorrenza e tempo.'], ['Quanto ci vuole?', 'Pagina di presentazione 3 giorni lavorativi, sito con prenotazioni 5–7, sito con pannello 7–10. Il conteggio parte quando abbiamo logo, foto e informazioni.'], ['Cosa devo preparare?', 'Logo, alcune foto, elenco dei servizi e contatti. Se non li hai, li pianifichiamo insieme.'], ['Posso fare modifiche dopo la pubblicazione?', 'Puoi chiederci di aggiornare testi, foto e numero di telefono. Cosa è incluso è indicato nel preventivo.']]),
@@ -2431,7 +2406,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         ze_s: 'Avvocata mediatrice · Aydın', ze_d: 'Aree di attività, percorso di mediazione, note di preparazione e richiesta di appuntamento; un sito sobrio, nel rispetto della deontologia.'
       },
       ru: {
-        hero2: 'Мы создаём сайты для магазинов, клиник и офисов: удобные на телефоне и готовые к поиску. Работаем удалённо: встреча по телефону, сдача онлайн.',
         su_2d: 'Покажем дизайн и доработаем по вашим замечаниям.', su_3d: 'Подключим к вашему домену и проверим на телефоне и компьютере.', su_4d: 'Если после запуска понадобятся правки, просто напишите нам.',
         sek_s: 'Нужен сайт для юриста, врача, диетолога, стоматолога, ресторана или парикмахерской — начнём с готового примера для вашей профессии. Содержание, цвета и логотип подстраиваются под вас.',
         sss_faq: faq([['Я в другом городе, как мы работаем?', 'Весь процесс удалённый. Общаемся по телефону или в WhatsApp, черновик вы смотрите в интернете. Встречаться не нужно.'], ['Нужно ли платить за хостинг и домен?', 'Домен (.com или .com.tr) и хостинг на первый год входят в стоимость пакета. Домен регистрируется на ваш бизнес, поэтому сайт всегда остаётся вашим; дальше только ежегодное продление.'], ['Буду ли я первым в Google?', 'Позиции никто не гарантирует. Мы готовим техническую основу для поиска; место зависит от конкуренции и времени.'], ['Сколько времени занимает?', 'Сайт-визитка 3 рабочих дня, сайт с записью 5–7, сайт с панелью 7–10. Срок отсчитывается с момента получения логотипа, фото и данных.'], ['Что нужно подготовить?', 'Логотип, несколько фото, список услуг и контакты. Если их нет, спланируем вместе.'], ['Можно ли вносить правки после запуска?', 'Тексты, фото и номер телефона мы обновляем по запросу. Что входит в пакет, указано в предложении.']]),
@@ -2550,6 +2524,17 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     it: ['Sito web per gioiellerie', 'Mostra fedi e gioielli in foto; il cliente sceglie un modello e chiede il prezzo su WhatsApp.'],
     ru: ['Сайт для ювелирного магазина', 'Показывает кольца и украшения на фото; клиент выбирает модель и узнаёт цену в WhatsApp.']
   };
+  /* Açılış başlığı ve tanıtım cümlesi: 8 dilde tek yer */
+  var HERO = {
+    tr: ["İşiniz kadar iyi bir web sitesi.", "İşletmeler, klinikler ve hukuk büroları için kurumsal web siteleri tasarlıyoruz. Tasarımdan alan adına, yayından Google ayarlarına kadar tüm süreci biz yürütüyoruz."],
+    en: ["A website as good as your business.", "We design professional websites for businesses, clinics and law firms. We handle the whole process, from design and domain to launch and Google setup."],
+    de: ["Eine Website, so gut wie Ihr Unternehmen.", "Wir gestalten professionelle Websites für Unternehmen, Praxen und Kanzleien. Wir übernehmen den gesamten Prozess: Design, Domain, Veröffentlichung und Google-Einrichtung."],
+    es: ["Una web a la altura de su negocio.", "Diseñamos sitios web profesionales para empresas, clínicas y despachos de abogados. Nos encargamos de todo el proceso: diseño, dominio, publicación y configuración en Google."],
+    nl: ["Een website zo goed als uw bedrijf.", "Wij ontwerpen professionele websites voor bedrijven, klinieken en advocatenkantoren. Wij verzorgen het hele traject: ontwerp, domeinnaam, livegang en Google-instellingen."],
+    fr: ["Un site à la hauteur de votre entreprise.", "Nous concevons des sites professionnels pour les entreprises, les cliniques et les cabinets d’avocats. Nous prenons en charge tout le projet : design, nom de domaine, mise en ligne et configuration Google."],
+    it: ["Un sito all’altezza della sua attività.", "Progettiamo siti web professionali per aziende, cliniche e studi legali. Seguiamo l’intero processo: design, dominio, pubblicazione e configurazione su Google."],
+    ru: ["Сайт, достойный вашего бизнеса.", "Мы создаём профессиональные сайты для компаний, клиник и юридических фирм. Берём на себя весь процесс: дизайн, домен, запуск и настройку Google."]
+  };
   var HOT = { tr: 'Önerimiz', en: 'Our pick', de: 'Unsere Empfehlung', es: 'Recomendado', nl: 'Onze aanrader', fr: 'Notre conseil', it: 'Consigliato', ru: 'Рекомендуем' };
   var TITLE = { tr: document.title, en: 'Websites for your business | EY Studios TR', de: 'Websites für Ihr Unternehmen | EY Studios TR', es: 'Sitios web para tu negocio | EY Studios TR', nl: 'Websites voor je bedrijf | EY Studios TR', fr: 'Sites web pour votre entreprise | EY Studios TR', it: 'Siti web per la tua attività | EY Studios TR', ru: 'Сайты для вашего бизнеса | EY Studios TR' };
   /* Telif yılı kendiliğinden güncel kalsın */
@@ -2560,6 +2545,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   function swap(lang) {
     var d = Object.assign({}, I.tr, I.en, I[lang] || {}, T[lang] || {});
     d.nav_cta = NAVCTA[lang] || d.nav4;
+    d.hero1 = (HERO[lang] || HERO.en)[0]; d.hero2 = (HERO[lang] || HERO.en)[1];
     d.pk_hot = HOT[lang] || HOT.en;
     d.sek18_t = (KUY[lang] || KUY.en)[0]; d.sek18_d = (KUY[lang] || KUY.en)[1];
     var ex = EX[lang] || EX.en;

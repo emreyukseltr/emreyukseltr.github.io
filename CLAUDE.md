@@ -37,7 +37,8 @@ self-contained HTML file in the repo root.
   language, with unsupported languages falling back to English. Search engine crawlers and English-language phones in
   Türkiye get Turkish. Never switch on `navigator.language` alone: Googlebot reports en-US and would index the page in English.
 - **Home page design.** Flat cobalt opening and closing (`.hero-shell`, `.closing`), two quiet tones in between, real clients
-  first. No eyebrow labels above headings, no uppercase labels, no glow, ticker, grid pattern or scroll-reveal. Layout rules are in
+  first. Headings use Onest 600 (`media/fonts/onest*.woff2`), never 700/800, max. ~4.5rem; hero title and intro live in the `HERO` dict.
+  No eyebrow labels above headings, no uppercase labels, no glow, ticker, grid pattern or scroll-reveal. Layout rules are in
   the "Sayfa düzeni" block at the end of the page's `<style>`. The share image is `og-image.jpg` (`og-image.png` is the old one, kept for old links).
 - `zeynep_alkoc.html` is now only a redirect to https://zeynepalkoc.av.tr (live since 14 Dec, CRLF line endings — preserve
   them). Her site lives in the separate repo `emreyukseltr/zeynepalkoc` (CNAME zeynepalkoc.av.tr); make her changes there.
