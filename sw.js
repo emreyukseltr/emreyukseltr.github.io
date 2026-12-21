@@ -6,7 +6,7 @@
    Acil kapatma: bu dosyanın tamamını şu satırla değiştirip yayınlamak yeterli:
    self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>self.registration.unregister())));
 */
-var VER = 'ey-v2';
+var VER = 'ey-v3';
 var PAGES = VER + '-pages', ASSETS = VER + '-assets';
 var FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
@@ -31,8 +31,8 @@ function trim(name, max) {
 }
 
 var OFFLINE = '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bağlantı bekleniyor</title>' +
-  '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B1220;color:#E8ECF4;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;padding:24px}' +
-  'h1{font-size:1.4rem;margin:0 0 .5rem}p{color:#9AA6BB;margin:0 0 1.4rem}button{font:600 1rem system-ui,sans-serif;padding:.9rem 1.6rem;border:0;border-radius:12px;background:#38D6FF;color:#06121F;cursor:pointer}</style></head>' +
+  '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2B3DF5;color:#fff;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;padding:24px}' +
+  'h1{font-size:1.4rem;margin:0 0 .5rem}p{color:#DDE1FF;margin:0 0 1.4rem}button{font:600 1rem system-ui,sans-serif;padding:.9rem 1.6rem;border:0;border-radius:12px;background:#fff;color:#0C1020;cursor:pointer}</style></head>' +
   '<body><main><h1>İnternet bağlantısı bekleniyor</h1><p>Bağlantınız geri gelince sayfa kendiliğinden açılacak.</p><button onclick="location.reload()">Tekrar dene</button></main>' +
   '<script>addEventListener("online",function(){location.reload()});setInterval(function(){if(navigator.onLine)fetch(location.href,{cache:"no-store"}).then(function(r){if(r.ok)location.reload()}).catch(function(){})},5000)</script></body></html>';
 

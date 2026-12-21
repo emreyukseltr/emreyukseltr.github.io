@@ -218,7 +218,7 @@
  },
  "ex": {"types":["Lawyer / law firm","Doctor / clinic","Dietitian / consulting","Dental clinic","Restaurant / cafe","Hair / beauty salon","Other"],"ph":"Example: I need an introduction website for my new business."},
  "st": {"p":"preview","b":["Hi, I would like a website for my clinic.","Hi! Which services should we highlight?","Treatments, opening hours and an appointment form.","Got it, we’re preparing the first draft."],"g":"Live","n":[["New message","Could you update our Saturday opening hours?"],["Updated","The change is live."],["Thank you","The site always stays up to date."]]},
- "ar": ["Skip to content","Main menu","Menu","Choose your sector","Sector filter","View the OkeyBul project","Quick contact","Footer menu"],
+ "ar": ["Skip to content","Main menu","Menu","Choose your sector","Sector filter","View the OkeyBul project","Quick contact","Footer menu","Back to top"],
  "msg": {
   "req": "Please fill in your name and phone.",
   "mail": "Please enter a valid email address.",
@@ -254,6 +254,7 @@
   "more": "Show all samples",
   "opt": "(optional)",
   "arl": "Explicit consent",
+  "vc": "Save to contacts",
   "cpl": "Cookie policy",
   "pkSel": "Selected package",
   "pkClr": "Remove",

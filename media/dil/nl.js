@@ -218,7 +218,7 @@
  },
  "ex": {"types":["Advocaat / kantoor","Arts / kliniek","Diëtist / advies","Tandartspraktijk","Restaurant / café","Kapper / beautysalon","Anders"],"ph":"Voorbeeld: ik wil een website om mijn nieuwe bedrijf voor te stellen."},
  "st": {"p":"voorbeeld","b":["Hallo, ik wil een website voor mijn praktijk.","Hallo! Welke diensten laten we uitkomen?","Behandelingen, openingstijden en een afspraakformulier.","Begrepen, we maken het eerste ontwerp."],"g":"Online","n":[["Nieuw bericht","Kunt u onze zaterdagopeningstijden aanpassen?"],["Bijgewerkt","De wijziging staat online."],["Bedankt","De site blijft altijd actueel."]]},
- "ar": ["Naar de inhoud","Hoofdmenu","Menu","Kies uw branche","Branchefilter","OkeyBul-project bekijken","Snel contact","Voettekstmenu"],
+ "ar": ["Naar de inhoud","Hoofdmenu","Menu","Kies uw branche","Branchefilter","OkeyBul-project bekijken","Snel contact","Voettekstmenu","Terug naar boven"],
  "msg": {
   "req": "Vul naam en telefoon in.",
   "mail": "Vul een geldig e-mailadres in.",
@@ -254,6 +254,7 @@
   "more": "Toon alle voorbeelden",
   "opt": "(optioneel)",
   "arl": "Uitdrukkelijke toestemming",
+  "vc": "Contact opslaan",
   "cpl": "Cookiebeleid",
   "pkSel": "Gekozen pakket",
   "pkClr": "Verwijderen",

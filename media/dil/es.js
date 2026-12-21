@@ -218,7 +218,7 @@
  },
  "ex": {"types":["Abogado / bufete","Médico / clínica","Dietista / asesoría","Clínica dental","Restaurante / cafetería","Peluquería / salón de belleza","Otro"],"ph":"Ejemplo: necesito una web de presentación para mi nuevo negocio."},
  "st": {"p":"vista previa","b":["Hola, quiero una web para mi clínica.","¡Hola! ¿Qué servicios destacamos?","Tratamientos, horarios y un formulario de cita.","Entendido, preparamos el primer borrador."],"g":"Publicado","n":[["Mensaje nuevo","¿Puede actualizar nuestro horario del sábado?"],["Actualizado","El cambio ya está publicado."],["Gracias","La web siempre está al día."]]},
- "ar": ["Ir al contenido","Menú principal","Menú","Elija su sector","Filtro por sector","Ver el proyecto OkeyBul","Contacto rápido","Menú inferior"],
+ "ar": ["Ir al contenido","Menú principal","Menú","Elija su sector","Filtro por sector","Ver el proyecto OkeyBul","Contacto rápido","Menú inferior","Volver arriba"],
  "msg": {
   "req": "Rellene nombre y teléfono.",
   "mail": "Escriba un correo electrónico válido.",
@@ -254,6 +254,7 @@
   "more": "Ver todos los ejemplos",
   "opt": "(opcional)",
   "arl": "Consentimiento expreso",
+  "vc": "Guardar contacto",
   "cpl": "Política de cookies",
   "pkSel": "Paquete elegido",
   "pkClr": "Quitar",

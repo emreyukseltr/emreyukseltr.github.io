@@ -31,9 +31,10 @@
 <meta name="google-site-verification" content="c4HIWb7nwjMsuN1VyCU3hOdzS-oNmRjyN4XFIVIuv20">
 <link rel="canonical" href="https://eystudios.com.tr/">
 
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EY Studios TR">
@@ -64,7 +65,7 @@ window.eyPick=function(){
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='4';/* media/dil dosyaları değişince artır */
+window.eyDV='5';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -80,6 +81,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   "url": "https://eystudios.com.tr/",
   "logo": "https://eystudios.com.tr/favicon.png",
   "image": "https://eystudios.com.tr/og-image.jpg",
+  "priceRange": "7.500 TL - 20.000 TL",
   "telephone": "+905306284284",
   "email": "info@eystudios.com.tr",
   "sameAs": ["https://www.instagram.com/eystudios.tr/"],
@@ -860,6 +862,140 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   footer :focus-visible { outline-color: #fff; }
   @media (max-width: 960px) { footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; } footer .fcopy { grid-column: auto; } footer .flinks { justify-content: flex-start; } }
   @media (max-width: 620px) { .lang-btn { min-height: 36px; } footer .flinks a { padding-block: .3rem; } }
+  /* Tam sayfa: masaüstünde her bölüm en az bir ekran, içerik ortada. Ölçüler ekran yüksekliğine göre küçülür */
+  @media (min-width: 961px) {
+    :root { --cub: 61px; --bos: clamp(1rem, 3.4svh, 2.6rem); }
+    .hero-shell { min-height: 100svh; display: flex; flex-direction: column; }
+    .hero-shell > .hero { flex: 1; display: grid; align-content: center; padding-block: clamp(.4rem, 1.5svh, 1.4rem) clamp(1.4rem, 6svh, 4.6rem); }
+    .hero .wrap { grid-template-rows: 1fr auto auto 1fr; row-gap: 0; align-items: center; }
+    .hero h1 { grid-row: 2; margin-bottom: clamp(1rem, 3svh, 2rem); }
+    .hero h1 + div { grid-row: 3; grid-column: 1; }
+    .hero .right { grid-row: 1 / 5; }
+    .block:not(.story-static) { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-block: calc(var(--cub) + var(--bos)) var(--bos); }
+    h2, .pin h2 { font-size: clamp(1.9rem, min(4.2vw, 6svh), 3.3rem); margin-bottom: clamp(.5rem, 1.6svh, 1rem); }
+    .block .sub { max-width: 96ch; text-wrap: pretty; font-size: clamp(1rem, 2.1svh, 1.14rem); margin-bottom: clamp(1.1rem, 3.6svh, 2.8rem); }
+
+    .live { gap: clamp(1.1rem, 3.6svh, 2.8rem) clamp(1.6rem, 3vw, 3rem); }
+    .lcard { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.4rem; align-items: center; }
+    .lvis { aspect-ratio: 1.55; }
+    .ltxt { padding: 0; grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+    .ltxt .lgo { order: 5; margin-top: .4rem; }
+    .ltxt p { font-size: .97rem; line-height: 1.5; margin: .25rem 0 0; }
+
+    #calismalar h2 { max-width: none; }
+    /* Tümünü göster düğmesi filtrelerin yanında durur, bölüm bir ekrana sığar */
+    #calismalar .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.4rem; }
+    #calismalar .wrap > * { grid-column: 1 / -1; }
+    #calismalar .dfilt { grid-column: 1; margin-inline: 0; padding-inline: 2px; }
+    #calismalar .dmore { grid-column: 2; grid-row: 3; margin: 0; align-self: start; min-height: 44px; padding-block: 0; }
+    #calismalar .dgrid { grid-row: 4; }
+    #calismalar .dgrid:not(.short) ~ .dmore { display: none; }
+    .dgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.9rem, 2.4svh, 1.8rem) 1.4rem; }
+    .js .dgrid.short .dcard:nth-child(n+9) { display: none; }
+    .dgrid.short .dshot { aspect-ratio: auto; height: clamp(112px, calc((100svh - 590px) / 2), 230px); }
+    .dcard h3 { margin: .15rem 0 .2rem; }
+    .dfilt { margin-bottom: clamp(.8rem, 2.4svh, 1.6rem); }
+
+    .packs.v2 .pack, .packs.v2 .pack + .pack { padding: clamp(1rem, 2.8svh, 2.2rem) clamp(1.4rem, 2.2vw, 2.2rem); }
+    .packs.v2 .pack.hot { padding-block: calc(clamp(1rem, 2.8svh, 2.2rem) + 14px); }
+    .packs.v2 .pack .pbadge { margin-bottom: .6rem; }
+    .pack .for { margin-bottom: .7rem; }
+    .pack .amt { margin-bottom: 1rem; }
+    .pack ul { gap: clamp(.3rem, 1svh, .6rem); }
+    .strip { padding-block: clamp(1.5rem, 4.4svh, 2.6rem) 0; }
+    .ptrust { margin-top: clamp(.6rem, 1.8svh, 1.2rem); padding-block: 0; }
+
+    .an-wrap { align-items: center; }
+    #analiz h2 { font-size: clamp(2.4rem, min(5vw, 8svh), 4.4rem); }
+    #analiz .sub { margin-bottom: 0; }
+    .an-form input, .an-form .btn { min-height: 64px; font-size: 1.1rem; }
+    .an-us { font-size: 1.08rem; gap: 1.4rem; margin-top: clamp(.6rem, 3svh, 2rem); }
+    .an-us b { width: 104px; height: 104px; border-width: 7px; font-size: 1.9rem; }
+
+    .sectors { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.9rem, 3svh, 2.2rem) 2rem; }
+    .sectors p { font-size: .95rem; line-height: 1.45; }
+
+    /* Kapanış ile alt bilgi birlikte bir ekran */
+    .closing { min-height: calc(100svh - 14.8rem); display: flex; flex-direction: column; justify-content: center; align-items: center; padding-block: calc(var(--cub) + var(--bos)) var(--bos); }
+    .closing h2 { font-size: clamp(2.3rem, min(6.4vw, 8.4svh), 4.8rem); }
+    .closing .contact { row-gap: clamp(1.2rem, 3.6svh, 3rem); }
+    .closing address { gap: clamp(.5rem, 1.5svh, 1.1rem); }
+  }
+  @media (min-width: 961px) and (max-height: 1079px) { .dgrid.short .dcard p { display: none; } }
+  @media (min-width: 961px) and (min-height: 1080px) { .dgrid.short .dshot { height: clamp(112px, calc((100svh - 690px) / 2), 230px); } }
+  /* Türkçe dışındaki dillerde başlık iki satıra çıkar, görseller o kadar kısalır */
+  @media (min-width: 961px) { html:not([lang="tr"]) .dgrid.short .dshot { height: clamp(96px, calc((100svh - 645px) / 2), 230px); } }
+  @media (min-width: 961px) and (min-height: 1080px) { html:not([lang="tr"]) .dgrid.short .dshot { height: clamp(112px, calc((100svh - 775px) / 2), 230px); } }
+  @media (min-width: 961px) and (max-height: 879px) {
+    .lcard { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.2rem; }
+    .ltxt p { font-size: .92rem; line-height: 1.42; }
+  }
+  @media (min-width: 961px) and (max-height: 959px) {
+    .sectors { row-gap: .85rem; }
+    .sectors p { font-size: .88rem; line-height: 1.4; }
+  }
+  @media (min-width: 961px) and (max-height: 1039px) {
+    .packs.v2 .pack.hot { margin-block: -8px; padding-block: calc(1.3rem + 8px); }
+    .pack .for, .pack li { font-size: .92rem; line-height: 1.4; }
+    .pack .for { margin-bottom: .4rem; }
+    .pack h3 { font-size: 1.35rem; }
+    .pack .amt { font-size: 2rem; margin: 0 0 .8rem; }
+    .packs.v2 .pack .eta { margin-bottom: .6rem; font-size: .92rem; }
+    .packs.v2 .pack ul { margin-bottom: .9rem; }
+    .strip { padding-top: 1.3rem; font-size: .9rem; }
+    .strip dt { display: none; }
+    .ptrust { margin-top: .5rem; font-size: .9rem; }
+  }
+  @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+    .js .story-pin { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--cub) + var(--bos)) var(--bos); }
+  }
+  @media (min-width: 1600px) { .wrap { width: min(1400px, 100% - 2.5rem); } .hero h1 { font-size: clamp(2.6rem, min(5vw, 9.4svh), 5.2rem) !important; } }
+
+  /* Üst çubuk (masaüstü): hero geçilince gelir, bulunulan bölümü işaretler */
+  .tbar { display: none; }
+  @media (min-width: 961px) {
+    .tbar { display: block; position: fixed; inset: 0 0 auto; z-index: 60; background: var(--surface); border-bottom: 1px solid var(--line); transform: translateY(-101%); visibility: hidden; transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s .3s; }
+    .tbar.on { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+    .tbar .wrap { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.2rem); height: 60px; }
+    .tbar .logo { font-size: 1.5rem; margin-right: auto; color: var(--ink); }
+    .tbar .logo .logo-y { color: var(--accent); }
+    .tbar .logo .st { font-size: 1rem; }
+    .tbar a:not(.logo):not(.btn) { color: var(--muted); text-decoration: none; font-weight: 550; font-size: .97rem; padding: .5rem 0; white-space: nowrap; box-shadow: inset 0 0 0 transparent; transition: color .2s; }
+    .tbar a:not(.logo):not(.btn):hover { color: var(--ink); }
+    .tbar a[aria-current] { color: var(--ink) !important; box-shadow: inset 0 -2px 0 var(--accent) !important; }
+    .tbar .btn { min-height: 0; padding: .55rem 1.1rem; font-size: .95rem; }
+  }
+  footer { padding-bottom: 5.6rem; }  /* en alttaki bağlantılar düğmenin altında kalmasın */
+  /* Yukarı çık */
+  .topbtn { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 54; width: 50px; height: 50px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--accent); box-shadow: 0 6px 20px rgba(5, 8, 20, .2); cursor: pointer; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s .3s, background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .topbtn.on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1), background-color .2s, color .2s; }
+  .topbtn svg { grid-area: 1 / 1; }
+  .topbtn .ring { width: 50px; height: 50px; transform: rotate(-90deg); fill: none; stroke-width: 2.5; }
+  .topbtn .ring circle { stroke: var(--line); }
+  .topbtn .ring circle + circle { stroke: currentColor; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  @supports (animation-timeline: scroll()) {
+    .topbtn .ring circle + circle { animation: okunan linear both; animation-timeline: scroll(root block); }
+    @keyframes okunan { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+  @media (hover: hover) { .topbtn:hover { background: var(--accent); color: var(--on-accent, #fff); } .topbtn:hover .ring circle { stroke: transparent; } }
+  .topbtn:active { transform: scale(.94); }
+  @media (max-width: 760px) {
+    .topbtn { right: 14px; width: 46px; height: 46px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+    .topbtn .ring { width: 46px; height: 46px; }
+    .topbtn.lift { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+    .topbtn.form { opacity: 0; visibility: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tbar, .tbar.on, .topbtn, .topbtn.on { transition: none; } }
+  ::selection { background: #2B3DF5; color: #fff; }
+  .hero-shell ::selection, .closing ::selection, footer ::selection { background: #fff; color: #1B2BD0; }
+  .closing form ::selection { background: #2B3DF5; color: #fff; }
+  @media print {
+    .mbar, .tbar, .topbtn, .mnav, .lang-menu, .tbtn, .mbtn, .stage, .story-pin, #analiz, form, .skip { display: none !important; }
+    .story-static { display: block !important; }
+    .hero-shell, .closing, footer, .alt { background: #fff !important; color: #000 !important; }
+    .hero-shell *, .closing *, footer * { color: #000 !important; }
+    section, article, .plan { break-inside: avoid; }
+  }
 </style>
 <script>
 /* Sayfa yenilenince her zaman en baştan açılsın: tarayıcının kaydırma konumunu hatırlamasını kapat */
@@ -1532,26 +1668,49 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   </section>
 </main>
 
+<div class="tbar" id="tbar">
+  <nav class="wrap" aria-label="Ana menü" data-ar="1">
+    <a class="logo" href="/"><span class="logo-e">E</span><span class="logo-y">Y</span><span class="st">Studios</span></a>
+    <a href="#musteriler" data-i18n="mu_k">Müşterilerimiz</a>
+    <a href="#calismalar" data-i18n="cal_k">Örnek siteler</a>
+    <a href="#paketler" data-i18n="nav3">Paketler</a>
+    <a href="#surec" data-i18n="nav1">Süreç</a>
+    <a href="#analiz" data-an="nav">Analiz</a>
+    <a href="#iletisim" class="btn" data-i18n="nav_cta">Teklif iste</a>
+  </nav>
+</div>
+<button class="topbtn" id="topBtn" type="button" aria-label="Sayfanın başına dön" data-ar="8"><svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23.5" pathLength="1"/><circle cx="25" cy="25" r="23.5" pathLength="1"/></svg><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 <nav class="mbar" id="mbar" aria-label="Hızlı iletişim" data-ar="6">
   <a class="bb-call" href="tel:+905306284284"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fs="bbCall">Ara</span></a>
   <a class="bb-wa" href="https://wa.me/905306284284?text=Merhaba%2C%20web%20sitesi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3"/></svg><span data-fs="bbWa">WhatsApp</span></a>
   <a class="bb-q" href="#iletisim"><span data-fs="bbQ">Teklif al</span></a>
 </nav>
 <script>
-/* Mobil alt bar: hero geçilince görünür, iletişim formu ya da footer ekrandayken gizlenir */
+/* Üst çubuk, yukarı çık düğmesi ve mobil alt bar: hero geçilince görünür; alt bar iletişim formu ya da footer ekrandayken gizlenir */
 (function () {
   var bar = document.getElementById('mbar'); if (!bar) return;
-  var hide = {}, past = false;
-  function upd() { var on = past && !hide.f && !hide.c; bar.classList.toggle('on', on); }
-  function onScroll() { var p = scrollY > innerHeight * .7; if (p !== past) { past = p; upd(); } }
-  addEventListener('scroll', onScroll, { passive: true });  /* açılışta çağırma: yüklenirken scrollY okumak tüm sayfayı erkenden dizdirir */
+  var tb = document.getElementById('tbar'), up = document.getElementById('topBtn'), hide = {}, past = false;
+  function upd() { var on = past && !hide.f && !hide.c; bar.classList.toggle('on', on);
+    tb.classList.toggle('on', past); up.classList.toggle('on', past); up.classList.toggle('lift', on); up.classList.toggle('form', !!hide.c && !hide.f); }
+  up.addEventListener('click', function () { scrollTo(0, 0); var l = document.querySelector('.site-head .logo'); if (l) l.focus({ preventScroll: true }); });
+  /* scrollY okunmaz: yüklenirken okumak tüm sayfayı erkenden dizdirir */
   if ('IntersectionObserver' in window) {
+    var hero = document.querySelector('.hero-shell');
+    if (hero) new IntersectionObserver(function (es) { past = !es[es.length - 1].isIntersecting; upd(); }, { rootMargin: '-2px 0px -70% 0px' }).observe(hero);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { hide[e.target.tagName === 'FOOTER' ? 'f' : 'c'] = e.isIntersecting; });
       upd();
     }, { rootMargin: '0px 0px -10% 0px' });
-    var f = document.querySelector('footer'), c = document.getElementById('iletisim') || document.getElementById('form');
-    if (f) io.observe(f); if (c) io.observe(c);
+    var c = document.getElementById('iletisim');
+    addEventListener('DOMContentLoaded', function () { var f = document.querySelector('footer'); if (f) io.observe(f); });  /* footer bu betikten sonra geliyor */
+    if (c) io.observe(c);
+    /* Üst çubuğun hemen altındaki bölümün bağlantısını işaretle */
+    var link = {}; [].forEach.call(tb.querySelectorAll('a[href^="#"]:not(.btn)'), function (a) { link[a.getAttribute('href').slice(1)] = a; });
+    link.story = link.surec;
+    var now = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var a = link[e.target.id]; if (a) { if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } });
+    }, { rootMargin: '-12% 0px -87% 0px' });
+    ['musteriler', 'calismalar', 'paketler', 'story', 'analiz'].forEach(function (id) { var el = document.getElementById(id); if (el) now.observe(el); });
   }
 })();
 </script>
@@ -1565,7 +1724,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       <a href="#projeler" data-i18n="nav5">Projeler</a>
       <a href="#sss" data-i18n="sss_k">Sorular</a>
     </nav>
-    <div class="fcon"><a href="tel:+905306284284">0530 628 42 84</a><a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a><a href="https://www.instagram.com/eystudios.tr/" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="fcon"><a href="tel:+905306284284">0530 628 42 84</a><a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a><a href="https://www.instagram.com/eystudios.tr/" target="_blank" rel="noopener">Instagram</a><a href="/ey-studios.vcf" download data-fs="vc">Rehbere kaydet</a></div>
     <span class="fcopy" data-i18n="foot1">© 2026 EY Studios TR. Tüm hakları saklıdır.</span>
     <span class="flinks"><a href="/kvkk" data-fs="kvl">KVKK Aydınlatma Metni</a><a href="/acik-riza" data-fs="arl">Açık Rıza Metni</a><a href="/cerez-politikasi" data-fs="cpl">Çerez Politikası</a></span>
   </div>

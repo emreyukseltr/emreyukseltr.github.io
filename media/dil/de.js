@@ -218,7 +218,7 @@
  },
  "ex": {"types":["Anwalt / Kanzlei","Arzt / Klinik","Ernährungsberater / Beratung","Zahnklinik","Restaurant / Café","Friseur / Beautysalon","Sonstiges"],"ph":"Beispiel: Ich brauche eine Vorstellungswebsite für mein neues Unternehmen."},
  "st": {"p":"Vorschau","b":["Hallo, ich möchte eine Website für meine Klinik.","Hallo! Welche Leistungen sollen wir hervorheben?","Behandlungen, Öffnungszeiten und ein Terminformular.","Verstanden, wir bereiten den ersten Entwurf vor."],"g":"Online","n":[["Neue Nachricht","Können Sie unsere Samstagszeiten aktualisieren?"],["Aktualisiert","Die Änderung ist online."],["Danke","Die Seite bleibt immer aktuell."]]},
- "ar": ["Zum Inhalt springen","Hauptmenü","Menü","Branche wählen","Branchenfilter","OkeyBul-Projekt ansehen","Schnellkontakt","Fußmenü"],
+ "ar": ["Zum Inhalt springen","Hauptmenü","Menü","Branche wählen","Branchenfilter","OkeyBul-Projekt ansehen","Schnellkontakt","Fußmenü","Zurück nach oben"],
  "msg": {
   "req": "Bitte Name und Telefon ausfüllen.",
   "mail": "Bitte eine gültige E-Mail-Adresse eingeben.",
@@ -254,6 +254,7 @@
   "more": "Alle Beispiele zeigen",
   "opt": "(optional)",
   "arl": "Einwilligungserklärung",
+  "vc": "Kontakt speichern",
   "cpl": "Cookie-Richtlinie",
   "pkSel": "Gewähltes Paket",
   "pkClr": "Entfernen",

@@ -218,7 +218,7 @@
  },
  "ex": {"types":["Avukat / hukuk bürosu","Doktor / klinik","Diyetisyen / danışmanlık","Diş kliniği","Restoran / kafe","Kuaför / güzellik salonu","Diğer"],"ph":"Örnek: Yeni açtığım işletme için tanıtım sitesi istiyorum."},
  "st": {"p":"önizleme","b":["Merhaba, diş kliniğim için bir web sitesi istiyorum.","Merhaba! Hangi hizmetleri öne çıkaralım?","Tedaviler, çalışma saatleri ve randevu formu.","Anladım, ilk taslağı hazırlıyoruz."],"g":"Yayında","n":[["Yeni mesaj","Cumartesi çalışma saatimizi güncelleyebilir misiniz?"],["Güncellendi","Değişiklik yayında."],["Teşekkürler","Site her zaman güncel kalıyor."]]},
- "ar": ["İçeriğe geç","Ana menü","Menü","Sektör seçin","Sektör filtresi","OkeyBul projesini incele","Hızlı iletişim","Alt menü"],
+ "ar": ["İçeriğe geç","Ana menü","Menü","Sektör seçin","Sektör filtresi","OkeyBul projesini incele","Hızlı iletişim","Alt menü","Sayfanın başına dön"],
  "msg": {
   "req": "Ad soyad ve telefon alanlarını doldurun.",
   "mail": "Lütfen geçerli bir e-posta adresi yazın.",
@@ -254,6 +254,7 @@
   "more": "Tüm örnekleri göster",
   "opt": "(isteğe bağlı)",
   "arl": "Açık Rıza Metni",
+  "vc": "Rehbere kaydet",
   "cpl": "Çerez Politikası",
   "pkSel": "Seçilen paket",
   "pkClr": "Kaldır",

@@ -218,7 +218,7 @@
  },
  "ex": {"types":["Avocat / cabinet","Médecin / clinique","Diététicien / conseil","Clinique dentaire","Restaurant / café","Coiffeur / salon de beauté","Autre"],"ph":"Exemple : je souhaite un site de présentation pour ma nouvelle entreprise."},
  "st": {"p":"aperçu","b":["Bonjour, je voudrais un site pour mon cabinet.","Bonjour ! Quels services mettons-nous en avant ?","Soins, horaires et un formulaire de rendez-vous.","C’est noté, nous préparons la première maquette."],"g":"En ligne","n":[["Nouveau message","Pouvez-vous mettre à jour nos horaires du samedi ?"],["Mis à jour","La modification est en ligne."],["Merci","Le site reste toujours à jour."]]},
- "ar": ["Aller au contenu","Menu principal","Menu","Choisissez votre secteur","Filtre par secteur","Voir le projet OkeyBul","Contact rapide","Menu de pied de page"],
+ "ar": ["Aller au contenu","Menu principal","Menu","Choisissez votre secteur","Filtre par secteur","Voir le projet OkeyBul","Contact rapide","Menu de pied de page","Revenir en haut"],
  "msg": {
   "req": "Veuillez remplir nom et téléphone.",
   "mail": "Veuillez saisir une adresse e-mail valide.",
@@ -254,6 +254,7 @@
   "more": "Voir tous les exemples",
   "opt": "(facultatif)",
   "arl": "Consentement explicite",
+  "vc": "Enregistrer le contact",
   "cpl": "Politique de cookies",
   "pkSel": "Formule choisie",
   "pkClr": "Retirer",
