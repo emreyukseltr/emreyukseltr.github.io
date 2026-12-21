@@ -48,6 +48,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="media/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Açılış dili: 1) ziyaretçinin seçtiği, 2) tarayıcısının dili, 3) Türkçe.
+   Arama motorları dil tercihi bildirmez, varsayılanı (Türkçe) görür. Türkiye'deki İngilizce telefonlar da Türkçe açılır. */
+window.eyPick=function(){
+  var A=['tr','en','de','nl','es','fr','it','ru'],s=null;
+  try{s=localStorage.getItem('ey-lang')}catch(e){}
+  if(A.indexOf(s)>=0)return{l:s};
+  if(/googlebot|google-inspectiontool|googleother|lighthouse|bingbot|yandex\w*bot|applebot|duckduckbot|baiduspider|petalbot/i.test(navigator.userAgent))return{l:'tr'};
+  var L=[].slice.call(navigator.languages||[navigator.language||'tr']).map(function(x){return String(x).slice(0,2).toLowerCase()}),n=L[0]||'tr',z='';
+  if(n==='az'||n==='ku')n='tr';
+  if(A.indexOf(n)<0)n='en';
+  try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+  if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
+  return{l:n};
+};
+window.eyStart=eyPick();
+/* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
+if(eyStart.l!=='tr'){document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
+</script>
 <script>document.documentElement.classList.add('js');try{var _t=localStorage.getItem('ey-theme');if(_t==='dark'||_t==='light'){document.documentElement.setAttribute('data-theme',_t);}}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -171,6 +190,7 @@
   .lang-option span { font-weight: 500; opacity: .8; }
   .lang-dropdown :focus-visible { outline-offset: -3px; outline-color: #1B2BD0; }
   main, footer, .hero .wrap, .ticker { transition: opacity .16s ease; }
+  html.ey-wait body { visibility: hidden; }
   html.ey-fade main, html.ey-fade footer, html.ey-fade .hero .wrap, html.ey-fade .ticker { opacity: 0; }
   .anchor { display: block; height: 0; scroll-margin-top: 0; }
 
@@ -2443,6 +2463,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     new MutationObserver(fixLink).observe(pl, { childList: true, characterData: true, subtree: true });
   }
 
+  var TITLE = { tr: document.title, en: 'Websites for your business | EY Studios TR', de: 'Websites für Ihr Unternehmen | EY Studios TR', es: 'Sitios web para tu negocio | EY Studios TR', nl: 'Websites voor je bedrijf | EY Studios TR', fr: 'Sites web pour votre entreprise | EY Studios TR', it: 'Siti web per la tua attività | EY Studios TR', ru: 'Сайты для вашего бизнеса | EY Studios TR' };
   /* Telif yılı kendiliğinden güncel kalsın */
   function year() { var f = document.querySelector('footer [data-i18n="foot1"]'); if (f) f.textContent = f.textContent.replace(/20\d\d/, Math.max(2026, new Date().getFullYear())); }
   year();
@@ -2454,6 +2475,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     var ex = EX[lang] || EX.en;
 
     document.documentElement.lang = lang;
+    document.title = TITLE[lang] || TITLE.en;
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
       var k = el.getAttribute('data-i18n');
       if (k === 'p_link') return;
@@ -2512,13 +2534,11 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 
   /* ---------- Açılışta dil seç ---------- */
   setBtn('tr');
-  var start = null;
-  try { start = localStorage.getItem('ey-lang'); } catch (e) {}
-  /* Varsayılan her zaman Türkçe (Google da sayfayı Türkçe görsün); yabancı tarayıcıya kendi dilinde küçük bir öneri çıkar */
-  if (start && start !== 'tr' && LANGS[start]) apply(start, true);
-  else if (!start) {
-    var nav = (navigator.language || 'tr').slice(0, 2).toLowerCase();
-    var ASK = { en: ['View this site in English', 'Close'], de: ['Seite auf Deutsch ansehen', 'Schließen'], es: ['Ver el sitio en español', 'Cerrar'], nl: ['Bekijk de site in het Nederlands', 'Sluiten'], fr: ['Voir le site en français', 'Fermer'], it: ['Vedi il sito in italiano', 'Chiudi'], ru: ['Открыть сайт на русском', 'Закрыть'] };
+  var pick = window.eyStart || { l: 'tr' };
+  if (pick.l !== 'tr') {
+    try { apply(pick.l, true); } finally { document.documentElement.classList.remove('ey-wait'); }
+  } else if (pick.ask) {
+    var nav = pick.ask, ASK = { en: ['View this site in English', 'Close'] };
     if (ASK[nav]) {
       var ask = document.createElement('div');
       ask.className = 'lask'; ask.lang = nav;

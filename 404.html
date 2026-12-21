@@ -77,5 +77,36 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   <p>Adres yanlış yazılmış ya da sayfa taşınmış olabilir. Ana sayfadan örnek siteleri ve paketleri görebilir, aradığınızı bize yazabilirsiniz.</p>
   <div class="go"><a href="/">Ana sayfaya dön</a><a href="https://wa.me/905306284284" target="_blank" rel="noopener">WhatsApp’tan yazın</a></div>
 </main>
+<script>
+/* Açılış dili: 1) ziyaretçinin seçtiği, 2) tarayıcısının dili, 3) Türkçe.
+   Arama motorları dil tercihi bildirmez, varsayılanı (Türkçe) görür. Türkiye'deki İngilizce telefonlar da Türkçe açılır. */
+window.eyPick=function(){
+  var A=['tr','en','de','nl','es','fr','it','ru'],s=null;
+  try{s=localStorage.getItem('ey-lang')}catch(e){}
+  if(A.indexOf(s)>=0)return{l:s};
+  if(/googlebot|google-inspectiontool|googleother|lighthouse|bingbot|yandex\w*bot|applebot|duckduckbot|baiduspider|petalbot/i.test(navigator.userAgent))return{l:'tr'};
+  var L=[].slice.call(navigator.languages||[navigator.language||'tr']).map(function(x){return String(x).slice(0,2).toLowerCase()}),n=L[0]||'tr',z='';
+  if(n==='az'||n==='ku')n='tr';
+  if(A.indexOf(n)<0)n='en';
+  try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+  if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
+  return{l:n};
+};
+(function(){
+  var l=eyPick().l,D={
+    en:['Page not found','This page isn’t here.','The address may be mistyped or the page may have moved. You can see our sample sites and packages on the home page, or write to us.','Back to home','Write on WhatsApp','Home'],
+    de:['Seite nicht gefunden','Diese Seite gibt es hier nicht.','Vielleicht ist die Adresse falsch geschrieben oder die Seite wurde verschoben. Beispiele und Pakete finden Sie auf der Startseite, oder schreiben Sie uns.','Zur Startseite','Per WhatsApp schreiben','Startseite'],
+    es:['Página no encontrada','Esta página no está aquí.','Puede que la dirección esté mal escrita o que la página se haya movido. En la portada verás ejemplos y paquetes, o escríbenos.','Volver al inicio','Escribir por WhatsApp','Inicio'],
+    nl:['Pagina niet gevonden','Deze pagina is hier niet.','Misschien is het adres verkeerd getypt of is de pagina verplaatst. Op de startpagina vind je voorbeelden en pakketten, of stuur ons een bericht.','Naar de startpagina','Stuur een WhatsApp','Startpagina'],
+    fr:['Page introuvable','Cette page n’est pas ici.','L’adresse est peut-être mal saisie ou la page a été déplacée. Retrouvez nos exemples et forfaits sur l’accueil, ou écrivez-nous.','Retour à l’accueil','Écrire sur WhatsApp','Accueil'],
+    it:['Pagina non trovata','Questa pagina non è qui.','Forse l’indirizzo è sbagliato o la pagina è stata spostata. Nella home trovi esempi e pacchetti, oppure scrivici.','Torna alla home','Scrivi su WhatsApp','Home'],
+    ru:['Страница не найдена','Этой страницы здесь нет.','Возможно, адрес введён с ошибкой или страница перенесена. Примеры и пакеты есть на главной, или напишите нам.','На главную','Написать в WhatsApp','Главная']
+  }[l];
+  if(!D)return;
+  document.documentElement.lang=l;document.title=D[0]+' | EY Studios TR';
+  document.querySelector('.nf h1').textContent=D[1];document.querySelector('.nf p').textContent=D[2];
+  var a=document.querySelectorAll('.nf .go a');a[0].textContent=D[3];a[1].textContent=D[4];document.querySelector('.home').textContent=D[5];
+})();
+</script>
 </body>
 </html>

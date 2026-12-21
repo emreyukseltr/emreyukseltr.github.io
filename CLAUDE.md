@@ -33,6 +33,9 @@ self-contained HTML file in the repo root.
   "Tasarım & geliştirme: EY Studios". WhatsApp number is `905306284284`. The language choice is
   stored in localStorage under `ey-lang`, and the default language is Turkish. Booking messages go
   to the business in Turkish.
+- **Home page language.** `eyPick()` (head of `index.html`, copied in `404.html`) opens the page in the visitor's browser
+  language, with unsupported languages falling back to English. Search engine crawlers and English-language phones in
+  Türkiye get Turkish. Never switch on `navigator.language` alone: Googlebot reports en-US and would index the page in English.
 - `zeynep_alkoc.html` is now only a redirect to https://zeynepalkoc.av.tr (live since 14 Dec, CRLF line endings — preserve
   them). Her site lives in the separate repo `emreyukseltr/zeynepalkoc` (CNAME zeynepalkoc.av.tr); make her changes there.
   Her requests (13 Nov): no quotes/aphorisms, no script signature of her name, title written as "Arabulucu Avukat", address
