@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayfa bulunamadı | EY Studios TR</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=2">
+<script>try{var _t=localStorage.getItem('ey-theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<style>
+  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 500 800; font-display: swap; src: url(/media/fonts/bricolage.woff2) format('woff2'); }
+  @font-face { font-family: 'Hanken Grotesk'; font-weight: 400 600; font-display: swap; src: url(/media/fonts/hanken.woff2) format('woff2'); }
+  :root { --bg: #F4F5F8; --surface: #FFFFFF; --ink: #0C1020; --muted: #4B546A; --line: #D5D9E3; --accent: #2B3DF5; --hero: #2B3DF5;
+    --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; --body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #05060B; --surface: #0C0F18; --ink: #ECEFF8; --muted: #9EA7BD; --line: #1A1F2E; --accent: #8F9BFF; --hero: #0A0F33; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #05060B; --surface: #0C0F18; --ink: #ECEFF8; --muted: #9EA7BD; --line: #1A1F2E; --accent: #8F9BFF; --hero: #0A0F33; color-scheme: dark; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(820px, 100% - 2.5rem); margin-inline: auto; }
+  header { background: var(--hero); color: #fff; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+  .logo { color: #fff; text-decoration: none; font: 800 1.7rem/1 var(--display); letter-spacing: -.03em; }
+  .logo span { color: #00E5FF; text-shadow: 0 0 12px rgba(0,229,255,.7); margin-left: -2px; }
+  .home { color: #fff; font-weight: 600; text-decoration: none; border: 1.5px solid rgba(255,255,255,.7); border-radius: 10px; padding: .45rem .9rem; white-space: nowrap; }
+  .home:hover { background: #fff; color: #1B2BD0; }
+  main { padding-block: 2.5rem 3.5rem; }
+  h1 { font: 800 clamp(1.9rem, 6vw, 2.8rem)/1.08 var(--display); letter-spacing: -.03em; margin: 0 0 .6rem; overflow-wrap: anywhere; }
+  .upd { color: var(--muted); margin: 0 0 2rem; font-size: .95rem; }
+  article { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(1.2rem, 4vw, 2.2rem); }
+  h2 { font: 700 1.2rem/1.3 var(--display); letter-spacing: -.01em; margin: 1.9rem 0 .5rem; }
+  h2:first-child { margin-top: 0; }
+  p, li { overflow-wrap: anywhere; }
+  p { margin: 0 0 .8rem; }
+  ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
+  li { margin-bottom: .35rem; }
+  .box { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; color: var(--muted); }
+  .lnav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+  .lnav a { display: inline-block; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .92rem; }
+  .lnav a[aria-current] { color: var(--ink); border-color: var(--accent); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; padding-block: 1.6rem 2.2rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+  footer a { color: inherit; }
+  .nf { min-height: 62vh; display: grid; align-content: center; justify-items: start; }
+  .nf p { max-width: 46ch; color: var(--muted); font-size: 1.15rem; margin: 0 0 1.8rem; }
+  .nf .go { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .nf .go a { display: inline-flex; align-items: center; min-height: 50px; padding: .7rem 1.4rem; border-radius: 10px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .nf .go a:first-child { background: var(--hero); border-color: var(--hero); color: #fff; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/" aria-label="EY Studios TR ana sayfa">E<span>Y</span></a><a class="home" href="/">Ana sayfa</a></div></header>
+<main class="wrap nf">
+  <h1>Bu sayfa burada değil.</h1>
+  <p>Adres yanlış yazılmış ya da sayfa taşınmış olabilir. Ana sayfadan örnek siteleri ve paketleri görebilir, aradığınızı bize yazabilirsiniz.</p>
+  <div class="go"><a href="/">Ana sayfaya dön</a><a href="https://wa.me/905306284284" target="_blank" rel="noopener">WhatsApp’tan yazın</a></div>
+</main>
+</body>
+</html>
