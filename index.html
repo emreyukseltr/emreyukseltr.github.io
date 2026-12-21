@@ -64,7 +64,7 @@ window.eyPick=function(){
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='2';/* media/dil dosyaları değişince artır */
+window.eyDV='4';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -342,7 +342,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .layer.on { opacity: 1; }
   .theme-dental { --s-bg: #EEF3F0; --s-ink: #09130F; --s-acc: #0B8F7A; --s-on: #fff; --s-card: #D6E6E0; }
   .layer .site { height: 100%; }
-  .sshot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .sshot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
   .sphone .sshot { position: absolute; inset: 0; }
   .real .sshot { position: absolute; inset: 0; }
 
@@ -376,8 +376,9 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .sphone .s-cards div { height: 1rem; }
   .sphone .s-cards div:nth-child(3) { display: none; }
 
-  .notes { padding: 1rem; align-items: flex-end; justify-content: flex-start; gap: .6rem; }
-  .note { width: min(60%, 18rem); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: .65rem .85rem; font-size: .82rem; line-height: 1.35; box-shadow: 0 10px 30px rgba(12,16,32,.18); opacity: 0; transform: translateX(18px); transition: opacity .4s ease, transform .4s ease; }
+  /* Bildirimler solda, telefon ve "Yayında" etiketi sağda: üst üste binmez. Site, bildirimler okunsun diye hafif kararır */
+  .notes { padding: 1rem; align-items: flex-start; justify-content: flex-end; gap: .6rem; background: linear-gradient(90deg, rgba(8,11,22,.62), rgba(8,11,22,.18) 75%); }
+  .note { width: min(60%, 18rem); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: .65rem .85rem; font-size: .82rem; line-height: 1.35; box-shadow: 0 10px 30px rgba(12,16,32,.18); opacity: 0; transform: translateX(-18px); transition: opacity .4s ease, transform .4s ease; }
   .note.on { opacity: 1; transform: none; }
   .note b { display: block; font-size: .72rem; color: var(--muted); font-weight: 600; margin-bottom: .1rem; }
 
@@ -549,8 +550,13 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .story-steps li { padding: .45rem 0 .45rem 1rem; }
     .story-steps h3 { font-size: 1.1rem; }
     .story-bar { margin-top: .8rem; }
-    .note { width: 70%; }
+    .note { width: 64%; }
+    .notes { padding: .7rem; gap: .45rem; }
+    .sbody { aspect-ratio: 1 / 1; }
+    .bub { font-size: .84rem; padding: .55rem .8rem; }
+    .chat { gap: .5rem; padding: .9rem; }
   }
+  @media (max-width: 360px) { .sbody { aspect-ratio: 6 / 7; } .note { font-size: .76rem; padding: .5rem .7rem; } }
 
   @media (max-width: 860px) { nav ul li:not(:last-child):not(.keep) { display: none; } }
   /* Mobil menü */
@@ -1292,20 +1298,20 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
                 <div class="scan"></div>
               </div>
 
-              <div class="layer live theme-dental" id="lLive">
+              <div class="layer slive theme-dental" id="lLive">
                 <img class="sshot" src="media/vitrin/d-inci.webp?v=8" alt="" width="960" height="600" loading="lazy" decoding="async">
-              </div>
-
-              <div class="badge" id="sBadge">Yayında</div>
-
-              <div class="sphone theme-dental" id="sPhone">
-                <img class="sshot" src="media/hero/m-3.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
               </div>
 
               <div class="layer notes" id="lNotes">
                 <div class="note" data-at="0.1"><b>Yeni mesaj</b>Cumartesi çalışma saatimizi güncelleyebilir misiniz?</div>
                 <div class="note" data-at="0.45"><b>Güncellendi</b>Değişiklik yayında.</div>
                 <div class="note" data-at="0.75"><b>Teşekkürler</b>Site her zaman güncel kalıyor.</div>
+              </div>
+
+              <div class="badge" id="sBadge">Yayında</div>
+
+              <div class="sphone theme-dental" id="sPhone">
+                <img class="sshot" src="media/hero/m-3.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
               </div>
 
             </div>
@@ -1341,7 +1347,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         <button type="submit" class="btn" id="anBtn" data-an="btn">Analiz et</button>
         <p class="an-note" data-an="note">Adres yalnızca ölçüm için Google’ın hız testine ve DNS servisine gönderilir; bizde kayıt tutulmaz.</p>
       </form>
-      <p class="an-us"><b aria-hidden="true">99</b><span><span data-an="us">Kendi sitemiz Google’ın mobil testinde 100 üzerinden hızdan 99, SEO’dan 100 aldı (21 Aralık 2026).</span> <button type="button" id="anUs" data-an="usb">Bizi de ölçün</button></span></p>
+      <p class="an-us"><b aria-hidden="true">100</b><span><span data-an="us">Kendi sitemiz Google’ın mobil testinde hızdan ve SEO’dan 100 üzerinden 100 aldı (21 Aralık 2026).</span> <button type="button" id="anUs" data-an="usb">Bizi de ölçün</button></span></p>
       <div class="an-out" id="anOut" aria-live="polite" hidden></div>
     </div>
   </section>
@@ -1694,7 +1700,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 
   /* ---- Kaydırdıkça site kendini kurar ---- */
   var story = document.getElementById('story');
-  if (story && !reduce && getComputedStyle(story).display !== 'none') {
+  if (story && !reduce) {  /* yalnızca 'azaltılmış hareket'te gizlidir; stil sorgulamak açılışta dizilim zorlar */
     var steps = story.querySelectorAll('.story-steps li');
     var bar = document.getElementById('storyBar');
     var lChat = document.getElementById('lChat');
@@ -1737,7 +1743,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 
       var txt;
       if (idx === 0) txt = '\u00a0';
-      else if (idx === 1) txt = 'önizleme';
+      else if (idx === 1) txt = (((window.eyDil || {})[document.documentElement.lang] || {}).st || {}).p || 'önizleme';
       else if (idx === 2) txt = FULL.slice(0, Math.floor(clamp(s / 0.7, 0, 1) * FULL.length)) || '\u00a0';
       else txt = FULL;
       if (sUrl.textContent !== txt) sUrl.textContent = txt;
@@ -2279,7 +2285,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 (function () {
   var PSI_KEY = 'AIzaSyCzDtoTGnqNAKPmBmfBn3m--3zwO0I57uo';
   var WA = '905306284284';
-  var S = {"k": "Ücretsiz site analizi", "h": "Siteniz ne durumda?", "s": "Adresinizi yazın; hız, Google uyumu, alan adı ve e-posta kayıtlarını birkaç saniyede kontrol edelim. Kayıt gerekmez.", "lab": "Site adresiniz", "btn": "Analiz et", "note": "Adres yalnızca ölçüm için Google’ın hız testine ve DNS servisine gönderilir; bizde kayıt tutulmaz.", "nav": "Analiz", "us": "Kendi sitemiz Google’ın mobil testinde 100 üzerinden hızdan 99, SEO’dan 100 aldı (21 Aralık 2026).", "usb": "Bizi de ölçün", "bad": "Geçerli bir site adresi yazın (örnek: ornekisletme.com).", "st1": "Alan adı ve e-posta kayıtları kontrol ediliyor", "st2": "Google mobil hız testi çalışıyor (20-40 sn sürebilir)", "st3": "Rapor hazırlanıyor", "mob": "Telefonda ölçüldü", "perf": "Hız", "acc": "Erişilebilirlik", "bp": "En iyi uygulamalar", "seo": "Google uyumu (SEO)", "met": "Ölçümler", "lcp": "Ana içeriğin görünmesi", "fcp": "İlk görüntü", "tbt": "Takılma süresi", "cls": "Kayma (CLS)", "si": "Hız endeksi", "opp": "Öncelikli iyileştirmeler", "none": "Belirgin bir sorun görünmüyor.", "dns": "Alan adı ve e-posta", "d1": "Alan adı çalışıyor", "d1n": "Alan adı bir sunucuya yönlenmiyor.", "d2": "www adresi tanımlı", "d2n": "www ile yazanlar siteye ulaşamayabilir.", "d3": "Kurumsal e-posta", "d3n": "Alan adınıza bağlı e-posta yok. info@alanadiniz gibi bir adres güven verir.", "d4": "SPF kaydı", "d4n": "Gönderdiğiniz e-postalar spam’e düşebilir.", "d5": "DMARC kaydı", "d5n": "Adınıza sahte e-posta gönderilmesine karşı koruma yok.", "d6": "Güvenli bağlantı (HTTPS)", "d6n": "Site güvenli bağlantıyla açılmıyor; tarayıcı “güvenli değil” uyarısı gösterebilir.", "busy": "Google hız testi şu an yanıt vermedi (yoğunluk ya da site çok yavaş). Ölçümü ekibimiz yapıp size ayrıntılı rapor göndersin.", "wa": "Raporu ekibimiz yorumlasın", "quote": "Teklif iste", "again": "Başka site", "waT": "Merhaba, sitenizdeki analiz aracıyla {d} adresini ölçtüm. Sonuçları birlikte değerlendirebilir miyiz?", "score": "Puanlar"};
+  var S = {"k": "Ücretsiz site analizi", "h": "Siteniz ne durumda?", "s": "Adresinizi yazın; hız, Google uyumu, alan adı ve e-posta kayıtlarını birkaç saniyede kontrol edelim. Kayıt gerekmez.", "lab": "Site adresiniz", "btn": "Analiz et", "note": "Adres yalnızca ölçüm için Google’ın hız testine ve DNS servisine gönderilir; bizde kayıt tutulmaz.", "nav": "Analiz", "us": "Kendi sitemiz Google’ın mobil testinde hızdan ve SEO’dan 100 üzerinden 100 aldı (21 Aralık 2026).", "usb": "Bizi de ölçün", "bad": "Geçerli bir site adresi yazın (örnek: ornekisletme.com).", "st1": "Alan adı ve e-posta kayıtları kontrol ediliyor", "st2": "Google mobil hız testi çalışıyor (20-40 sn sürebilir)", "st3": "Rapor hazırlanıyor", "mob": "Telefonda ölçüldü", "perf": "Hız", "acc": "Erişilebilirlik", "bp": "En iyi uygulamalar", "seo": "Google uyumu (SEO)", "met": "Ölçümler", "lcp": "Ana içeriğin görünmesi", "fcp": "İlk görüntü", "tbt": "Takılma süresi", "cls": "Kayma (CLS)", "si": "Hız endeksi", "opp": "Öncelikli iyileştirmeler", "none": "Belirgin bir sorun görünmüyor.", "dns": "Alan adı ve e-posta", "d1": "Alan adı çalışıyor", "d1n": "Alan adı bir sunucuya yönlenmiyor.", "d2": "www adresi tanımlı", "d2n": "www ile yazanlar siteye ulaşamayabilir.", "d3": "Kurumsal e-posta", "d3n": "Alan adınıza bağlı e-posta yok. info@alanadiniz gibi bir adres güven verir.", "d4": "SPF kaydı", "d4n": "Gönderdiğiniz e-postalar spam’e düşebilir.", "d5": "DMARC kaydı", "d5n": "Adınıza sahte e-posta gönderilmesine karşı koruma yok.", "d6": "Güvenli bağlantı (HTTPS)", "d6n": "Site güvenli bağlantıyla açılmıyor; tarayıcı “güvenli değil” uyarısı gösterebilir.", "busy": "Google hız testi şu an yanıt vermedi (yoğunluk ya da site çok yavaş). Ölçümü ekibimiz yapıp size ayrıntılı rapor göndersin.", "wa": "Raporu ekibimiz yorumlasın", "quote": "Teklif iste", "again": "Başka site", "waT": "Merhaba, sitenizdeki analiz aracıyla {d} adresini ölçtüm. Sonuçları birlikte değerlendirebilir miyiz?", "score": "Puanlar"};
   function L() { return ((window.eyDil || {})[document.documentElement.lang] || {}).s || S; }
   function t(k) { return L()[k]; }
   function tr() {

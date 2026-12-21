@@ -217,7 +217,7 @@
   "foot1": "© 2026 EY Studios TR. Alle rechten voorbehouden."
  },
  "ex": {"types":["Advocaat / kantoor","Arts / kliniek","Diëtist / advies","Tandartspraktijk","Restaurant / café","Kapper / beautysalon","Anders"],"ph":"Voorbeeld: ik wil een website om mijn nieuwe bedrijf voor te stellen."},
- "st": {"b":["Hallo, ik wil een website voor mijn praktijk.","Hallo! Welke diensten laten we uitkomen?","Behandelingen, openingstijden en een afspraakformulier.","Begrepen, we maken het eerste ontwerp."],"g":"Online","n":[["Nieuw bericht","Kunt u onze zaterdagopeningstijden aanpassen?"],["Bijgewerkt","De wijziging staat online."],["Bedankt","De site blijft altijd actueel."]]},
+ "st": {"p":"voorbeeld","b":["Hallo, ik wil een website voor mijn praktijk.","Hallo! Welke diensten laten we uitkomen?","Behandelingen, openingstijden en een afspraakformulier.","Begrepen, we maken het eerste ontwerp."],"g":"Online","n":[["Nieuw bericht","Kunt u onze zaterdagopeningstijden aanpassen?"],["Bijgewerkt","De wijziging staat online."],["Bedankt","De site blijft altijd actueel."]]},
  "ar": ["Naar de inhoud","Hoofdmenu","Menu","Kies uw branche","Branchefilter","OkeyBul-project bekijken","Snel contact","Voettekstmenu"],
  "msg": {
   "req": "Vul naam en telefoon in.",
@@ -269,7 +269,7 @@
   "btn": "Controleren",
   "note": "Het adres gaat alleen voor de controle naar de snelheidstest van Google en de DNS-dienst; wij bewaren niets.",
   "nav": "Analyse",
-  "us": "Onze eigen website scoorde 99 van 100 voor snelheid en 100 voor SEO in de mobiele test van Google (21 december 2026).",
+  "us": "Onze eigen website scoorde 100 van 100 voor snelheid en SEO in de mobiele test van Google (21 december 2026).",
   "usb": "Test ons ook",
   "bad": "Vul een geldig adres in (bijv. example.com).",
   "st1": "Domein en e-mailrecords worden gecontroleerd",

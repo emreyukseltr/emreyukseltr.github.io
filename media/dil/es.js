@@ -217,7 +217,7 @@
   "foot1": "© 2026 EY Studios TR. Todos los derechos reservados."
  },
  "ex": {"types":["Abogado / bufete","Médico / clínica","Dietista / asesoría","Clínica dental","Restaurante / cafetería","Peluquería / salón de belleza","Otro"],"ph":"Ejemplo: necesito una web de presentación para mi nuevo negocio."},
- "st": {"b":["Hola, quiero una web para mi clínica.","¡Hola! ¿Qué servicios destacamos?","Tratamientos, horarios y un formulario de cita.","Entendido, preparamos el primer borrador."],"g":"Publicado","n":[["Mensaje nuevo","¿Puede actualizar nuestro horario del sábado?"],["Actualizado","El cambio ya está publicado."],["Gracias","La web siempre está al día."]]},
+ "st": {"p":"vista previa","b":["Hola, quiero una web para mi clínica.","¡Hola! ¿Qué servicios destacamos?","Tratamientos, horarios y un formulario de cita.","Entendido, preparamos el primer borrador."],"g":"Publicado","n":[["Mensaje nuevo","¿Puede actualizar nuestro horario del sábado?"],["Actualizado","El cambio ya está publicado."],["Gracias","La web siempre está al día."]]},
  "ar": ["Ir al contenido","Menú principal","Menú","Elija su sector","Filtro por sector","Ver el proyecto OkeyBul","Contacto rápido","Menú inferior"],
  "msg": {
   "req": "Rellene nombre y teléfono.",
@@ -269,7 +269,7 @@
   "btn": "Analizar",
   "note": "La dirección solo se envía a la prueba de velocidad de Google y al servicio DNS; no guardamos nada.",
   "nav": "Análisis",
-  "us": "Nuestra propia web obtuvo 99 de 100 en velocidad y 100 en SEO en la prueba móvil de Google (21 de diciembre de 2026).",
+  "us": "Nuestra propia web obtuvo 100 de 100 en velocidad y SEO en la prueba móvil de Google (21 de diciembre de 2026).",
   "usb": "Pruebe la nuestra",
   "bad": "Escriba una dirección válida (p. ej. example.com).",
   "st1": "Comprobando dominio y registros de correo",

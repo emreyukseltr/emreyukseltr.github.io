@@ -217,7 +217,7 @@
   "foot1": "© 2026 EY Studios TR. Tüm hakları saklıdır."
  },
  "ex": {"types":["Avukat / hukuk bürosu","Doktor / klinik","Diyetisyen / danışmanlık","Diş kliniği","Restoran / kafe","Kuaför / güzellik salonu","Diğer"],"ph":"Örnek: Yeni açtığım işletme için tanıtım sitesi istiyorum."},
- "st": {"b":["Merhaba, diş kliniğim için bir web sitesi istiyorum.","Merhaba! Hangi hizmetleri öne çıkaralım?","Tedaviler, çalışma saatleri ve randevu formu.","Anladım, ilk taslağı hazırlıyoruz."],"g":"Yayında","n":[["Yeni mesaj","Cumartesi çalışma saatimizi güncelleyebilir misiniz?"],["Güncellendi","Değişiklik yayında."],["Teşekkürler","Site her zaman güncel kalıyor."]]},
+ "st": {"p":"önizleme","b":["Merhaba, diş kliniğim için bir web sitesi istiyorum.","Merhaba! Hangi hizmetleri öne çıkaralım?","Tedaviler, çalışma saatleri ve randevu formu.","Anladım, ilk taslağı hazırlıyoruz."],"g":"Yayında","n":[["Yeni mesaj","Cumartesi çalışma saatimizi güncelleyebilir misiniz?"],["Güncellendi","Değişiklik yayında."],["Teşekkürler","Site her zaman güncel kalıyor."]]},
  "ar": ["İçeriğe geç","Ana menü","Menü","Sektör seçin","Sektör filtresi","OkeyBul projesini incele","Hızlı iletişim","Alt menü"],
  "msg": {
   "req": "Ad soyad ve telefon alanlarını doldurun.",
@@ -269,7 +269,7 @@
   "btn": "Analiz et",
   "note": "Adres yalnızca ölçüm için Google’ın hız testine ve DNS servisine gönderilir; bizde kayıt tutulmaz.",
   "nav": "Analiz",
-  "us": "Kendi sitemiz Google’ın mobil testinde 100 üzerinden hızdan 99, SEO’dan 100 aldı (21 Aralık 2026).",
+  "us": "Kendi sitemiz Google’ın mobil testinde hızdan ve SEO’dan 100 üzerinden 100 aldı (21 Aralık 2026).",
   "usb": "Bizi de ölçün",
   "bad": "Geçerli bir site adresi yazın (örnek: ornekisletme.com).",
   "st1": "Alan adı ve e-posta kayıtları kontrol ediliyor",

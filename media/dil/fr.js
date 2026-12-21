@@ -217,7 +217,7 @@
   "foot1": "© 2026 EY Studios TR. Tous droits réservés."
  },
  "ex": {"types":["Avocat / cabinet","Médecin / clinique","Diététicien / conseil","Clinique dentaire","Restaurant / café","Coiffeur / salon de beauté","Autre"],"ph":"Exemple : je souhaite un site de présentation pour ma nouvelle entreprise."},
- "st": {"b":["Bonjour, je voudrais un site pour mon cabinet.","Bonjour ! Quels services mettons-nous en avant ?","Soins, horaires et un formulaire de rendez-vous.","C’est noté, nous préparons la première maquette."],"g":"En ligne","n":[["Nouveau message","Pouvez-vous mettre à jour nos horaires du samedi ?"],["Mis à jour","La modification est en ligne."],["Merci","Le site reste toujours à jour."]]},
+ "st": {"p":"aperçu","b":["Bonjour, je voudrais un site pour mon cabinet.","Bonjour ! Quels services mettons-nous en avant ?","Soins, horaires et un formulaire de rendez-vous.","C’est noté, nous préparons la première maquette."],"g":"En ligne","n":[["Nouveau message","Pouvez-vous mettre à jour nos horaires du samedi ?"],["Mis à jour","La modification est en ligne."],["Merci","Le site reste toujours à jour."]]},
  "ar": ["Aller au contenu","Menu principal","Menu","Choisissez votre secteur","Filtre par secteur","Voir le projet OkeyBul","Contact rapide","Menu de pied de page"],
  "msg": {
   "req": "Veuillez remplir nom et téléphone.",
@@ -269,7 +269,7 @@
   "btn": "Analyser",
   "note": "L’adresse n’est envoyée qu’au test de vitesse de Google et au service DNS ; nous ne conservons rien.",
   "nav": "Analyse",
-  "us": "Notre propre site a obtenu 99 sur 100 en vitesse et 100 en SEO au test mobile de Google (21 décembre 2026).",
+  "us": "Notre propre site a obtenu 100 sur 100 en vitesse et en SEO au test mobile de Google (21 décembre 2026).",
   "usb": "Testez le nôtre",
   "bad": "Saisissez une adresse valide (ex. example.com).",
   "st1": "Vérification du domaine et de l’e-mail",

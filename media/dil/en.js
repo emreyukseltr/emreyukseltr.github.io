@@ -217,7 +217,7 @@
   "foot1": "© 2026 EY Studios TR. All rights reserved."
  },
  "ex": {"types":["Lawyer / law firm","Doctor / clinic","Dietitian / consulting","Dental clinic","Restaurant / cafe","Hair / beauty salon","Other"],"ph":"Example: I need an introduction website for my new business."},
- "st": {"b":["Hi, I would like a website for my clinic.","Hi! Which services should we highlight?","Treatments, opening hours and an appointment form.","Got it, we’re preparing the first draft."],"g":"Live","n":[["New message","Could you update our Saturday opening hours?"],["Updated","The change is live."],["Thank you","The site always stays up to date."]]},
+ "st": {"p":"preview","b":["Hi, I would like a website for my clinic.","Hi! Which services should we highlight?","Treatments, opening hours and an appointment form.","Got it, we’re preparing the first draft."],"g":"Live","n":[["New message","Could you update our Saturday opening hours?"],["Updated","The change is live."],["Thank you","The site always stays up to date."]]},
  "ar": ["Skip to content","Main menu","Menu","Choose your sector","Sector filter","View the OkeyBul project","Quick contact","Footer menu"],
  "msg": {
   "req": "Please fill in your name and phone.",
@@ -269,7 +269,7 @@
   "btn": "Analyse",
   "note": "The address is only sent to Google’s speed test and DNS service for the check; we keep no record.",
   "nav": "Check",
-  "us": "Our own site scored 99 for speed and 100 for SEO out of 100 in Google’s mobile test (21 December 2026).",
+  "us": "Our own site scored 100 out of 100 for speed and SEO in Google’s mobile test (21 December 2026).",
   "usb": "Test us too",
   "bad": "Enter a valid website address (e.g. example.com).",
   "st1": "Checking domain and email records",
