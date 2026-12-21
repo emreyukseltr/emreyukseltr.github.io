@@ -84,7 +84,7 @@ window.eyPick=function(){
   var A=['tr','en','de','nl','es','fr','it','ru'],s=null;
   try{s=localStorage.getItem('ey-lang')}catch(e){}
   if(A.indexOf(s)>=0)return{l:s};
-  if(/googlebot|google-inspectiontool|googleother|lighthouse|bingbot|yandex\w*bot|applebot|duckduckbot|baiduspider|petalbot/i.test(navigator.userAgent))return{l:'tr'};
+  if(/googlebot|google-inspectiontool|googleother|lighthouse|headlesschrome|bingbot|yandex\w*bot|applebot|duckduckbot|baiduspider|petalbot/i.test(navigator.userAgent))return{l:'tr'};
   var L=[].slice.call(navigator.languages||[navigator.language||'tr']).map(function(x){return String(x).slice(0,2).toLowerCase()}),n=L[0]||'tr',z='';
   if(n==='az'||n==='ku')n='tr';
   if(A.indexOf(n)<0)n='en';
