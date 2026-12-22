@@ -3,7 +3,7 @@ import os,sys
 from PIL import Image
 S='/tmp/ey/pay/';R='/home/user/emreyukseltr.github.io/media/'
 AD={'dis-klinigi':'inci','restoran-ocakbasi':'ocakbasi'}
-HERO=['avukat','doktor','diyetisyen','dis-klinigi','restoran-ocakbasi','kuafor','berber','tirnak','oto','taki','psikolog','davet','hafriyat','mimar','kuyumcu','masa','pide','taksi','kargo','tadilat','emlak','optik','pastane','cicekci','galeri']
+HERO=['avukat','doktor','diyetisyen','dis-klinigi','restoran-ocakbasi','kuafor','berber','tirnak','oto','taki','psikolog','davet','hafriyat','mimar','kuyumcu','masa','pide','taksi','kargo','tadilat','emlak','optik','pastane','cicekci','galeri','guzellik','otel']
 sec=sys.argv[1].split(',') if len(sys.argv)>1 else sorted(f[:-4] for f in os.listdir(S+'v'))
 def yaz(im,yol,w,h,q):
     im.resize((w,h),Image.LANCZOS).save(R+yol,'WEBP',quality=q,method=6);return os.path.getsize(R+yol)

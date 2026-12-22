@@ -214,7 +214,7 @@ STIL = '''
   .hk-l { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
   .hk-l li { position: relative; padding-inline-start: 1.9rem; line-height: 1.5; }
   .hk-l li::before { content: ""; position: absolute; inset-inline-start: .15rem; top: .42em; width: .82rem; height: .42rem; border: solid var(--accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
-  .hk-b { position: relative; isolation: isolate; overflow: hidden; background: #FCFCFF; color: #0C1020; border-radius: 5px; padding: 2.1rem 1.8rem 1.6rem; box-shadow: 0 1px 0 rgba(12,16,32,.1), 0 22px 44px -26px rgba(12,16,60,.45); }
+  .hk-b { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: #FCFCFF; color: #0C1020; border-radius: 5px; padding: 2.1rem 1.8rem 1.6rem; box-shadow: 0 1px 0 rgba(12,16,32,.1), 0 22px 44px -26px rgba(12,16,60,.45); }
   .hk-g { position: absolute; inset: 0; z-index: -1; color: #2B3DF5; }
   .hk-g .alt-k { transform: translateY(calc(100% - 12px)); }
   .hk-g .sag-k { transform: translateX(calc(100% - 12px)); }
