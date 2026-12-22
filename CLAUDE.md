@@ -45,7 +45,7 @@ self-contained HTML file in the repo root.
   `<!-- ey-dil -->` block in the head, translator `media/dil/ornek.js`, texts `media/dil/ornek/<page>.js` (Turkish → English; raise `?v=` after a
   change). The page script keeps working in Turkish, so WhatsApp messages stay Turkish; code that reads visible text must use
   `data-tr` first. New Turkish text in such a demo needs a line in its file.
-- **Back link on phones.** The `<!-- ey-geri -->` block shrinks the `← EY Studios örnek çalışma` link to a small arrow after 3.5 s or the first scroll.
+- **Back link on phones.** The `← EY Studios örnek çalışma` text always stays visible (owner's request, 22 Dec: never shrink it to an arrow); the `<!-- ey-geri -->` block only makes it a little smaller.
 - **Dental demo film.** `dis-klinigi-super.html` draws ready-made frames from `media/dis/film/{d,m}/` (d 1920×1080, m 900×1500; positions in the
   `FP` list), no live 3D. To re-render: `cd araclar/dis-film; git show 8d35c68:dis-klinigi-super.html > h.html; patch h.html h.patch;
   node ren.js d|m; python3 web.py d|m` (last live-3D version of the page plus render hooks; delete `h.html` and `k_*` afterwards).
