@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Taş Avlu Pansiyon · Köy evinde altı oda</title>
+<meta name="description" content="Tarihinizi seçin, boş odaların pencereleri yansın. Kahvaltı avluda, oda isteği WhatsApp'tan.">
+<meta name="theme-color" content="#16243a">
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316243a'/%3E%3Cpath d='M18 52V30a14 14 0 0 1 28 0v22z' fill='%23ffd27a'/%3E%3Cpath d='M32 16v36M18 36h28' stroke='%2316243a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="media/otel/kapi-m.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/otel/kapi.webp" media="(min-width:761px)" fetchpriority="high">
+<!-- yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/forum-tr-ef371.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/forum-8c909.woff2" crossorigin>
+<style>
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/media/fonts/d/alegreyasans-tr-5a911.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/media/fonts/d/alegreyasans-3a709.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/media/fonts/d/alegreyasans-tr-9f817.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/media/fonts/d/alegreyasans-e909d.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/d/alegreyasans-tr-b8800.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/d/alegreyasans-cf71d.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(/media/fonts/d/forum-tr-ef371.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(/media/fonts/d/forum-8c909.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{--gece:#16243a;--gece2:#0e1829;--isik:#ffd27a;--kepenk:#2f6595;--begon:#a61e5f;--kirec:#f4f5f3;--murek:#1d2733;--soluk:#59636e;--d:'Forum',Georgia,serif;--m:'Alegreya Sans',system-ui,sans-serif;--y:clamp(18px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 19px/1.5 var(--m);color:var(--murek);background:var(--kirec);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.06;text-wrap:balance;overflow-wrap:break-word}
+h2{font-size:clamp(2.2rem,5.4vw,4rem)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--begon);outline-offset:3px}
+.kap{max-width:1320px;margin-inline:auto;padding-inline:var(--y)}
+.dgm{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:6px;background:var(--begon);color:#fff;font-weight:700;text-decoration:none;transition:background .2s}
+.dgm:hover{background:#871349}
+/* karşılama: açık kapı */
+.gir{display:grid;background:var(--kirec)}
+.gir figure{position:relative}
+.gir figure img{width:100%;height:100%;object-fit:cover}
+.gir .met{padding:28px var(--y) 56px}
+.gir .logo{font:400 26px/1.1 var(--d);text-decoration:none;color:var(--murek);display:inline-block;padding:6px 0;overflow-wrap:anywhere}
+.gir h1{font-size:clamp(3.3rem,15vw,7.4rem);line-height:.92;letter-spacing:-.01em;margin:22px 0 20px}
+.gir p{max-width:40ch;font-size:clamp(19px,1.5vw,22px)}
+.gir .dgm{margin-top:26px}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ust nav{display:flex;gap:22px;font-size:18px}
+.ust nav a{padding:10px 0;text-underline-offset:5px;text-decoration-thickness:1px}
+/* cephe */
+.gc{background:linear-gradient(var(--gece2),var(--gece) 46%);color:#fff;padding:clamp(56px,8vw,104px) 0 0;position:relative}
+.gc::before{content:"";position:absolute;inset:0 0 40%;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 27% 41%,#cfe0ff,transparent),radial-gradient(1.4px 1.4px at 44% 12%,#fff,transparent),radial-gradient(1px 1px at 61% 30%,#fff,transparent),radial-gradient(1.3px 1.3px at 78% 14%,#ffe9c2,transparent),radial-gradient(1px 1px at 91% 38%,#fff,transparent),radial-gradient(1px 1px at 70% 52%,#cfe0ff,transparent)}
+.gc .kap{position:relative}
+.gc .acik{max-width:46ch;margin-top:12px;color:#d3dcea}
+.srg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:760px}
+.srg label{font-weight:700;font-size:16px;display:block}
+.srg input{display:block;width:100%;min-width:0;min-height:54px;margin-top:6px;border-radius:6px;border:0;background:#fff;color:var(--murek);padding:0 12px;font-size:18px}
+.kisi{grid-column:1/-1}
+.kisi span{font-weight:700;font-size:16px;display:block;margin-bottom:6px}
+.kisi div{display:flex;gap:8px}
+.kisi button{flex:1;max-width:84px;min-height:50px;border-radius:6px;border:1.5px solid rgba(255,255,255,.45);font-weight:700}
+.kisi button[aria-pressed=true]{background:var(--isik);border-color:var(--isik);color:var(--gece)}
+.gc .dur{margin-top:22px;font:400 clamp(1.5rem,3.4vw,2.2rem)/1.2 var(--d);min-height:1.2em}
+.ev{margin-top:34px;position:relative}
+.cati{height:clamp(44px,7vw,84px);background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 22px),repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 15px),#7a4636;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.cati::after{content:""}
+.duv{background-color:#43506a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='130'%3E%3Cg fill='none' stroke='%23303c54' stroke-width='3'%3E%3Cpath d='M0 32h62l8 6h70l6-8h74M0 78h40l10 5h74l8-7h88M0 126h90l6-6h60l8 5h56M62 0v32M150 0v30M28 32v46M112 38v43M184 30v46M66 83v43M150 77v43M206 76v50'/%3E%3C/g%3E%3Cg fill='%234b5974'%3E%3Cpath d='M66 3h80v24l-6 8H72l-6-6zM31 38h30l8 4h40v36H52l-10-4H31zM154 82h48v40h-40l-8-4z'/%3E%3C/g%3E%3C/svg%3E");padding:clamp(26px,4vw,54px) clamp(8px,4vw,60px) clamp(30px,4vw,60px);display:grid;grid-template-columns:repeat(2,1fr);gap:34px 0;border-bottom:16px solid #2b364c}
+.pn{color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;-webkit-tap-highlight-color:transparent;border-radius:8px}
+.cr{position:relative;width:min(17vw,132px);aspect-ratio:3/4;display:block;margin-bottom:14px}
+.cam{position:absolute;inset:0;border-radius:50% 50% 4px 4px/26% 26% 4px 4px;border:5px solid #cdbfa8;background:linear-gradient(90deg,transparent 47%,#6b5a43 47% 53%,transparent 53%),linear-gradient(transparent 56%,#6b5a43 56% 61%,transparent 61%),#1b2840;transition:box-shadow .5s,background-color .5s}
+.cr::after{content:"";position:absolute;left:-7%;right:-7%;bottom:-9px;height:9px;background:#cdbfa8;border-radius:2px}
+.kp{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(rgba(0,0,0,.24) 0 2px,transparent 2px 9px),var(--kepenk);box-shadow:inset 0 0 0 4px #28577f;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.kp.a{left:0;border-radius:100% 0 0 3px/27% 0 0 3px}.kp.b{right:0;border-radius:0 100% 3px 0/0 27% 3px 0}
+.pn.bos .kp.a,.pn.kucuk .kp.a{transform:translateX(-104%)}
+.pn.bos .kp.b,.pn.kucuk .kp.b{transform:translateX(104%)}
+.pn.bos .cam{background-color:#ffc65c;box-shadow:0 0 54px 10px rgba(255,190,90,.5),inset 0 0 26px rgba(255,240,200,.8)}
+.pn b{font:400 1.55rem/1.1 var(--d)}
+.pn small{font-size:16px;line-height:1.3;color:#d3dcea}
+.pn.bos small{color:var(--isik);font-weight:700}
+.pn[aria-pressed=true]{background:rgba(255,210,122,.14);box-shadow:0 0 0 2px var(--isik)}
+.pn:hover .cam{filter:brightness(1.08)}
+/* seçilen oda */
+.oda{background:var(--kirec);color:var(--murek)}
+.oda .kap{display:grid;gap:24px;padding-block:40px 56px}
+.oda img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.oda h3{font-size:clamp(2.2rem,5vw,3.4rem)}
+.oda ul{list-style:none;margin:16px 0 20px}
+.oda li{padding:9px 0;border-top:1px solid #d5d8d3}
+.oda .ttr{font:400 2rem/1.15 var(--d);margin-bottom:4px}
+.oda .not{color:var(--soluk);font-size:17px;margin-bottom:18px}
+/* avluda bir gün */
+.gun{position:relative}
+.gun img{width:100%;height:clamp(320px,62vw,760px);object-fit:cover}
+.gun .yz{background:var(--kirec);padding:44px var(--y) 10px}
+.gun dl,.bil dl{margin-top:24px}
+.gun dl div{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:14px 0;border-top:1px solid #d5d8d3}
+.gun dt{font:400 1.5rem/1.2 var(--d);color:var(--begon)}
+.khv{padding-block:clamp(64px,9vw,120px)}
+.khv .kap{display:grid;gap:32px;align-items:center}
+.khv img{border-radius:6px;width:100%}
+.khv p{margin-top:16px;max-width:44ch}
+.bil{background:#fff;padding-block:clamp(60px,8vw,104px)}
+.bil dl div{padding:18px 0;border-top:1px solid #dde0db}
+.bil dt{font-weight:700}
+.bil dd{color:var(--soluk);max-width:52ch}
+.son{background:var(--gece);color:#cfd9e8;padding:56px 0 40px}
+.son b{font:400 2rem/1.1 var(--d);color:#fff;display:block;margin-bottom:6px}
+.son a{color:#fff;text-underline-offset:4px}
+.son .im{margin-top:28px;border-top:1px solid rgba(255,255,255,.2);padding-top:18px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center;font-size:17px}
+@media(max-width:899px){.ust nav{display:none}.gir figure{aspect-ratio:10/10.4}}
+@media(max-width:359px){.pn b{font-size:1.35rem}.srg{grid-template-columns:1fr}}
+@media(min-width:620px){.duv{grid-template-columns:repeat(3,1fr);gap:46px 0}.cr{width:min(12vw,132px)}.srg{grid-template-columns:1fr 1fr auto}.kisi{grid-column:auto}.kisi button{width:54px;flex:none;min-height:54px}}
+@media(min-width:900px){
+.gir{grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(100svh,920px)}
+.gir figure img{position:absolute;inset:0}
+.gir .met{display:flex;flex-direction:column;padding:26px var(--y) 56px clamp(36px,5vw,84px)}
+.gir .ic{margin-block:auto;padding-block:30px}
+.oda .kap{grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding-block:64px 80px}
+.gun .yz{position:absolute;right:max(var(--y),calc((100vw - 1320px)/2));bottom:0;width:min(520px,44vw);padding:44px 40px 26px}
+.khv .kap{grid-template-columns:1fr 1fr;gap:80px}
+.bil .kap{display:grid;grid-template-columns:1fr 1.7fr;gap:60px}
+.bil dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.demo-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:#fff;color:#16243a;font:700 13px/1 var(--m);padding:11px 15px;border-radius:6px;text-decoration:none;box-shadow:0 6px 22px rgba(10,18,34,.35)}
+</style>
+<!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
+<style>.ey-wait body{opacity:0}</style>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/otel'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=2';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+</head>
+<body>
+<main>
+<section class="gir" id="basla">
+  <figure><picture><source media="(max-width:760px)" srcset="media/otel/kapi-m.webp"><img src="media/otel/kapi.webp" width="1100" height="1430" alt="Taş kemerli duvarda aralık duran ahşap kapı, ardında saksılı bir avlu ve bez sandalye" fetchpriority="high"></picture></figure>
+  <div class="met">
+    <div class="ust"><a class="logo" href="#basla" data-ad>Taş Avlu Pansiyon</a><nav aria-label="Sayfa"><a href="#odalar">Odalar</a><a href="#gun">Avluda bir gün</a><a href="#bilgi">Bilgi</a></nav></div>
+    <div class="ic"><h1>Kapı açık, buyurun.</h1>
+    <p>Altı odalı bir köy evi. Akşamları avluda çay içilir, sabahları kuş sesiyle uyanılır. Televizyon yok, incir ağacı var.</p>
+    <a class="dgm" href="#odalar">Boş odalara bak</a></div>
+  </div>
+</section>
+
+<section class="gc" id="odalar" aria-labelledby="o1"><div class="kap">
+  <h2 id="o1">Boş odaların ışığı yanar</h2>
+  <p class="acik">Geceyi ve kişi sayısını seçin. Işığı yanan pencereye dokunun, odanın içini görün.</p>
+  <form class="srg" id="srg">
+    <label for="g">Giriş<input type="date" id="g" required></label>
+    <label for="c">Çıkış<input type="date" id="c" required></label>
+    <div class="kisi" role="group" aria-labelledby="kL"><span id="kL">Kişi</span><div id="kisi"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="true">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button></div></div>
+  </form>
+  <p class="dur" id="dur" role="status"></p>
+  <div class="ev"><div class="cati" aria-hidden="true"></div><div class="duv" id="duv"></div></div>
+</div></section>
+<section class="oda" id="oda" aria-live="polite"></section>
+
+<section class="gun" id="gun" aria-labelledby="o2">
+  <picture><source media="(max-width:760px)" srcset="media/otel/avlu-m.webp"><img src="media/otel/avlu.webp" width="1700" height="956" alt="Taş evlerin arasında, sarmaşıklı avluda kurulmuş masalar" loading="lazy"></picture>
+  <div class="yz"><h2 id="o2">Avluda bir gün</h2>
+  <dl><div><dt>08.30</dt><dd>Kahvaltı kurulur, 11.00'e kadar kalkmaz.</dd></div><div><dt>13.00</dt><dd>Ev sessizdir. Hamaklar boş, kitaplık açık.</dd></div><div><dt>17.00</dt><dd>Çay demlenir, günün keki kesilir.</dd></div><div><dt>20.00</dt><dd>İsteyene sofra: ne pişerse, birlikte yenir.</dd></div></dl></div>
+</section>
+
+<section class="khv" aria-labelledby="o3"><div class="kap">
+  <img src="media/otel/kahvalti.webp" width="900" height="1125" alt="Ahşap sofrada iki tava yumurta, hellim, avokado, yoğurt ve köy ekmeği" loading="lazy">
+  <div><h2 id="o3">Kahvaltı oda fiyatının içinde</h2><p>Yumurta kümesten, zeytin kendi ağacımızdan, ekmek köyün fırınından gelir. Bir gün önce söylerseniz glütensiz ya da vegan sofra da kurarız.</p></div>
+</div></section>
+
+<section class="bil" id="bilgi" aria-labelledby="o4"><div class="kap">
+  <h2 id="o4">Gelmeden bilin</h2>
+  <dl>
+    <div><dt>Giriş ve çıkış</dt><dd>Oda 14.00'te hazırdır, 11.00'de boşaltılır. Bavulunuz gün boyu bizde kalabilir.</dd></div>
+    <div><dt>İptal</dt><dd>Yedi gün öncesine kadar ücretsiz. Sonrasında ilk gecenin ücreti alınır.</dd></div>
+    <div><dt>Evcil dostlar</dt><dd>Kedi ve küçük köpek kabul ediyoruz. Gelmeden haber verin, bahçe kapısını kapatalım.</dd></div>
+    <div><dt>Otopark</dt><dd>Evin arkasında altı araçlık yer var, ücretsiz.</dd></div>
+    <div><dt>Isınma</dt><dd>Kışın odalarda soba değil klima, salonda şömine yanar.</dd></div>
+    <div><dt>Ödeme</dt><dd>Kapıda nakit ya da kart. Ön ödeme istemiyoruz.</dd></div>
+  </dl>
+</div></section>
+</main>
+<footer class="son"><div class="kap">
+  <b data-ad>Taş Avlu Pansiyon</b><p><span data-il>Kirazlı, Kuşadası</span></p>
+  <p><a id="hrt" href="#" target="_blank" rel="noopener">Haritada aç</a></p>
+  <div class="im"><span>Bu bir örnek sitedir. Odalar, doluluk ve ücretler örnektir.</span><a href="/">Tasarım &amp; geliştirme: EY Studios</a></div>
+</div></footer>
+<a class="demo-back" href="/">← EY Studios örnek çalışma</a>
+<script>
+(function(){
+'use strict';
+/* ortak araçlar: işletme adı ve şehir bağlantıdan gelebilir (?m=ad&c=şehir); mesajlar WhatsApp'a Türkçe gider */
+var D=document,$=function(s,c){return(c||D).querySelector(s)},$$=function(s,c){return[].slice.call((c||D).querySelectorAll(s))};
+function temiz(v,n){return String(v||'').replace(/[<>\\{}]/g,'').replace(/\s+/g,' ').trim().slice(0,n)}
+var Q=new URLSearchParams(location.search),BIZ={ad:temiz(Q.get('m'),48)||"Taş Avlu Pansiyon",il:temiz(Q.get('c'),40)||"Kirazlı, Kuşadası"};
+$$('[data-ad]').forEach(function(e){e.textContent=BIZ.ad});$$('[data-il]').forEach(function(e){e.textContent=BIZ.il});
+if(Q.get('m'))D.title=BIZ.ad+" · Köy evinde altı oda";
+function wa(t){return 'https://wa.me/905306284284?text='+encodeURIComponent(t)}
+function yolla(t){var a=D.createElement('a');a.href=wa(t);a.target='_blank';a.rel='noopener';D.body.appendChild(a);a.click();a.remove()}
+var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+function tl(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.')+' TL'}
+
+/* odalar: ad, kişi, m², gecelik, fotoğraf, açıklama satırları, doluluk düzeni [kayma, dönem, dolu gün] */
+var O=[
+{ad:'Nar',k:2,m:18,f:3200,g:'oda1',alt:'Pembe perdeli pencereden dağ manzarası, dağınık beyaz yatak',l:['Dağa bakan geniş pencere','Çift kişilik yatak','Duş, saç kurutma makinesi'],d:[2,13,5]},
+{ad:'İncir',k:2,m:16,f:2900,g:'oda2',alt:'Dantel örtülü eski demir karyola',l:['Dedemizden kalma demir karyola','Avluya bakan pencere','Duş, saç kurutma makinesi'],d:[7,11,4]},
+{ad:'Zeytin',k:3,m:22,f:3900,g:'oda3',alt:'İki yanı pencereli, keten örtülü ferah oda',l:['İki cepheden ışık alır','Çift kişilik yatak ve bir sedir','Çalışma masası'],d:[0,15,4]},
+{ad:'Defne',k:2,m:17,f:3000,g:'oda4',alt:'Beyaz örtülü çift kişilik yatak ve komodin lambaları',l:['Evin en serin odası','Çift kişilik yatak','Okuma lambaları'],d:[5,12,6]},
+{ad:'Limon',k:4,m:30,f:5200,g:'oda5',alt:'Aydınlık aile odası, geniş yatak ve pencere',l:['Aile odası, iki ayrı bölüm','Bir çift, iki tek yatak','Küvetli banyo'],d:[9,17,6]},
+{ad:'Kekik',k:4,m:32,f:5600,g:'teras',alt:'Begonvilli, beyaz sandalyeli teras',l:['Çatı katı, kendi terası var','Bir çift, iki tek yatak','Küçük mutfak'],d:[3,14,5]}];
+var kisi=2,sec=-1,G=$('#g'),C=$('#c');
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function tar(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function no(d){return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function ekle(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function yazt(d,g){return d.getDate()+' '+AY[d.getMonth()]+(g?' '+GUN[d.getDay()]:'')}
+var bug=new Date();bug=new Date(bug.getFullYear(),bug.getMonth(),bug.getDate());
+var ilk=ekle(bug,(5-bug.getDay()+7)%7||7);G.min=iso(bug);G.value=iso(ilk);C.value=iso(ekle(ilk,2));C.min=iso(ekle(ilk,1));G.max=C.max=iso(ekle(bug,365));
+function dolu(o,n){return (n+o.d[0])%o.d[1]<o.d[2]}
+function durum(o,g,n){if(o.k<kisi)return 'kucuk';for(var i=0;i<n;i++)if(dolu(o,g+i))return 'dolu';return 'bos'}
+function gece(){return Math.max(1,no(tar(C.value))-no(tar(G.value)))}
+$('#duv').innerHTML=O.map(function(o,i){return '<button class="pn" type="button" data-o="'+i+'" aria-pressed="false"><span class="cr" aria-hidden="true"><i class="cam"></i><i class="kp a"></i><i class="kp b"></i></span><b>'+o.ad+'</b><small></small></button>'}).join('');
+function ciz(){var n=gece(),g=no(tar(G.value)),b=0;$$('.pn').forEach(function(p,i){var o=O[i],d=durum(o,g,n);if(d==='bos')b++;p.className='pn '+d;$('small',p).textContent=d==='bos'?tl(o.f*n):d==='dolu'?'Dolu':'En çok '+o.k+' kişi';p.setAttribute('aria-pressed',i===sec)});
+ $('#dur').textContent=(b?b+' oda boş':'Bu tarihlerde boş oda yok')+', '+n+' gece.';if(sec>-1)oda()}
+function oda(){var o=O[sec],n=gece(),g=no(tar(G.value)),d=durum(o,g,n),alt='';
+ if(d==='bos')alt='<p class="ttr">'+n+' gece '+tl(o.f*n)+'</p><p class="not">Gecelik '+tl(o.f)+'. Kahvaltı dahil.</p><button class="dgm" type="button" id="iste">WhatsApp\'tan bu odayı iste</button>';
+ else if(d==='dolu'){for(var i=1;i<60;i++)if(durum(o,g+i,n)==='bos')break;var y=ekle(tar(G.value),i);alt='<p class="ttr">Bu tarihlerde dolu</p><p class="not">En yakın boş giriş: '+yazt(y,1)+'.</p><button class="dgm" type="button" id="kay" data-n="'+i+'">Tarihi buna getir</button>'}
+ else alt='<p class="ttr">En çok '+o.k+' kişi kalabilir</p><p class="not">Işığı yanan diğer odalara bakabilirsiniz.</p>';
+ $('#oda').innerHTML='<div class="kap"><img src="media/otel/'+o.g+'.webp" width="900" height="675" alt="'+o.alt+'"><div><h3>'+o.ad+' odası</h3><ul><li>'+o.k+' kişilik, '+o.m+' m²</li>'+o.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+alt+'</div></div>'}
+$('#duv').addEventListener('click',function(e){var b=e.target.closest('.pn');if(!b)return;sec=+b.getAttribute('data-o');ciz();var r=$('#oda').getBoundingClientRect();if(r.top>innerHeight*.45)scrollBy({top:r.top-innerHeight*.32,behavior:'smooth'})});
+$('#kisi').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;kisi=+b.textContent;$$('#kisi button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});ciz()});
+G.addEventListener('change',function(){if(!G.value||tar(G.value)<bug)G.value=iso(bug);var y=ekle(tar(G.value),1);C.min=iso(y);if(!C.value||tar(C.value)<y)C.value=iso(ekle(y,1));ciz()});
+C.addEventListener('change',function(){var y=ekle(tar(G.value),1);if(!C.value||tar(C.value)<y)C.value=iso(y);ciz()});
+$('#srg').addEventListener('submit',function(e){e.preventDefault()});
+$('#oda').addEventListener('click',function(e){var o=O[sec],n=gece();if(e.target.id==='kay'){var i=+e.target.getAttribute('data-n'),y=ekle(tar(G.value),i);G.value=iso(y);C.min=iso(ekle(y,1));C.value=iso(ekle(y,n));ciz()}
+ if(e.target.id==='iste')yolla('Merhaba '+BIZ.ad+', oda sormak istiyorum.\nOda: '+o.ad+' ('+o.k+' kişilik)\nGiriş: '+yazt(tar(G.value),1)+'\nÇıkış: '+yazt(tar(C.value),1)+' ('+n+' gece)\nKişi: '+kisi+'\nSayfadaki tutar: '+tl(o.f*n)+', kahvaltı dahil')});
+$('#hrt').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(BIZ.il);
+ciz();
+})();
+</script>
+<script>
+/* Sayfa sonunda altbilgi görünürken "örnek çalışma" düğmesini gizle; EY Studios imzasının üstüne binmesin */
+(function(){var b=document.querySelector('.demo-back'),f=document.querySelector('footer');if(!b||!f||!('IntersectionObserver' in window))return;b.style.transition='opacity .35s';
+new IntersectionObserver(function(e){var on=e[0].isIntersecting;b.style.opacity=on?'0':'';b.style.pointerEvents=on?'none':'';if(on){b.setAttribute('tabindex','-1');b.setAttribute('aria-hidden','true')}else{b.removeAttribute('tabindex');b.removeAttribute('aria-hidden')}}).observe(f)})();
+</script>
+<!-- ey-geri: telefonda geri bağlantısının yazısı hep görünür, yalnız biraz küçüktür -->
+<style>@media(max-width:640px),(max-height:640px){.demo-back,.ey-demo-back{box-sizing:border-box;min-height:36px!important;height:36px;padding:0 13px!important;display:inline-flex!important;align-items:center;font-size:12px!important;line-height:1!important;white-space:nowrap}}</style>
+<!-- ey-dil-sec: altbilgide dil değiştirme --><script>(function(){var f=document.querySelectorAll('footer *'),k=null,i;for(i=0;i<f.length;i++)if(/Tasarım & geliştirme/.test(f[i].textContent)&&!/^(SCRIPT|STYLE)$/.test(f[i].nodeName))k=f[i];if(!k)return;var en=document.documentElement.hasAttribute('data-ey-en'),b=document.createElement('button');b.type='button';b.lang=en?'tr':'en';b.textContent=en?'Türkçe':'English';b.style.cssText='font:inherit;color:inherit;background:none;border:0;padding:8px 4px;margin-left:10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer';b.onclick=function(){try{localStorage.setItem('ey-lang',en?'tr':'en')}catch(e){}location.reload()};k.nodeName=='A'?k.parentNode.insertBefore(b,k.nextSibling):k.appendChild(b)})();</script>
+</body>
+</html>

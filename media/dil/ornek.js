@@ -10,7 +10,7 @@ var ay=/^(\d{1,2} )?([A-ZÇĞİÖŞÜa-zçğıöşü]+)( \d{4})?(,? [A-ZÇĞİÖ
 function n(x){return x.replace(/\s+/g,' ').trim()}
 function p(t){
   if(Object.prototype.hasOwnProperty.call(G,t))return G[t];
-  for(var i=0;i<K.length;i++)if(K[i][0].test(t))return t.replace(K[i][0],function(m,a){return K[i][1].replace('$1',p(a)||a)});
+  for(var i=0;i<K.length;i++)if(K[i][0].test(t))return t.replace(K[i][0],function(){var a=arguments;return K[i][1].replace(/\$(\d)/g,function(x,n){return a[n]==null?'':p(a[n])||a[n]})});
   var m;
   if(m=/^([^\d]*?)([+~]?)(\d{1,3}(?:\.\d{3})+|\d+)( TL)( ?\/ kişi)?$/.exec(t)){var b=m[1].trim(),e=b?(p(b.replace(/:$/,''))||b.replace(/:$/,''))+(/:$/.test(b)?': ':' '):'';return e+m[2]+m[3].replace(/\./g,',')+m[4]+(m[5]?' / person':'')}
   if(m=/^₺\d{1,3}(\.\d{3})+$/.exec(t))return t.replace(/\./g,',');

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pergel Etüt Merkezi · Haftalık çalışma planı</title>
+<meta name="description" content="Sınıfınızı, derslerinizi ve boş günlerinizi seçin, haftalık planınız kareli deftere yazılsın.">
+<meta name="theme-color" content="#ffffff">
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fff'/%3E%3Cpath d='M0 16h64M0 32h64M0 48h64M16 0v64M32 0v64M48 0v64' stroke='%23bcd3ee' stroke-width='2'/%3E%3Cpath d='M32 12l-13 38M32 12l13 38' stroke='%231b3f9c' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='12' r='5' fill='%23d0222b'/%3E%3Cpath d='M22 41q10 7 20 0' fill='none' stroke='%231b3f9c' stroke-width='4'/%3E%3C/svg%3E">
+<!-- yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/lexend-tr-83ea9.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/lexend-45b4c.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/playpensans-tr-04706.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/playpensans-3583f.woff2" crossorigin>
+<style>
+@font-face{font-family:'Lexend';font-style:normal;font-weight:400 700;font-display:swap;src:url(/media/fonts/d/lexend-tr-83ea9.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:400 700;font-display:swap;src:url(/media/fonts/d/lexend-45b4c.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Playpen Sans';font-style:normal;font-weight:500 700;font-display:swap;src:url(/media/fonts/d/playpensans-tr-04706.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Playpen Sans';font-style:normal;font-weight:500 700;font-display:swap;src:url(/media/fonts/d/playpensans-3583f.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{--k:24px;--cz:#d5e4f5;--mur:#1b3f9c;--kir:#c91f28;--yaz:#1c2536;--soluk:#4d5a70;--el:'Playpen Sans',cursive;--m:'Lexend',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+/* bütün sayfa 24 px kareye oturur */
+body{font:400 17px/24px var(--m);color:var(--yaz);background:#fff linear-gradient(var(--cz) 1px,transparent 1px) 0 0/var(--k) var(--k);background-image:linear-gradient(var(--cz) 1px,transparent 1px),linear-gradient(90deg,var(--cz) 1px,transparent 1px);background-size:var(--k) var(--k);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:break-word;color:var(--mur)}
+h2{font-size:clamp(29px,4.6vw,46px);line-height:36px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kir);outline-offset:3px}
+.kap{max-width:1200px;margin-inline:auto;padding-inline:24px;position:relative}
+.dgm{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 24px;border-radius:4px;background:var(--mur);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
+.dgm:hover{background:#122c73}
+/* üst */
+.ust{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.03em;text-decoration:none;color:var(--mur);overflow-wrap:anywhere;min-width:0;background:#fff}
+.ust nav{display:none;gap:26px;font-size:16px}
+.ust nav a{background:#fff;padding:12px 4px;text-decoration:none;font-weight:500}.ust nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.bas{padding:24px 0 48px}
+.bas h1{font-size:clamp(54px,16.4vw,136px);line-height:.94;letter-spacing:-.065em}
+.bas h1 span{display:block}
+.alt{position:relative;display:inline-block}
+.alt svg{position:absolute;left:-2%;bottom:-.17em;width:104%;height:.24em;overflow:visible}
+.alt path{fill:none;stroke:var(--kir);stroke-width:5;stroke-linecap:round;stroke-dasharray:620;animation:ciz .9s .35s cubic-bezier(.4,.1,.3,1) both}
+@keyframes ciz{from{stroke-dashoffset:620}}
+.bas .g{margin-top:36px;max-width:31ch;font-size:19px;line-height:28px;background:#fff;box-shadow:0 0 0 6px #fff}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.say div{border:2px solid var(--mur);background:#fff;padding:10px 14px 12px;border-radius:3px}
+.say b{display:block;font:700 46px/50px var(--el);color:var(--kir);letter-spacing:-.03em}
+.say span{display:block;font-weight:600}
+.say small{display:block;font-size:14.5px;line-height:20px;color:var(--soluk)}
+/* plan */
+.pln{background:#fff;border-block:2px solid var(--mur)}
+.pln .kap{padding-block:48px}
+.pln .ar{display:grid;gap:36px;margin-top:24px}
+.pln .bs{font-weight:600;margin-bottom:8px}
+.pln .bs:not(:first-child){margin-top:24px}
+.cip{display:flex;flex-wrap:wrap;gap:8px}
+.cip button{min-height:48px;padding:0 15px;border:1.5px solid #8fa3c4;border-radius:4px;font-weight:500}
+.cip button[aria-pressed=true]{background:var(--mur);border-color:var(--mur);color:#fff}
+#gun button{min-width:58px;padding:0 10px}
+.drs{list-style:none}
+.drs li{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:52px;border-top:1px solid #d3deed}
+.drs li b{font-weight:500}
+.drs li b i{display:inline-block;width:18px;height:18px;border-radius:3px;margin-right:10px;vertical-align:-3px}
+.adt{display:flex;align-items:center}
+.adt button{width:46px;height:46px;font-size:24px;line-height:1;color:var(--mur)}
+.adt span{min-width:44px;text-align:center;font:700 20px/1 var(--el)}
+.def{background:#fff;background-image:linear-gradient(var(--cz) 1px,transparent 1px),linear-gradient(90deg,var(--cz) 1px,transparent 1px);background-size:var(--k) var(--k);border:2px solid var(--mur);border-radius:3px;padding:24px 14px 22px;box-shadow:10px 12px 0 -2px #e7effa}
+.def h3{font:700 25px/30px var(--el);letter-spacing:-.02em;padding-left:4px}
+.tbl{display:grid;gap:0 6px;margin-top:14px}
+.tbl>div{min-width:0}
+.tbl h4{font:600 15px/24px var(--el);text-align:center;color:var(--soluk)}
+.dk{position:relative;min-height:66px;margin-bottom:6px;padding:7px 3px;text-align:center;border-radius:4px 9px 5px 8px/8px 4px 9px 5px;font:600 15px/19px var(--el);overflow:hidden;overflow-wrap:anywhere}
+.dk small{display:block;font:500 13px/18px var(--el);color:#36435b}
+.dk.bo{border:1.5px dashed #b5c5dc;color:#64748c;font-weight:500;display:grid;place-items:center}
+.dk .u{display:none}
+.ozt{margin-top:12px;padding:0 4px;font:600 19px/27px var(--el);color:var(--kir)}
+.ozt b{display:block;font-size:27px;line-height:34px}
+.gon{display:grid;gap:14px;margin-top:22px}
+.gon input{min-height:50px;width:100%;border:1.5px solid #8fa3c4;border-radius:4px;background:#fff;padding:0 14px;font-size:17px}
+.hata{color:#a5121b;font-weight:500}
+.hata:empty{display:none}
+/* nasıl */
+.nas{padding:72px 0}
+.nas .iz{display:grid;gap:24px;margin-top:24px}
+.nas article{background:#fff;border:1.5px solid #8fa3c4;border-radius:3px;padding:20px 22px 22px}
+.nas article h3{font-size:22px;line-height:30px;color:var(--yaz)}
+.nas article p{margin-top:8px;color:var(--soluk)}
+.rap{background:#fff;border:2px solid var(--mur);border-radius:3px;padding:22px 20px 24px;position:relative}
+.rap h3{font-size:21px;line-height:28px;color:var(--yaz)}
+.rap table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.rap th,.rap td{text-align:left;padding:9px 0;border-top:1px solid #d3deed;font-weight:400}
+.rap thead th{font-size:14.5px;color:var(--soluk);border:0;padding-bottom:4px}
+.rap td:last-child,.rap thead th:last-child{text-align:right;font-weight:600}
+.rap p{margin-top:16px;font:600 18px/27px var(--el);color:var(--kir);transform:rotate(-.8deg)}
+.rap small{display:block;margin-top:12px;font-size:14.5px;color:var(--soluk)}
+/* sorular + iletişim */
+.sor{background:var(--mur);color:#fff;padding:60px 0 64px}
+.sor h2{color:#fff}
+.sor dl{margin-top:24px}
+.sor dl div{padding:18px 0;border-top:1px solid rgba(255,255,255,.35)}
+.sor dt{font-weight:600;font-size:18px}
+.sor dd{margin-top:6px;color:#dbe5fa;max-width:58ch}
+.son{background:#122c73;color:#d3defa;padding:40px 0 40px}
+.son b{display:block;color:#fff;font-size:21px;line-height:30px;letter-spacing:-.02em}
+.son a{color:#fff;text-underline-offset:4px}
+.son .im{margin-top:20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center;font-size:15.5px}
+@media(max-width:359px){.kap{padding-inline:16px}.say{gap:12px}.say div{padding-inline:10px}.say b{font-size:38px}.dk{font-size:13.5px}}
+@media(min-width:760px){h2{line-height:48px}.ust nav{display:flex}.dk .k{display:none}.dk .u{display:inline}.dk{font-size:16px;min-height:72px;padding-top:11px}.gon{grid-template-columns:1fr auto}.gon .hata{grid-column:1/-1}.def{padding:24px 24px 26px}}
+@media(min-width:960px){
+.kap{padding-inline:48px}
+.bas{padding:36px 0 84px}
+.bas .iki{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:end}
+.say{grid-template-columns:1fr;margin:0}
+.say div{padding:14px 20px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+.say b{grid-row:1/3;font-size:66px;line-height:66px;min-width:118px}
+.say span{align-self:end}.say small{align-self:start}
+.pln .kap{padding-block:72px}
+.pln .ar{grid-template-columns:360px 1fr;gap:60px}
+.nas{padding:96px 0}
+.nas .iz{grid-template-columns:1.25fr 1fr;gap:36px}
+.nas .uc{display:grid;gap:18px}
+.sor .kap{display:grid;grid-template-columns:1fr 1.7fr;gap:60px}.sor dl{margin:0}
+}
+@media(max-width:959px){.nas .uc{display:grid;gap:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.demo-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:#1b3f9c;color:#fff;font:600 12px/1 var(--m);padding:11px 15px;border-radius:4px;text-decoration:none;box-shadow:0 6px 18px rgba(27,63,156,.35)}
+</style>
+<!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
+<style>.ey-wait body{opacity:0}</style>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/kurs'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=2';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+</head>
+<body>
+<main>
+<header class="kap" id="basla">
+  <div class="ust"><a class="logo" href="#basla" data-ad>Pergel Etüt Merkezi</a><nav aria-label="Sayfa"><a href="#plan">Planını çiz</a><a href="#nasil">Nasıl çalışırız</a><a href="#sorular">Sorular</a></nav></div>
+  <div class="bas"><div class="iki"><div><h1><span>Haftanı</span><span class="alt"><span>çizelim</span><svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 24C90 8 190 34 300 18S500 10 594 22"/></svg></span></h1>
+  <p class="g">Sınıfını, derslerini ve boş günlerini seç. Planın aşağıdaki kareli sayfaya yazılsın.</p></div>
+  <div class="say" id="say"></div></div></div>
+</header>
+
+<section class="pln" id="plan" aria-labelledby="p1"><div class="kap"><h2 id="p1">Haftalık planın</h2><div class="ar">
+  <div>
+    <p class="bs" id="b1">Sınıfın</p><div class="cip" id="snf" role="group" aria-labelledby="b1"></div>
+    <p class="bs" id="b2">Boş günlerin</p><div class="cip" id="gun" role="group" aria-labelledby="b2"></div>
+    <p class="bs">Haftada kaç saat?</p><ul class="drs" id="drs"></ul>
+  </div>
+  <div><div class="def"><h3 id="dB"></h3><div class="tbl" id="tbl"></div><p class="ozt" role="status"><b id="oS"></b><span id="oN"></span></p></div>
+    <form class="gon" id="frm" novalidate><input type="text" id="ad" maxlength="40" placeholder="Öğrencinin adı" aria-label="Öğrencinin adı" autocomplete="off"><button class="dgm" type="submit">WhatsApp'tan deneme dersi iste</button><p class="hata" id="hata" role="alert"></p></form></div>
+</div></div></section>
+
+<section class="nas" id="nasil" aria-labelledby="n1"><div class="kap"><h2 id="n1">Altı kişilik sınıf, haftada bir deneme</h2><div class="iz">
+  <div class="uc"><article><h3>Önce eksik haritası</h3><p>İlk gün kısa bir deneme çözersin. Hangi konuda takıldığını görür, planı ona göre kurarız.</p></article>
+  <article><h3>Sonra küçük sınıf</h3><p>En çok altı öğrenci. Anlamadığını sormak için sıra beklemezsin.</p></article>
+  <article><h3>Her cumartesi deneme</h3><p>Süre tutulur, yanlışlar aynı gün çözülür. Haftalık plan sonuca göre yeniden yazılır.</p></article></div>
+  <div class="rap"><h3>Veliye giden haftalık rapor</h3><table><thead><tr><th>Ders</th><th>Doğru, yanlış</th><th>Net</th></tr></thead><tbody><tr><td>Matematik</td><td>14, 4</td><td>12,7</td></tr><tr><td>Fen bilimleri</td><td>17, 2</td><td>16,3</td></tr><tr><td>Türkçe</td><td>15, 5</td><td>13,3</td></tr><tr><td>İnkılap tarihi</td><td>9, 1</td><td>8,7</td></tr></tbody></table><p>Üslü sayılarda çok iyi. Paragrafta süre yetmedi, salı günü birlikte çalışacağız.</p><small>Örnek rapor. Her pazar akşamı WhatsApp'tan gelir.</small></div>
+</div></div></section>
+
+<section class="sor" id="sorular" aria-labelledby="s1"><div class="kap"><h2 id="s1">Velilerin sorduğu</h2><dl>
+  <div><dt>Deneme dersi ücretli mi?</dt><dd>Hayır. Bir ders gelir, sınıfı ve öğretmeni görürsünüz. Kaydı ondan sonra konuşuruz.</dd></div>
+  <div><dt>Derse gelemezsek ne olur?</dt><dd>Aynı hafta içinde telafi dersi yazılır. Bir gün önceden haber vermeniz yeter.</dd></div>
+  <div><dt>Ödevleri burada yapabilir mi?</dt><dd>Evet. Etüt salonu hafta içi 15.00–20.00 arası açık, başında bir öğretmen olur.</dd></div>
+  <div><dt>Birebir ders var mı?</dt><dd>Var. Plana birebir saat eklemek istediğinizi mesajda yazın, uygun öğretmeni eşleştirelim.</dd></div>
+</dl></div></section>
+</main>
+<footer class="son"><div class="kap"><b data-ad>Pergel Etüt Merkezi</b><p data-il>Nazilli, Aydın</p><div class="im"><span>Bu bir örnek sitedir. Ücretler ve rapor örnektir.</span><a href="/">Tasarım &amp; geliştirme: EY Studios</a></div></div></footer>
+<a class="demo-back" href="/">← EY Studios örnek çalışma</a>
+<script>
+(function(){
+'use strict';
+/* ortak araçlar: işletme adı ve şehir bağlantıdan gelebilir (?m=ad&c=şehir); mesajlar WhatsApp'a Türkçe gider */
+var D=document,$=function(s,c){return(c||D).querySelector(s)},$$=function(s,c){return[].slice.call((c||D).querySelectorAll(s))};
+function temiz(v,n){return String(v||'').replace(/[<>\\{}]/g,'').replace(/\s+/g,' ').trim().slice(0,n)}
+var Q=new URLSearchParams(location.search),BIZ={ad:temiz(Q.get('m'),48)||"Pergel Etüt Merkezi",il:temiz(Q.get('c'),40)||"Nazilli, Aydın"};
+$$('[data-ad]').forEach(function(e){e.textContent=BIZ.ad});$$('[data-il]').forEach(function(e){e.textContent=BIZ.il});
+if(Q.get('m'))D.title=BIZ.ad+" · Haftalık çalışma planı";
+function wa(t){return 'https://wa.me/905306284284?text='+encodeURIComponent(t)}
+function yolla(t){var a=D.createElement('a');a.href=wa(t);a.target='_blank';a.rel='noopener';D.body.appendChild(a);a.click();a.remove()}
+var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+function tl(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.')+' TL'}
+
+/* 2027 sınav günleri (MEB ve ÖSYM duyuruları); geçince kutu kendiliğinden kalkar */
+var SINAV=[['LGS',2027,5,13,'13 Haziran Pazar'],['YKS',2027,5,19,'19 Haziran Cumartesi']];
+(function(){var b=new Date(),h='';b=Date.UTC(b.getFullYear(),b.getMonth(),b.getDate());SINAV.forEach(function(s){var g=Math.round((Date.UTC(s[1],s[2],s[3])-b)/864e5);if(g>=0)h+='<div><b>'+g+'</b><span>'+s[0]+"'ye kalan gün"+'</span><small>'+s[4]+'</small></div>'});$('#say').innerHTML=h;if(!h)$('#say').hidden=true})();
+/* ders: ad, kısa, kalem rengi */
+var D_={mat:['Matematik','Mat.','#ffe27a'],fen:['Fen bilimleri','Fen','#bdeba4'],tur:['Türkçe','Tür.','#ffc2cf'],ink:['İnkılap tarihi','İnkılap','#ffd09a'],ing:['İngilizce','İng.','#dccbff'],fiz:['Fizik','Fiz.','#a9dcff'],kim:['Kimya','Kim.','#a5eadb'],biy:['Biyoloji','Biyo.','#bdeba4'],ede:['Edebiyat','Edeb.','#ffc2cf'],sos:['Tarih, coğrafya','Tar. Coğ.','#ffd09a']};
+var SN=[['5–7. sınıf',{mat:2,fen:2,tur:1,ing:1}],['8. sınıf, LGS',{mat:3,fen:2,tur:2,ink:1,ing:1}],['9–11. sınıf',{mat:2,fiz:1,kim:1,biy:1,ede:1}],['12 ve mezun, YKS',{mat:4,fiz:2,kim:1,biy:1,tur:2,sos:1}]];
+var GN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],GU=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+var HI=['16.30','17.40','18.50'],HS=['10.00','11.10','13.00','14.10'],UCR=420;
+var snf=1,bos=[0,2,4,5],drs={};
+function cog(o){var r={};for(var k in o)r[k]=o[k];return r}
+drs=cog(SN[snf][1]);
+function plan(){var g=bos.map(function(i){return {i:i,s:i>4?HS:HI,d:[]}}),q=[],k=Object.keys(drs),en=0,ac=[];k.forEach(function(x){en=Math.max(en,drs[x])});
+ for(var t=0;t<en;t++)k.forEach(function(x){if(drs[x]>t)q.push(x)});
+ q.forEach(function(x){var a=g.filter(function(y){return y.d.length<y.s.length&&y.d.indexOf(x)<0});if(!a.length)a=g.filter(function(y){return y.d.length<y.s.length});if(!a.length){ac.push(x);return}a.sort(function(m,n){return m.d.length/m.s.length-n.d.length/n.s.length||m.i-n.i});a[0].d.push(x)});
+ return {g:g,ac:ac,n:q.length-ac.length}}
+function yaz(){var p=plan(),m=0;p.g.forEach(function(y){m=Math.max(m,y.d.length)});
+ $('#dB').textContent=SN[snf][0]+' planı';
+ $('#tbl').style.gridTemplateColumns='repeat('+Math.max(1,p.g.length)+',1fr)';
+ $('#tbl').innerHTML=p.g.map(function(y){var h='<div><h4>'+GN[y.i]+'</h4>';for(var i=0;i<Math.max(m,1);i++){var x=y.d[i];h+=x?'<div class="dk" style="background:'+D_[x][2]+'"><span class="k">'+D_[x][1]+'</span><span class="u">'+D_[x][0]+'</span><small>'+y.s[i]+'</small></div>':'<div class="dk bo">boş</div>'}return h+'</div>'}).join('')||'<p>Önce en az bir gün seç.</p>';
+ $('#oS').textContent='Haftada '+p.n+' saat, ayda '+tl(p.n*4*UCR);
+ $('#oN').textContent=p.ac.length?p.ac.length+' saat yer bulamadı, bir gün daha aç.':p.n>14?'Yoğun bir hafta, bir akşamı boş bırakmayı unutma.':'Bütün dersler sığdı.';return p}
+$('#snf').innerHTML=SN.map(function(s,i){return '<button type="button" aria-pressed="'+(i===snf)+'">'+s[0]+'</button>'}).join('');
+$('#gun').innerHTML=GN.map(function(s,i){return '<button type="button" aria-label="'+GU[i]+'" aria-pressed="'+(bos.indexOf(i)>-1)+'">'+s+'</button>'}).join('');
+function liste(){$('#drs').innerHTML=Object.keys(drs).map(function(k){return '<li><b><i style="background:'+D_[k][2]+'"></i>'+D_[k][0]+'</b><div class="adt"><button type="button" data-e="'+k+'" aria-label="'+D_[k][0]+' azalt">−</button><span>'+drs[k]+'</span><button type="button" data-a="'+k+'" aria-label="'+D_[k][0]+' artır">+</button></div></li>'}).join('')}
+$('#snf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;snf=$$('#snf button').indexOf(b);$$('#snf button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drs=cog(SN[snf][1]);liste();yaz()});
+$('#gun').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=$$('#gun button').indexOf(b),j=bos.indexOf(i);if(j>-1)bos.splice(j,1);else bos.push(i);bos.sort();b.setAttribute('aria-pressed',j<0);yaz()});
+$('#drs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a'),z=b.getAttribute('data-e'),k=a||z;drs[k]=Math.min(6,Math.max(0,drs[k]+(a?1:-1)));b.parentNode.children[1].textContent=drs[k];yaz()});
+$('#frm').addEventListener('submit',function(e){e.preventDefault();var p=yaz();if(!p.n){$('#hata').textContent='Önce en az bir gün ve bir ders seç.';return}$('#hata').textContent='';var a=temiz($('#ad').value,40);
+ yolla('Merhaba '+BIZ.ad+', deneme dersi istiyoruz.\n'+(a?'Öğrenci: '+a+'\n':'')+'Sınıf: '+SN[snf][0]+'\nPlan:\n'+p.g.filter(function(y){return y.d.length}).map(function(y){return GU[y.i]+': '+y.d.map(function(x,i){return y.s[i]+' '+D_[x][0]}).join('; ')}).join('\n')+'\nHaftada '+p.n+' saat. Sayfadaki aylık tutar: '+tl(p.n*4*UCR))});
+liste();yaz();
+})();
+</script>
+<script>
+/* Sayfa sonunda altbilgi görünürken "örnek çalışma" düğmesini gizle; EY Studios imzasının üstüne binmesin */
+(function(){var b=document.querySelector('.demo-back'),f=document.querySelector('footer');if(!b||!f||!('IntersectionObserver' in window))return;b.style.transition='opacity .35s';
+new IntersectionObserver(function(e){var on=e[0].isIntersecting;b.style.opacity=on?'0':'';b.style.pointerEvents=on?'none':'';if(on){b.setAttribute('tabindex','-1');b.setAttribute('aria-hidden','true')}else{b.removeAttribute('tabindex');b.removeAttribute('aria-hidden')}}).observe(f)})();
+</script>
+<!-- ey-geri: telefonda geri bağlantısının yazısı hep görünür, yalnız biraz küçüktür -->
+<style>@media(max-width:640px),(max-height:640px){.demo-back,.ey-demo-back{box-sizing:border-box;min-height:36px!important;height:36px;padding:0 13px!important;display:inline-flex!important;align-items:center;font-size:12px!important;line-height:1!important;white-space:nowrap}}</style>
+<!-- ey-dil-sec: altbilgide dil değiştirme --><script>(function(){var f=document.querySelectorAll('footer *'),k=null,i;for(i=0;i<f.length;i++)if(/Tasarım & geliştirme/.test(f[i].textContent)&&!/^(SCRIPT|STYLE)$/.test(f[i].nodeName))k=f[i];if(!k)return;var en=document.documentElement.hasAttribute('data-ey-en'),b=document.createElement('button');b.type='button';b.lang=en?'tr':'en';b.textContent=en?'Türkçe':'English';b.style.cssText='font:inherit;color:inherit;background:none;border:0;padding:8px 4px;margin-left:10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer';b.onclick=function(){try{localStorage.setItem('ey-lang',en?'tr':'en')}catch(e){}location.reload()};k.nodeName=='A'?k.parentNode.insertBefore(b,k.nextSibling):k.appendChild(b)})();</script>
+</body>
+</html>
