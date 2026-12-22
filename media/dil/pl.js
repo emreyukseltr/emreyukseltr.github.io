@@ -17,7 +17,7 @@
   "p3": "Dietetyk",
   "p4": "Stomatologia",
   "p5": "Restauracja",
-  "p6": "Salon",
+  "p6": "Fryzjer",
   "p7": "Barber",
   "p8": "Paznokcie",
   "p9": "Auto detailing",
@@ -66,13 +66,13 @@
   "dl_diyetisyen": "Dietetyk",
   "dd_diyetisyen": "Usługi, przebieg współpracy, notatki o żywieniu i formularz rozmowy.",
   "dl_psikolog": "Psycholog",
-  "dd_psikolog": "Obszary pracy i prośba o rozmowę na miejscu lub online.",
+  "dd_psikolog": "Prośba o pierwszą rozmowę z czterech krótkich pytań, na miejscu lub przez wideo.",
   "dl_mimar": "Architekt · wnętrza",
   "dd_mimar": "Od szkicu do wnętrza, wybrane projekty i formularz zapytania.",
   "dl_ocakbasi": "Restauracja · grill",
   "dd_ocakbasi": "Menu w lirach, kalkulator stołu i rezerwacja przez WhatsApp.",
   "dl_pastane": "Cukiernia",
-  "dd_pastane": "Galeria tortów, ceny według liczby gości i zamówienia ze zdjęciem przez WhatsApp.",
+  "dd_pastane": "Tort według wielkości, nadzienia i napisu, z ceną od razu i widokiem przekroju.",
   "dl_pide": "Pide i lahmacun",
   "dd_pide": "Menu, koszyk i zamówienia przez WhatsApp z danymi dostawy.",
   "dl_masa": "Kawiarnia · menu QR",
@@ -88,15 +88,15 @@
   "dl_galeri": "Autokomis",
   "dd_galeri": "Przejrzysta lista aut ze zdjęciami; schemat lakieru i części w każdym ogłoszeniu oraz formularz zamiany.",
   "dl_optik": "Optyk",
-  "dd_optik": "Czysta prezentacja produktów i kalkulator soczewek pokazujący ich przekrój według recepty.",
+  "dd_optik": "Rozmyta tablica okulistyczna, która się wyostrza, przymierzanie oprawek i cena szkieł.",
   "dl_cicekci": "Kwiaciarnia",
-  "dd_cicekci": "Katalog bukietów i koszyk; zamówienie przez WhatsApp z dniem, okolicą i treścią bileciku.",
+  "dd_cicekci": "Bukiet układany łodyga po łodydze, z bilecikiem, dniem dostawy i zamówieniem przez WhatsApp.",
   "dl_taki": "Biżuteria i butik",
   "dd_taki": "Katalog ze zdjęciami, koszyk i zamówienia przez WhatsApp.",
   "dl_oto": "Auto detailing · powłoki",
   "dd_oto": "Cena od razu według auta, przed/po i wybór godziny.",
   "dl_taksi": "Taxi · transfer",
-  "dd_taksi": "Telefon jednym dotknięciem, wysłanie lokalizacji i formularz transferu.",
+  "dd_taksi": "Taksometr ruszający po wyborze celu, rachunek za kurs i odbiór z lotniska.",
   "dl_davet": "Sala weselna",
   "dd_davet": "Natychmiastowa wycena według pakietu, gości i daty.",
   "dl_kargo": "Kurier",
@@ -159,43 +159,7 @@
   "sss_s": "Jeśli brakuje tu pytania, prosimy o wiadomość na WhatsApp.",
   "sss_faq": "<details><summary>Jestem w innym mieście, jak współpracujemy?</summary><p>Wszystko odbywa się zdalnie. Rozmawiamy przez telefon lub WhatsApp, a szkic widać online. Spotkanie na żywo nie jest potrzebne.</p></details><details><summary>Czy płacę za hosting i domenę?</summary><p>Domena (.com lub .com.tr) i hosting na pierwszy rok są w cenie pakietu. Domena jest rejestrowana na Państwa firmę, więc strona zawsze należy do Państwa; później zostaje tylko roczna opłata za odnowienie.</p></details><details><summary>Czy strona będzie pierwsza w Google?</summary><p>Nikt nie może zagwarantować pozycji. Budujemy podstawy techniczne tak, jak oczekują wyszukiwarki; pozycja zależy od konkurencji i czasu.</p></details><details><summary>Ile to trwa?</summary><p>Strona wizytówka 3 dni robocze, strona z rezerwacją 5–7, strona z panelem 7–10. Czas liczymy od otrzymania logo, zdjęć i danych.</p></details><details><summary>Co mam przygotować?</summary><p>Logo, kilka zdjęć, listę usług i dane kontaktowe. Jeśli ich brakuje, zaplanujemy to razem.</p></details><details><summary>Czy mogę prosić o zmiany po publikacji?</summary><p>Można prosić o zmianę tekstów, zdjęć i numerów telefonu. Zakres jest opisany w ofercie.</p></details><details><summary>Który pakiet jest dla mnie?</summary><p>Jeśli wystarczy opis i kontakt, proszę wybrać Stronę wizytówkę. Jeśli klienci mają rezerwować terminy, Stronę z rezerwacją. Jeśli produkty i ceny mają być zmieniane samodzielnie, Stronę z panelem. Brak pewności? Wystarczy zaznaczyć „Nie wiem” w formularzu, a doradzimy.</p></details><details><summary>Czy odświeżycie moją obecną stronę?</summary><p>Tak. Najpierw warto sprawdzić ją darmową analizą, a potem zaznaczyć w formularzu „Odświeżenie obecnej strony”. Domeny nie trzeba zmieniać.</p></details>",
   "sek_h": "Strona dla Państwa zawodu.",
-  "sek_s": "Adwokat, lekarz, dietetyk czy właściciel restauracji: zaczynamy od gotowej podstawy dopasowanej do Państwa.",
-  "sek1_t": "Strona adwokata",
-  "sek1_d": "Przejrzysta strona z obszarami praktyki i formularzem konsultacji.",
-  "sek2_t": "Strona lekarza",
-  "sek2_d": "Specjalizacje, godziny i umawianie wizyt na jednej stronie.",
-  "sek3_t": "Strona dietetyka",
-  "sek3_d": "Przyjazna strona o konsultacjach na miejscu i online.",
-  "sek4_t": "Strona gabinetu stomatologicznego",
-  "sek4_d": "Pokazuje zabiegi i ułatwia pacjentom kontakt.",
-  "sek5_t": "Strona restauracji",
-  "sek5_d": "Menu, godziny i szybkie przyciski rezerwacji.",
-  "sek6_t": "Strona salonu",
-  "sek6_d": "Cennik i prośba o termin przez WhatsApp.",
-  "sek7_t": "Strona myjni i detailingu",
-  "sek7_d": "Klient wybiera auto, od razu widzi cenę i rezerwuje przez WhatsApp.",
-  "sek8_t": "Strona z biżuterią i butiku",
-  "sek8_d": "Pokazuje produkty z cenami i wysyła zamówienie na WhatsApp z nazwą produktu.",
-  "sek9_t": "Strona psychologa",
-  "sek9_d": "Przyjazna strona, na której widać obszary pracy i można poprosić o pierwsze spotkanie na miejscu lub online.",
-  "sek10_t": "Strona sali weselnej",
-  "sek10_d": "Pary i rodziny oglądają salę, wybierają pakiet i pytają o cenę na swój termin przez WhatsApp.",
-  "sek11_t": "Strona firmy ziemnej",
-  "sek11_d": "Budujący widzą park maszyn, wybierają pracę i proszą o oględziny przez WhatsApp.",
-  "sek17_t": "Strona autokomisu",
-  "sek17_d": "Pokazuje auta ze zdjęciami i cenami; schemat lakieru i części w każdym ogłoszeniu, zapytania o zamianę na WhatsApp.",
-  "sek15_t": "Strona cukierni",
-  "sek15_d": "Pokazuje torty na zdjęciach; klient wybiera i zamawia przez WhatsApp.",
-  "sek16_t": "Strona kwiaciarni",
-  "sek16_d": "Pokazuje bukiety z cenami; zamówienie trafia na WhatsApp z dniem dostawy i treścią bileciku.",
-  "sek14_t": "Strona optyka",
-  "sek14_d": "Pokazuje oprawki na dużych zdjęciach; klient widzi cenę soczewek do swojej recepty i wysyła ją przez WhatsApp.",
-  "sek13_t": "Strona biura nieruchomości",
-  "sek13_d": "Pokazuje oferty ze zdjęciami i cenami; kupujący widzi ratę kredytu i prosi o prezentację przez WhatsApp.",
-  "sek12_t": "Strona architekta i projektanta wnętrz",
-  "sek12_d": "Pokazuje projekty na dużych zdjęciach; klient prosi o spotkanie, podając rodzaj i metraż.",
-  "sek18_t": "Strona sklepu jubilerskiego",
-  "sek18_d": "Pokazuje pierścionki i biżuterię; klient wybiera model i pyta o cenę przez WhatsApp.",
+  "sek_s": "Proszę wybrać swój zawód i otworzyć przykład przygotowany dla tej branży. Treść, kolory i logo dopasujemy do Państwa firmy.",
   "cta_h": "Niech następna będzie Państwa strona.",
   "ilet_s": "Prosimy krótko opisać firmę i potrzeby. Staramy się odpowiadać tego samego dnia.",
   "f_t1": "Telefon",
@@ -214,7 +178,42 @@
   "fm_h": "Po kliknięciu „Wyślij” wiadomość trafia prosto do nas.",
   "nav5": "Projekty",
   "sss_k": "Pytania",
-  "foot1": "© 2026 EY Studios TR. Wszelkie prawa zastrzeżone."
+  "foot1": "© 2026 EY Studios TR. Wszelkie prawa zastrzeżone.",
+  "dl_guzellik": "Salon kosmetyczny",
+  "dd_guzellik": "Zabiegi wybierane według partii twarzy, z czasem, ceną i prośbą o wizytę.",
+  "dl_otel": "Hotel · pensjonat",
+  "dd_otel": "Po wyborze dat zapalają się wolne pokoje; zapytanie trafia na WhatsApp.",
+  "dl_veteriner": "Weterynarz",
+  "dd_veteriner": "Karta szczepień według daty urodzenia, wizyta i porady w nagłych wypadkach.",
+  "dl_fotografci": "Fotograf",
+  "dd_fotografci": "Ulubione kadry zaznaczane czerwonym ołówkiem i sesja zaplanowana w tym stylu.",
+  "dl_kafe": "Kawiarnia · na wynos",
+  "dd_kafe": "Kawa dobrana do gustu i zamówienie na wynos bez kolejki.",
+  "dl_kurs": "Centrum nauki",
+  "dd_kurs": "Plan tygodnia według klasy i wolnych dni, z odpowiedziami dla rodziców.",
+  "dl_otoservis": "Warsztat samochodowy",
+  "dd_otoservis": "Znaczenie kontrolki, przegląd według przebiegu i termin w warsztacie.",
+  "dl_cekici": "Pomoc drogowa",
+  "dd_cekici": "Udostępnienie lokalizacji, cena znana z góry i szacowany czas przyjazdu.",
+  "dl_peyzaj": "Ogrody · zieleń",
+  "dd_peyzaj": "Ogród rysowany pole po polu, w czterech porach roku, z wodą i kosztem.",
+  "dl_nakliyat": "Przeprowadzki",
+  "dd_nakliyat": "Ciężarówka zapełniana mebel po meblu, z objętością i ceną.",
+  "dl_tekne": "Rejsy łodzią",
+  "dd_tekne": "Trasa godzina po godzinie na mapie, rejs wspólny lub prywatna łódź.",
+  "dl_spor": "Joga · pilates",
+  "dd_spor": "Plan zajęć i rezerwacja maty na planie sali.",
+  "dl_temizlik": "Firma sprzątająca",
+  "dd_temizlik": "Szyba do przetarcia palcem, potem czas i cena według wielkości mieszkania.",
+  "dl_incir": "Produkty regionalne",
+  "dd_incir": "Pudełko prezentowe układane przez klienta, z bilecikiem i wysyłką.",
+  "dl_kiralama": "Wypożyczalnia aut",
+  "dd_kiralama": "Dostępne auta, stawka malejąca z liczbą dni i rezerwacja przez WhatsApp.",
+  "df_turizm": "Turystyka",
+  "dm_ad": "Przykłady z nazwą Państwa firmy",
+  "dm_adp": "Nazwa firmy",
+  "dm_ok": "Przykłady otwierają się z tą nazwą.",
+  "sek_y": "Nie ma Państwa zawodu? Proszę napisać, zaczniemy od najbliższego przykładu."
  },
  "ex": {
   "types": [
@@ -272,133 +271,6 @@
   "err": "Nie udało się wysłać wiadomości. Prosimy o kontakt przez WhatsApp:",
   "wa": "Otwiera się WhatsApp. Aby dokończyć, proszę wysłać wiadomość."
  },
- "demo": [
-  [
-   "Warto znać swoje prawa.",
-   "Prawo karne, rodzinne, pracy i nieruchomości.",
-   "Umów pierwsze spotkanie"
-  ],
-  [
-   "Badanie, które widzi zdrowie jako całość.",
-   "Interna, badania kontrolne i wizyty.",
-   "Umów wizytę"
-  ],
-  [
-   "Zmień odżywianie od podstaw.",
-   "Trwałe, indywidualne plany.",
-   "Umów rozmowę"
-  ],
-  [
-   "Każdy uśmiech to perła.",
-   "Implanty, projekt uśmiechu i nakładki.",
-   "Umów wizytę"
-  ],
-  [
-   "Ogień z węgla, cierpliwy mistrz.",
-   "Menu w lirach, kalkulator stołu i rezerwacja.",
-   "Zarezerwuj stolik"
-  ],
-  [
-   "Każde pasmo to podpis.",
-   "Laboratorium koloru i rezerwacja online.",
-   "Zarezerwuj"
-  ],
-  [
-   "Dobre golenie, dobry dzień.",
-   "Włosy, broda i gorący ręcznik; rezerwacja online.",
-   "Zarezerwuj fotel"
-  ],
-  [
-   "Spokojna elegancja dłoni.",
-   "Paleta kolorów i rezerwacja online.",
-   "Wybierz kolor"
-  ],
-  [
-   "Niech auto lśni jak nowe.",
-   "Wybierz auto i od razu zobacz cenę.",
-   "Sprawdź cenę"
-  ],
-  [
-   "Każda sztuka ma swoją historię.",
-   "Katalog, koszyk i zamówienia przez WhatsApp.",
-   "Zobacz kolekcję"
-  ],
-  [
-   "Bezpieczne miejsce, by być wysłuchanym.",
-   "Dzieci, młodzież, dorośli i rodziny.",
-   "Umów rozmowę"
-  ],
-  [
-   "Wyjątkowy dzień, dokładnie taki jak w marzeniach.",
-   "Zaręczyny, wieczory henny i przyjęcia.",
-   "Sprawdź termin"
-  ],
-  [
-   "My przygotowujemy grunt, Ty budujesz resztę.",
-   "Wykopy, rozbiórki i wynajem maszyn.",
-   "Zapytaj o wycenę"
-  ],
-  [
-   "Każda przestrzeń zaczyna się od kreski.",
-   "Architektura, wnętrza i realizacja.",
-   "Spotkanie projektowe"
-  ],
-  [
-   "Niech lśni przez całe życie.",
-   "Zaprojektuj pierścionek, zapytaj o cenę złota.",
-   "Zaprojektuj pierścionek"
-  ],
-  [
-   "Zamów przy stoliku.",
-   "Menu QR; zamówienie trafia na WhatsApp.",
-   "Otwórz menu"
-  ],
-  [
-   "Prosto z pieca.",
-   "Menu, koszyk i zamówienia przez WhatsApp.",
-   "Zobacz menu"
-  ],
-  [
-   "Taxi i transfer na lotnisko.",
-   "Telefon jednym dotknięciem, wyślij lokalizację.",
-   "Zadzwoń"
-  ],
-  [
-   "Paczka jest w drodze.",
-   "Śledzenie i odbiór spod drzwi.",
-   "Śledź paczkę"
-  ],
-  [
-   "Kompletny remont pod klucz.",
-   "Wycena ze zdjęć, wybierz dzień oględzin.",
-   "Zapytaj o wycenę"
-  ],
-  [
-   "Właściwy dom, właściwa cena.",
-   "Oferty, kalkulator kredytu i prezentacje.",
-   "Zobacz oferty"
-  ],
-  [
-   "Widzieć wyraźnie. Wyglądać dobrze.",
-   "Kolekcja i kalkulator soczewek.",
-   "Wybierz oprawki"
-  ],
-  [
-   "Stwórzmy razem wymarzony tort.",
-   "Galeria, ceny i zamówienia przez WhatsApp.",
-   "Zamów tort"
-  ],
-  [
-   "Powiedz to kwiatami.",
-   "Katalog bukietów i zamówienia przez WhatsApp.",
-   "Wybierz bukiet"
-  ],
-  [
-   "Wybrane auta używane. Jawna ekspertyza.",
-   "Auta, schemat lakieru i zamiana.",
-   "Zobacz auta"
-  ]
- ],
  "f": {
   "q1": "Jaką firmę Państwo prowadzą?",
   "q2": "Czego Państwo potrzebują?",
@@ -429,7 +301,7 @@
   "pkSel": "Wybrany pakiet",
   "pkClr": "Usuń",
   "bbWa": "WhatsApp",
-  "bbQ": "Zapytaj o wycenę",
+  "bbQ": "Wycena",
   "bbCall": "Zadzwoń"
  },
  "s": {

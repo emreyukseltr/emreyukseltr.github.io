@@ -17,7 +17,7 @@
   "p3": "Dietoloq",
   "p4": "Diş klinikası",
   "p5": "Restoran",
-  "p6": "Salon",
+  "p6": "Saç salonu",
   "p7": "Bərbər",
   "p8": "Dırnaq",
   "p9": "Avto baxım",
@@ -66,13 +66,13 @@
   "dl_diyetisyen": "Dietoloq",
   "dd_diyetisyen": "Xidmətlər, iş prosesi, qidalanma qeydləri və tanışlıq görüşü forması.",
   "dl_psikolog": "Psixoloq",
-  "dd_psikolog": "İş sahələri, üzbəüz və ya onlayn tanışlıq görüşü sorğusu.",
+  "dd_psikolog": "Dörd qısa sualla hazırlanan ilk görüş sorğusu, üzbəüz və ya video ilə.",
   "dl_mimar": "Memar · interyer",
   "dd_mimar": "Eskizdən məkana keçid, seçilmiş layihələr və layihə sorğusu forması.",
   "dl_ocakbasi": "Restoran · manqal evi",
   "dd_ocakbasi": "TL ilə menyu, süfrə hesablayıcısı və WhatsApp rezervasiyası.",
   "dl_pastane": "Şirniyyat evi",
-  "dd_pastane": "Tort qalereyası, qonaq sayına görə qiymət və WhatsApp-la fotolu sifariş.",
+  "dd_pastane": "Ölçüsü, içi və yazısı seçilən tort, dərhal qiymət və kəsik görünüşü.",
   "dl_pide": "Pide və lahmacun",
   "dd_pide": "Menyu, səbət və çatdırılma məlumatı ilə WhatsApp sifarişi.",
   "dl_masa": "Kafe · QR menyu",
@@ -88,15 +88,15 @@
   "dl_galeri": "Avtosalon",
   "dd_galeri": "Fotoya əsaslanan səliqəli avtomobil siyahısı; hər elanda boya və detal sxemi, barter forması.",
   "dl_optik": "Optika",
-  "dd_optik": "Məhsulu önə çıxaran sadə vitrin; reseptinizə görə linza kəsiyini göstərən qiymət hesablayıcısı.",
+  "dd_optik": "Nömrəyə görə aydınlaşan göz cədvəli, üzdə çərçivə sınağı və şüşə qiymətinin hesabı.",
   "dl_cicekci": "Gül mağazası",
-  "dd_cicekci": "Buket kataloqu və səbət; çatdırılma günü, ünvan və kart qeydi ilə WhatsApp sifarişi.",
+  "dd_cicekci": "Budaq-budaq yığılan buket, kart qeydi və çatdırılma günü ilə WhatsApp sifarişi.",
   "dl_taki": "Zinət və butik",
   "dd_taki": "Fotolu kataloq, səbət və WhatsApp sifarişi.",
   "dl_oto": "Avto baxım · örtük",
   "dd_oto": "Avtomobilə görə dərhal qiymət, əvvəl/sonra və saat seçimi.",
   "dl_taksi": "Taksi · transfer",
-  "dd_taksi": "Bir toxunuşla zəng, məkan göndərmə və transfer forması.",
+  "dd_taksi": "Ünvan seçiləndə işləyən taksometr, gediş qəbzi və hava limanında qarşılanma.",
   "dl_davet": "Şadlıq evi",
   "dd_davet": "Paket, qonaq sayı və tarixə görə dərhal təxmini qiymət.",
   "dl_kargo": "Kuryer",
@@ -159,43 +159,7 @@
   "sss_s": "Sualınız burada yoxdursa, WhatsApp-dan yaza bilərsiniz.",
   "sss_faq": "<details><summary>Başqa şəhərdəyəm, necə işləyirik?</summary><p>Bütün proses məsafədən aparılır. Telefon və ya WhatsApp-la danışırıq, qaralamanı onlayn görürsünüz. Üzbəüz görüşə ehtiyac yoxdur.</p></details><details><summary>Hostinq və domen üçün ödəniş edirəm?</summary><p>Domen (.com və ya .com.tr) və ilk ilin hostinqi paket qiymətinə daxildir. Domen biznesinizin adına qeydə alınır, sayt həmişə sizin olur; sonra yalnız illik yenilənmə haqqı qalır.</p></details><details><summary>Saytım Google-da birinci çıxacaq?</summary><p>Sıralamaya heç kim zəmanət verə bilməz. Texniki əsası axtarış sistemlərinin gözlədiyi kimi qururuq; sıralama rəqabətdən və zamandan asılıdır.</p></details><details><summary>Nə qədər vaxt aparır?</summary><p>Tanıtım səhifəsi 3, növbəli sayt 5–7, panelli sayt 7–10 iş günü. Müddət loqo, foto və məlumatlarınız bizə çatanda başlayır.</p></details><details><summary>Nə hazırlamalıyam?</summary><p>Loqonuz, bir neçə foto, xidmətlərin siyahısı və əlaqə məlumatları. Yoxdursa, birlikdə planlaşdırırıq.</p></details><details><summary>Yayımdan sonra dəyişiklik istəyə bilərəm?</summary><p>Mətn, foto və telefon nömrələrinin yenilənməsini istəyə bilərsiniz. Nəyin daxil olduğu təklifdə yazılır.</p></details><details><summary>Mənə hansı paket uyğundur?</summary><p>Tanıtım və əlaqə məlumatı kifayətdirsə, Tanıtım səhifəsini seçin. Müştəriləriniz növbə alacaqsa, Növbəli saytı seçin. Məhsul və qiymətləri özünüz dəyişmək istəyirsinizsə, Panelli saytı seçin. Əmin deyilsiniz? Formada “Əmin deyiləm” seçin, məsləhət verək.</p></details><details><summary>Mövcud saytımı yeniləyə bilərsiniz?</summary><p>Bəli. Pulsuz sayt analizi ilə vəziyyətinə baxın, sonra formada “Mövcud saytımı yeniləyin” seçin. Domeninizi dəyişməyə ehtiyac yoxdur.</p></details>",
   "sek_h": "Peşənizə uyğun veb sayt.",
-  "sek_s": "Vəkil, həkim, dietoloq və ya restoran sahibi olun; sizə uyğunlaşdırılan hazır əsasla başlayırıq.",
-  "sek1_t": "Vəkil saytı",
-  "sek1_d": "Fəaliyyət sahələrini və görüş formasını göstərən sadə sayt.",
-  "sek2_t": "Həkim saytı",
-  "sek2_d": "Fəaliyyət sahələri, iş saatları və qəbul məlumatı bir səhifədə.",
-  "sek3_t": "Dietoloq saytı",
-  "sek3_d": "Üzbəüz və onlayn məsləhəti izah edən səmimi tanıtım saytı.",
-  "sek4_t": "Diş klinikası saytı",
-  "sek4_d": "Müalicələri göstərir, xəstənin asan zəng etməsini təmin edir.",
-  "sek5_t": "Restoran saytı",
-  "sek5_d": "Menyu, iş saatları və sürətli rezervasiya düymələri.",
-  "sek6_t": "Salon saytı",
-  "sek6_d": "Qiymət siyahısı və WhatsApp-la növbə sorğusu.",
-  "sek7_t": "Avtoyuma və baxım saytı",
-  "sek7_d": "Müştəri avtomobilini seçir, qiyməti dərhal görür və WhatsApp-la növbə alır.",
-  "sek8_t": "Zinət və butik saytı",
-  "sek8_d": "Məhsulları qiymətləri ilə göstərir, sifarişi məhsulun adı ilə WhatsApp-a göndərir.",
-  "sek9_t": "Psixoloq saytı",
-  "sek9_d": "Danışanların iş sahələrinizi gördüyü, üzbəüz və ya onlayn ilk görüş istədiyi səmimi sayt.",
-  "sek10_t": "Şadlıq evi saytı",
-  "sek10_d": "Cütlüklər və ailələr məkanı görür, paket seçir və tarixləri üçün WhatsApp-la təklif istəyir.",
-  "sek11_t": "Qazıntı şirkəti saytı",
-  "sek11_d": "Podratçılar və mülk sahibləri texnika parkınızı görür, işi seçir və WhatsApp-la baxış istəyir.",
-  "sek17_t": "Avtosalon saytı",
-  "sek17_d": "Avtomobilləri foto və qiymətlə göstərir; hər elanda boya və detal sxemi var, barter sorğuları WhatsApp-a gəlir.",
-  "sek15_t": "Şirniyyat evi saytı",
-  "sek15_d": "Tortlarınızı fotolarla göstərir; müştəri seçir və WhatsApp-la sifariş verir.",
-  "sek16_t": "Gül mağazası saytı",
-  "sek16_d": "Buketləri qiymətləri ilə göstərir; sifariş çatdırılma günü və kart qeydi ilə WhatsApp-a gəlir.",
-  "sek14_t": "Optika saytı",
-  "sek14_d": "Çərçivələri böyük fotolarla göstərir; müştəri reseptinə görə linza qiymətini görür və WhatsApp-la göndərir.",
-  "sek13_t": "Daşınmaz əmlak agentliyi saytı",
-  "sek13_d": "Əmlakları foto və qiymətlə göstərir; alıcı ipoteka hesabını görür və WhatsApp-la baxış istəyir.",
-  "sek12_t": "Memar və interyer dizayneri saytı",
-  "sek12_d": "Layihələrinizi böyük fotolarla göstərir; müştəri layihə növü və sahəsi ilə görüş istəyir.",
-  "sek18_t": "Zərgərlik mağazası saytı",
-  "sek18_d": "Üzük və zinətlərinizi fotolarla göstərir; müştəri model seçib WhatsApp-da qiymət soruşur.",
+  "sek_s": "Peşənizi seçin, o iş üçün hazırladığımız nümunəni açın. Məzmun, rəng və loqo biznesinizə uyğunlaşdırılır.",
   "cta_h": "Növbəti sayt sizinki olsun.",
   "ilet_s": "Biznesinizi və ehtiyacınızı qısaca yazın. Eyni gün cavab verməyə çalışırıq.",
   "f_t1": "Telefon",
@@ -214,7 +178,42 @@
   "fm_h": "Göndər düyməsi mesajınızı birbaşa bizə çatdırır.",
   "nav5": "Layihələr",
   "sss_k": "Suallar",
-  "foot1": "© 2026 EY Studios TR. Bütün hüquqlar qorunur."
+  "foot1": "© 2026 EY Studios TR. Bütün hüquqlar qorunur.",
+  "dl_guzellik": "Gözəllik mərkəzi",
+  "dd_guzellik": "Üz üzərində zona seçərək baxım tapma, müddət, qiymət və növbə sorğusu.",
+  "dl_otel": "Otel · qonaq evi",
+  "dd_otel": "Tarix seçiləndə boş otaqların işığı yanır, sorğu WhatsApp-a gəlir.",
+  "dl_veteriner": "Baytarlıq klinikası",
+  "dd_veteriner": "Doğum tarixinə görə peyvənd kartı, növbə və təcili hallar üçün məlumat.",
+  "dl_fotografci": "Fotoqraf",
+  "dd_fotografci": "Bəyənilən kadrları qırmızı qələmlə işarələmə və həmin üslubda çəkiliş planı.",
+  "dl_kafe": "Kafe · özü ilə",
+  "dd_kafe": "Zövqə görə qəhvə seçimi və növbəsiz götürmə sifarişi.",
+  "dl_kurs": "Kurs · hazırlıq mərkəzi",
+  "dd_kurs": "Sinfə və boş günlərə görə həftəlik dərs planı, valideynlərə cavablar.",
+  "dl_otoservis": "Avtoservis",
+  "dd_otoservis": "Yanan lampanın mənası, kilometrajına görə baxım və servis növbəsi.",
+  "dl_cekici": "Evakuator · yol yardımı",
+  "dd_cekici": "Məkan göndərmə, əvvəlcədən bəlli qiymət və təxmini gəliş vaxtı.",
+  "dl_peyzaj": "Bağ · landşaft",
+  "dd_peyzaj": "Xana-xana çəkilən bağ, dörd fəsil görünüşü, su və məbləğ hesabı.",
+  "dl_nakliyat": "Ev köçürmə",
+  "dd_nakliyat": "Əşyalara toxunduqca dolan yük maşını, həcm və qiymət hesabı.",
+  "dl_tekne": "Qayıq turu",
+  "dd_tekne": "Xəritədə saat-saat marşrut, ortaq tur və ya şəxsi qayıq.",
+  "dl_spor": "Yoqa · pilates",
+  "dd_spor": "Dərs cədvəli və zal planından xalça seçərək yer ayırma.",
+  "dl_temizlik": "Təmizlik şirkəti",
+  "dd_temizlik": "Barmaqla silinən şüşə, evin ölçüsünə görə müddət və qiymət hesabı.",
+  "dl_incir": "Yerli məhsullar",
+  "dd_incir": "Müştərinin özünün düzdüyü qutu, hədiyyə qeydi və çatdırılma sifarişi.",
+  "dl_kiralama": "Avtomobil icarəsi",
+  "dd_kiralama": "Boş avtomobillər, gün artdıqca azalan qiymət və WhatsApp ilə icarə.",
+  "df_turizm": "Turizm",
+  "dm_ad": "Nümunələri öz adınızla açın",
+  "dm_adp": "Biznesinizin adı",
+  "dm_ok": "Nümunələr artıq bu adla açılır.",
+  "sek_y": "Peşəniz siyahıda yoxdur? Bizə yazın, ən yaxın nümunədən başlayaq."
  },
  "ex": {
   "types": [
@@ -272,133 +271,6 @@
   "err": "Mesaj göndərilmədi. Zəhmət olmasa WhatsApp-dan yazın:",
   "wa": "WhatsApp açılır. Sorğunu tamamlamaq üçün mesajı göndərin."
  },
- "demo": [
-  [
-   "Hüququnuzu bilin.",
-   "Cinayət, ailə, əmək və əmlak hüququ.",
-   "İlk görüş istəyin"
-  ],
-  [
-   "Sağlamlığınıza bütöv baxan müayinə.",
-   "Daxili xəstəliklər, müayinə və qəbul.",
-   "Qəbula yazılın"
-  ],
-  [
-   "Qidalanmanızı kökündən dəyişin.",
-   "Davamlı, sizə özəl planlar.",
-   "Tanışlıq görüşü istəyin"
-  ],
-  [
-   "Hər təbəssüm bir inci.",
-   "İmplant, təbəssüm dizaynı və şəffaf kapa.",
-   "Qəbula yazılın"
-  ],
-  [
-   "Kömür odu, səbirli usta.",
-   "TL ilə menyu, süfrə hesabı və rezervasiya.",
-   "Masa sifariş edin"
-  ],
-  [
-   "Hər saç teli bir imza.",
-   "Rəng laboratoriyası və onlayn növbə.",
-   "Növbə alın"
-  ],
-  [
-   "Yaxşı təraş, yaxşı gün.",
-   "Saç, saqqal və isti dəsmal; onlayn növbə.",
-   "Növbə alın"
-  ],
-  [
-   "Əlləriniz üçün sakit zəriflik.",
-   "Rəng kartelası və onlayn növbə.",
-   "Rəngimi seçim"
-  ],
-  [
-   "Avtomobiliniz ilk günkü kimi parlasın.",
-   "Avtomobili seçin, qiyməti dərhal görün.",
-   "Qiyməti öyrənin"
-  ],
-  [
-   "Hər parçanın bir hekayəsi var.",
-   "Kataloq, səbət və WhatsApp sifarişi.",
-   "Kolleksiyaya baxın"
-  ],
-  [
-   "Dinlənildiyiniz təhlükəsiz məkan.",
-   "Uşaq, yeniyetmə, böyük və ailə.",
-   "Tanışlıq görüşü istəyin"
-  ],
-  [
-   "Xüsusi gününüz, xəyal etdiyiniz kimi.",
-   "Nişan, xınagecə və özəl mərasimlər.",
-   "Tarixi yoxlayın"
-  ],
-  [
-   "Zəmini biz hazırlayırıq, qalanını siz qurun.",
-   "Qazıntı, söküntü və texnika icarəsi.",
-   "Təklif alın"
-  ],
-  [
-   "Hər məkan bir xətlə başlayır.",
-   "Memarlıq, interyer və tətbiq.",
-   "Layihə görüşü"
-  ],
-  [
-   "Bir ömür parlasın.",
-   "Üzüyünüzü dizayn edin, qızıl qiymətini soruşun.",
-   "Üzüyünüzü dizayn edin"
-  ],
-  [
-   "Masanızdan sifariş verin.",
-   "QR menyu; sifariş WhatsApp-a gəlir.",
-   "Menyunu açın"
-  ],
-  [
-   "Sobadan təzə çıxdı.",
-   "Menyu, səbət və WhatsApp sifarişi.",
-   "Menyuya baxın"
-  ],
-  [
-   "Taksi və hava limanı transferi.",
-   "Bir toxunuşla zəng, məkanınızı göndərin.",
-   "Zəng edin"
-  ],
-  [
-   "Bağlamanız yoldadır.",
-   "İzləmə və qapıdan götürmə.",
-   "Bağlamanı izləyin"
-  ],
-  [
-   "Açar təslim tam təmir.",
-   "Foto ilə təklif, baxış gününü seçin.",
-   "Təklif alın"
-  ],
-  [
-   "Doğru ev, doğru qiymət.",
-   "Elanlar, ipoteka hesabı və baxış sorğusu.",
-   "Elanlara baxın"
-  ],
-  [
-   "Aydın görün. Yaxşı görünün.",
-   "Kolleksiya və linza qiyməti hesablayıcısı.",
-   "Çərçivənizi seçin"
-  ],
-  [
-   "Xəyalınızdakı tortu birlikdə hazırlayaq.",
-   "Qalereya, qiymətlər və WhatsApp sifarişi.",
-   "Tort sifariş edin"
-  ],
-  [
-   "Güllərlə deyin.",
-   "Buket kataloqu və WhatsApp sifarişi.",
-   "Buket seçin"
-  ],
-  [
-   "Seçilmiş ikinci əl avtomobillər. Ekspertiza açıq.",
-   "Avtomobillər, boya sxemi və barter.",
-   "Avtomobillərə baxın"
-  ]
- ],
  "f": {
   "q1": "Biznesiniz hansı sahədədir?",
   "q2": "Nəyə ehtiyacınız var?",

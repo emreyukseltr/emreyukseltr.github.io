@@ -17,7 +17,7 @@
   "p3": "Nutriționist",
   "p4": "Stomatologie",
   "p5": "Restaurant",
-  "p6": "Salon",
+  "p6": "Coafor",
   "p7": "Frizerie",
   "p8": "Unghii",
   "p9": "Detailing auto",
@@ -66,13 +66,13 @@
   "dl_diyetisyen": "Nutriționist",
   "dd_diyetisyen": "Servicii, proces, note despre nutriție și formular pentru discuția inițială.",
   "dl_psikolog": "Psiholog",
-  "dd_psikolog": "Domenii de lucru și cerere de discuție la cabinet sau online.",
+  "dd_psikolog": "Cerere de primă discuție din patru întrebări scurte, la cabinet sau video.",
   "dl_mimar": "Arhitect · interioare",
   "dd_mimar": "De la schiță la spațiu, proiecte alese și formular de cerere.",
   "dl_ocakbasi": "Restaurant · grătar",
   "dd_ocakbasi": "Meniu în lire, calculator pentru masă și rezervare pe WhatsApp.",
   "dl_pastane": "Cofetărie",
-  "dd_pastane": "Galerie de torturi, preț după numărul de invitați și comenzi cu fotografie pe WhatsApp.",
+  "dd_pastane": "Tort ales după mărime, umplutură și text, cu preț pe loc și vedere în secțiune.",
   "dl_pide": "Pide și lahmacun",
   "dd_pide": "Meniu, coș și comenzi pe WhatsApp cu datele de livrare.",
   "dl_masa": "Cafenea · meniu QR",
@@ -88,15 +88,15 @@
   "dl_galeri": "Parc auto",
   "dd_galeri": "Listă clară de mașini cu fotografii; schema vopselei și a pieselor în fiecare anunț și formular de schimb.",
   "dl_optik": "Optică",
-  "dd_optik": "O prezentare simplă, cu calculator de lentile care arată secțiunea lentilei după rețetă.",
+  "dd_optik": "Tablou optometric neclar care devine clar, probă de rame pe față și prețul lentilelor.",
   "dl_cicekci": "Florărie",
-  "dd_cicekci": "Catalog de buchete și coș; comandă pe WhatsApp cu ziua, zona și mesajul de pe felicitare.",
+  "dd_cicekci": "Buchet alcătuit fir cu fir, cu felicitare, zi de livrare și comandă pe WhatsApp.",
   "dl_taki": "Bijuterii și butic",
   "dd_taki": "Catalog cu fotografii, coș și comenzi pe WhatsApp.",
   "dl_oto": "Detailing auto · protecție",
   "dd_oto": "Preț instant după mașină, înainte/după și alegerea orei.",
   "dl_taksi": "Taxi · transfer",
-  "dd_taksi": "Apel dintr-o atingere, trimiterea locației și formular de transfer.",
+  "dd_taksi": "Aparat de taxat care pornește la alegerea destinației, bon de cursă și preluare de la aeroport.",
   "dl_davet": "Sală de evenimente",
   "dd_davet": "Estimare instant după pachet, invitați și dată.",
   "dl_kargo": "Curierat",
@@ -159,43 +159,7 @@
   "sss_s": "Dacă întrebarea dvs. nu este aici, scrieți-ne pe WhatsApp.",
   "sss_faq": "<details><summary>Sunt în alt oraș, cum lucrăm?</summary><p>Totul se face la distanță. Vorbim la telefon sau pe WhatsApp și vedeți schița online. Nu trebuie să ne întâlnim.</p></details><details><summary>Plătesc pentru găzduire și domeniu?</summary><p>Domeniul (.com sau .com.tr) și găzduirea în primul an sunt incluse în prețul pachetului. Domeniul se înregistrează pe firma dvs., deci site-ul rămâne mereu al dvs.; apoi există doar taxa anuală de reînnoire.</p></details><details><summary>Va fi site-ul meu primul pe Google?</summary><p>Nimeni nu poate garanta poziția. Construim baza tehnică așa cum o așteaptă motoarele de căutare; poziția depinde de concurență și de timp.</p></details><details><summary>Cât durează?</summary><p>Pagina de prezentare 3 zile lucrătoare, site-ul cu programări 5–7, site-ul cu panou de administrare 7–10. Termenul începe când primim logoul, fotografiile și datele.</p></details><details><summary>Ce trebuie să pregătesc?</summary><p>Logoul, câteva fotografii, lista de servicii și datele de contact. Dacă nu le aveți, le planificăm împreună.</p></details><details><summary>Pot cere schimbări după lansare?</summary><p>Puteți cere actualizarea textelor, fotografiilor și numerelor de telefon. Ce este inclus apare în ofertă.</p></details><details><summary>Ce pachet mi se potrivește?</summary><p>Dacă sunt suficiente prezentarea și contactul, alegeți Pagina de prezentare. Dacă clienții vor face programări, alegeți Site-ul cu programări. Dacă doriți să schimbați singur produsele și prețurile, alegeți Site-ul cu panou de administrare. Nu sunteți sigur? Bifați „Nu sunt sigur” în formular și vă sfătuim.</p></details><details><summary>Puteți reface site-ul meu actual?</summary><p>Da. Vedeți cum stă cu analiza gratuită, apoi bifați „Refacerea site-ului actual” în formular. Nu trebuie să schimbați domeniul.</p></details>",
   "sek_h": "Un site pentru profesia dvs.",
-  "sek_s": "Fie că sunteți avocat, medic, nutriționist sau proprietar de restaurant, pornim de la o bază gata făcută, adaptată dvs.",
-  "sek1_t": "Site pentru avocat",
-  "sek1_d": "Un site clar cu domeniile de practică și formular de consultanță.",
-  "sek2_t": "Site pentru medic",
-  "sek2_d": "Specializări, program și programări pe o singură pagină.",
-  "sek3_t": "Site pentru nutriționist",
-  "sek3_d": "Un site prietenos care explică consultațiile la cabinet și online.",
-  "sek4_t": "Site pentru stomatologie",
-  "sek4_d": "Prezintă tratamentele și îi ajută pe pacienți să sune ușor.",
-  "sek5_t": "Site pentru restaurant",
-  "sek5_d": "Meniu, program și butoane rapide de rezervare.",
-  "sek6_t": "Site pentru salon",
-  "sek6_d": "Listă de prețuri și cereri de programare pe WhatsApp.",
-  "sek7_t": "Site pentru spălătorie și detailing",
-  "sek7_d": "Clientul alege mașina, vede prețul imediat și se programează pe WhatsApp.",
-  "sek8_t": "Site pentru bijuterii și butic",
-  "sek8_d": "Prezintă produsele cu prețuri și trimite comanda pe WhatsApp cu numele produsului.",
-  "sek9_t": "Site pentru psiholog",
-  "sek9_d": "Un site prietenos în care clienții văd domeniile de lucru și cer o primă ședință la cabinet sau online.",
-  "sek10_t": "Site pentru sală de evenimente",
-  "sek10_d": "Cuplurile și familiile văd sala, aleg un pachet și cer prețul pentru data lor pe WhatsApp.",
-  "sek11_t": "Site pentru firmă de excavații",
-  "sek11_d": "Constructorii și proprietarii văd utilajele, aleg lucrarea și cer o vizită pe WhatsApp.",
-  "sek17_t": "Site pentru parc auto",
-  "sek17_d": "Prezintă mașinile cu fotografii și prețuri; schema vopselei și a pieselor în fiecare anunț, cereri de schimb pe WhatsApp.",
-  "sek15_t": "Site pentru cofetărie",
-  "sek15_d": "Prezintă torturile în fotografii; clientul alege și comandă pe WhatsApp.",
-  "sek16_t": "Site pentru florărie",
-  "sek16_d": "Prezintă buchetele cu prețuri; comanda ajunge pe WhatsApp cu ziua livrării și mesajul de pe felicitare.",
-  "sek14_t": "Site pentru optică",
-  "sek14_d": "Prezintă ramele cu fotografii mari; clientul vede prețul lentilelor după rețetă și îl trimite pe WhatsApp.",
-  "sek13_t": "Site pentru agenție imobiliară",
-  "sek13_d": "Prezintă proprietățile cu fotografii și prețuri; cumpărătorul vede rata creditului și cere o vizionare pe WhatsApp.",
-  "sek12_t": "Site pentru arhitect și designer de interior",
-  "sek12_d": "Prezintă proiectele cu fotografii mari; clientul cere o întâlnire cu tipul și suprafața proiectului.",
-  "sek18_t": "Site pentru magazin de bijuterii",
-  "sek18_d": "Prezintă inelele și bijuteriile; clientul alege modelul și întreabă prețul pe WhatsApp.",
+  "sek_s": "Alegeți profesia și deschideți exemplul creat pentru ea. Conținutul, culorile și logoul se adaptează afacerii dvs.",
   "cta_h": "Următorul site să fie al dvs.",
   "ilet_s": "Descrieți pe scurt afacerea și ce aveți nevoie. Încercăm să răspundem în aceeași zi.",
   "f_t1": "Telefon",
@@ -214,7 +178,42 @@
   "fm_h": "Când apăsați „Trimiteți”, mesajul ajunge direct la noi.",
   "nav5": "Proiecte",
   "sss_k": "Întrebări",
-  "foot1": "© 2026 EY Studios TR. Toate drepturile rezervate."
+  "foot1": "© 2026 EY Studios TR. Toate drepturile rezervate.",
+  "dl_guzellik": "Salon de înfrumusețare",
+  "dd_guzellik": "Tratamente alese după zona feței, cu durată, preț și cerere de programare.",
+  "dl_otel": "Hotel · pensiune",
+  "dd_otel": "După alegerea datelor se aprind camerele libere; cererea ajunge pe WhatsApp.",
+  "dl_veteriner": "Cabinet veterinar",
+  "dd_veteriner": "Carnet de vaccinare după data nașterii, programare și sfaturi de urgență.",
+  "dl_fotografci": "Fotograf",
+  "dd_fotografci": "Cadrele preferate marcate cu creion roșu și o ședință planificată în acel stil.",
+  "dl_kafe": "Cafenea · la pachet",
+  "dd_kafe": "Cafeaua potrivită după gust și comenzi la pachet fără coadă.",
+  "dl_kurs": "Centru de studiu",
+  "dd_kurs": "Plan săptămânal după clasă și zile libere, cu răspunsuri pentru părinți.",
+  "dl_otoservis": "Service auto",
+  "dd_otoservis": "Ce înseamnă martorul aprins, revizie după kilometraj și programare la service.",
+  "dl_cekici": "Tractări · asistență",
+  "dd_cekici": "Trimiterea locației, preț cunoscut dinainte și timp estimat de sosire.",
+  "dl_peyzaj": "Grădini · peisagistică",
+  "dd_peyzaj": "Grădina desenată pătrat cu pătrat, în patru anotimpuri, cu apă și cost.",
+  "dl_nakliyat": "Firmă de mutări",
+  "dd_nakliyat": "Un camion care se umple mobilă cu mobilă, cu volum și preț.",
+  "dl_tekne": "Plimbări cu barca",
+  "dd_tekne": "Traseu oră cu oră pe hartă, ieșire comună sau barcă privată.",
+  "dl_spor": "Yoga · pilates",
+  "dd_spor": "Orarul claselor și rezervarea saltelei pe planul sălii.",
+  "dl_temizlik": "Firmă de curățenie",
+  "dd_temizlik": "Un geam de șters cu degetul, apoi durata și prețul după mărimea casei.",
+  "dl_incir": "Produse locale",
+  "dd_incir": "O cutie-cadou aranjată chiar de client, cu bilet și livrare.",
+  "dl_kiralama": "Închirieri auto",
+  "dd_kiralama": "Mașini disponibile, tarif pe zi care scade cu numărul de zile, rezervare pe WhatsApp.",
+  "df_turizm": "Turism",
+  "dm_ad": "Deschideți exemplele cu numele dvs.",
+  "dm_adp": "Numele afacerii",
+  "dm_ok": "Exemplele se deschid cu acest nume.",
+  "sek_y": "Profesia dvs. nu este în listă? Scrieți-ne și pornim de la cel mai apropiat exemplu."
  },
  "ex": {
   "types": [
@@ -272,133 +271,6 @@
   "err": "Mesajul nu a putut fi trimis. Scrieți-ne pe WhatsApp:",
   "wa": "Se deschide WhatsApp. Trimiteți mesajul pentru a finaliza cererea."
  },
- "demo": [
-  [
-   "Cunoașteți-vă drepturile.",
-   "Drept penal, al familiei, al muncii și imobiliar.",
-   "Cereți prima întâlnire"
-  ],
-  [
-   "Un consult care vă vede sănătatea ca întreg.",
-   "Medicină internă, controale și programări.",
-   "Programare"
-  ],
-  [
-   "Schimbați alimentația de la rădăcină.",
-   "Planuri durabile, personalizate.",
-   "Cereți o discuție"
-  ],
-  [
-   "Fiecare zâmbet, o perlă.",
-   "Implanturi, design de zâmbet și alignere.",
-   "Programare"
-  ],
-  [
-   "Foc de cărbuni, maestru răbdător.",
-   "Meniu în lire, calculator de masă și rezervare.",
-   "Rezervați o masă"
-  ],
-  [
-   "Fiecare șuviță, o semnătură.",
-   "Laborator de culoare și programare online.",
-   "Programare"
-  ],
-  [
-   "Un bărbierit bun, o zi bună.",
-   "Tuns, barbă și prosop cald; programare online.",
-   "Rezervați un loc"
-  ],
-  [
-   "Eleganță discretă pentru mâinile dvs.",
-   "Paletă de culori și programare online.",
-   "Aleg culoarea"
-  ],
-  [
-   "Mașina strălucește ca nouă.",
-   "Alegeți mașina, vedeți prețul imediat.",
-   "Aflați prețul"
-  ],
-  [
-   "Fiecare piesă spune o poveste.",
-   "Catalog, coș și comenzi pe WhatsApp.",
-   "Vedeți colecția"
-  ],
-  [
-   "Un loc sigur în care sunteți ascultat.",
-   "Copii, adolescenți, adulți și familii.",
-   "Cereți o discuție"
-  ],
-  [
-   "Ziua dvs. specială, exact cum ați visat-o.",
-   "Logodne, seri cu henna și evenimente private.",
-   "Verificați data"
-  ],
-  [
-   "Noi pregătim terenul, dvs. construiți restul.",
-   "Excavații, demolări și închirieri de utilaje.",
-   "Cereți o ofertă"
-  ],
-  [
-   "Fiecare spațiu începe cu o linie.",
-   "Arhitectură, interioare și execuție.",
-   "Întâlnire de proiect"
-  ],
-  [
-   "Să strălucească o viață.",
-   "Creați inelul, întrebați prețul aurului.",
-   "Creați inelul"
-  ],
-  [
-   "Comandați de la masă.",
-   "Meniu QR; comanda ajunge pe WhatsApp.",
-   "Deschideți meniul"
-  ],
-  [
-   "Proaspăt din cuptor.",
-   "Meniu, coș și comenzi pe WhatsApp.",
-   "Vedeți meniul"
-  ],
-  [
-   "Taxi și transfer la aeroport.",
-   "Apel dintr-o atingere, trimiteți locația.",
-   "Sunați acum"
-  ],
-  [
-   "Coletul dvs. este pe drum.",
-   "Urmărire și ridicare de la ușă.",
-   "Urmăriți coletul"
-  ],
-  [
-   "Renovare completă, la cheie.",
-   "Ofertă după fotografii, alegeți ziua vizitei.",
-   "Cereți o ofertă"
-  ],
-  [
-   "Casa potrivită, prețul potrivit.",
-   "Anunțuri, calcul de credit și vizionări.",
-   "Vedeți anunțurile"
-  ],
-  [
-   "Vedeți clar. Arătați bine.",
-   "Colecție și calculator de lentile.",
-   "Alegeți rama"
-  ],
-  [
-   "Să facem împreună tortul visat.",
-   "Galerie, prețuri și comenzi pe WhatsApp.",
-   "Comandați un tort"
-  ],
-  [
-   "Spuneți-o cu flori.",
-   "Catalog de buchete și comenzi pe WhatsApp.",
-   "Alegeți un buchet"
-  ],
-  [
-   "Mașini rulate alese. Expertiză la vedere.",
-   "Mașini, schema vopselei și schimb.",
-   "Vedeți mașinile"
-  ]
- ],
  "f": {
   "q1": "Ce fel de afacere aveți?",
   "q2": "De ce aveți nevoie?",
@@ -429,7 +301,7 @@
   "pkSel": "Pachet ales",
   "pkClr": "Eliminați",
   "bbWa": "WhatsApp",
-  "bbQ": "Cereți o ofertă",
+  "bbQ": "Ofertă",
   "bbCall": "Sunați"
  },
  "s": {

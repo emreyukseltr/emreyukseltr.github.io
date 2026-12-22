@@ -17,7 +17,7 @@
   "p3": "Dietitian",
   "p4": "Dental Clinic",
   "p5": "Restaurant",
-  "p6": "Salon",
+  "p6": "Hair salon",
   "p7": "Barber",
   "p8": "Nails",
   "p9": "Car care",
@@ -66,13 +66,13 @@
   "dl_diyetisyen": "Dietitian",
   "dd_diyetisyen": "Services, process, nutrition notes and an intro-call form.",
   "dl_psikolog": "Psychologist",
-  "dd_psikolog": "Areas of work and an in-person or online intro request.",
+  "dd_psikolog": "A first-meeting request built from four short questions, in person or by video.",
   "dl_mimar": "Architect · interiors",
   "dd_mimar": "Sketch-to-space slider, selected projects and a project enquiry form.",
   "dl_ocakbasi": "Restaurant · grill house",
   "dd_ocakbasi": "Menu in TL, a table builder and WhatsApp booking.",
   "dl_pastane": "Patisserie",
-  "dd_pastane": "Cake gallery, prices by guest count and photo orders on WhatsApp.",
+  "dd_pastane": "A cake designed by size, filling and lettering, with instant price and a cut view.",
   "dl_pide": "Pide & lahmacun",
   "dd_pide": "Menu, basket and WhatsApp orders with delivery details.",
   "dl_masa": "Café · QR menu",
@@ -88,15 +88,15 @@
   "dl_galeri": "Car dealer",
   "dd_galeri": "A clean, photo-led stock list; a paint and parts chart in every listing, plus a trade-in form.",
   "dl_optik": "Optician",
-  "dd_optik": "A clean, product-led showcase with a lens price calculator that shows the lens cross-section for your prescription.",
+  "dd_optik": "A blurred eye chart that turns sharp, virtual try-on and a lens price calculator.",
   "dl_cicekci": "Florist",
-  "dd_cicekci": "Bouquet catalogue and basket; order on WhatsApp with delivery day, area and card note.",
+  "dd_cicekci": "A bouquet built stem by stem, with card note, delivery day and WhatsApp order.",
   "dl_taki": "Jewellery & boutique",
   "dd_taki": "Photo catalogue, basket and WhatsApp orders.",
   "dl_oto": "Car care · coating",
   "dd_oto": "Instant price by vehicle, before/after and time slots.",
   "dl_taksi": "Taxi · transfer",
-  "dd_taksi": "One-tap call, send location and a transfer form.",
+  "dd_taksi": "A working taximeter, trip receipt and airport pickup once the destination is chosen.",
   "dl_davet": "Event venue",
   "dd_davet": "Instant estimate by package, guests and date.",
   "dl_kargo": "Courier",
@@ -159,43 +159,7 @@
   "sss_s": "If your question isn't here, feel free to ask via WhatsApp.",
   "sss_faq": "<details><summary>I’m in another city, how do we work?</summary><p>The whole process is remote. We talk by phone or WhatsApp and you see the draft online. No need to meet in person.</p></details><details><summary>Do I pay for hosting and a domain?</summary><p>The domain (.com or .com.tr) and hosting for the first year are included in the package price. The domain is registered in your business’s name, so the site always stays yours; after that there is only a yearly renewal fee.</p></details><details><summary>Will my site rank first on Google?</summary><p>No one can guarantee rankings. We build the technical foundation the way search engines expect; rankings depend on competition and time.</p></details><details><summary>How long does it take?</summary><p>Landing page 3 working days, booking site 5–7 working days, site with admin panel 7–10 working days. The clock starts once we have your logo, photos and details.</p></details><details><summary>What do I need to prepare?</summary><p>Your logo, a few photos, your list of services and contact details. If you don’t have them, we plan it together.</p></details><details><summary>Can I request changes after launch?</summary><p>You can ask us to update texts, photos and phone numbers. What is included is stated in the quote.</p></details><details><summary>Which package suits me?</summary><p>If an introduction and contact details are enough, choose the Landing page. If customers will book, choose the Booking site. If you want to change products and prices yourself, choose the Site with admin panel. Not sure? Tick “Not sure” in the form and we’ll advise.</p></details><details><summary>Can you redesign my current site?</summary><p>Yes. See how it is doing with the free website check, then tick “Redesign my current site” in the form. You don’t need to change your domain.</p></details>",
   "sek_h": "A website for your profession.",
-  "sek_s": "Whether you are a lawyer, doctor, dietitian, or restaurant owner, we start with a ready template tailored for you.",
-  "sek1_t": "Lawyer Website",
-  "sek1_d": "A clean site showing practice areas and consultation forms.",
-  "sek2_t": "Doctor Website",
-  "sek2_d": "Practice areas, hours, and appointment info on one page.",
-  "sek3_t": "Dietitian Website",
-  "sek3_d": "A warm intro site explaining online/offline consulting.",
-  "sek4_t": "Dental Website",
-  "sek4_d": "Shows treatments and enables easy calling for patients.",
-  "sek5_t": "Restaurant Website",
-  "sek5_d": "Menu, hours, and quick reservation buttons.",
-  "sek6_t": "Salon Website",
-  "sek6_d": "Price lists and appointment requests via WhatsApp.",
-  "sek7_t": "Car wash & detailing website",
-  "sek7_d": "Customers pick their car, see the price instantly and book via WhatsApp.",
-  "sek8_t": "Jewellery & boutique website",
-  "sek8_d": "Lists your products with prices and sends orders to WhatsApp with the product name.",
-  "sek9_t": "Psychologist website",
-  "sek9_d": "A warm site where clients see your areas of work and request an in-person or online first session.",
-  "sek10_t": "Event venue website",
-  "sek10_d": "Couples and families see the venue, pick a package and request a quote for their date on WhatsApp.",
-  "sek11_t": "Excavation company website",
-  "sek11_d": "Builders and owners see your fleet, pick the job and request a site visit on WhatsApp.",
-  "sek17_t": "Car dealer website",
-  "sek17_d": "Lists your stock with photos and prices; a paint and parts chart in every listing, trade-in requests arrive on WhatsApp.",
-  "sek15_t": "Patisserie website",
-  "sek15_d": "Shows your cakes with photos; customers pick one and order on WhatsApp.",
-  "sek16_t": "Florist website",
-  "sek16_d": "Lists your bouquets with prices; orders arrive on WhatsApp with delivery day and card note.",
-  "sek14_t": "Optician website",
-  "sek14_d": "Shows frames with large photos; customers see the lens price for their prescription and send it on WhatsApp.",
-  "sek13_t": "Real estate agency website",
-  "sek13_d": "Lists your properties with photos and prices; buyers see the mortgage estimate and request a viewing on WhatsApp.",
-  "sek12_t": "Architect & interior designer website",
-  "sek12_d": "Shows your projects with large photos; clients request a meeting with project type and size.",
-  "sek18_t": "Jewellery store website",
-  "sek18_d": "Shows your rings and jewellery in photos; customers pick a model and ask the price on WhatsApp.",
+  "sek_s": "Choose your profession and open the sample we made for it. Content, colours and logo are adapted to your business.",
   "cta_h": "Let your site be the next one.",
   "ilet_s": "Briefly describe your business and what you need. We aim to reply the same day.",
   "f_t1": "Phone",
@@ -214,7 +178,42 @@
   "fm_h": "Clicking send will deliver the message directly to us.",
   "nav5": "Projects",
   "sss_k": "FAQ",
-  "foot1": "© 2026 EY Studios TR. All rights reserved."
+  "foot1": "© 2026 EY Studios TR. All rights reserved.",
+  "dl_guzellik": "Beauty salon",
+  "dd_guzellik": "Treatments found by tapping an area of the face, with time, price and booking.",
+  "dl_otel": "Hotel · guesthouse",
+  "dd_otel": "Pick dates and the free rooms light up; the request arrives on WhatsApp.",
+  "dl_veteriner": "Vet clinic",
+  "dd_veteriner": "A vaccination card built from the birth date, booking and emergency advice.",
+  "dl_fotografci": "Photographer",
+  "dd_fotografci": "Favourite frames marked in red pencil and a shoot planned in that style.",
+  "dl_kafe": "Café · takeaway",
+  "dd_kafe": "A coffee finder by taste and takeaway orders without the queue.",
+  "dl_kurs": "Study centre",
+  "dd_kurs": "A weekly study plan by grade and free days, with answers for parents.",
+  "dl_otoservis": "Car repair",
+  "dd_otoservis": "What the warning light means, service mileage and workshop booking.",
+  "dl_cekici": "Towing · roadside help",
+  "dd_cekici": "Location sharing, a price known up front and an estimated arrival time.",
+  "dl_peyzaj": "Landscaping · gardens",
+  "dd_peyzaj": "A garden drawn square by square, in four seasons, with water use and cost.",
+  "dl_nakliyat": "Moving company",
+  "dd_nakliyat": "A truck that fills as furniture is tapped, with volume and price.",
+  "dl_tekne": "Boat tours",
+  "dd_tekne": "An hour-by-hour route on the map, shared trips or a private boat.",
+  "dl_spor": "Yoga · pilates",
+  "dd_spor": "Class timetable and booking by choosing a mat on the studio plan.",
+  "dl_temizlik": "Cleaning company",
+  "dd_temizlik": "A window you wipe with a finger, then time and price by home size.",
+  "dl_incir": "Local produce",
+  "dd_incir": "A gift box customers fill themselves, with a note and delivery order.",
+  "dl_kiralama": "Car rental",
+  "dd_kiralama": "Available cars, a daily rate that drops with more days, WhatsApp booking.",
+  "df_turizm": "Tourism",
+  "dm_ad": "Open the samples with your own name",
+  "dm_adp": "Your business name",
+  "dm_ok": "The samples now open with this name.",
+  "sek_y": "Not on the list? Message us and we will start from the closest sample."
  },
  "ex": {
   "types": [
@@ -272,133 +271,6 @@
   "err": "The message could not be sent. Please reach us on WhatsApp:",
   "wa": "WhatsApp is opening. Send the message to complete your request."
  },
- "demo": [
-  [
-   "Know your rights.",
-   "Criminal, family, employment and property law.",
-   "Request a first meeting"
-  ],
-  [
-   "A consultation that sees your health as a whole.",
-   "Internal medicine, check-ups and booking.",
-   "Book a visit"
-  ],
-  [
-   "Change your eating from the root.",
-   "Sustainable, personalised plans.",
-   "Request an intro call"
-  ],
-  [
-   "Every smile, a pearl.",
-   "Implants, smile design and clear aligners.",
-   "Book a visit"
-  ],
-  [
-   "Charcoal fire, a patient master.",
-   "Menu in TL, table builder and booking.",
-   "Book a table"
-  ],
-  [
-   "Every strand, a signature.",
-   "Colour lab and online booking.",
-   "Book now"
-  ],
-  [
-   "A good shave, a good day.",
-   "Cut, beard and hot towel; online booking.",
-   "Book a chair"
-  ],
-  [
-   "Quiet elegance for your hands.",
-   "Colour chart and online booking.",
-   "Pick my colour"
-  ],
-  [
-   "Make your car shine like new.",
-   "Pick your car, see the price instantly.",
-   "Get my price"
-  ],
-  [
-   "Every piece tells a story.",
-   "Catalogue, basket and WhatsApp orders.",
-   "View collection"
-  ],
-  [
-   "A safe space to be heard.",
-   "Children, teens, adults and families.",
-   "Request an intro call"
-  ],
-  [
-   "Your special day, exactly as you imagined.",
-   "Engagements, henna nights and private events.",
-   "Check my date"
-  ],
-  [
-   "We prepare the ground, you build the rest.",
-   "Excavation, demolition and plant hire.",
-   "Get a quote"
-  ],
-  [
-   "Every space begins with a line.",
-   "Architecture, interiors and build.",
-   "Project meeting"
-  ],
-  [
-   "Let it shine for a lifetime.",
-   "Design your ring, ask the gold price.",
-   "Design your ring"
-  ],
-  [
-   "Order from your table.",
-   "QR menu; orders arrive on WhatsApp.",
-   "Open menu"
-  ],
-  [
-   "Fresh from the oven.",
-   "Menu, basket and WhatsApp orders.",
-   "See menu"
-  ],
-  [
-   "Taxi and airport transfer.",
-   "One-tap call, send your location.",
-   "Call now"
-  ],
-  [
-   "Your parcel is on its way.",
-   "Tracking and doorstep pickup.",
-   "Track parcel"
-  ],
-  [
-   "Full renovation, turnkey.",
-   "Quote by photo, pick a survey day.",
-   "Get a quote"
-  ],
-  [
-   "The right home, the right price.",
-   "Listings, mortgage estimate and viewing requests.",
-   "See listings"
-  ],
-  [
-   "See clearly. Look good.",
-   "Collection and lens price calculator.",
-   "Choose your frame"
-  ],
-  [
-   "Let's make your dream cake together.",
-   "Gallery, prices and WhatsApp orders.",
-   "Order a cake"
-  ],
-  [
-   "Say it with flowers.",
-   "Bouquet catalogue and WhatsApp orders.",
-   "Choose a bouquet"
-  ],
-  [
-   "Selected used cars. Inspection in the open.",
-   "Stock, paint chart and trade-in.",
-   "See the stock"
-  ]
- ],
  "f": {
   "q1": "What kind of business do you have?",
   "q2": "What do you need?",

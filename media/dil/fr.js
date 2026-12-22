@@ -20,7 +20,7 @@
   "p6": "Coiffeur",
   "p7": "Barbier",
   "p8": "Ongles",
-  "p9": "Auto",
+  "p9": "Soin auto",
   "p10": "Bijoux",
   "p11": "Psychologue",
   "p12": "Salle de réception",
@@ -36,7 +36,7 @@
   "p22": "Opticien",
   "p23": "Pâtisserie",
   "p24": "Fleuriste",
-  "p25": "Garage automobile",
+  "p25": "Vente de voitures",
   "mu_h": "Déjà en ligne.",
   "mu_s": "Des entreprises qui servent leurs clients aujourd’hui. Leurs sites sont en ligne sur leur propre domaine ; essayez-les sur votre téléphone.",
   "lu_s": "Bijoux faits main · Bursa",
@@ -66,13 +66,13 @@
   "dl_diyetisyen": "Diététicien",
   "dd_diyetisyen": "Services, déroulement, notes de nutrition et formulaire de premier échange.",
   "dl_psikolog": "Psychologue",
-  "dd_psikolog": "Domaines d’intervention et demande de premier échange, sur place ou en ligne.",
+  "dd_psikolog": "Demande de premier entretien en quatre questions, au cabinet ou en visio.",
   "dl_mimar": "Architecte · intérieurs",
   "dd_mimar": "Curseur de l’esquisse à l’espace, projets choisis et formulaire de projet.",
   "dl_ocakbasi": "Restaurant · grill",
   "dd_ocakbasi": "Carte avec prix, calculateur de table et réservation sur WhatsApp.",
   "dl_pastane": "Pâtisserie",
-  "dd_pastane": "Galerie de gâteaux, prix selon le nombre de personnes et commande avec photo sur WhatsApp.",
+  "dd_pastane": "Gâteau composé par taille, garniture et texte, avec prix immédiat et vue en coupe.",
   "dl_pide": "Pide et lahmacun",
   "dd_pide": "Carte, panier et commande WhatsApp avec l’adresse de livraison.",
   "dl_masa": "Café · menu QR",
@@ -88,15 +88,15 @@
   "dl_galeri": "Garage automobile",
   "dd_galeri": "Stock clair, centré sur les photos ; schéma peinture et pièces dans chaque annonce et formulaire de reprise.",
   "dl_optik": "Opticien",
-  "dd_optik": "Vitrine centrée sur le produit, avec un calculateur de verres qui montre leur coupe selon votre correction.",
+  "dd_optik": "Tableau de lecture flou qui devient net, essayage virtuel et calcul du prix des verres.",
   "dl_cicekci": "Fleuriste",
-  "dd_cicekci": "Catalogue de bouquets et panier ; commande WhatsApp avec jour, zone de livraison et carte.",
+  "dd_cicekci": "Bouquet composé tige par tige, avec carte, jour de livraison et commande WhatsApp.",
   "dl_taki": "Bijoux et boutique",
   "dd_taki": "Catalogue photo, panier et commandes WhatsApp.",
   "dl_oto": "Soin auto · céramique",
   "dd_oto": "Prix immédiat selon le véhicule, avant/après et créneaux disponibles.",
   "dl_taksi": "Taxi · transferts",
-  "dd_taksi": "Appel en un geste, envoi de la position et formulaire de transfert.",
+  "dd_taksi": "Taximètre qui tourne dès la destination choisie, reçu de course et accueil à l’aéroport.",
   "dl_davet": "Salle de réception",
   "dd_davet": "Estimation immédiate selon la formule, les invités et la date.",
   "dl_kargo": "Coursier",
@@ -159,43 +159,7 @@
   "sss_s": "Si votre question n'est pas ici, posez-la par le formulaire ou sur WhatsApp.",
   "sss_faq": "<details><summary>Je suis dans une autre ville, comment travaille-t-on ?</summary><p>Tout se fait à distance. Nous échangeons par téléphone ou WhatsApp et vous voyez la maquette en ligne. Aucune rencontre nécessaire.</p></details><details><summary>Dois-je payer l’hébergement et le domaine ?</summary><p>Le domaine (.com ou .com.tr) et l’hébergement de la première année sont inclus dans le prix du forfait. Le domaine est enregistré au nom de votre entreprise : le site reste toujours le vôtre ; ensuite, seul le renouvellement annuel est payant.</p></details><details><summary>Serai-je premier sur Google ?</summary><p>Personne ne peut garantir un classement. Nous préparons la base technique pour les moteurs de recherche ; le classement dépend de la concurrence et du temps.</p></details><details><summary>Combien de temps cela prend-il ?</summary><p>Page de présentation 3 jours ouvrés, site avec réservation 5 à 7 jours, site avec panneau d’administration 7 à 10 jours. Le délai démarre dès réception de votre logo, de vos photos et de vos informations.</p></details><details><summary>Que dois-je préparer ?</summary><p>Votre logo, quelques photos, la liste de vos services et vos coordonnées. Sinon, nous planifions ensemble.</p></details><details><summary>Puis-je demander des modifications après la mise en ligne ?</summary><p>Vous pouvez nous demander de mettre à jour textes, photos et numéro de téléphone. Ce qui est inclus est précisé dans le devis.</p></details><details><summary>Quel forfait me convient ?</summary><p>Si une présentation et vos coordonnées suffisent, la page de présentation. Si vos clients réservent, le site avec réservation. Si vous voulez modifier vous-même produits et prix, le site avec panneau d’administration. Un doute ? Indiquez-le dans le formulaire, nous vous conseillerons.</p></details><details><summary>Pouvez-vous refaire mon site actuel ?</summary><p>Oui. Vérifiez d’abord son état avec l’analyse gratuite, puis cochez « Refaire mon site actuel » dans le formulaire. Vous gardez votre domaine.</p></details>",
   "sek_h": "Un site web pour votre métier.",
-  "sek_s": "Pour un site d’avocat, de médecin, de diététicien, de dentiste, de restaurant ou de coiffeur, nous partons d’un exemple adapté à votre métier. Contenu, couleurs et logo sont personnalisés.",
-  "sek1_t": "Site pour avocats",
-  "sek1_d": "Un site sobre qui présente vos domaines, vos coordonnées et la demande de premier rendez-vous.",
-  "sek2_t": "Site pour médecins",
-  "sek2_d": "Domaines de soins, horaires et rendez-vous sur une page, agréable à lire sur mobile.",
-  "sek3_t": "Site pour diététiciens",
-  "sek3_d": "Un site chaleureux qui présente le suivi en ligne et en cabinet, avec formulaire.",
-  "sek4_t": "Site pour dentistes",
-  "sek4_d": "Présente soins, horaires et localisation, avec appel en un geste.",
-  "sek5_t": "Site pour restaurants et cafés",
-  "sek5_d": "Carte, horaires et boutons d'appel et WhatsApp pour réserver.",
-  "sek6_t": "Site pour coiffeurs et instituts",
-  "sek6_d": "Liste de services et de prix, rendez-vous par WhatsApp.",
-  "sek7_t": "Site pour lavage et detailing auto",
-  "sek7_d": "Le client choisit sa voiture, voit le prix tout de suite et réserve par WhatsApp.",
-  "sek8_t": "Site pour bijouteries et boutiques",
-  "sek8_d": "Présente vos produits avec leur prix et envoie la commande sur WhatsApp avec le nom du produit.",
-  "sek9_t": "Site pour psychologues",
-  "sek9_d": "Un site chaleureux où les patients découvrent vos domaines et demandent un premier rendez-vous au cabinet ou en ligne.",
-  "sek10_t": "Site pour salles de réception",
-  "sek10_d": "Couples et familles découvrent la salle, choisissent une formule et demandent un devis sur WhatsApp.",
-  "sek11_t": "Site pour entreprises de terrassement",
-  "sek11_d": "Promoteurs et particuliers voient vos engins, choisissent les travaux et demandent une visite sur WhatsApp.",
-  "sek17_t": "Site web pour garage automobile",
-  "sek17_d": "Présente les véhicules avec photos et prix ; schéma de peinture dans chaque annonce, demandes de reprise sur WhatsApp.",
-  "sek15_t": "Site web pour pâtisserie",
-  "sek15_d": "Présente vos gâteaux en photos ; le client choisit et commande sur WhatsApp.",
-  "sek16_t": "Site web pour fleuriste",
-  "sek16_d": "Présente vos bouquets avec leurs prix ; les commandes arrivent sur WhatsApp avec le jour de livraison et la carte.",
-  "sek14_t": "Site web pour opticien",
-  "sek14_d": "Présente les montures en grandes photos ; le client voit le prix des verres selon sa correction et l’envoie sur WhatsApp.",
-  "sek13_t": "Site web pour agence immobilière",
-  "sek13_d": "Présente vos biens avec photos et prix ; l’acheteur voit la mensualité et demande une visite sur WhatsApp.",
-  "sek12_t": "Site web pour architectes et architectes d’intérieur",
-  "sek12_d": "Présente vos projets en grandes photos ; le client demande un rendez-vous avec le type et la surface.",
-  "sek18_t": "Site web pour bijouterie",
-  "sek18_d": "Présente alliances et bijoux en photos ; le client choisit un modèle et demande le prix sur WhatsApp.",
+  "sek_s": "Choisissez votre métier et ouvrez l’exemple conçu pour lui. Contenu, couleurs et logo sont adaptés à votre activité.",
   "cta_h": "Le prochain site pourrait être le vôtre.",
   "ilet_s": "Décrivez brièvement votre activité et votre besoin. Nous essayons de répondre le jour même.",
   "f_t1": "Téléphone",
@@ -214,7 +178,42 @@
   "fm_h": "En envoyant, votre message nous parvient directement. Vous pouvez aussi nous écrire sur WhatsApp.",
   "nav5": "Projets",
   "sss_k": "Questions",
-  "foot1": "© 2026 EY Studios TR. Tous droits réservés."
+  "foot1": "© 2026 EY Studios TR. Tous droits réservés.",
+  "dl_guzellik": "Institut de beauté",
+  "dd_guzellik": "Soins choisis par zone du visage, avec durée, tarif et demande de rendez-vous.",
+  "dl_otel": "Hôtel · maison d'hôtes",
+  "dd_otel": "Une fois les dates choisies, les chambres libres s'allument ; demande par WhatsApp.",
+  "dl_veteriner": "Vétérinaire",
+  "dd_veteriner": "Carnet de vaccination selon la date de naissance, rendez-vous et conseils d'urgence.",
+  "dl_fotografci": "Photographe",
+  "dd_fotografci": "Photos préférées marquées au crayon rouge et séance planifiée dans ce style.",
+  "dl_kafe": "Café · à emporter",
+  "dd_kafe": "Un café trouvé selon les goûts et la commande à emporter sans file d'attente.",
+  "dl_kurs": "Soutien scolaire",
+  "dd_kurs": "Planning hebdomadaire selon la classe et les jours libres, réponses aux parents.",
+  "dl_otoservis": "Garage automobile",
+  "dd_otoservis": "Signification du voyant allumé, entretien selon le kilométrage et rendez-vous.",
+  "dl_cekici": "Dépannage · remorquage",
+  "dd_cekici": "Partage de position, prix connu d'avance et heure d'arrivée estimée.",
+  "dl_peyzaj": "Paysagiste · jardins",
+  "dd_peyzaj": "Jardin dessiné case par case, vu aux quatre saisons, avec eau et budget calculés.",
+  "dl_nakliyat": "Déménagement",
+  "dd_nakliyat": "Un camion qui se remplit meuble après meuble, avec volume et prix.",
+  "dl_tekne": "Sorties en bateau",
+  "dd_tekne": "Itinéraire heure par heure sur la carte, sortie partagée ou bateau privé.",
+  "dl_spor": "Yoga · pilates",
+  "dd_spor": "Planning des cours et réservation du tapis sur le plan de la salle.",
+  "dl_temizlik": "Société de nettoyage",
+  "dd_temizlik": "Une vitre à essuyer du doigt, puis durée et prix selon la taille du logement.",
+  "dl_incir": "Produits du terroir",
+  "dd_incir": "Un coffret que le client compose lui-même, avec mot cadeau et livraison.",
+  "dl_kiralama": "Location de voitures",
+  "dd_kiralama": "Voitures disponibles, tarif journalier dégressif et réservation sur WhatsApp.",
+  "df_turizm": "Tourisme",
+  "dm_ad": "Ouvrez les exemples à votre nom",
+  "dm_adp": "Nom de votre établissement",
+  "dm_ok": "Les exemples s’ouvrent à ce nom.",
+  "sek_y": "Votre métier n’y est pas ? Écrivez-nous, nous partirons de l’exemple le plus proche."
  },
  "ex": {
   "types": [
@@ -272,133 +271,6 @@
   "err": "Le message n’a pas pu être envoyé. Contactez-nous via WhatsApp :",
   "wa": "WhatsApp s'ouvre. Envoyez le message pour finaliser votre demande."
  },
- "demo": [
-  [
-   "Connaissez vos droits.",
-   "Droit pénal, de la famille, du travail et immobilier.",
-   "Demander un premier rendez-vous"
-  ],
-  [
-   "Une consultation qui voit votre santé dans son ensemble.",
-   "Médecine interne, bilans et rendez-vous.",
-   "Prendre rendez-vous"
-  ],
-  [
-   "Changez votre alimentation à la racine.",
-   "Des plans durables et personnalisés.",
-   "Demander un premier appel"
-  ],
-  [
-   "Chaque sourire, une perle.",
-   "Implants, design du sourire et aligneurs.",
-   "Prendre rendez-vous"
-  ],
-  [
-   "Feu de charbon, un maître patient.",
-   "Carte en TL, composeur de table et réservation.",
-   "Réserver une table"
-  ],
-  [
-   "Chaque mèche, une signature.",
-   "Labo couleur et réservation en ligne.",
-   "Réserver"
-  ],
-  [
-   "Lignes nettes, style soigné.",
-   "Cheveux, barbe et soins VIP.",
-   "Réserver"
-  ],
-  [
-   "Chaque ongle, une petite œuvre d’art.",
-   "Capsules, vernis semi-permanent et nail art.",
-   "Réserver"
-  ],
-  [
-   "Votre voiture brille comme neuve.",
-   "Choisissez votre voiture, voyez le prix tout de suite.",
-   "Calculer mon prix"
-  ],
-  [
-   "Chaque pièce raconte une histoire.",
-   "Catalogue, panier et commande WhatsApp.",
-   "Voir la collection"
-  ],
-  [
-   "Un espace sûr pour être écouté.",
-   "Enfants, ados, adultes et familles.",
-   "Demander un premier rendez-vous"
-  ],
-  [
-   "Votre grand jour, tel que vous l’avez rêvé.",
-   "Fiançailles, soirées henné et réceptions privées.",
-   "Vérifier ma date"
-  ],
-  [
-   "Nous préparons le terrain, vous bâtissez.",
-   "Terrassement, démolition et location d’engins.",
-   "Demander un devis"
-  ],
-  [
-   "Chaque espace commence par une ligne.",
-   "Architecture, intérieurs et réalisation.",
-   "Rendez-vous projet"
-  ],
-  [
-   "Pour briller toute une vie.",
-   "Dessinez votre bague, demandez le prix de l’or.",
-   "Dessiner ma bague"
-  ],
-  [
-   "Commandez depuis votre table.",
-   "Menu QR ; les commandes arrivent sur WhatsApp.",
-   "Ouvrir le menu"
-  ],
-  [
-   "Tout juste sorti du four.",
-   "Menu, panier et commandes WhatsApp.",
-   "Voir le menu"
-  ],
-  [
-   "Taxi et transfert aéroport.",
-   "Appel en un geste, envoyez votre position.",
-   "Appeler"
-  ],
-  [
-   "Votre colis est en route.",
-   "Suivi et enlèvement à domicile.",
-   "Suivre un colis"
-  ],
-  [
-   "Rénovation complète, clés en main.",
-   "Devis sur photo, choisissez le jour de visite.",
-   "Get a quote"
-  ],
-  [
-   "Le bon logement, au bon prix.",
-   "Annonces, calcul de prêt et visites.",
-   "Voir les annonces"
-  ],
-  [
-   "Voir net. Bien paraître.",
-   "Collection et calcul du prix des verres.",
-   "Choisir ma monture"
-  ],
-  [
-   "Créons ensemble le gâteau de vos rêves.",
-   "Galerie, prix et commandes WhatsApp.",
-   "Commander un gâteau"
-  ],
-  [
-   "Dites-le avec des fleurs.",
-   "Catalogue de bouquets et commandes WhatsApp.",
-   "Choisir un bouquet"
-  ],
-  [
-   "Occasions sélectionnées. Expertise transparente.",
-   "Stock, schéma de peinture et reprise.",
-   "Voir le stock"
-  ]
- ],
  "f": {
   "q1": "Quel type d’entreprise avez-vous ?",
   "q2": "De quoi avez-vous besoin ?",

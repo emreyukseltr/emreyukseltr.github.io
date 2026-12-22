@@ -66,7 +66,7 @@ window.eyPick=function(){
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='7';/* media/dil dosyaları değişince artır */
+window.eyDV='8';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -229,8 +229,8 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .lask button:focus-visible { outline-offset: -4px; outline-color: #2B3DF5; border-radius: 99px; }
   @media (max-width: 860px) { .lask { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); } }
 
-  .stage { --s-bg: #0E1320; --s-ink: #F3EEE4; --s-acc: #C9A25E; --s-on: #0E1320; --s-card: #1A2132; position: relative; perspective: 1500px; min-height: 26rem; display: grid; place-items: center; padding: 1.5rem 0 2.5rem; }
-  .device { position: relative; width: 100%; max-width: 540px; transform-style: preserve-3d; transform: rotateY(var(--ry, -14deg)) rotateX(var(--rx, 6deg)); transition: transform .25s ease-out; }
+  .stage { position: relative; perspective: 1500px; min-height: 26rem; display: grid; place-items: center; padding: 1.5rem 0 2.5rem; }
+  .device { position: relative; width: 100%; }
   .browser { border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 40px 80px rgba(4,8,60,.5); aspect-ratio: 16 / 11; display: flex; flex-direction: column; }
   .chrome { display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--ink); flex: none; }
   .chrome i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--line); display: block; }
@@ -238,31 +238,16 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
 
   /* Gerçek ekran görüntüsü: çerçeve görüntünün kendi oranını alır, kırpma olmaz; eski sahte içerik gizlenir */
   .stage .browser, .stage .phone { aspect-ratio: auto; }
-  .stage .site { padding: 0 !important; gap: 0 !important; display: block; background: var(--s-bg); }
-  .stage .site > :not(.shot) { display: none !important; }
-  .site .shot { position: relative; display: block; width: 100%; height: auto; transition: opacity .35s ease; }
-  .site .shot.swap { opacity: .15; }
+  .stage .site { padding: 0 !important; gap: 0 !important; display: block; background: #0E1320; }
+  .site .shot { position: relative; display: block; width: 100%; height: auto; }
+  .site .shot.ust { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+  .site .shot.ust.on { opacity: 1; }
   .site { position: relative; overflow: hidden; flex: 1; display: flex; flex-direction: column; gap: .8rem; padding: 1.2rem 1.4rem; background: var(--s-bg); color: var(--s-ink); transition: background-color .7s ease, color .7s ease; }
-  .s-nav { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .8rem; }
-  .s-links i { display: inline-block; width: 1.8rem; height: .28rem; background: currentColor; opacity: .25; border-radius: 2px; margin-left: .5rem; }
-  .s-big { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2.3vw, 1.9rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 13ch; margin-top: auto; }
-  .s-sub { font-size: .78rem; opacity: .75; }
-  .s-btn { align-self: flex-start; background: var(--s-acc); color: var(--s-on); font-size: .75rem; font-weight: 600; padding: .5rem .9rem; border-radius: 6px; transition: background-color .7s ease, color .7s ease; }
-  .s-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
-  .s-cards div { height: 2.4rem; background: var(--s-card); border-radius: 6px; transition: background-color .7s ease; }
   [data-k] { transition: opacity .25s ease; }
   [data-k].out { opacity: 0; }
 
   .phone { position: absolute; right: -5%; bottom: -9%; width: 30%; aspect-ratio: 9 / 19; border-radius: 22px; border: 6px solid #0C1020; background: #0C1020; overflow: hidden; display: flex; transform: translateZ(70px) rotate(3deg); box-shadow: 0 30px 60px rgba(4,8,60,.55); }
   .phone .site { padding: .8rem .7rem; gap: .5rem; }
-  .phone .s-big { font-size: .95rem; }
-  .phone .s-sub { font-size: .6rem; }
-  .phone .s-btn { font-size: .58rem; padding: .35rem .6rem; }
-  .phone .s-nav { font-size: .62rem; }
-  .phone .s-links { display: none; }
-  .phone .s-cards { grid-template-columns: 1fr; }
-  .phone .s-cards div { height: 1.3rem; }
-  .phone .s-cards div:nth-child(3) { display: none; }
 
 
   .hero-shell > * { position: relative; z-index: 1; }
@@ -282,16 +267,6 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   :root[data-theme="dark"] .tbtn .i-sun { display: block; }
   :root[data-theme="dark"] .tbtn .i-moon { display: none; }
 
-  .hbar { display: none; height: 3px; background: var(--line); margin-top: 1.6rem; border-radius: 2px; overflow: hidden; max-width: 20rem; }
-  .hbar i { display: block; height: 100%; width: 0; background: var(--accent); }
-  #calismalar.hmode { padding-block: 0; }
-  .hmode .hpin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-  .hmode h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
-  .hmode .sub { margin-bottom: 1.4rem; }
-  .hmode .works { display: flex; flex-wrap: nowrap; width: max-content; gap: 2rem; will-change: transform; }
-  .hmode .work { flex: 0 0 clamp(300px, 27vw, 400px); }
-  .hmode .hbar { display: block; }
-
 
   .strip { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem; padding-block: 2.2rem; }
   .strip div { border-top: 2px solid var(--ink); padding-top: .8rem; }
@@ -302,22 +277,6 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   h2 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 .9rem; max-width: 20ch; text-wrap: balance; }
   .sub { color: var(--muted); max-width: 58ch; margin: 0 0 2.6rem; }
 
-  .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.6rem, 3.5vw, 2.6rem) clamp(1.2rem, 3vw, 2.2rem); }
-  .work { display: block; text-decoration: none; }
-  .work h3 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.02em; margin: 1rem 0 .3rem; }
-  .work p { margin: 0 0 .6rem; color: var(--muted); font-size: 1rem; }
-  .tag { font-weight: 600; font-size: .95rem; }
-  .work.live .tag { color: var(--accent); }
-  .work.soon .tag { color: var(--muted); }
-  .frame { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
-  .work.live:hover .frame { transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); border-color: var(--accent); box-shadow: 0 18px 40px rgba(12,16,32,.16); }
-  .frame .chrome span { font-size: .78rem; }
-  .scr { aspect-ratio: 4 / 3; padding: 1rem 1.1rem; background: var(--s-bg); color: var(--s-ink); display: flex; flex-direction: column; gap: .5rem; overflow: hidden; }
-  .scr .n { display: flex; justify-content: space-between; align-items: center; font-size: .7rem; font-weight: 600; }
-  .scr .n em { font-style: normal; opacity: .7; font-weight: 500; }
-  .scr .big { font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.05; letter-spacing: -0.02em; margin-top: auto; max-width: 11ch; }
-  .scr .t { font-size: .68rem; opacity: .75; max-width: 24ch; line-height: 1.4; }
-  .scr .b { align-self: flex-start; font-size: .68rem; font-weight: 600; padding: .4rem .75rem; border-radius: 6px; background: var(--s-acc); color: var(--s-on); }
 
   .packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
   .pack { padding: 1.6rem 1.6rem 1.8rem 0; }
@@ -379,14 +338,6 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .sphone { position: absolute; right: 4%; bottom: 0; width: 24%; aspect-ratio: 9 / 19; border-radius: 20px; border: 5px solid #0C1020; background: #0C1020; overflow: hidden; display: flex; box-shadow: 0 24px 50px rgba(12,16,32,.4); opacity: 0; transform: translateY(40px) scale(.92); transition: opacity .5s ease, transform .5s ease; }
   .sphone.on { opacity: 1; transform: none; }
   .sphone .site { padding: .7rem .6rem; gap: .4rem; }
-  .sphone .s-big { font-size: .8rem; }
-  .sphone .s-sub { font-size: .5rem; }
-  .sphone .s-btn { font-size: .5rem; padding: .3rem .5rem; }
-  .sphone .s-nav { font-size: .55rem; }
-  .sphone .s-links { display: none; }
-  .sphone .s-cards { grid-template-columns: 1fr; }
-  .sphone .s-cards div { height: 1rem; }
-  .sphone .s-cards div:nth-child(3) { display: none; }
 
   /* Bildirimler solda, telefon ve "Yayında" etiketi sağda: üst üste binmez. Site, bildirimler okunsun diye hafif kararır */
   .notes { padding: 1rem; align-items: flex-start; justify-content: flex-end; gap: .6rem; background: linear-gradient(90deg, rgba(8,11,22,.62), rgba(8,11,22,.18) 75%); }
@@ -539,6 +490,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .mbar .bb-wa { background: #0E8A4F; color: #fff; }
     .mbar .bb-q { background: var(--accent); color: var(--on-accent, #fff); }
   }
+  @media (max-width: 400px) { .mbar { gap: .35rem; } .mbar a { padding: 0 .5rem; gap: .3rem; font-size: .92rem; } .mbar a svg { width: 16px; height: 16px; } }
   @media (max-width: 349px) { .mbar .bb-call span { display: none; } .mbar a { padding: 0 .55rem; font-size: .9rem; } }
   @media (prefers-reduced-motion: reduce) { .mbar, .mbar.on { transition: none; } }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; }
@@ -549,7 +501,6 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .hero .wrap, .contact { grid-template-columns: minmax(0, 1fr); }
     .stage { min-height: 0; }
     .device { max-width: 460px; margin-inline: auto; }
-    .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .packs { grid-template-columns: minmax(0, 1fr); }
     .pack, .pack + .pack { padding: 1.5rem 0; border-left: 0; }
     .pack + .pack { border-top: 1px solid var(--line); }
@@ -610,19 +561,12 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .tbtn, .mbtn { width: 36px; height: 36px; }
     .tbtn svg { width: 16px; height: 16px; }
 
-    .works { grid-template-columns: minmax(0, 1fr); }
     .steps, .strip { grid-template-columns: minmax(0, 1fr); }
     .row2 { grid-template-columns: minmax(0, 1fr); }
     .contact address div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
     .phone { right: 0; }
   }
 
-  .sectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.2rem; }
-  .sectors article { border-top: 2px solid var(--ink); padding-top: 1rem; }
-  .sectors h3 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 .4rem; }
-  .sectors h3 a { text-decoration: none; }
-  .sectors h3 a:hover { color: var(--accent); }
-  .sectors p { margin: 0; color: var(--muted); }
   .pj { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.6); background: var(--surface); overflow: hidden; }
   .pj-txt { padding: clamp(1.5rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1rem; }
   .pj-brand { display: flex; align-items: center; gap: .8rem; }
@@ -641,13 +585,10 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pj-brand span { color: #6FD0AE; } }
   :root[data-theme="dark"] .pj-brand span { color: #6FD0AE; }
   @media (max-width: 760px) { .pj { grid-template-columns: minmax(0, 1fr); } .pj-vis { order: -1; } .pj-vis img { width: min(200px, 60%); } }
-  @media (max-width: 960px) { .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 620px) { .sectors { grid-template-columns: minmax(0, 1fr); } }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .device { animation: none; }
-    .btn, .frame, body { transition: none; }
+    .btn, body { transition: none; }
     .js .story-pin { display: none; }
     .js .story-static { display: block; }
   }
@@ -708,34 +649,6 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   @media (max-width: 860px) { .packs.v2 { grid-template-columns: 1fr; gap: 1.4rem; } .packs.v2 .pack + .pack { padding-left: 1.6rem; } }
   .ptrust { display: flex; gap: .7rem; align-items: flex-start; margin: 1.6rem 0 0; padding: 1rem 1.2rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-weight: 500; }
   .ptrust svg { flex: none; width: 22px; height: 22px; color: var(--accent); margin-top: 1px; }
-  /* ---- Öne çıkan işler ---- */
-  .vit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.6rem, 3.5vw, 2.6rem) clamp(1.2rem, 3vw, 2.2rem); }
-  @media (min-width: 1100px) { .vit { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vcard h3 { font-size: 1.25rem; } }
-  .vcard { display: flex; flex-direction: column; text-decoration: none; color: inherit; min-width: 0; }
-  .vshot { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); overflow: hidden; background: var(--surface); transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
-  .vshot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
-  .vcard:hover .vshot, .vcard:focus-visible .vshot { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 22px 48px rgba(12, 16, 32, .18); }
-  .vcard:hover .vshot img { transform: scale(1.035); }
-  .vcard:focus-visible { outline: none; }
-  .vlab { position: absolute; left: .75rem; top: .75rem; max-width: calc(100% - 1.5rem); background: rgba(12, 16, 32, .8); color: #fff; font: 600 .8rem/1.2 var(--body); padding: .45rem .7rem; border-radius: 99px; }
-  .vcard h3 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.02em; margin: 1.1rem 0 .35rem; }
-  .vcard p { margin: 0 0 .7rem; color: var(--muted); }
-  .vcard .tag { margin-top: auto; color: var(--accent); }
-  /* Telefon ve tablette uzun listeler yerine yana kaydırılan şerit */
-  @media (max-width: 960px) {
-    .vit, #calismalar:not(.hmode) .works { display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; margin-inline: -1.25rem; padding: .5rem 1.25rem 1.1rem; scrollbar-width: none; }
-    .vit::-webkit-scrollbar, #calismalar .works::-webkit-scrollbar { display: none; }
-    .vcard, #calismalar:not(.hmode) .work { flex: 0 0 46%; scroll-snap-align: start; }
-    #calismalar:not(.hmode) .hbar { display: block; }
-    #calismalar:not(.hmode) .work.reveal { opacity: 1; transform: none; }
-  }
-  @media (max-width: 620px) {
-    .vcard, #calismalar:not(.hmode) .work { flex-basis: 84%; }
-    .sectors { gap: 0; }
-    .sectors article { border-top: 1px solid var(--line); padding: .85rem 0; }
-    .sectors h3 { font-size: 1.1rem; margin: 0; }
-    .sectors p { display: none; }
-  }
 
   /* ================= Sayfa düzeni =================
      Kobalt açılış ve kobalt kapanış; arada sessiz, iki tonlu bölümler. Süs yok, işler önde. */
@@ -747,7 +660,6 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .hero .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.6rem, 3vw, 2.6rem) clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .hero h1 { grid-column: 1 / -1; margin: 0; max-width: 17ch; font-size: clamp(2.2rem, 10.4vw, 4.4rem); line-height: 1.05; letter-spacing: -.035em; }
   .stage { min-height: 0; padding: 0 0 1.6rem; perspective: none; }
-  .device, .device:hover { max-width: none; transform: none; transition: none; animation: none; }
   .browser { box-shadow: 0 30px 70px -20px rgba(4,8,60,.6); }
   .phone { right: 3%; bottom: -5%; width: 22%; transform: none; box-shadow: 0 20px 44px -10px rgba(4,8,60,.6); }
   .picker-link { margin-right: 1.4rem; }
@@ -826,12 +738,40 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .split-l summary { padding-block: 1.3rem; }
   @media (max-width: 960px) { .split-l { grid-template-columns: minmax(0, 1fr); } .split-l .sub { margin-bottom: .6rem; } }
 
-  .sectors { gap: 1.7rem 2.4rem; }
-  .sectors article { border-top: 0; padding-top: 0; }
-  .sectors h3 { font-family: var(--body); font-weight: 600; font-size: 1.08rem; letter-spacing: 0; margin-bottom: .15rem; }
-  .sectors p { font-size: .97rem; line-height: 1.5; }
+  /* Ad kutusu: örnekler ziyaretçinin işletme adıyla açılır */
+  .dad { max-width: 27rem; margin: 0 0 1.5rem; }
+  .dad label, .dok { display: block; margin: 0 0 .5rem; font: 600 1rem/1.4 var(--body); }
+  .dok:empty { display: none; }
+  .dok { color: var(--accent); }
+  .dad.on label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dad input { width: 100%; min-height: 50px; padding: 0 1rem; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--bg); color: var(--ink); font: 500 1.08rem/1.2 var(--body); }
+  .dad input::placeholder { color: var(--muted); opacity: 1; }
 
-  @media (max-width: 620px) { .sectors { gap: 0 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); } .sectors h3 { font-size: .98rem; line-height: 1.3; margin: 0; } .sectors h3 a { display: flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; } }
+  /* Meslek dizini: geniş ekranda sütunlar, telefonda açılan gruplar */
+  .mdiz { columns: 4; column-gap: 2.4rem; }
+  .mgr { break-inside: avoid; padding-bottom: 1.6rem; }
+  .mgr h3 { margin: 0 0 .5rem; font: 600 1.2rem/1.3 var(--display); letter-spacing: -.015em; }
+  .mgr button { display: none; }
+  .mgr ul { list-style: none; margin: 0; padding: 0; }
+  .mgr a { display: inline-block; padding: .22rem 0; color: var(--ink); text-decoration: none; font-size: 1.05rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .mgr a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .mson { margin: .6rem 0 0; }
+  .mson a { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+  @media (max-width: 960px) { .mdiz { columns: 2; } }
+  @media (max-width: 620px) {
+    .mdiz { columns: auto; border-top: 1px solid var(--line); }
+    .mgr { padding: 0; border-bottom: 1px solid var(--line); }
+    .mgr h3 { margin: 0; padding: .9rem 0 .3rem; }
+    .js .mgr h3 { padding: 0; }
+    .js .mgr h3 span { display: none; }
+    .js .mgr button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 54px; padding: 0 .2rem 0 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; }
+    .mgr button::after { content: "+"; color: var(--accent); font: 500 1.6rem/1 var(--body); }
+    .mgr.on button::after { content: "\2212"; }
+    .js .mgr:not(.on) ul { display: none; }
+    .mgr ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; padding-bottom: .7rem; }
+    .mgr a { display: flex; align-items: center; min-height: 46px; padding: .2rem 0; line-height: 1.25; }
+    .mson { margin-top: 1.3rem; }
+  }
 
   /* Sohbet balonları gerçek sohbet gibi alttan eklenir */
   .bub:not(.on) { display: none; }
@@ -894,10 +834,16 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
 
     #calismalar h2 { max-width: none; }
     /* Tümünü göster düğmesi filtrelerin yanında durur, bölüm bir ekrana sığar */
-    #calismalar .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.4rem; }
+    #calismalar .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 6rem auto; column-gap: 1.4rem; }
     #calismalar .wrap > * { grid-column: 1 / -1; }
-    #calismalar .dfilt { grid-column: 1; margin-inline: 0; padding-inline: 2px; }
-    #calismalar .dmore { grid-column: 2; grid-row: 3; margin: 0; align-self: start; min-height: 44px; padding-block: 0; }
+    #calismalar .sub { grid-column: 1; align-self: end; }
+    #calismalar .dad { grid-column: 2 / 4; grid-row: 2; align-self: end; min-width: 21.5rem; margin-bottom: clamp(1.1rem, 3.6svh, 2.8rem); }
+    .dad label, .dok { margin-bottom: .35rem; }
+    .dad input { min-height: 46px; }
+    #calismalar .dfilt { grid-column: 1 / 3; margin-inline: 0; padding-inline: 2px; }
+    html:is(:lang(pt), :lang(bg), :lang(el), :lang(ru), :lang(uk), :lang(fr), :lang(de)) .dfilt { gap: .35rem; }
+    html:is(:lang(pt), :lang(bg), :lang(el), :lang(ru), :lang(uk), :lang(fr), :lang(de)) .dfilt button { padding-inline: .72rem; font-size: .89rem; }
+    #calismalar .dmore { grid-column: 3; grid-row: 3; margin: 0; align-self: start; min-height: 44px; padding-block: 0; }
     #calismalar .dgrid { grid-row: 4; }
     #calismalar .dgrid:not(.short) ~ .dmore { display: none; }
     .dgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.9rem, 2.4svh, 1.8rem) 1.4rem; }
@@ -922,8 +868,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .an-us { font-size: 1.08rem; gap: 1.4rem; margin-top: clamp(.6rem, 3svh, 2rem); }
     .an-us b { width: 104px; height: 104px; border-width: 7px; font-size: 1.9rem; }
 
-    .sectors { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.9rem, 3svh, 2.2rem) 2rem; }
-    .sectors p { font-size: .95rem; line-height: 1.45; }
+    .mgr { padding-bottom: clamp(1rem, 3svh, 2.2rem); }
 
     /* Kapanış ile alt bilgi birlikte bir ekran */
     .closing { min-height: calc(100svh - 14.8rem); display: flex; flex-direction: column; justify-content: center; align-items: center; padding-block: calc(var(--cub) + var(--bos)) var(--bos); }
@@ -933,16 +878,28 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   }
   @media (min-width: 961px) and (max-height: 1079px) { .dgrid.short .dcard p { display: none; } }
   @media (min-width: 961px) and (min-height: 1080px) { .dgrid.short .dshot { height: clamp(112px, calc((100svh / var(--zb, 1) - 690px) / 2), 230px); } }
+  /* Dizüstü ekranında yükseklik azdır: iki sıra altışar kart, ekran görüntüleri kırpılmadan */
+  @media (min-width: 1181px) and (max-height: 859px) {
+    .dgrid.short { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.9rem, 2.4svh, 1.5rem) 1.1rem; }
+    .js .dgrid.short .dcard:nth-child(n+9) { display: flex; }
+    .js .dgrid.short .dcard:nth-child(n+13) { display: none; }
+    .dgrid.short .dshot { height: auto !important; aspect-ratio: 16 / 10 !important; }
+    .dgrid.short .dcard h3 { font-size: 1rem; }
+    .dgrid.short .dlab { margin-top: .6rem; font-size: .86rem; }
+  }
+  /* Yatay tablet ve küçük dizüstü: süzgeç bütün satırı kullanır, düğme notun yanına iner */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #calismalar .dfilt { grid-column: 1 / -1; gap: .3rem !important; }
+    .dfilt button { padding-inline: .62rem !important; font-size: .88rem !important; }
+    #calismalar .dmore { grid-row: 5; align-self: center; margin: 1rem 3.8rem 0 0; }
+    #calismalar .dnote { grid-row: 5; grid-column: 1; align-self: center; margin-top: 1rem; }
+  }
   /* Türkçe dışındaki dillerde başlık iki satıra çıkar, görseller o kadar kısalır */
   @media (min-width: 961px) { html:not([lang="tr"]) .dgrid.short .dshot { height: clamp(96px, calc((100svh / var(--zb, 1) - 645px) / 2), 230px); } }
   @media (min-width: 961px) and (min-height: 1080px) { html:not([lang="tr"]) .dgrid.short .dshot { height: clamp(112px, calc((100svh / var(--zb, 1) - 775px) / 2), 230px); } }
   @media (min-width: 961px) and (max-height: 879px) {
     .lcard { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.2rem; }
     .ltxt p { font-size: .92rem; line-height: 1.42; }
-  }
-  @media (min-width: 961px) and (max-height: 959px) {
-    .sectors { row-gap: .85rem; }
-    .sectors p { font-size: .88rem; line-height: 1.4; }
   }
   @media (min-width: 961px) and (max-height: 1039px) {
     .packs.v2 .pack.hot { margin-block: -8px; padding-block: calc(1.3rem + 8px); }
@@ -1020,7 +977,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .cta-row { display: grid; gap: .5rem; }
     .btn { width: 100%; min-height: 44px; padding: .5rem .7rem; justify-content: center; text-align: center; }
     .block, .closing { padding-block: 1.6rem; }
-    .dgrid, .packs, .sectors, .live { grid-template-columns: minmax(0, 1fr) !important; gap: 1rem; }
+    .dgrid, .packs, .live { grid-template-columns: minmax(0, 1fr) !important; gap: 1rem; }
     .js .dgrid.short .dcard:nth-child(n+5) { display: none; }
     .lvis { padding: 8% 8% 0; }
     .packs.v2 .pack, .packs.v2 .pack + .pack { padding: 1rem .8rem; }
@@ -1188,22 +1145,12 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           <div class="browser">
             <div class="chrome"><i></i><i></i><i></i><span id="hUrl">defnekayahukuk.com</span></div>
             <div class="site">
-              <img class="shot" id="shotD" fetchpriority="high" src="media/vitrin/d-avukat.webp?v=8" srcset="media/hero/d-0-s.webp?v=9 680w, media/vitrin/d-avukat.webp?v=8 960w" sizes="(max-width: 960px) calc(100vw - 40px), 620px" alt="" width="960" height="600" decoding="async">
-              <div class="s-nav"><b data-k="name">Defne &amp; Kaya Hukuk</b><span class="s-links"><i></i><i></i><i></i></span></div>
-              <div class="s-big" data-k="big">Hakkınızı bilin.</div>
-              <div class="s-sub" data-k="sub">Ceza, aile, iş ve gayrimenkul hukuku.</div>
-              <div class="s-btn" data-k="btn">Ön görüşme talebi</div>
-              <div class="s-cards"><div></div><div></div><div></div></div>
+              <img class="shot" id="shotD" fetchpriority="high" src="media/vitrin/d-avukat.webp?v=10" srcset="media/hero/d-0-s.webp?v=10 680w, media/vitrin/d-avukat.webp?v=10 960w" sizes="(max-width: 960px) calc(100vw - 40px), 620px" alt="" width="960" height="600" decoding="async">
             </div>
           </div>
           <div class="phone">
             <div class="site">
-              <img class="shot" id="shotM" fetchpriority="low" src="media/hero/m-0.webp?v=8" srcset="media/hero/m-0-s.webp?v=9 240w, media/hero/m-0.webp?v=8 390w" sizes="(max-width: 960px) 24vw, 136px" alt="" width="390" height="844" decoding="async">
-              <div class="s-nav"><b data-k="name">Defne &amp; Kaya Hukuk</b></div>
-              <div class="s-big" data-k="big">Hakkınızı bilin.</div>
-              <div class="s-sub" data-k="sub">Ceza, aile, iş ve gayrimenkul hukuku.</div>
-              <div class="s-btn" data-k="btn">Ön görüşme talebi</div>
-              <div class="s-cards"><div></div><div></div><div></div></div>
+              <img class="shot" id="shotM" fetchpriority="low" src="media/hero/m-0.webp?v=10" srcset="media/hero/m-0-s.webp?v=10 240w, media/hero/m-0.webp?v=10 390w" sizes="(max-width: 960px) 24vw, 136px" alt="" width="390" height="844" decoding="async">
             </div>
           </div>
         </div>
@@ -1212,30 +1159,30 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         <p class="picker-label" data-i18n="pck_l">Sektörünüzü seçin, sitenin nasıl görüneceğine bakın:</p>
         <div class="picker-btns">
           <button type="button" data-i="0" aria-pressed="true" data-i18n="p1">Avukat</button>
-          <button type="button" data-i="1" aria-pressed="false" data-i18n="p2">Doktor</button>
-          <button type="button" data-i="2" aria-pressed="false" data-i18n="p3">Diyetisyen</button>
           <button type="button" data-i="3" aria-pressed="false" data-i18n="p4">Diş kliniği</button>
+          <button type="button" data-i="22" aria-pressed="false" data-i18n="p23">Pastane</button>
+          <button type="button" data-i="21" aria-pressed="false" data-i18n="p22">Optik</button>
           <button type="button" data-i="4" aria-pressed="false" data-i18n="p5">Restoran</button>
+          <button type="button" data-i="17" aria-pressed="false" data-i18n="p18">Taksi</button>
+          <button type="button" data-i="1" aria-pressed="false" data-i18n="p2">Doktor</button>
           <button type="button" data-i="5" aria-pressed="false" data-i18n="p6">Kuaför</button>
-          <button type="button" data-i="6" aria-pressed="false" data-i18n="p7">Berber</button>
-          <button type="button" data-i="7" aria-pressed="false" data-i18n="p8">Tırnak</button>
-          <button type="button" data-i="8" aria-pressed="false" data-i18n="p9">Oto bakım</button>
-          <button type="button" data-i="9" aria-pressed="false" data-i18n="p10">Takı</button>
+          <button type="button" data-i="2" aria-pressed="false" data-i18n="p3">Diyetisyen</button>
+          <button type="button" data-i="23" aria-pressed="false" data-i18n="p24">Çiçekçi</button>
+          <button type="button" data-i="20" aria-pressed="false" data-i18n="p21">Emlakçı</button>
           <button type="button" data-i="10" aria-pressed="false" data-i18n="p11">Psikolog</button>
-          <button type="button" data-i="11" aria-pressed="false" data-i18n="p12">Davet salonu</button>
-          <button type="button" data-i="12" aria-pressed="false" data-i18n="p13">Hafriyat</button>
           <button type="button" data-i="13" aria-pressed="false" data-i18n="p14">Mimar</button>
+          <button type="button" data-i="8" aria-pressed="false" data-i18n="p9">Oto bakım</button>
           <button type="button" data-i="14" aria-pressed="false" data-i18n="p15">Kuyumcu</button>
+          <button type="button" data-i="6" aria-pressed="false" data-i18n="p7">Berber</button>
           <button type="button" data-i="15" aria-pressed="false" data-i18n="p16">Kafe</button>
           <button type="button" data-i="16" aria-pressed="false" data-i18n="p17">Pideci</button>
-          <button type="button" data-i="17" aria-pressed="false" data-i18n="p18">Taksi</button>
-          <button type="button" data-i="18" aria-pressed="false" data-i18n="p19">Kargo</button>
-          <button type="button" data-i="19" aria-pressed="false" data-i18n="p20">Tadilat</button>
-          <button type="button" data-i="20" aria-pressed="false" data-i18n="p21">Emlakçı</button>
-          <button type="button" data-i="21" aria-pressed="false" data-i18n="p22">Optik</button>
-          <button type="button" data-i="22" aria-pressed="false" data-i18n="p23">Pastane</button>
-          <button type="button" data-i="23" aria-pressed="false" data-i18n="p24">Çiçekçi</button>
+          <button type="button" data-i="11" aria-pressed="false" data-i18n="p12">Davet salonu</button>
           <button type="button" data-i="24" aria-pressed="false" data-i18n="p25">Oto galeri</button>
+          <button type="button" data-i="7" aria-pressed="false" data-i18n="p8">Tırnak</button>
+          <button type="button" data-i="12" aria-pressed="false" data-i18n="p13">Hafriyat</button>
+          <button type="button" data-i="19" aria-pressed="false" data-i18n="p20">Tadilat</button>
+          <button type="button" data-i="9" aria-pressed="false" data-i18n="p10">Takı</button>
+          <button type="button" data-i="18" aria-pressed="false" data-i18n="p19">Kargo</button>
         </div>
         <a class="picker-link" id="pLink" href="/avukat" data-i18n="p_link">Örneği aç: Avukat →</a>
         <a class="picker-link" href="#calismalar" data-fs="more">Tüm örnekleri göster</a>
@@ -1295,168 +1242,263 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     <div class="wrap">
       <h2 id="calisma-baslik" data-i18n="dm_h">İşletmenize benzeyeni açın, telefonunuzda deneyin.</h2>
       <p class="sub" data-i18n="dm_s">Her biri gerçek bir işletmenin sitesi gibi çalışır: formlar WhatsApp’a düşer, fiyatlar ve saatler görünür. Size ait olan, işletmenizin adı, fotoğrafları ve renkleriyle hazırlanır.</p>
+      <div class="dad" id="dad">
+        <label for="dAd" data-i18n="dm_ad">Örnekleri kendi adınızla açın</label>
+        <p class="dok" id="dOk" role="status"></p>
+        <input id="dAd" type="text" maxlength="40" autocomplete="organization" enterkeyhint="done" placeholder="İşletmenizin adı" data-ph="dm_adp">
+      </div>
       <div class="dfilt" role="group" aria-label="Sektör filtresi" data-ar="4">
-        <button type="button" data-f="all" aria-pressed="true" data-i18n="df_all">Tümü</button><button type="button" data-f="saglik" aria-pressed="false" data-i18n="df_saglik">Sağlık</button><button type="button" data-f="ofis" aria-pressed="false" data-i18n="df_ofis">Hukuk ve ofis</button><button type="button" data-f="yeme" aria-pressed="false" data-i18n="df_yeme">Yeme içme</button><button type="button" data-f="guzellik" aria-pressed="false" data-i18n="df_guzellik">Güzellik</button><button type="button" data-f="magaza" aria-pressed="false" data-i18n="df_magaza">Mağaza</button><button type="button" data-f="hizmet" aria-pressed="false" data-i18n="df_hizmet">Hizmet</button><button type="button" data-f="yapi" aria-pressed="false" data-i18n="df_yapi">Yapı ve emlak</button>
+        <button type="button" data-f="all" aria-pressed="true" data-i18n="df_all">Tümü</button><button type="button" data-f="saglik" aria-pressed="false" data-i18n="df_saglik">Sağlık</button><button type="button" data-f="ofis" aria-pressed="false" data-i18n="df_ofis">Hukuk ve ofis</button><button type="button" data-f="yeme" aria-pressed="false" data-i18n="df_yeme">Yeme içme</button><button type="button" data-f="guzellik" aria-pressed="false" data-i18n="df_guzellik">Güzellik</button><button type="button" data-f="magaza" aria-pressed="false" data-i18n="df_magaza">Mağaza</button><button type="button" data-f="turizm" aria-pressed="false" data-i18n="df_turizm">Turizm</button><button type="button" data-f="hizmet" aria-pressed="false" data-i18n="df_hizmet">Hizmet</button><button type="button" data-f="yapi" aria-pressed="false" data-i18n="df_yapi">Yapı ve emlak</button>
       </div>
       <div class="dgrid short" id="dgrid">
         <a class="dcard" href="/avukat" data-g="ofis">
-          <div class="dshot"><img src="media/vitrin/d-avukat.webp?v=8" srcset="media/vitrin/d-avukat-s.webp?v=8 520w, media/vitrin/d-avukat.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Defne & Kaya Hukuk örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <div class="dshot"><img src="media/vitrin/d-avukat.webp?v=10" srcset="media/vitrin/d-avukat-s.webp?v=10 520w, media/vitrin/d-avukat.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Defne &amp; Kaya Hukuk örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
           <span class="dlab" data-i18n="dl_avukat">Hukuk bürosu</span>
           <h3>Defne &amp; Kaya Hukuk</h3>
           <p data-i18n="dd_avukat">Çalışma alanları, ön görüşme süreci ve bilgi notları; meslek kurallarına uygun dil.</p>
         </a>
-        <a class="dcard" href="/doktor" data-g="saglik">
-          <div class="dshot"><img src="media/vitrin/d-doktor.webp?v=8" srcset="media/vitrin/d-doktor-s.webp?v=8 520w, media/vitrin/d-doktor.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Uzm. Dr. Selim Arslan örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_doktor">Doktor · dahiliye</span>
-          <h3>Uzm. Dr. Selim Arslan</h3>
-          <p data-i18n="dd_doktor">Yaşa göre check-up listesi ve gün-saat seçerek WhatsApp randevusu.</p>
-        </a>
         <a class="dcard" href="/dis-klinigi" data-g="saglik">
-          <div class="dshot"><img src="media/vitrin/d-inci.webp?v=8" srcset="media/vitrin/d-inci-s.webp?v=8 520w, media/vitrin/d-inci.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="İNCİ Diş Atölyesi örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <div class="dshot"><img src="media/vitrin/d-inci.webp?v=10" srcset="media/vitrin/d-inci-s.webp?v=10 520w, media/vitrin/d-inci.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="İNCİ Diş Atölyesi örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
           <span class="dlab" data-i18n="dl_inci">Diş kliniği · 3D</span>
           <h3>İNCİ Diş Atölyesi</h3>
           <p data-i18n="dd_inci">Kaydırdıkça ilerleyen 3D sahne, tedavi süreci ve randevu çantası.</p>
         </a>
-        <a class="dcard" href="/diyetisyen" data-g="saglik">
-          <div class="dshot"><img src="media/vitrin/d-diyetisyen.webp?v=8" srcset="media/vitrin/d-diyetisyen-s.webp?v=8 520w, media/vitrin/d-diyetisyen.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="kök Beslenme örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_diyetisyen">Diyetisyen</span>
-          <h3>kök Beslenme</h3>
-          <p data-i18n="dd_diyetisyen">Hizmetler, çalışma süreci, beslenme notları ve ön görüşme formu.</p>
+        <a class="dcard" href="/pastane" data-g="yeme">
+          <div class="dshot"><img src="media/vitrin/d-pastane.webp?v=10" srcset="media/vitrin/d-pastane-s.webp?v=10 520w, media/vitrin/d-pastane.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Butik Pasta Atölyesi örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_pastane">Pastane</span>
+          <h3>Butik Pasta Atölyesi</h3>
+          <p data-i18n="dd_pastane">Boyu, içi ve yazısı seçilen pasta, anında fiyat ve kesit görünümü.</p>
         </a>
-        <a class="dcard" href="/psikolog" data-g="saglik">
-          <div class="dshot"><img src="media/vitrin/d-psikolog.webp?v=8" srcset="media/vitrin/d-psikolog-s.webp?v=8 520w, media/vitrin/d-psikolog.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Psk. Deniz Arslan örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_psikolog">Psikolog</span>
-          <h3>Psk. Deniz Arslan</h3>
-          <p data-i18n="dd_psikolog">Çalışma alanları ve yüz yüze ya da online ön görüşme talebi.</p>
-        </a>
-        <a class="dcard" href="/mimar" data-g="ofis">
-          <div class="dshot"><img src="media/vitrin/d-mimar.webp?v=8" srcset="media/vitrin/d-mimar-s.webp?v=8 520w, media/vitrin/d-mimar.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Nehir Mimarlık örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_mimar">Mimar · iç mimar</span>
-          <h3>Nehir Mimarlık</h3>
-          <p data-i18n="dd_mimar">Eskizden mekâna kaydırıcı, seçili projeler ve proje görüşmesi formu.</p>
+        <a class="dcard" href="/optik" data-g="magaza">
+          <div class="dshot"><img src="media/vitrin/d-optik.webp?v=10" srcset="media/vitrin/d-optik-s.webp?v=10 520w, media/vitrin/d-optik.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Berrak Optik örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_optik">Optik · gözlükçü</span>
+          <h3>Berrak Optik</h3>
+          <p data-i18n="dd_optik">Numaraya göre netleşen göz tablosu, yüzde çerçeve deneme, cam fiyatı hesabı.</p>
         </a>
         <a class="dcard" href="/restoran-ocakbasi" data-g="yeme">
-          <div class="dshot"><img src="media/vitrin/d-ocakbasi.webp?v=8" srcset="media/vitrin/d-ocakbasi-s.webp?v=8 520w, media/vitrin/d-ocakbasi.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kor Ocakbaşı örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <div class="dshot"><img src="media/vitrin/d-ocakbasi.webp?v=10" srcset="media/vitrin/d-ocakbasi-s.webp?v=10 520w, media/vitrin/d-ocakbasi.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kor Ocakbaşı örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
           <span class="dlab" data-i18n="dl_ocakbasi">Restoran · ocakbaşı</span>
           <h3>Kor Ocakbaşı</h3>
           <p data-i18n="dd_ocakbasi">TL fiyatlı menü, sofra hesaplayıcı ve WhatsApp rezervasyonu.</p>
         </a>
-        <a class="dcard" href="/pastane" data-g="yeme">
-          <div class="dshot"><img src="media/vitrin/d-pastane.webp?v=8" srcset="media/vitrin/d-pastane-s.webp?v=8 520w, media/vitrin/d-pastane.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Butik Pasta Atölyesi örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_pastane">Pastane</span>
-          <h3>Butik Pasta Atölyesi</h3>
-          <p data-i18n="dd_pastane">Pasta galerisi, kişi sayısına göre fiyat ve fotoğrafla WhatsApp'tan sipariş.</p>
-        </a>
-        <a class="dcard" href="/pide" data-g="yeme">
-          <div class="dshot"><img src="media/vitrin/d-pide.webp?v=8" srcset="media/vitrin/d-pide-s.webp?v=8 520w, media/vitrin/d-pide.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Etli Ekmek Salonu örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_pide">Pide ve lahmacun</span>
-          <h3>Etli Ekmek Salonu</h3>
-          <p data-i18n="dd_pide">Menü, sepet ve adresle birlikte WhatsApp siparişi.</p>
-        </a>
-        <a class="dcard" href="/masa?masa=7" data-g="yeme">
-          <div class="dshot"><img src="media/vitrin/d-masa.webp?v=8" srcset="media/vitrin/d-masa-s.webp?v=8 520w, media/vitrin/d-masa.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Köşe Kahve örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_masa">Kafe · QR menü</span>
-          <h3>Köşe Kahve</h3>
-          <p data-i18n="dd_masa">Müşteri QR’ı okutur, siparişi masa numarasıyla WhatsApp’a düşer.</p>
-        </a>
-        <a class="dcard" href="/kuafor" data-g="guzellik">
-          <div class="dshot"><img src="media/vitrin/d-kuafor.webp?v=8" srcset="media/vitrin/d-kuafor-s.webp?v=8 520w, media/vitrin/d-kuafor.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Maison Nova örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_kuafor">Kuaför · güzellik salonu</span>
-          <h3>Maison Nova</h3>
-          <p data-i18n="dd_kuafor">Renk laboratuvarı, hizmet sepeti, uzman ve saat seçerek randevu.</p>
-        </a>
-        <a class="dcard" href="/berber" data-g="guzellik">
-          <div class="dshot"><img src="media/vitrin/d-berber.webp?v=8" srcset="media/vitrin/d-berber-s.webp?v=8 520w, media/vitrin/d-berber.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kara Makas örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_berber">Berber</span>
-          <h3>Kara Makas</h3>
-          <p data-i18n="dd_berber">Hizmet seçtikçe yazılan berber fişi; usta, gün ve saatle WhatsApp randevusu.</p>
-        </a>
-        <a class="dcard" href="/tirnak" data-g="guzellik">
-          <div class="dshot"><img src="media/vitrin/d-tirnak.webp?v=8" srcset="media/vitrin/d-tirnak-s.webp?v=8 520w, media/vitrin/d-tirnak.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Nude Nail Atelier örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_tirnak">Tırnak stüdyosu</span>
-          <h3>Nude Nail Atelier</h3>
-          <p data-i18n="dd_tirnak">Şekil, renk ve bitiş seçilen renk kartelası; seçimle birlikte randevu.</p>
-        </a>
-        <a class="dcard" href="/kuyumcu" data-g="magaza">
-          <div class="dshot"><img src="media/vitrin/d-kuyumcu.webp?v=8" srcset="media/vitrin/d-kuyumcu-s.webp?v=8 520w, media/vitrin/d-kuyumcu.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Aurum Kuyumculuk örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_kuyumcu">Kuyumcu</span>
-          <h3>Aurum Kuyumculuk</h3>
-          <p data-i18n="dd_kuyumcu">Alyansını tasarla ve güncel altın fiyatını tek tıkla sor.</p>
-        </a>
-        <a class="dcard" href="/galeri" data-g="magaza">
-          <div class="dshot"><img src="media/vitrin/d-galeri.webp?v=8" srcset="media/vitrin/d-galeri-s.webp?v=8 520w, media/vitrin/d-galeri.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kuzey Otomotiv örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_galeri">Oto galeri</span>
-          <h3>Kuzey Otomotiv</h3>
-          <p data-i18n="dd_galeri">Sade, fotoğraf odaklı stok; her ilanda boya-değişen şeması ve takas formu.</p>
-        </a>
-        <a class="dcard" href="/optik" data-g="magaza">
-          <div class="dshot"><img src="media/vitrin/d-optik.webp?v=8" srcset="media/vitrin/d-optik-s.webp?v=8 520w, media/vitrin/d-optik.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Berrak Optik örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_optik">Optik · gözlükçü</span>
-          <h3>Berrak Optik</h3>
-          <p data-i18n="dd_optik">Ürün odaklı sade vitrin; numaraya göre camın kesitini gösteren cam fiyatı hesaplayıcı.</p>
-        </a>
         <a class="dcard" href="/cicekci" data-g="magaza">
-          <div class="dshot"><img src="media/vitrin/d-cicekci.webp?v=8" srcset="media/vitrin/d-cicekci-s.webp?v=8 520w, media/vitrin/d-cicekci.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Çiçek Atölyesi örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <div class="dshot"><img src="media/vitrin/d-cicekci.webp?v=10" srcset="media/vitrin/d-cicekci-s.webp?v=10 520w, media/vitrin/d-cicekci.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Çiçek Atölyesi örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
           <span class="dlab" data-i18n="dl_cicekci">Çiçekçi</span>
           <h3>Çiçek Atölyesi</h3>
-          <p data-i18n="dd_cicekci">Buket kataloğu, sepet; teslim günü, semt ve kart notuyla WhatsApp'tan sipariş.</p>
-        </a>
-        <a class="dcard" href="/taki" data-g="magaza">
-          <div class="dshot"><img src="media/vitrin/d-taki.webp?v=8" srcset="media/vitrin/d-taki-s.webp?v=8 520w, media/vitrin/d-taki.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Mira Takı örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_taki">Takı ve butik</span>
-          <h3>Mira Takı</h3>
-          <p data-i18n="dd_taki">Fotoğraflı katalog, sepet ve WhatsApp’tan sipariş.</p>
-        </a>
-        <a class="dcard" href="/oto" data-g="hizmet">
-          <div class="dshot"><img src="media/vitrin/d-oto.webp?v=8" srcset="media/vitrin/d-oto-s.webp?v=8 520w, media/vitrin/d-oto.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Nova Detailing örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_oto">Oto yıkama · kaplama</span>
-          <h3>Nova Detailing</h3>
-          <p data-i18n="dd_oto">Araca göre anında fiyat, öncesi/sonrası ve saat seçimi.</p>
-        </a>
-        <a class="dcard" href="/taksi" data-g="hizmet">
-          <div class="dshot"><img src="media/vitrin/d-taksi.webp?v=8" srcset="media/vitrin/d-taksi-s.webp?v=8 520w, media/vitrin/d-taksi.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Yıldız Taksi örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_taksi">Taksi · transfer</span>
-          <h3>Yıldız Taksi</h3>
-          <p data-i18n="dd_taksi">Tek dokunuşla arama, konum gönderme ve transfer formu.</p>
-        </a>
-        <a class="dcard" href="/davet" data-g="hizmet">
-          <div class="dshot"><img src="media/vitrin/d-davet.webp?v=8" srcset="media/vitrin/d-davet-s.webp?v=8 520w, media/vitrin/d-davet.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Maison Lumière örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_davet">Davet salonu</span>
-          <h3>Maison Lumière</h3>
-          <p data-i18n="dd_davet">Paket, kişi sayısı ve tarihe göre anında tahmini teklif.</p>
-        </a>
-        <a class="dcard" href="/kargo" data-g="hizmet">
-          <div class="dshot"><img src="media/vitrin/d-kargo.webp?v=8" srcset="media/vitrin/d-kargo-s.webp?v=8 520w, media/vitrin/d-kargo.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Hızlı Kargo örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_kargo">Kargo · kurye</span>
-          <h3>Hızlı Kargo</h3>
-          <p data-i18n="dd_kargo">Gönderi takibi, fiyat sorma ve kapıdan alım talebi.</p>
-        </a>
-        <a class="dcard" href="/hafriyat" data-g="yapi">
-          <div class="dshot"><img src="media/vitrin/hafriyat.webp?v=8" srcset="media/vitrin/hafriyat-s.webp?v=8 520w, media/vitrin/hafriyat.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Nova Hafriyat örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
-          <span class="dlab" data-i18n="dl_hafriyat">Hafriyat · iş makinesi</span>
-          <h3>Nova Hafriyat</h3>
-          <p data-i18n="dd_hafriyat">Videolu açılış, makine parkı ve keşif talebi.</p>
+          <p data-i18n="dd_cicekci">Dal dal kurulan buket, kart notu ve teslim günüyle WhatsApp siparişi.</p>
         </a>
         <a class="dcard" href="/emlak" data-g="yapi">
-          <div class="dshot"><img src="media/vitrin/d-emlak.webp?v=8" srcset="media/vitrin/d-emlak-s.webp?v=8 520w, media/vitrin/d-emlak.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Atlas Gayrimenkul örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <div class="dshot"><img src="media/vitrin/d-emlak.webp?v=10" srcset="media/vitrin/d-emlak-s.webp?v=10 520w, media/vitrin/d-emlak.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Atlas Gayrimenkul örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
           <span class="dlab" data-i18n="dl_emlak">Emlakçı</span>
           <h3>Atlas Gayrimenkul</h3>
           <p data-i18n="dd_emlak">Filtreli ilan listesi, fotoğraf galerili ilan sayfası ve konut kredisi taksit hesaplayıcı.</p>
         </a>
+        <a class="dcard" href="/taksi" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-taksi.webp?v=10" srcset="media/vitrin/d-taksi-s.webp?v=10 520w, media/vitrin/d-taksi.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Yıldız Taksi örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_taksi">Taksi · transfer</span>
+          <h3>Yıldız Taksi</h3>
+          <p data-i18n="dd_taksi">Yeri seçince işleyen taksimetre, yol fişi ve havalimanı karşılaması.</p>
+        </a>
+        <a class="dcard" href="/doktor" data-g="saglik">
+          <div class="dshot"><img src="media/vitrin/d-doktor.webp?v=10" srcset="media/vitrin/d-doktor-s.webp?v=10 520w, media/vitrin/d-doktor.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Uzm. Dr. Selim Arslan örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_doktor">Doktor · dahiliye</span>
+          <h3>Uzm. Dr. Selim Arslan</h3>
+          <p data-i18n="dd_doktor">Yaşa göre check-up listesi ve gün-saat seçerek WhatsApp randevusu.</p>
+        </a>
+        <a class="dcard" href="/otel" data-g="turizm">
+          <div class="dshot"><img src="media/vitrin/d-otel.webp?v=10" srcset="media/vitrin/d-otel-s.webp?v=10 520w, media/vitrin/d-otel.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Taş Avlu Pansiyon örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_otel">Otel · pansiyon</span>
+          <h3>Taş Avlu Pansiyon</h3>
+          <p data-i18n="dd_otel">Tarih seçilince boş odaların ışığı yanar, oda isteği WhatsApp'a düşer.</p>
+        </a>
+        <a class="dcard" href="/kuafor" data-g="guzellik">
+          <div class="dshot"><img src="media/vitrin/d-kuafor.webp?v=10" srcset="media/vitrin/d-kuafor-s.webp?v=10 520w, media/vitrin/d-kuafor.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Maison Nova örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_kuafor">Kuaför · berber · tırnak</span>
+          <h3>Maison Nova</h3>
+          <p data-i18n="dd_kuafor">Renk laboratuvarı, hizmet sepeti, uzman ve saat seçerek randevu.</p>
+        </a>
+        <a class="dcard" href="/arac-kiralama" data-g="turizm">
+          <div class="dshot"><img src="media/vitrin/d-arac-kiralama.webp?v=10" srcset="media/vitrin/d-arac-kiralama-s.webp?v=10 520w, media/vitrin/d-arac-kiralama.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Meltem Araç Kiralama örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_kiralama">Araç kiralama</span>
+          <h3>Meltem Araç Kiralama</h3>
+          <p data-i18n="dd_kiralama">Boş araçlar, gün arttıkça inen fiyat ve WhatsApp'tan kiralama.</p>
+        </a>
+        <a class="dcard" href="/guzellik" data-g="guzellik">
+          <div class="dshot"><img src="media/vitrin/d-guzellik.webp?v=10" srcset="media/vitrin/d-guzellik-s.webp?v=10 520w, media/vitrin/d-guzellik.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Mira Güzellik örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_guzellik">Güzellik merkezi</span>
+          <h3>Mira Güzellik</h3>
+          <p data-i18n="dd_guzellik">Yüzün üzerinde bölge seçerek bakım bulma, süre, ücret ve randevu isteği.</p>
+        </a>
+        <a class="dcard" href="/veteriner" data-g="saglik">
+          <div class="dshot"><img src="media/vitrin/d-veteriner.webp?v=10" srcset="media/vitrin/d-veteriner-s.webp?v=10 520w, media/vitrin/d-veteriner.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Patika Veteriner Kliniği örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_veteriner">Veteriner</span>
+          <h3>Patika Veteriner Kliniği</h3>
+          <p data-i18n="dd_veteriner">Doğum tarihinden çıkan aşı karnesi, randevu ve acil durum bilgisi.</p>
+        </a>
+        <a class="dcard" href="/berber" data-g="guzellik">
+          <div class="dshot"><img src="media/vitrin/d-berber.webp?v=10" srcset="media/vitrin/d-berber-s.webp?v=10 520w, media/vitrin/d-berber.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kara Makas örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_berber">Berber</span>
+          <h3>Kara Makas</h3>
+          <p data-i18n="dd_berber">Hizmet seçtikçe yazılan berber fişi; usta, gün ve saatle WhatsApp randevusu.</p>
+        </a>
+        <a class="dcard" href="/tekne" data-g="turizm">
+          <div class="dshot"><img src="media/vitrin/d-tekne.webp?v=10" srcset="media/vitrin/d-tekne-s.webp?v=10 520w, media/vitrin/d-tekne.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Poyraz Tekne örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_tekne">Tekne turu</span>
+          <h3>Poyraz Tekne</h3>
+          <p data-i18n="dd_tekne">Haritada saat saat rota, ortak tur ya da özel tekne rezervasyonu.</p>
+        </a>
+        <a class="dcard" href="/diyetisyen" data-g="saglik">
+          <div class="dshot"><img src="media/vitrin/d-diyetisyen.webp?v=10" srcset="media/vitrin/d-diyetisyen-s.webp?v=10 520w, media/vitrin/d-diyetisyen.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="kök Beslenme örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_diyetisyen">Diyetisyen</span>
+          <h3>kök Beslenme</h3>
+          <p data-i18n="dd_diyetisyen">Hizmetler, çalışma süreci, beslenme notları ve ön görüşme formu.</p>
+        </a>
+        <a class="dcard" href="/kafe" data-g="yeme">
+          <div class="dshot"><img src="media/vitrin/d-kafe.webp?v=10" srcset="media/vitrin/d-kafe-s.webp?v=10 520w, media/vitrin/d-kafe.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Telve Kahve örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_kafe">Kafe · gel al</span>
+          <h3>Telve Kahve</h3>
+          <p data-i18n="dd_kafe">Damak tadına göre kahve bulucu ve sıraya girmeden gel al siparişi.</p>
+        </a>
+        <a class="dcard" href="/oto" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-oto.webp?v=10" srcset="media/vitrin/d-oto-s.webp?v=10 520w, media/vitrin/d-oto.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Nova Detailing örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_oto">Oto yıkama · kaplama</span>
+          <h3>Nova Detailing</h3>
+          <p data-i18n="dd_oto">Araca göre anında fiyat, öncesi/sonrası ve saat seçimi.</p>
+        </a>
+        <a class="dcard" href="/nakliyat" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-nakliyat.webp?v=10" srcset="media/vitrin/d-nakliyat-s.webp?v=10 520w, media/vitrin/d-nakliyat.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Omuz Nakliyat örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_nakliyat">Evden eve nakliyat</span>
+          <h3>Omuz Nakliyat</h3>
+          <p data-i18n="dd_nakliyat">Eşyalara dokundukça dolan kamyon, metreküp ve fiyat hesabı.</p>
+        </a>
+        <a class="dcard" href="/psikolog" data-g="saglik">
+          <div class="dshot"><img src="media/vitrin/d-psikolog.webp?v=10" srcset="media/vitrin/d-psikolog-s.webp?v=10 520w, media/vitrin/d-psikolog.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Psk. Deniz Arslan örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_psikolog">Psikolog</span>
+          <h3>Psk. Deniz Arslan</h3>
+          <p data-i18n="dd_psikolog">Dört kısa soruyla hazırlanan ön görüşme isteği, yüz yüze ya da görüntülü.</p>
+        </a>
+        <a class="dcard" href="/kuyumcu" data-g="magaza">
+          <div class="dshot"><img src="media/vitrin/d-kuyumcu.webp?v=10" srcset="media/vitrin/d-kuyumcu-s.webp?v=10 520w, media/vitrin/d-kuyumcu.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Aurum Kuyumculuk örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_kuyumcu">Kuyumcu</span>
+          <h3>Aurum Kuyumculuk</h3>
+          <p data-i18n="dd_kuyumcu">Alyansını tasarla ve güncel altın fiyatını tek tıkla sor.</p>
+        </a>
+        <a class="dcard" href="/peyzaj" data-g="yapi">
+          <div class="dshot"><img src="media/vitrin/d-peyzaj.webp?v=10" srcset="media/vitrin/d-peyzaj-s.webp?v=10 520w, media/vitrin/d-peyzaj.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Koru Peyzaj örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_peyzaj">Peyzaj · bahçe</span>
+          <h3>Koru Peyzaj</h3>
+          <p data-i18n="dd_peyzaj">Kare kare bahçe çizimi, dört mevsim görünümü, su ve tutar hesabı.</p>
+        </a>
+        <a class="dcard" href="/mimar" data-g="ofis">
+          <div class="dshot"><img src="media/vitrin/d-mimar.webp?v=10" srcset="media/vitrin/d-mimar-s.webp?v=10 520w, media/vitrin/d-mimar.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Nehir Mimarlık örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_mimar">Mimar · iç mimar</span>
+          <h3>Nehir Mimarlık</h3>
+          <p data-i18n="dd_mimar">Eskizden mekâna kaydırıcı, seçili projeler ve proje görüşmesi formu.</p>
+        </a>
+        <a class="dcard" href="/spor" data-g="saglik">
+          <div class="dshot"><img src="media/vitrin/d-spor.webp?v=10" srcset="media/vitrin/d-spor-s.webp?v=10 520w, media/vitrin/d-spor.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kavis Stüdyo örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_spor">Yoga · pilates</span>
+          <h3>Kavis Stüdyo</h3>
+          <p data-i18n="dd_spor">Ders programı ve salon planından minder seçerek yer ayırtma.</p>
+        </a>
+        <a class="dcard" href="/pide" data-g="yeme">
+          <div class="dshot"><img src="media/vitrin/d-pide.webp?v=10" srcset="media/vitrin/d-pide-s.webp?v=10 520w, media/vitrin/d-pide.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Etli Ekmek Salonu örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_pide">Pide ve lahmacun</span>
+          <h3>Etli Ekmek Salonu</h3>
+          <p data-i18n="dd_pide">Menü, sepet ve adresle birlikte WhatsApp siparişi.</p>
+        </a>
+        <a class="dcard" href="/galeri" data-g="magaza">
+          <div class="dshot"><img src="media/vitrin/d-galeri.webp?v=10" srcset="media/vitrin/d-galeri-s.webp?v=10 520w, media/vitrin/d-galeri.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kuzey Otomotiv örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_galeri">Oto galeri</span>
+          <h3>Kuzey Otomotiv</h3>
+          <p data-i18n="dd_galeri">Sade, fotoğraf odaklı stok; her ilanda boya-değişen şeması ve takas formu.</p>
+        </a>
+        <a class="dcard" href="/temizlik" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-temizlik.webp?v=10" srcset="media/vitrin/d-temizlik-s.webp?v=10 520w, media/vitrin/d-temizlik.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Çın Temizlik örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_temizlik">Temizlik şirketi</span>
+          <h3>Çın Temizlik</h3>
+          <p data-i18n="dd_temizlik">Parmakla silinen cam, evin büyüklüğüne göre süre ve fiyat hesabı.</p>
+        </a>
+        <a class="dcard" href="/davet" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-davet.webp?v=10" srcset="media/vitrin/d-davet-s.webp?v=10 520w, media/vitrin/d-davet.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Maison Lumière örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_davet">Davet salonu</span>
+          <h3>Maison Lumière</h3>
+          <p data-i18n="dd_davet">Paket, kişi sayısı ve tarihe göre anında tahmini teklif.</p>
+        </a>
+        <a class="dcard" href="/fotografci" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-fotografci.webp?v=10" srcset="media/vitrin/d-fotografci-s.webp?v=10 520w, media/vitrin/d-fotografci.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Ada Fotoğraf örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_fotografci">Fotoğrafçı</span>
+          <h3>Ada Fotoğraf</h3>
+          <p data-i18n="dd_fotografci">Beğenilen kareleri kırmızı kalemle işaretleme ve o tarzda çekim planı.</p>
+        </a>
+        <a class="dcard" href="/kurs" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-kurs.webp?v=10" srcset="media/vitrin/d-kurs-s.webp?v=10 520w, media/vitrin/d-kurs.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Pergel Etüt Merkezi örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_kurs">Kurs · etüt merkezi</span>
+          <h3>Pergel Etüt Merkezi</h3>
+          <p data-i18n="dd_kurs">Sınıfa ve boş günlere göre haftalık çalışma planı, velilere yanıtlar.</p>
+        </a>
+        <a class="dcard" href="/tirnak" data-g="guzellik">
+          <div class="dshot"><img src="media/vitrin/d-tirnak.webp?v=10" srcset="media/vitrin/d-tirnak-s.webp?v=10 520w, media/vitrin/d-tirnak.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Nude Nail Atelier örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_tirnak">Tırnak stüdyosu</span>
+          <h3>Nude Nail Atelier</h3>
+          <p data-i18n="dd_tirnak">Şekil, renk ve bitiş seçilen renk kartelası; seçimle birlikte randevu.</p>
+        </a>
+        <a class="dcard" href="/cekici" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-cekici.webp?v=10" srcset="media/vitrin/d-cekici-s.webp?v=10 520w, media/vitrin/d-cekici.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kılavuz Yol Yardım örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_cekici">Çekici · yol yardım</span>
+          <h3>Kılavuz Yol Yardım</h3>
+          <p data-i18n="dd_cekici">Konum paylaşma, baştan belli ücret ve tahmini varış süresi.</p>
+        </a>
+        <a class="dcard" href="/taki" data-g="magaza">
+          <div class="dshot"><img src="media/vitrin/d-taki.webp?v=10" srcset="media/vitrin/d-taki-s.webp?v=10 520w, media/vitrin/d-taki.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Mira Takı örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_taki">Takı ve butik</span>
+          <h3>Mira Takı</h3>
+          <p data-i18n="dd_taki">Fotoğraflı katalog, sepet ve WhatsApp’tan sipariş.</p>
+        </a>
+        <a class="dcard" href="/oto-servis" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-oto-servis.webp?v=10" srcset="media/vitrin/d-oto-servis-s.webp?v=10 520w, media/vitrin/d-oto-servis.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Devir Oto Servis örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_otoservis">Oto servis</span>
+          <h3>Devir Oto Servis</h3>
+          <p data-i18n="dd_otoservis">Yanan gösterge ışığının anlamı, bakım kilometresi ve servis randevusu.</p>
+        </a>
+        <a class="dcard" href="/incir" data-g="magaza">
+          <div class="dshot"><img src="media/vitrin/d-incir.webp?v=10" srcset="media/vitrin/d-incir-s.webp?v=10 520w, media/vitrin/d-incir.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Sarılop İncir örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_incir">Yöresel ürün</span>
+          <h3>Sarılop İncir</h3>
+          <p data-i18n="dd_incir">Müşterinin kendi dizdiği kutu, hediye notu ve kargo siparişi.</p>
+        </a>
+        <a class="dcard" href="/hafriyat" data-g="yapi">
+          <div class="dshot"><img src="media/vitrin/d-hafriyat.webp?v=10" srcset="media/vitrin/d-hafriyat-s.webp?v=10 520w, media/vitrin/d-hafriyat.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Nova Hafriyat örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_hafriyat">Hafriyat · iş makinesi</span>
+          <h3>Nova Hafriyat</h3>
+          <p data-i18n="dd_hafriyat">Videolu açılış, makine parkı ve keşif talebi.</p>
+        </a>
+        <a class="dcard" href="/masa?masa=7" data-g="yeme">
+          <div class="dshot"><img src="media/vitrin/d-masa.webp?v=10" srcset="media/vitrin/d-masa-s.webp?v=10 520w, media/vitrin/d-masa.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Köşe Kahve örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_masa">Kafe · QR menü</span>
+          <h3>Köşe Kahve</h3>
+          <p data-i18n="dd_masa">Müşteri QR’ı okutur, siparişi masa numarasıyla WhatsApp’a düşer.</p>
+        </a>
         <a class="dcard" href="/tadilat" data-g="yapi">
-          <div class="dshot"><img src="media/vitrin/d-tadilat.webp?v=8" srcset="media/vitrin/d-tadilat-s.webp?v=8 520w, media/vitrin/d-tadilat.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kaya Yapı örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <div class="dshot"><img src="media/vitrin/d-tadilat.webp?v=10" srcset="media/vitrin/d-tadilat-s.webp?v=10 520w, media/vitrin/d-tadilat.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Kaya Yapı örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
           <span class="dlab" data-i18n="dl_tadilat">Tadilat · dekorasyon</span>
           <h3>Kaya Yapı</h3>
           <p data-i18n="dd_tadilat">Fotoğraflı teklif formu, keşif günü ve önce/sonra.</p>
         </a>
+        <a class="dcard" href="/kargo" data-g="hizmet">
+          <div class="dshot"><img src="media/vitrin/d-kargo.webp?v=10" srcset="media/vitrin/d-kargo-s.webp?v=10 520w, media/vitrin/d-kargo.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Hızlı Kargo örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <span class="dlab" data-i18n="dl_kargo">Kargo · kurye</span>
+          <h3>Hızlı Kargo</h3>
+          <p data-i18n="dd_kargo">Gönderi takibi, fiyat sorma ve kapıdan alım talebi.</p>
+        </a>
         <a class="dcard" href="/kartvizit" data-g="ofis">
-          <div class="dshot"><img src="media/vitrin/d-kartvizit.webp?v=8" srcset="media/vitrin/d-kartvizit-s.webp?v=8 520w, media/vitrin/d-kartvizit.webp?v=8 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Dijital kartvizit örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+          <div class="dshot"><img src="media/vitrin/d-kartvizit.webp?v=10" srcset="media/vitrin/d-kartvizit-s.webp?v=10 520w, media/vitrin/d-kartvizit.webp?v=10 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="Dijital kartvizit örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
           <span class="dlab" data-i18n="dl_kartvizit">Kartvizit · QR / NFC</span>
           <h3>Dijital kartvizit</h3>
           <p data-i18n="dd_kartvizit">Tek dokunuşla açılan, rehbere eklenen dijital kartvizit.</p>
         </a>
       </div>
-      <button type="button" class="btn ghost dmore" id="dMore" aria-controls="dgrid"><span data-fs="more">Tüm örnekleri göster</span> (26)</button>
+      <button type="button" class="btn ghost dmore" id="dMore" aria-controls="dgrid"><span data-fs="more">Tüm örnekleri göster</span> (41)</button>
       <p class="dnote" data-i18n="dm_n">Örneklerdeki isimler ve fotoğraflar temsilidir; sitenizde kendi işletmenizin bilgileri yer alır.</p>
     </div>
   </section>
@@ -1467,7 +1509,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       <p class="sub" data-i18n="pak_s">Fiyatlar net, kapsam yazılı. Ne alacağınızı işe başlamadan bilirsiniz.</p>
 
       <div class="packs v2">
-        <div class="pack reveal">
+        <div class="pack">
           <h3 data-i18n="pk1_t">Tanıtım sayfası</h3>
           <p class="for" data-i18n="pk1_f">Yeni açılan işler, esnaf ve serbest çalışanlar için tek sayfalık site.</p>
           <p class="amt">7.500 TL</p>
@@ -1480,7 +1522,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </ul>
           <a class="pbtn" href="#iletisim" data-pk="0" data-i18n="pk_b">Bu paketi konuşalım</a>
         </div>
-        <div class="pack hot reveal">
+        <div class="pack hot">
           <span class="pbadge" data-i18n="pk_hot">Önerimiz</span>
           <h3 data-i18n="pk2_t">Randevulu site</h3>
           <p class="for" data-i18n="pk2_f">Klinik, büro, salon ve restoranlar için çok sayfalı site.</p>
@@ -1494,7 +1536,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </ul>
           <a class="pbtn on" href="#iletisim" data-pk="1" data-i18n="pk_b">Bu paketi konuşalım</a>
         </div>
-        <div class="pack reveal">
+        <div class="pack">
           <h3 data-i18n="pk3_t">Panelli site</h3>
           <p class="for" data-i18n="pk3_f">Ürünü, menüsü ya da fiyatları sık değişen işletmeler için.</p>
           <p class="amt">20.000 TL</p>
@@ -1554,13 +1596,13 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
                   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem"><div class="sk" style="height:2.4rem"></div><div class="sk" style="height:2.4rem"></div><div class="sk" style="height:2.4rem"></div></div>
                 </div>
                 <div class="real theme-dental">
-                  <img class="sshot" src="media/vitrin/d-inci.webp?v=8" alt="" width="960" height="600" loading="lazy" decoding="async">
+                  <img class="sshot" src="media/vitrin/d-inci.webp?v=10" alt="" width="960" height="600" loading="lazy" decoding="async">
                 </div>
                 <div class="scan"></div>
               </div>
 
               <div class="layer slive theme-dental" id="lLive">
-                <img class="sshot" src="media/vitrin/d-inci.webp?v=8" alt="" width="960" height="600" loading="lazy" decoding="async">
+                <img class="sshot" src="media/vitrin/d-inci.webp?v=10" alt="" width="960" height="600" loading="lazy" decoding="async">
               </div>
 
               <div class="layer notes" id="lNotes">
@@ -1618,7 +1660,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       <h2 id="proje-baslik" data-i18n="pj_h">Kendi ürünümüz.</h2>
       <p class="sub" data-i18n="pj_s">Müşteri sitelerinin yanında kendi fikirlerimizi de baştan sona ürüne dönüştürüyoruz. İlki yayında.</p>
 
-      <article class="pj reveal">
+      <article class="pj">
         <div class="pj-txt">
           <div class="pj-brand"><img src="okeybul/medya/icon-512.png" alt="" width="52" height="52" loading="lazy"><div><b>OkeyBul</b><span data-i18n="pj1_live">Yayında · okeybul.com.tr</span></div></div>
           <h3 data-i18n="pj1_t">Okeye bir kişi mi eksik?</h3>
@@ -1684,27 +1726,18 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   <section class="block alt" id="sektorler" aria-labelledby="sektor-baslik">
     <div class="wrap">
       <h2 id="sektor-baslik" data-i18n="sek_h">Mesleğinize göre web sitesi.</h2>
-      <p class="sub" data-i18n="sek_s">Avukat, doktor, diyetisyen, diş hekimi, restoran ya da kuaför için web sitesi yaptırmak istiyorsanız, mesleğinize uygun hazır bir örnekle başlıyoruz. İçerik, renk ve logo işletmenize göre uyarlanır.</p>
-      <div class="sectors">
-        <article><h3><a href="/avukat" data-i18n="sek1_t">Avukat web sitesi</a></h3><p data-i18n="sek1_d">Çalışma alanlarınızı, iletişim bilgilerinizi ve ön görüşme talebini net gösteren sade bir site.</p></article>
-        <article><h3><a href="/doktor" data-i18n="sek2_t">Doktor web sitesi</a></h3><p data-i18n="sek2_d">Uygulama alanları, muayene saatleri ve randevu bilgileri tek sayfada. Telefondan da rahat okunur.</p></article>
-        <article><h3><a href="/diyetisyen" data-i18n="sek3_t">Diyetisyen web sitesi</a></h3><p data-i18n="sek3_d">Online ve yüz yüze danışmanlığı anlatan, ön görüşme formu olan sıcak bir tanıtım sitesi.</p></article>
-        <article><h3><a href="/dis-klinigi" data-i18n="sek4_t">Diş hekimi web sitesi</a></h3><p data-i18n="sek4_d">Tedavileri, çalışma saatlerini ve konumu gösterir, hastanın tek dokunuşla aramasını sağlar.</p></article>
-        <article><h3><a href="/restoran-ocakbasi" data-i18n="sek5_t">Restoran ve kafe web sitesi</a></h3><p data-i18n="sek5_d">Menü, çalışma saatleri ve rezervasyon için arama ile WhatsApp düğmeleri.</p></article>
-        <article><h3><a href="/kuafor" data-i18n="sek6_t">Kuaför ve güzellik salonu web sitesi</a></h3><p data-i18n="sek6_d">Hizmet ve fiyat listesi ile WhatsApp üzerinden randevu talebi.</p></article>
-        <article><h3><a href="/oto" data-i18n="sek7_t">Oto yıkama ve kaplama web sitesi</a></h3><p data-i18n="sek7_d">Aracını seçen müşteri fiyatı anında görür, randevusunu WhatsApp'tan gönderir.</p></article>
-        <article><h3><a href="/taki" data-i18n="sek8_t">Takı ve butik web sitesi</a></h3><p data-i18n="sek8_d">Ürünlerinizi fiyatıyla listeler, siparişi ürün adıyla WhatsApp'a düşürür.</p></article>
-        <article><h3><a href="/psikolog" data-i18n="sek9_t">Psikolog web sitesi</a></h3><p data-i18n="sek9_d">Danışanların çalışma alanlarınızı görüp yüz yüze ya da online ön görüşme talep ettiği sıcak bir site.</p></article>
-        <article><h3><a href="/davet" data-i18n="sek10_t">Davet salonu web sitesi</a></h3><p data-i18n="sek10_d">Çiftler ve aileler salonu görür, paketini seçer, tarih için WhatsApp'tan teklif ister.</p></article>
-        <article><h3><a href="/hafriyat" data-i18n="sek11_t">Hafriyat firması web sitesi</a></h3><p data-i18n="sek11_d">Müteahhit ve ev sahipleri makine parkınızı görür, işini seçip WhatsApp'tan keşif ister.</p></article>
-        <article><h3><a href="/galeri" data-i18n="sek17_t">Oto galeri web sitesi</a></h3><p data-i18n="sek17_d">Stoktaki araçları fotoğraf ve fiyatla listeler; her ilanda boya-değişen şeması, takas isteği WhatsApp'a düşer.</p></article>
-        <article><h3><a href="/pastane" data-i18n="sek15_t">Pastane web sitesi</a></h3><p data-i18n="sek15_d">Pastalarınızı fotoğraflarıyla gösterir; müşteri beğendiğini seçip WhatsApp'tan sipariş verir.</p></article>
-        <article><h3><a href="/cicekci" data-i18n="sek16_t">Çiçekçi web sitesi</a></h3><p data-i18n="sek16_d">Buketlerinizi fiyatıyla listeler; sipariş teslim günü ve kart notuyla WhatsApp'a düşer.</p></article>
-        <article><h3><a href="/optik" data-i18n="sek14_t">Optik web sitesi</a></h3><p data-i18n="sek14_d">Çerçeveleri büyük fotoğraflarla gösterir; müşteri numarasına göre cam fiyatını görür, reçetesini WhatsApp'tan gönderir.</p></article>
-        <article><h3><a href="/emlak" data-i18n="sek13_t">Emlakçı web sitesi</a></h3><p data-i18n="sek13_d">İlanlarınızı fotoğraf ve fiyatlarıyla listeler; müşteri kredi taksitini görür, yerinde görmek için WhatsApp'tan yazar.</p></article>
-        <article><h3><a href="/mimar" data-i18n="sek12_t">Mimar ve iç mimar web sitesi</a></h3><p data-i18n="sek12_d">Projelerinizi büyük fotoğraflarla gösterir, müşteri proje türü ve metrekareyle görüşme ister.</p></article>
-        <article><h3><a href="/kuyumcu" data-i18n="sek18_t">Kuyumcu web sitesi</a></h3><p data-i18n="sek18_d">Alyans ve takılarınızı fotoğraflarla gösterir; müşteri modelini seçip fiyatını WhatsApp'tan sorar.</p></article>
+      <p class="sub" data-i18n="sek_s">Mesleğinizi seçin, o iş için hazırladığımız örneği açın. İçerik, renk ve logo işletmenize göre değişir.</p>
+      <div class="mdiz">
+        <div class="mgr"><h3><span data-i18n="df_saglik">Sağlık</span><button type="button" aria-expanded="false" data-i18n="df_saglik">Sağlık</button></h3><ul><li><a href="/doktor" data-sek="p2">Doktor</a></li><li><a href="/dis-klinigi" data-sek="p4">Diş kliniği</a></li><li><a href="/diyetisyen" data-sek="p3">Diyetisyen</a></li><li><a href="/psikolog" data-sek="p11">Psikolog</a></li><li><a href="/veteriner" data-sek="dl_veteriner">Veteriner</a></li><li><a href="/spor" data-sek="dl_spor">Yoga ve pilates</a></li></ul></div>
+        <div class="mgr"><h3><span data-i18n="df_yeme">Yeme içme</span><button type="button" aria-expanded="false" data-i18n="df_yeme">Yeme içme</button></h3><ul><li><a href="/restoran-ocakbasi" data-sek="p5">Restoran</a></li><li><a href="/kafe" data-sek="dl_kafe">Kafe</a></li><li><a href="/pastane" data-sek="p23">Pastane</a></li><li><a href="/pide" data-sek="p17">Pideci</a></li><li><a href="/masa?masa=7" data-sek="dl_masa">QR menü</a></li></ul></div>
+        <div class="mgr"><h3><span data-i18n="df_guzellik">Güzellik</span><button type="button" aria-expanded="false" data-i18n="df_guzellik">Güzellik</button></h3><ul><li><a href="/kuafor" data-sek="p6">Kuaför</a></li><li><a href="/berber" data-sek="p7">Berber</a></li><li><a href="/guzellik" data-sek="dl_guzellik">Güzellik merkezi</a></li><li><a href="/tirnak" data-sek="p8">Tırnak stüdyosu</a></li></ul></div>
+        <div class="mgr"><h3><span data-i18n="df_magaza">Mağaza</span><button type="button" aria-expanded="false" data-i18n="df_magaza">Mağaza</button></h3><ul><li><a href="/kuyumcu" data-sek="p15">Kuyumcu</a></li><li><a href="/taki" data-sek="p10">Takı ve butik</a></li><li><a href="/optik" data-sek="p22">Optik</a></li><li><a href="/cicekci" data-sek="p24">Çiçekçi</a></li><li><a href="/galeri" data-sek="p25">Oto galeri</a></li><li><a href="/incir" data-sek="dl_incir">Yöresel ürün</a></li></ul></div>
+        <div class="mgr"><h3><span data-i18n="df_hizmet">Hizmet</span><button type="button" aria-expanded="false" data-i18n="df_hizmet">Hizmet</button></h3><ul><li><a href="/taksi" data-sek="p18">Taksi</a></li><li><a href="/kargo" data-sek="p19">Kargo</a></li><li><a href="/nakliyat" data-sek="dl_nakliyat">Evden eve nakliyat</a></li><li><a href="/temizlik" data-sek="dl_temizlik">Temizlik şirketi</a></li><li><a href="/oto-servis" data-sek="dl_otoservis">Oto servis</a></li><li><a href="/oto" data-sek="p9">Oto yıkama ve kaplama</a></li><li><a href="/cekici" data-sek="dl_cekici">Çekici ve yol yardım</a></li><li><a href="/fotografci" data-sek="dl_fotografci">Fotoğrafçı</a></li><li><a href="/davet" data-sek="p12">Davet salonu</a></li><li><a href="/kurs" data-sek="dl_kurs">Kurs ve etüt merkezi</a></li></ul></div>
+        <div class="mgr"><h3><span data-i18n="df_ofis">Hukuk ve ofis</span><button type="button" aria-expanded="false" data-i18n="df_ofis">Hukuk ve ofis</button></h3><ul><li><a href="/avukat" data-sek="p1">Avukat</a></li><li><a href="/mimar" data-sek="p14">Mimar ve iç mimar</a></li><li><a href="/kartvizit" data-sek="dl_kartvizit">Dijital kartvizit</a></li></ul></div>
+        <div class="mgr"><h3><span data-i18n="df_turizm">Turizm</span><button type="button" aria-expanded="false" data-i18n="df_turizm">Turizm</button></h3><ul><li><a href="/otel" data-sek="dl_otel">Otel ve pansiyon</a></li><li><a href="/tekne" data-sek="dl_tekne">Tekne turu</a></li><li><a href="/arac-kiralama" data-sek="dl_kiralama">Araç kiralama</a></li></ul></div>
+        <div class="mgr"><h3><span data-i18n="df_yapi">Yapı ve emlak</span><button type="button" aria-expanded="false" data-i18n="df_yapi">Yapı ve emlak</button></h3><ul><li><a href="/emlak" data-sek="p21">Emlakçı</a></li><li><a href="/tadilat" data-sek="p20">Tadilat</a></li><li><a href="/hafriyat" data-sek="p13">Hafriyat</a></li><li><a href="/peyzaj" data-sek="dl_peyzaj">Peyzaj ve bahçe</a></li></ul></div>
       </div>
+      <p class="mson"><a href="https://wa.me/905306284284?text=Merhaba%2C%20mesle%C4%9Fim%20listede%20yok%3A%20" target="_blank" rel="noopener" data-i18n="sek_y">Mesleğiniz listede yoksa yazın, size en yakın örnekle başlayalım.</a></p>
     </div>
   </section>
 
@@ -1865,41 +1898,13 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   /* ---- Canlı vitrin ---- */
-  var themes = [
-    { url: 'defnekayahukuk.com', name: 'Defne & Kaya Hukuk', big: 'Hakkınızı bilin.', sub: 'Ceza, aile, iş ve gayrimenkul hukuku.', btn: 'Ön görüşme talebi', bg: '#0E1320', ink: '#F3EEE4', acc: '#C9A25E', on: '#0E1320', card: '#1A2132' },
-    { url: 'drselimarslan.com', name: 'Uzm. Dr. Selim Arslan', big: 'Sağlığınızı bütün olarak ele alan bir muayene.', sub: 'İç hastalıkları, check-up ve randevu.', btn: 'Randevu iste', bg: '#F6F4EF', ink: '#14232B', acc: '#1D6B63', on: '#FFFFFF', card: '#E7F0EE' },
-    { url: 'kokbeslenme.com', name: 'kök Beslenme', big: 'Beslenmeni kökünden değiştir.', sub: 'Sürdürülebilir, kişiye özel planlar.', btn: 'Ön görüşme talep et', bg: '#16231A', ink: '#EEF1E7', acc: '#D9A441', on: '#16231A', card: '#1F3A24' },
-    { url: 'incidisatolyesi.com', name: 'İNCİ Diş Atölyesi', big: 'Her gülüş, bir inci.', sub: 'İmplant, gülüş tasarımı ve şeffaf plak.', btn: 'Randevu al', bg: '#F2E8E0', ink: '#211A1C', acc: '#8E4A57', on: '#FFFFFF', card: '#E8DAD0' },
-    { url: 'korocakbasi.com', name: 'Kor Ocakbaşı', big: 'Kömür ateşi, sabırlı usta.', sub: 'TL menü, sofra hesaplayıcı ve rezervasyon.', btn: 'Masa ayırt', bg: '#140E0B', ink: '#F4EADF', acc: '#E8622A', on: '#FFFFFF', card: '#231915' },
-    { url: 'maisonnova.com', name: 'Maison Nova', big: 'Her tel, bir imza.', sub: 'Renk laboratuvarı ve online randevu.', btn: 'Randevu al', bg: '#0E0B0A', ink: '#F4EEE6', acc: '#D8B88A', on: '#0E0B0A', card: '#1A1411' },
-    { url: 'karamakas.com', name: 'Kara Makas', big: 'İyi bir tıraş, iyi bir gün.', sub: 'Kesim, sakal ve sıcak havlu; online randevu.', btn: 'Koltuk ayırt', bg: '#0D0C0B', ink: '#EDE6DA', acc: '#B9925A', on: '#120F0C', card: '#1B1815' },
-    { url: 'nudenailatelier.com', name: 'Nude Nail Atelier', big: 'Ellerinize sessiz bir zarafet.', sub: 'Renk kartelası ve online randevu.', btn: 'Rengimi seç', bg: '#F7F1EC', ink: '#2B2023', acc: '#B0656F', on: '#FFFFFF', card: '#EFD9D2' },
-    { url: 'novadetailing.com', name: 'Nova Detailing', big: 'Aracınız ilk günkü gibi parlasın.', sub: 'Aracını seç, fiyatını anında gör.', btn: 'Fiyatımı hesapla', bg: '#0A0C0F', ink: '#F2F4F7', acc: '#E5262C', on: '#FFFFFF', card: '#171B21' },
-    { url: 'mirataki.com', name: 'Mira Takı', big: 'Her parça, bir hikâye.', sub: 'Katalog, sepet ve WhatsApp siparişi.', btn: 'Koleksiyonu gör', bg: '#FBF6F1', ink: '#2A1E22', acc: '#7C3A4A', on: '#FFFFFF', card: '#F1E6DE' },
-    { url: 'psikologdenizarslan.com', name: 'Psk. Deniz Arslan', big: 'Kendinizi anlatmak için güvenli bir alan.', sub: 'Çocuk, ergen, yetişkin ve aile.', btn: 'Ön görüşme talep et', bg: '#FBF7F1', ink: '#2B2833', acc: '#E07A62', on: '#FFFFFF', card: '#F4EDE2' },
-    { url: 'maisonlumiere.com', name: 'Maison Lumière', big: 'En özel gününüz, tam hayal ettiğiniz gibi.', sub: 'Nişan, söz, kına ve özel davetler.', btn: 'Tarihimi sor', bg: '#F7F3EC', ink: '#2C2A26', acc: '#B08D57', on: '#FFFFFF', card: '#EFE8DC' },
-    { url: 'novahafriyat.com', name: 'Nova Hafriyat', big: 'Zemini biz hazırlarız, gerisi size kalır.', sub: 'Kazı, yıkım ve iş makinesi kiralama.', btn: 'Teklif al', bg: '#111214', ink: '#F3F2EE', acc: '#F5B301', on: '#111111', card: '#1D1F23' },
-    { url: 'nehirmimarlik.com', name: 'Nehir Mimarlık', big: 'Mekân, önce çizgiyle başlar.', sub: 'Mimari, iç mimari ve uygulama.', btn: 'Proje görüşmesi', bg: '#FBFAF8', ink: '#111111', acc: '#111111', on: '#FFFFFF', card: '#EFEAE2' },
-    { url: 'aurumkuyumculuk.com', name: 'Aurum Kuyumculuk', big: 'Bir ömür ışıldasın.', sub: 'Alyans tasarla, altın fiyatını sor.', btn: 'Alyansını tasarla', bg: '#0B0A09', ink: '#F3ECE0', acc: '#DCC394', on: '#0B0A09', card: '#191612' },
-    { url: 'kosekahve.com', name: 'Köşe Kahve', big: 'Masandan sipariş ver.', sub: 'QR menü, sipariş WhatsApp’a düşer.', btn: 'Menüyü aç', bg: '#1B1410', ink: '#F4E9DC', acc: '#E9A75A', on: '#1B1410', card: '#2A1F18' },
-    { url: 'etliekmeksalonu.com', name: 'Etli Ekmek Salonu', big: 'Fırından yeni çıktı, sıcak sıcak.', sub: 'Menü, sepet ve WhatsApp siparişi.', btn: 'Menüyü gör', bg: '#1A110D', ink: '#FBEFE4', acc: '#F07A3A', on: '#FFFFFF', card: '#2A1B14' },
-    { url: 'yildiztaksi.com', name: 'Yıldız Taksi', big: 'Taksi ve havalimanı transferi.', sub: 'Tek dokunuşla ara, konum gönder.', btn: 'Hemen ara', bg: '#121417', ink: '#F4F4F2', acc: '#FFC400', on: '#14110A', card: '#1E2227' },
-    { url: 'hizlikargo.com', name: 'Hızlı Kargo', big: 'Gönderiniz yolda, siz rahat olun.', sub: 'Kargo takip ve kapıdan alım.', btn: 'Kargo takip', bg: '#14161B', ink: '#F5F5F3', acc: '#FFB400', on: '#14110A', card: '#1F232B' },
-    { url: 'kayayapi.com', name: 'Kaya Yapı', big: 'Komple tadilat, anahtar teslim.', sub: 'Fotoğrafla teklif, keşif günü seç.', btn: 'Teklif al', bg: '#121212', ink: '#F2EEE6', acc: '#D2A85A', on: '#121212', card: '#1E1D1B' },
-    { url: 'atlasgayrimenkul.com', name: 'Atlas Gayrimenkul', big: 'Doğru ev, doğru fiyat.', sub: 'İlanlar, kredi hesabı ve yerinde görme randevusu.', btn: 'İlanları gör', bg: '#F7F5F1', ink: '#14201C', acc: '#1F4D40', on: '#FFFFFF', card: '#E6EFEB' },
-    { url: 'berrakoptik.com', name: 'Berrak Optik', big: 'Net gör. İyi görün.', sub: 'Koleksiyon ve cam fiyatı hesaplayıcı.', btn: 'Gözlüğünü seç', bg: '#FFFFFF', ink: '#1D1D1F', acc: '#0071E3', on: '#FFFFFF', card: '#F5F5F7' },
-    { url: 'butikpastaatolyesi.com', name: 'Butik Pasta Atölyesi', big: 'Hayalinizdeki pastayı birlikte yapalım.', sub: 'Galeri, fiyat ve WhatsApp siparişi.', btn: 'Pasta sipariş et', bg: '#FBF4EF', ink: '#3A2420', acc: '#C9566E', on: '#FFFFFF', card: '#F6E9E1' },
-    { url: 'cicekatolyesi.com', name: 'Çiçek Atölyesi', big: 'Sevdiklerinize çiçekle söyleyin.', sub: 'Buket kataloğu ve aynı gün teslim siparişi.', btn: 'Buket seç', bg: '#F7F5EF', ink: '#22301F', acc: '#2F5D3A', on: '#FFFFFF', card: '#DFE9D8' },
-    { url: 'kuzeyotomotiv.com', name: 'Kuzey Otomotiv', big: 'Seçilmiş ikinci el. Ekspertizi açık.', sub: 'Stok, boya-değişen şeması ve takas.', btn: 'Stoku gör', bg: '#FFFFFF', ink: '#262626', acc: '#262626', on: '#FFFFFF', card: '#F1F1F1' }
-  ];
-  var stage = document.getElementById('stage');
-  var urlEl = document.getElementById('hUrl');
-  var dataEls = stage ? stage.querySelectorAll('[data-k]') : [];
-  var cur = 0, typeTimer = null, cycleTimer = null;
+  var URLS = ['defnekayahukuk.com', 'drselimarslan.com', 'kokbeslenme.com', 'incidisatolyesi.com', 'korocakbasi.com', 'maisonnova.com', 'karamakas.com', 'nudenailatelier.com', 'novadetailing.com', 'mirataki.com', 'psikologdenizarslan.com', 'maisonlumiere.com', 'novahafriyat.com', 'nehirmimarlik.com', 'aurumkuyumculuk.com', 'kosekahve.com', 'etliekmeksalonu.com', 'yildiztaksi.com', 'hizlikargo.com', 'kayayapi.com', 'atlasgayrimenkul.com', 'berrakoptik.com', 'butikpastaatolyesi.com', 'cicekatolyesi.com', 'kuzeyotomotiv.com'];
   var pages = ['/avukat', '/doktor', '/diyetisyen', '/dis-klinigi', '/restoran-ocakbasi', '/kuafor', '/berber', '/tirnak', '/oto', '/taki', '/psikolog', '/davet', '/hafriyat', '/mimar', '/kuyumcu', '/masa?masa=7', '/pide', '/taksi', '/kargo', '/tadilat', '/emlak', '/optik', '/pastane', '/cicekci', '/galeri'];
-  var labels = ['Avukat', 'Doktor', 'Diyetisyen', 'Diş kliniği', 'Restoran', 'Kuaför', 'Berber', 'Tırnak', 'Oto bakım', 'Takı', 'Psikolog', 'Davet salonu', 'Hafriyat', 'Mimar', 'Kuyumcu', 'Kafe', 'Pideci', 'Taksi', 'Kargo', 'Tadilat', 'Emlakçı', 'Optik', 'Pastane', 'Çiçekçi', 'Oto galeri'];
-  var pBtns = document.querySelectorAll('.picker-btns button');
-  var pLink = document.getElementById('pLink');
+  var SHOTS = ['avukat', 'doktor', 'diyetisyen', 'inci', 'ocakbasi', 'kuafor', 'berber', 'tirnak', 'oto', 'taki', 'psikolog', 'davet', 'hafriyat', 'mimar', 'kuyumcu', 'masa', 'pide', 'taksi', 'kargo', 'tadilat', 'emlak', 'optik', 'pastane', 'cicekci', 'galeri'];
+  var stage = document.getElementById('stage'), urlEl = document.getElementById('hUrl');
+  var shotD = document.getElementById('shotD'), shotM = document.getElementById('shotM');
+  var pBtns = document.querySelectorAll('.picker-btns button'), pLink = document.getElementById('pLink');
+  var cur = 0, typeTimer = null, cycleTimer = null;
 
   function typeInto(el, text) {
     clearInterval(typeTimer);
@@ -1909,78 +1914,53 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       if (i >= text.length) clearInterval(typeTimer);
     }, 32);
   }
-
-  var SHOTS = ['d-avukat', 'd-doktor', 'd-diyetisyen', 'd-inci', 'd-ocakbasi', 'd-kuafor', 'd-berber', 'd-tirnak', 'd-oto', 'd-taki', 'd-psikolog', 'd-davet', 'hafriyat', 'd-mimar', 'd-kuyumcu', 'd-masa', 'd-pide', 'd-taksi', 'd-kargo', 'd-tadilat', 'd-emlak', 'd-optik', 'd-pastane', 'd-cicekci', 'd-galeri'];
-  var shotD = document.getElementById('shotD'), shotM = document.getElementById('shotM');
   /* Telefonda küçük boy yeter: d-N-s 680 px, m-N-s 240 px */
   function shotSrc(i) {
     var sm = innerWidth <= 960;
-    return [sm ? 'media/hero/d-' + i + '-s.webp?v=9' : 'media/vitrin/' + SHOTS[i] + '.webp?v=8', 'media/hero/m-' + i + (sm ? '-s.webp?v=9' : '.webp?v=8')];
+    return [sm ? 'media/hero/d-' + i + '-s.webp?v=10' : 'media/vitrin/d-' + SHOTS[i] + '.webp?v=10', 'media/hero/m-' + i + (sm ? '-s' : '') + '.webp?v=10'];
   }
+  /* Yeni resim inince eskisinin üstünde belirir; arada boşluk ya da parlama olmaz */
   function swapOne(img, src) {
-    if (!img || img.getAttribute('src') === src) return;
-    img.classList.add('swap');
-    var pre = new Image();
-    pre.onload = pre.onerror = function () { setTimeout(function () { img.removeAttribute('srcset'); img.src = src; img.classList.remove('swap'); }, 220); };
-    pre.src = src;
+    if (!img || img.eySrc === src) return;
+    img.eySrc = src;
+    var ust = new Image();
+    ust.alt = ''; ust.className = 'shot ust';
+    ust.onload = function () {
+      if (img.eySrc !== src) return;
+      img.parentNode.appendChild(ust);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { ust.classList.add('on'); }); });
+      setTimeout(function () {
+        if (img.eySrc === src) { img.removeAttribute('srcset'); img.src = src; }
+        setTimeout(function () { ust.remove(); }, 150);
+      }, 520);
+    };
+    ust.src = src;
   }
-  function swapShot(i) {
-    var s = shotSrc(i); swapOne(shotD, s[0]); swapOne(shotM, s[1]);
-    var n = shotSrc((i + 1) % SHOTS.length); (new Image()).src = n[0]; (new Image()).src = n[1];
-  }
+  function onceden(i) { shotSrc(i).forEach(function (u) { (new Image()).src = u; }); }
   function setTheme(i) {
-    var t = themes[i];
-    stage.style.setProperty('--s-bg', t.bg);
-    stage.style.setProperty('--s-ink', t.ink);
-    stage.style.setProperty('--s-acc', t.acc);
-    stage.style.setProperty('--s-on', t.on);
-    stage.style.setProperty('--s-card', t.card);
-    Array.prototype.forEach.call(dataEls, function (el) { el.classList.add('out'); });
-    setTimeout(function () {
-      Array.prototype.forEach.call(dataEls, function (el) {
-        el.textContent = (window.eyDemo && window.eyDemo(i, el.getAttribute('data-k'))) || t[el.getAttribute('data-k')];
-        el.classList.remove('out');
-      });
-    }, 260);
-    typeInto(urlEl, t.url);
-    swapShot(i);
-    Array.prototype.forEach.call(pBtns, function (b, idx) { b.setAttribute('aria-pressed', idx === i ? 'true' : 'false'); });
-    if (pLink) { pLink.href = pages[i]; pLink.textContent = 'Örneği aç: ' + labels[i] + ' →'; }
+    typeInto(urlEl, URLS[i]);
+    var s = shotSrc(i); swapOne(shotD, s[0]); swapOne(shotM, s[1]);
+    Array.prototype.forEach.call(pBtns, function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-i') === i ? 'true' : 'false'); });
+    if (pLink) pLink.href = window.eyBag ? eyBag(pages[i]) : pages[i];
+    if (window.eyLink) eyLink();
   }
 
   if (stage && !reduce) {
+    var tur = Array.prototype.slice.call(pBtns, 0, 6).map(function (b) { return +b.getAttribute('data-i'); }), sira = 0;  /* geniş ekranda görünen ilk 6 sektör */
     cycleTimer = setInterval(function () {
       if (document.hidden) return;
-      cur = (cur + 1) % 6;  /* geniş ekranda görünen ilk 6 sektör */
-      setTheme(cur);
+      sira = (sira + 1) % 6;
+      setTheme(cur = tur[sira]);
+      onceden(tur[(sira + 1) % 6]);
     }, 3800);
   }
 
   Array.prototype.forEach.call(pBtns, function (b) {
     b.addEventListener('click', function () {
       clearInterval(cycleTimer);
-      cur = parseInt(b.getAttribute('data-i'), 10);
-      setTheme(cur);
+      setTheme(cur = +b.getAttribute('data-i'));
     });
   });
-
-  /* ---- Fareyle 3B eğim ---- */
-  var shell = document.getElementById('shell');
-  var dev = document.getElementById('device');
-  if (shell && dev && fine && !reduce) {
-    shell.addEventListener('pointermove', function (e) {
-      var r = shell.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width;
-      var py = (e.clientY - r.top) / r.height;
-      shell.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      shell.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      dev.style.setProperty('--ry', (-14 + (px - 0.5) * 16) + 'deg');
-      dev.style.setProperty('--rx', (6 - (py - 0.5) * 14) + 'deg');
-    });
-    shell.addEventListener('pointerleave', function () {
-      dev.style.removeProperty('--ry'); dev.style.removeProperty('--rx');
-    });
-  }
 
   /* ---- Kaydırdıkça site kendini kurar ---- */
   var story = document.getElementById('story');
@@ -2057,22 +2037,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     render();
   }
 
-  /* ---- Kaydırınca beliren öğeler ---- */
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12 });
-    items.forEach(function (el, i) {
-      el.style.transitionDelay = ((i % 3) * 80) + 'ms';
-      io.observe(el);
-    });
-  } else {
-    items.forEach(function (el) { el.classList.add('in'); });
-  }
-
   /* ---- Açık / koyu tema düğmesi ---- */
   var themeBtn = document.getElementById('themeBtn');
   var rootEl = document.documentElement;
@@ -2103,76 +2067,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       });
       b.addEventListener('pointerleave', function () { b.style.transform = ''; });
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.work.live'), function (c) {
-      var fr = c.querySelector('.frame');
-      c.addEventListener('pointermove', function (e) {
-        var r = fr.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        fr.style.setProperty('--ry', ((px - 0.5) * 10) + 'deg');
-        fr.style.setProperty('--rx', ((0.5 - py) * 8) + 'deg');
-      });
-      c.addEventListener('pointerleave', function () { fr.style.removeProperty('--ry'); fr.style.removeProperty('--rx'); });
-    });
-  }
-
-  /* ---- Portföy: kaydırdıkça yatay ilerler ---- */
-  var gal = document.getElementById('hgal');
-  var gsec = document.getElementById('calismalar');
-  var worksEl = gsec ? gsec.querySelector('.works') : null;
-  var hfill = document.getElementById('hbarFill');
-  var hOn = false, hDist = 0, hTick = false;
-
-  function hLayout() {
-    if (!gal || !worksEl) return;
-    var want = window.innerWidth > 960 && window.innerHeight >= 760 && !reduce && fine;
-    if (want !== hOn) {
-      hOn = want;
-      gsec.classList.toggle('hmode', want);
-      if (want) {
-        Array.prototype.forEach.call(worksEl.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); el.style.transitionDelay = '0ms'; });
-      } else {
-        gal.style.height = ''; worksEl.style.transform = '';
-      }
-    }
-    if (hOn) {
-      worksEl.style.transform = 'none';
-      var x0 = worksEl.parentElement.getBoundingClientRect().left;
-      hDist = Math.max(0, x0 + worksEl.offsetWidth + x0 - window.innerWidth);
-      gal.style.height = (window.innerHeight + hDist) + 'px';
-      hRender();
-    }
-  }
-  function hRender() {
-    hTick = false;
-    if (!hOn) return;
-    var r = gal.getBoundingClientRect();
-    var span = gal.offsetHeight - window.innerHeight;
-    var p = span > 0 ? clamp(-r.top / span, 0, 1) : 0;
-    worksEl.style.transform = 'translate3d(' + (-p * hDist) + 'px,0,0)';
-    if (hfill) hfill.style.width = (p * 100) + '%';
-  }
-  if (gal && worksEl) {
-    /* Telefonda/tablette şerit yana kaydırılır: çubuk kaydırma oranını gösterir */
-    worksEl.addEventListener('scroll', function () {
-      if (hOn || !hfill) return;
-      var m = worksEl.scrollWidth - worksEl.clientWidth;
-      hfill.style.width = (m > 0 ? Math.abs(worksEl.scrollLeft) / m * 100 : 0) + '%';
-    }, { passive: true });
-    window.addEventListener('scroll', function () { if (hOn && !hTick) { hTick = true; requestAnimationFrame(hRender); } }, { passive: true });
-    window.addEventListener('resize', hLayout);
-    window.addEventListener('load', hLayout);
-    gsec.addEventListener('focusin', function (e) {
-      if (!hOn) return;
-      var card = e.target.closest ? e.target.closest('.work') : null;
-      if (!card) return;
-      var x0 = worksEl.parentElement.getBoundingClientRect().left;
-      var left = card.getBoundingClientRect().left - worksEl.getBoundingClientRect().left;
-      var t = clamp(left - x0, 0, hDist);
-      var top = gal.getBoundingClientRect().top + window.scrollY;
-      var span = gal.offsetHeight - window.innerHeight;
-      if (hDist > 0) window.scrollTo(0, top + (t / hDist) * span);
-    });
-    hLayout();
   }
 
   /* ---- Formspree Entegreli Form ---- */
@@ -2274,11 +2168,6 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   var DIL = window.eyDil = window.eyDil || {}, wait = {};
   var MSG = {"req": "Ad soyad ve telefon alanlarını doldurun.", "mail": "Lütfen geçerli bir e-posta adresi yazın.", "tel": "Lütfen geçerli bir telefon numarası yazın.", "wait": "Gönderiliyor…", "ok": "Talebiniz alındı. En kısa sürede size dönüş yapacağız.", "err": "Mesaj gönderilemedi. Lütfen WhatsApp üzerinden ulaşın:", "wa": "WhatsApp açılıyor. Mesajı göndererek talebinizi tamamlayın."};
   window.eyMsg = function (k) { return ((DIL[cur] || {}).msg || MSG)[k]; };
-  /* Vitrindeki yazılar: Türkçesi themes dizisinde */
-  window.eyDemo = function (i, key) {
-    var n = { big: 0, sub: 1, btn: 2 }[key], d = (DIL[cur] || {}).demo;
-    return n === undefined || !d || !d[i] ? null : d[i][n];
-  };
 
   var FL = {
     tr: '<rect width="20" height="14" fill="#E30A17"/><circle cx="7.4" cy="7" r="3.6" fill="#fff"/><circle cx="8.4" cy="7" r="2.9" fill="#E30A17"/><circle cx="12" cy="7" r="1" fill="#fff"/>',
@@ -2369,10 +2258,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     var t = ((DIL[cur] || {}).open || 'Örneği aç') + ': ' + b.textContent + (document.documentElement.dir === 'rtl' ? ' ←' : ' →');
     if (pl.textContent !== t) pl.textContent = t;
   }
-  var pl = $('pLink');
-  if (pl && window.MutationObserver) {
-    new MutationObserver(fixLink).observe(pl, { childList: true, characterData: true, subtree: true });
-  }
+  window.eyLink = fixLink;
 
   /* Telif yılı kendiliğinden güncel kalsın */
   function year() { var f = document.querySelector('footer [data-i18n="foot1"]'); if (f) f.textContent = f.textContent.replace(/20\d\d/, Math.max(2026, new Date().getFullYear())); }
@@ -2406,8 +2292,17 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     each('.steps h3', function (h) { h.textContent = h.textContent.replace(/^\d+\.\s*/, ''); });
     each('#tur option', function (o, i) { if (d.ex.types[i]) o.textContent = d.ex.types[i]; });
     var ta = $('mesaj'); if (ta) ta.placeholder = d.ex.ph;
-    var pb = document.querySelector('.picker-btns [aria-pressed="true"]'), di = pb ? parseInt(pb.getAttribute('data-i'), 10) : 0;
-    each('#stage [data-k]', function (el) { var v = window.eyDemo(di, el.getAttribute('data-k')); if (v) el.textContent = v; });
+    each('[data-ph]', function (el) { el.placeholder = n[el.getAttribute('data-ph')]; });
+    /* Örnek resimlerinin açıklaması Türkçedir; yabancı dilde kartın yazısı yeter */
+    each('#dgrid img', function (im) { if (im.eyAlt === undefined) im.eyAlt = im.alt; im.alt = lang === 'tr' ? im.eyAlt : ''; });
+    /* Meslek dizini: Türkçe adlar sayfada yazılıdır, öteki dillerde kart etiketinden gelir */
+    each('[data-sek]', function (a) {
+      var k = a.getAttribute('data-sek'), t = (n[k] || '').split(' · ');
+      if (!a.eyTr) a.eyTr = a.textContent;
+      t = k === 'dl_masa' ? t[1] || t[0] : k === 'dl_spor' ? t.join(', ') : t[0];
+      a.textContent = lang === 'tr' ? a.eyTr : t.charAt(0).toUpperCase() + t.slice(1);
+    });
+    if (window.eyAdYaz) eyAdYaz();
     each('.bub', function (el, i) { if (d.st.b[i]) el.textContent = d.st.b[i]; });
     var bg = $('sBadge'); if (bg) bg.textContent = d.st.g;
     each('.note', function (el, i) { if (d.st.n[i]) el.innerHTML = '<b>' + d.st.n[i][0] + '</b>' + d.st.n[i][1]; });
@@ -2453,6 +2348,40 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 })();
 </script>
 <script>
+/* Ad kutusu: yazılan işletme adı bütün örnek bağlantılarına ?m= ile eklenir */
+(function () {
+  var g = document.getElementById('dAd'), kutu = document.getElementById('dad'), ok = document.getElementById('dOk'), bek;
+  if (!g) return;
+  function ad() { return g.value.replace(/\s+/g, ' ').trim(); }
+  window.eyBag = function (h) { var a = ad(); return a ? h + (h.indexOf('?') < 0 ? '?' : '&') + 'm=' + encodeURIComponent(a) : h; };
+  window.eyAdYaz = function () {
+    var a = ad(), t = a ? (((window.eyDil || {})[document.documentElement.lang] || {}).n || {}).dm_ok || 'Örnekler artık bu adla açılıyor.' : '';
+    kutu.classList.toggle('on', !!a);
+    if (ok.textContent !== t) ok.textContent = t;
+  };
+  function yaz() {
+    Array.prototype.forEach.call(document.querySelectorAll('.dcard, .mgr a, #pLink'), function (l) {
+      if (!l.eyH || l.id) l.eyH = l.getAttribute('href').replace(/[?&]m=[^&]*$/, '');
+      l.setAttribute('href', eyBag(l.eyH));
+    });
+    eyAdYaz();
+    try { ad() ? sessionStorage.setItem('ey-ad', ad()) : sessionStorage.removeItem('ey-ad'); } catch (e) {}
+  }
+  g.addEventListener('input', function () { clearTimeout(bek); bek = setTimeout(yaz, 250); });
+  g.addEventListener('change', yaz);
+  g.addEventListener('keydown', function (e) { if (e.key === 'Enter') { yaz(); g.blur(); } });
+  try { g.value = sessionStorage.getItem('ey-ad') || ''; } catch (e) {}
+  if (ad()) yaz();
+})();
+/* Meslek dizini: telefonda gruplar dokununca açılır */
+(function () {
+  var z = document.querySelector('.mdiz');
+  if (z) z.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.closest('.mgr'), ac = !k.classList.contains('on');
+    Array.prototype.forEach.call(z.querySelectorAll('.mgr'), function (x) { var o = x === k && ac; x.classList.toggle('on', o); x.querySelector('button').setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  });
+})();
 /* Örnek siteler: sektör filtresi */
 (function () {
   var g = document.querySelector('.dfilt'), cards = document.querySelectorAll('#dgrid .dcard');

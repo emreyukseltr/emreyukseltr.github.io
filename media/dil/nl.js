@@ -66,13 +66,13 @@
   "dl_diyetisyen": "Diëtist",
   "dd_diyetisyen": "Diensten, werkwijze, voedingstips en formulier voor een kennismaking.",
   "dl_psikolog": "Psycholoog",
-  "dd_psikolog": "Werkgebieden en aanvraag voor een kennismaking op locatie of online.",
+  "dd_psikolog": "Aanvraag voor een eerste gesprek via vier korte vragen, op locatie of per video.",
   "dl_mimar": "Architect · interieur",
   "dd_mimar": "Schuifbalk van schets naar ruimte, geselecteerde projecten en projectaanvraag.",
   "dl_ocakbasi": "Restaurant · grill",
   "dd_ocakbasi": "Menukaart met prijzen, tafelcalculator en reservering via WhatsApp.",
   "dl_pastane": "Banketbakkerij",
-  "dd_pastane": "Taartengalerij, prijs per aantal personen en bestellen met foto via WhatsApp.",
+  "dd_pastane": "Taart op maat naar formaat, vulling en tekst, met directe prijs en doorsnede.",
   "dl_pide": "Pide & lahmacun",
   "dd_pide": "Menu, winkelmand en WhatsApp-bestelling met bezorgadres.",
   "dl_masa": "Café · QR-menu",
@@ -88,15 +88,15 @@
   "dl_galeri": "Autobedrijf",
   "dd_galeri": "Strak overzicht met grote foto’s; lak- en onderdelenschema bij elke auto en een inruilformulier.",
   "dl_optik": "Opticien",
-  "dd_optik": "Productgerichte etalage met glasprijscalculator die de doorsnede bij uw sterkte toont.",
+  "dd_optik": "Wazige letterkaart die scherp wordt, monturen passen op uw foto en glasprijs berekenen.",
   "dl_cicekci": "Bloemist",
-  "dd_cicekci": "Boeketcatalogus en winkelmand; bestel via WhatsApp met bezorgdag, regio en kaarttekst.",
+  "dd_cicekci": "Boeket steel voor steel samengesteld, met kaartje, bezorgdag en bestelling via WhatsApp.",
   "dl_taki": "Sieraden & boetiek",
   "dd_taki": "Fotocatalogus, winkelmand en bestellen via WhatsApp.",
   "dl_oto": "Autoverzorging · coating",
   "dd_oto": "Directe prijs per voertuig, voor en na, en beschikbare tijden.",
   "dl_taksi": "Taxi · transfer",
-  "dd_taksi": "Bellen met één tik, locatie delen en transferformulier.",
+  "dd_taksi": "Lopende taximeter, ritbon en ophalen op de luchthaven zodra de bestemming is gekozen.",
   "dl_davet": "Feestzaal",
   "dd_davet": "Directe schatting op pakket, aantal gasten en datum.",
   "dl_kargo": "Koerier",
@@ -159,43 +159,7 @@
   "sss_s": "Staat uw vraag er niet bij? Stel hem via het formulier of WhatsApp.",
   "sss_faq": "<details><summary>Ik woon in een andere stad, hoe werken we samen?</summary><p>Alles gaat op afstand. We bellen of appen en u ziet het ontwerp online. Persoonlijk afspreken hoeft niet.</p></details><details><summary>Betaal ik voor hosting en domein?</summary><p>Het domein (.com of .com.tr) en hosting voor het eerste jaar zitten in de pakketprijs. Het domein staat op naam van uw bedrijf, dus de site blijft altijd van u; daarna betaalt u alleen de jaarlijkse verlenging.</p></details><details><summary>Sta ik eerst in Google?</summary><p>Niemand kan posities garanderen. Wij zorgen voor de technische basis; de positie hangt af van concurrentie en tijd.</p></details><details><summary>Hoe lang duurt het?</summary><p>Presentatiepagina 3 werkdagen, site met afspraken 5–7 werkdagen, site met beheerpaneel 7–10 werkdagen. De termijn start zodra we uw logo, foto’s en gegevens hebben.</p></details><details><summary>Wat moet ik voorbereiden?</summary><p>Uw logo, enkele foto’s, uw dienstenlijst en contactgegevens. Hebt u die niet, dan plannen we het samen.</p></details><details><summary>Kan ik na livegang wijzigingen laten doen?</summary><p>Teksten, foto’s en telefoonnummer passen we op verzoek aan. Wat inbegrepen is staat in de offerte.</p></details><details><summary>Welk pakket past bij mij?</summary><p>Is een introductie met contactgegevens genoeg, kies de presentatiepagina. Moeten klanten kunnen boeken, kies de site met afspraken. Wilt u zelf producten en prijzen wijzigen, kies de site met beheerpaneel. Twijfelt u? Geef dat aan in het formulier, dan adviseren wij.</p></details><details><summary>Kunnen jullie mijn huidige site vernieuwen?</summary><p>Ja. Bekijk eerst de staat met de gratis analyse en kies daarna “Huidige site vernieuwen” in het formulier. Uw domein kan blijven.</p></details>",
   "sek_h": "Een website voor uw beroep.",
-  "sek_s": "Wilt u een website voor advocaat, arts, diëtist, tandarts, restaurant of kapper, dan starten we met een voorbeeld voor uw beroep. Inhoud, kleur en logo passen we aan.",
-  "sek1_t": "Website voor advocaten",
-  "sek1_d": "Een strakke site met uw specialisaties, contactgegevens en aanvraag voor een eerste gesprek.",
-  "sek2_t": "Website voor artsen",
-  "sek2_d": "Specialisaties, spreekuren en afspraakinfo op één pagina, prettig te lezen op de telefoon.",
-  "sek3_t": "Website voor diëtisten",
-  "sek3_d": "Een warme site over online en persoonlijk advies, met contactformulier.",
-  "sek4_t": "Website voor tandartsen",
-  "sek4_d": "Toont behandelingen, openingstijden en locatie, met bellen met één tik.",
-  "sek5_t": "Website voor restaurants en cafés",
-  "sek5_d": "Menu, openingstijden en knoppen voor bellen en WhatsApp om te reserveren.",
-  "sek6_t": "Website voor kappers en salons",
-  "sek6_d": "Dienstenlijst met prijzen en afspraken via WhatsApp.",
-  "sek7_t": "Website voor autowasstraat & detailing",
-  "sek7_d": "Klanten kiezen hun auto, zien direct de prijs en boeken via WhatsApp.",
-  "sek8_t": "Website voor sieraden & boetieks",
-  "sek8_d": "Toont uw producten met prijzen en stuurt bestellingen met productnaam naar WhatsApp.",
-  "sek9_t": "Website voor psychologen",
-  "sek9_d": "Een warme site waar cliënten uw werkgebieden zien en een kennismaking op locatie of online aanvragen.",
-  "sek10_t": "Website voor feestzalen",
-  "sek10_d": "Stellen en families bekijken de zaal, kiezen een pakket en vragen via WhatsApp een offerte aan.",
-  "sek11_t": "Website voor grondwerkbedrijven",
-  "sek11_d": "Aannemers en eigenaars zien uw machinepark, kiezen het werk en vragen via WhatsApp een bezoek aan.",
-  "sek17_t": "Website voor autobedrijven",
-  "sek17_d": "Toont auto’s met foto’s en prijzen; lakschema bij elke auto, inruilverzoeken komen binnen via WhatsApp.",
-  "sek15_t": "Website voor banketbakkers",
-  "sek15_d": "Toont uw taarten met foto’s; klanten kiezen en bestellen via WhatsApp.",
-  "sek16_t": "Website voor bloemisten",
-  "sek16_d": "Toont uw boeketten met prijzen; bestellingen komen met bezorgdag en kaarttekst binnen via WhatsApp.",
-  "sek14_t": "Website voor opticiens",
-  "sek14_d": "Toont monturen in grote foto’s; klanten zien de glasprijs bij hun sterkte en sturen die via WhatsApp.",
-  "sek13_t": "Website voor makelaars",
-  "sek13_d": "Toont woningen met foto’s en prijzen; kopers zien de hypotheeklast en vragen via WhatsApp een bezichtiging aan.",
-  "sek12_t": "Website voor architecten en interieurontwerpers",
-  "sek12_d": "Toont projecten in grote foto’s; klanten vragen een gesprek aan met type en oppervlakte.",
-  "sek18_t": "Website voor juweliers",
-  "sek18_d": "Toont trouwringen en sieraden in foto’s; klanten kiezen een model en vragen de prijs via WhatsApp.",
+  "sek_s": "Kies uw beroep en open het voorbeeld dat we daarvoor maakten. Inhoud, kleuren en logo passen we aan uw bedrijf aan.",
   "cta_h": "Laat de volgende site de jouwe zijn.",
   "ilet_s": "Beschrijf kort uw bedrijf en wat u nodig hebt. We proberen dezelfde dag te reageren.",
   "f_t1": "Telefoon",
@@ -214,7 +178,42 @@
   "fm_h": "Na verzenden komt uw bericht direct bij ons binnen. U kunt ook via WhatsApp contact opnemen.",
   "nav5": "Projecten",
   "sss_k": "Vragen",
-  "foot1": "© 2026 EY Studios TR. Alle rechten voorbehouden."
+  "foot1": "© 2026 EY Studios TR. Alle rechten voorbehouden.",
+  "dl_guzellik": "Schoonheidssalon",
+  "dd_guzellik": "Behandelingen kiezen per zone van het gezicht, met duur, prijs en afspraakverzoek.",
+  "dl_otel": "Hotel · pension",
+  "dd_otel": "Na het kiezen van data lichten de vrije kamers op; de aanvraag komt via WhatsApp.",
+  "dl_veteriner": "Dierenarts",
+  "dd_veteriner": "Vaccinatiekaart op basis van de geboortedatum, afspraak en advies bij spoed.",
+  "dl_fotografci": "Fotograaf",
+  "dd_fotografci": "Favoriete beelden markeren met rood potlood en een shoot in die stijl plannen.",
+  "dl_kafe": "Café · afhalen",
+  "dd_kafe": "Koffiezoeker op smaak en afhaalbestellingen zonder wachtrij.",
+  "dl_kurs": "Studiecentrum",
+  "dd_kurs": "Weekplanning op klas en vrije dagen, met antwoorden voor ouders.",
+  "dl_otoservis": "Autogarage",
+  "dd_otoservis": "Betekenis van het waarschuwingslampje, onderhoud op kilometerstand en afspraak.",
+  "dl_cekici": "Sleepdienst · pechhulp",
+  "dd_cekici": "Locatie delen, vooraf een vaste prijs en een geschatte aankomsttijd.",
+  "dl_peyzaj": "Hovenier · tuinen",
+  "dd_peyzaj": "Tuin tekenen vak voor vak, in vier seizoenen, met waterverbruik en kosten.",
+  "dl_nakliyat": "Verhuisbedrijf",
+  "dd_nakliyat": "Een vrachtwagen die volloopt met elk meubelstuk, met volume en prijs.",
+  "dl_tekne": "Boottochten",
+  "dd_tekne": "Route per uur op de kaart, groepstocht of een privéboot.",
+  "dl_spor": "Yoga · pilates",
+  "dd_spor": "Lesrooster en reserveren door een mat op de plattegrond te kiezen.",
+  "dl_temizlik": "Schoonmaakbedrijf",
+  "dd_temizlik": "Een raam om met de vinger schoon te vegen, plus duur en prijs per woninggrootte.",
+  "dl_incir": "Streekproducten",
+  "dd_incir": "Geschenkdoos die klanten zelf vullen, met kaartje en verzending.",
+  "dl_kiralama": "Autoverhuur",
+  "dd_kiralama": "Beschikbare auto's, een dagprijs die daalt bij langere huur, reserveren via WhatsApp.",
+  "df_turizm": "Toerisme",
+  "dm_ad": "Open de voorbeelden met uw eigen naam",
+  "dm_adp": "Naam van uw bedrijf",
+  "dm_ok": "De voorbeelden openen nu met deze naam.",
+  "sek_y": "Staat uw beroep er niet bij? Stuur ons een bericht, dan beginnen we met het voorbeeld dat er het meest op lijkt."
  },
  "ex": {
   "types": [
@@ -272,133 +271,6 @@
   "err": "Het bericht kon niet worden verzonden. Neem contact op via WhatsApp:",
   "wa": "WhatsApp wordt geopend. Verstuur het bericht om uw aanvraag af te ronden."
  },
- "demo": [
-  [
-   "Ken uw rechten.",
-   "Straf-, familie-, arbeids- en vastgoedrecht.",
-   "Kennismaking aanvragen"
-  ],
-  [
-   "Een consult dat uw gezondheid als geheel ziet.",
-   "Interne geneeskunde, check-ups en afspraken.",
-   "Afspraak maken"
-  ],
-  [
-   "Verander je eten bij de wortel.",
-   "Duurzame, persoonlijke plannen.",
-   "Kennismaking aanvragen"
-  ],
-  [
-   "Elke glimlach, een parel.",
-   "Implantaten, smile design en aligners.",
-   "Afspraak maken"
-  ],
-  [
-   "Houtskoolvuur, een geduldige meester.",
-   "Menu in TL, tafelplanner en reserveren.",
-   "Tafel reserveren"
-  ],
-  [
-   "Elke lok, een handtekening.",
-   "Kleurenlab en online afspraak.",
-   "Afspraak maken"
-  ],
-  [
-   "Scherpe lijnen, strakke stijl.",
-   "Haar, baard en VIP-verzorging.",
-   "Afspraak maken"
-  ],
-  [
-   "Elke nagel een klein kunstwerk.",
-   "Verlenging, gellak en nail art.",
-   "Afspraak maken"
-  ],
-  [
-   "Je auto glanst als nieuw.",
-   "Kies je auto, zie direct de prijs.",
-   "Bereken prijs"
-  ],
-  [
-   "Elk stuk vertelt een verhaal.",
-   "Catalogus, winkelmand en bestellen via WhatsApp.",
-   "Bekijk collectie"
-  ],
-  [
-   "Een veilige plek om gehoord te worden.",
-   "Kinderen, tieners, volwassenen en gezinnen.",
-   "Kennismaking aanvragen"
-  ],
-  [
-   "Jouw speciale dag, precies zoals gedroomd.",
-   "Verlovingen, hennafeesten en privé-events.",
-   "Datum checken"
-  ],
-  [
-   "Wij maken de grond klaar, u bouwt verder.",
-   "Graafwerk, sloop en machineverhuur.",
-   "Offerte aanvragen"
-  ],
-  [
-   "Elke ruimte begint met een lijn.",
-   "Architectuur, interieur en uitvoering.",
-   "Projectgesprek"
-  ],
-  [
-   "Een leven lang stralen.",
-   "Ontwerp uw ring, vraag de goudprijs.",
-   "Ontwerp uw ring"
-  ],
-  [
-   "Bestel vanaf uw tafel.",
-   "QR-menu; bestellingen komen via WhatsApp.",
-   "Menu openen"
-  ],
-  [
-   "Vers uit de oven.",
-   "Menu, winkelmand en WhatsApp-bestelling.",
-   "Bekijk het menu"
-  ],
-  [
-   "Taxi en luchthaventransfer.",
-   "Bel met één tik, stuur uw locatie.",
-   "Bel nu"
-  ],
-  [
-   "Uw pakket is onderweg.",
-   "Volgen en ophalen aan de deur.",
-   "Volg pakket"
-  ],
-  [
-   "Totaalrenovatie, sleutelklaar.",
-   "Offerte via foto, kies een bezoekdag.",
-   "Get a quote"
-  ],
-  [
-   "Het juiste huis, de juiste prijs.",
-   "Aanbod, hypotheekberekening en bezichtiging.",
-   "Bekijk aanbod"
-  ],
-  [
-   "Helder zien. Goed eruitzien.",
-   "Collectie en glasprijscalculator.",
-   "Kies uw montuur"
-  ],
-  [
-   "Laten we samen uw droomtaart maken.",
-   "Galerij, prijzen en WhatsApp-bestelling.",
-   "Taart bestellen"
-  ],
-  [
-   "Zeg het met bloemen.",
-   "Boeketcatalogus en WhatsApp-bestelling.",
-   "Kies een boeket"
-  ],
-  [
-   "Geselecteerde occasions. Open keuring.",
-   "Voorraad, lakschema en inruil.",
-   "Bekijk de voorraad"
-  ]
- ],
  "f": {
   "q1": "Wat voor bedrijf heeft u?",
   "q2": "Wat heeft u nodig?",

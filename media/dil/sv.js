@@ -17,7 +17,7 @@
   "p3": "Dietist",
   "p4": "Tandläkare",
   "p5": "Restaurang",
-  "p6": "Salong",
+  "p6": "Frisör",
   "p7": "Barberare",
   "p8": "Naglar",
   "p9": "Bilvård",
@@ -66,13 +66,13 @@
   "dl_diyetisyen": "Dietist",
   "dd_diyetisyen": "Tjänster, arbetssätt, kostråd och formulär för ett första samtal.",
   "dl_psikolog": "Psykolog",
-  "dd_psikolog": "Arbetsområden och förfrågan om samtal på plats eller online.",
+  "dd_psikolog": "Förfrågan om ett första samtal med fyra korta frågor, på plats eller via video.",
   "dl_mimar": "Arkitekt · inredning",
   "dd_mimar": "Från skiss till rum, utvalda projekt och förfrågningsformulär.",
   "dl_ocakbasi": "Restaurang · grill",
   "dd_ocakbasi": "Meny i lira, bordskalkyl och bokning via WhatsApp.",
   "dl_pastane": "Konditori",
-  "dd_pastane": "Tårtgalleri, pris efter antal gäster och beställning med bild via WhatsApp.",
+  "dd_pastane": "En tårta efter storlek, fyllning och text, med pris direkt och tvärsnitt.",
   "dl_pide": "Pide och lahmacun",
   "dd_pide": "Meny, varukorg och beställning via WhatsApp med leveransuppgifter.",
   "dl_masa": "Kafé · QR-meny",
@@ -88,15 +88,15 @@
   "dl_galeri": "Bilhandel",
   "dd_galeri": "En ren billista med bilder; lack- och delschema i varje annons samt inbytesformulär.",
   "dl_optik": "Optiker",
-  "dd_optik": "En enkel produktvisning med linskalkylator som visar glasets tvärsnitt enligt receptet.",
+  "dd_optik": "Suddig syntavla som blir skarp, bågar att prova på ert foto och uträkning av glaspriset.",
   "dl_cicekci": "Florist",
-  "dd_cicekci": "Bukettkatalog och varukorg; beställning via WhatsApp med dag, område och korttext.",
+  "dd_cicekci": "En bukett som byggs stjälk för stjälk, med kort, leveransdag och beställning via WhatsApp.",
   "dl_taki": "Smycken och butik",
   "dd_taki": "Bildkatalog, varukorg och beställning via WhatsApp.",
   "dl_oto": "Bilvård · lackskydd",
   "dd_oto": "Pris direkt efter bil, före/efter och val av tid.",
   "dl_taksi": "Taxi · transfer",
-  "dd_taksi": "Ring med ett tryck, skicka position och transferformulär.",
+  "dd_taksi": "Taxameter som tickar när resmålet är valt, resekvitto och upphämtning på flygplatsen.",
   "dl_davet": "Festlokal",
   "dd_davet": "Prisuppskattning direkt efter paket, gäster och datum.",
   "dl_kargo": "Budfirma",
@@ -159,43 +159,7 @@
   "sss_s": "Finns inte er fråga här? Skriv till oss på WhatsApp.",
   "sss_faq": "<details><summary>Jag finns i en annan stad, hur arbetar vi?</summary><p>Allt sker på distans. Vi pratar via telefon eller WhatsApp och ni ser utkastet online. Vi behöver inte träffas.</p></details><details><summary>Betalar jag för hosting och domän?</summary><p>Domänen (.com eller .com.tr) och första årets hosting ingår i paketpriset. Domänen registreras i ert företags namn, så webbplatsen är alltid er; därefter återstår bara den årliga förnyelsen.</p></details><details><summary>Hamnar min webbplats först på Google?</summary><p>Ingen kan garantera placeringar. Vi bygger den tekniska grunden som sökmotorerna förväntar sig; placeringen beror på konkurrens och tid.</p></details><details><summary>Hur lång tid tar det?</summary><p>Presentationssida 3 arbetsdagar, webbplats med bokning 5–7, webbplats med adminpanel 7–10. Tiden räknas från att vi fått logotyp, bilder och uppgifter.</p></details><details><summary>Vad behöver jag förbereda?</summary><p>Logotyp, några bilder, lista över tjänster och kontaktuppgifter. Saknas något planerar vi det tillsammans.</p></details><details><summary>Kan jag be om ändringar efter lanseringen?</summary><p>Ni kan be oss uppdatera texter, bilder och telefonnummer. Vad som ingår står i offerten.</p></details><details><summary>Vilket paket passar mig?</summary><p>Räcker det med presentation och kontaktuppgifter, välj Presentationssida. Ska kunderna boka, välj Webbplats med bokning. Vill ni själva ändra produkter och priser, välj Webbplats med adminpanel. Osäker? Kryssa i ”Inte säker” i formuläret så ger vi råd.</p></details><details><summary>Kan ni göra om min nuvarande webbplats?</summary><p>Ja. Se hur den mår med den kostnadsfria analysen och kryssa sedan i ”Gör om min nuvarande webbplats” i formuläret. Domänen behöver inte bytas.</p></details>",
   "sek_h": "En webbplats för ert yrke.",
-  "sek_s": "Advokat, läkare, dietist eller restaurangägare: vi utgår från en färdig grund som anpassas till er.",
-  "sek1_t": "Webbplats för advokater",
-  "sek1_d": "En tydlig webbplats med verksamhetsområden och rådgivningsformulär.",
-  "sek2_t": "Webbplats för läkare",
-  "sek2_d": "Specialiteter, mottagningstider och bokning på en sida.",
-  "sek3_t": "Webbplats för dietister",
-  "sek3_d": "En varm webbplats som förklarar rådgivning på plats och online.",
-  "sek4_t": "Webbplats för tandläkare",
-  "sek4_d": "Visar behandlingarna och gör det lätt för patienten att ringa.",
-  "sek5_t": "Webbplats för restauranger",
-  "sek5_d": "Meny, öppettider och snabba bokningsknappar.",
-  "sek6_t": "Webbplats för salonger",
-  "sek6_d": "Prislista och bokningsförfrågan via WhatsApp.",
-  "sek7_t": "Webbplats för biltvätt och bilvård",
-  "sek7_d": "Kunden väljer bil, ser priset direkt och bokar via WhatsApp.",
-  "sek8_t": "Webbplats för smycken och butik",
-  "sek8_d": "Visar produkter med priser och skickar beställningen till WhatsApp med produktnamnet.",
-  "sek9_t": "Webbplats för psykologer",
-  "sek9_d": "En varm webbplats där klienten ser era arbetsområden och ber om ett första samtal på plats eller online.",
-  "sek10_t": "Webbplats för festlokaler",
-  "sek10_d": "Par och familjer ser lokalen, väljer paket och begär pris för sitt datum via WhatsApp.",
-  "sek11_t": "Webbplats för schaktföretag",
-  "sek11_d": "Byggare och ägare ser maskinparken, väljer arbete och ber om platsbesök via WhatsApp.",
-  "sek17_t": "Webbplats för bilhandlare",
-  "sek17_d": "Visar bilarna med bild och pris; lack- och delschema i varje annons, inbytesförfrågningar via WhatsApp.",
-  "sek15_t": "Webbplats för konditorier",
-  "sek15_d": "Visar tårtorna med bilder; kunden väljer och beställer via WhatsApp.",
-  "sek16_t": "Webbplats för florister",
-  "sek16_d": "Visar buketter med priser; beställningen kommer till WhatsApp med leveransdag och korttext.",
-  "sek14_t": "Webbplats för optiker",
-  "sek14_d": "Visar bågar med stora bilder; kunden ser glaspriset för sitt recept och skickar det via WhatsApp.",
-  "sek13_t": "Webbplats för fastighetsmäklare",
-  "sek13_d": "Visar objekt med bild och pris; köparen ser lånekalkylen och ber om visning via WhatsApp.",
-  "sek12_t": "Webbplats för arkitekter och inredare",
-  "sek12_d": "Visar projekten med stora bilder; kunden ber om möte med projekttyp och yta.",
-  "sek18_t": "Webbplats för juvelerare",
-  "sek18_d": "Visar ringar och smycken; kunden väljer modell och frågar om priset via WhatsApp.",
+  "sek_s": "Välj ert yrke och öppna exemplet vi har gjort för det. Innehåll, färger och logotyp anpassas till ert företag.",
   "cta_h": "Låt nästa webbplats bli er.",
   "ilet_s": "Beskriv kort ert företag och vad ni behöver. Vi försöker svara samma dag.",
   "f_t1": "Telefon",
@@ -214,7 +178,42 @@
   "fm_h": "När ni trycker på skicka kommer meddelandet direkt till oss.",
   "nav5": "Projekt",
   "sss_k": "Frågor",
-  "foot1": "© 2026 EY Studios TR. Alla rättigheter förbehållna."
+  "foot1": "© 2026 EY Studios TR. Alla rättigheter förbehållna.",
+  "dl_guzellik": "Skönhetssalong",
+  "dd_guzellik": "Behandlingar efter område i ansiktet, med tid, pris och bokningsförfrågan.",
+  "dl_otel": "Hotell · pensionat",
+  "dd_otel": "När datum väljs tänds de lediga rummen; förfrågan kommer via WhatsApp.",
+  "dl_veteriner": "Veterinär",
+  "dd_veteriner": "Vaccinationskort utifrån födelsedatum, bokning och råd vid akutfall.",
+  "dl_fotografci": "Fotograf",
+  "dd_fotografci": "Favoritbilder markeras med rödpenna och fotograferingen planeras i samma stil.",
+  "dl_kafe": "Kafé · avhämtning",
+  "dd_kafe": "Hitta rätt kaffe efter smak och beställ för avhämtning utan kö.",
+  "dl_kurs": "Studiecenter",
+  "dd_kurs": "Veckoplan efter årskurs och lediga dagar, med svar till föräldrar.",
+  "dl_otoservis": "Bilverkstad",
+  "dd_otoservis": "Vad varningslampan betyder, service efter miltal och tid på verkstaden.",
+  "dl_cekici": "Bärgning · vägassistans",
+  "dd_cekici": "Dela position, få priset i förväg och en beräknad ankomsttid.",
+  "dl_peyzaj": "Trädgård · anläggning",
+  "dd_peyzaj": "Trädgården ritas ruta för ruta, i fyra årstider, med vatten och kostnad.",
+  "dl_nakliyat": "Flyttfirma",
+  "dd_nakliyat": "En lastbil som fylls möbel för möbel, med volym och pris.",
+  "dl_tekne": "Båtturer",
+  "dd_tekne": "Rutt timme för timme på kartan, gemensam tur eller egen båt.",
+  "dl_spor": "Yoga · pilates",
+  "dd_spor": "Schema och bokning genom att välja matta på salens plan.",
+  "dl_temizlik": "Städfirma",
+  "dd_temizlik": "Ett fönster att torka med fingret, sedan tid och pris efter bostadens storlek.",
+  "dl_incir": "Lokala produkter",
+  "dd_incir": "En presentlåda som kunden fyller själv, med hälsning och leverans.",
+  "dl_kiralama": "Biluthyrning",
+  "dd_kiralama": "Lediga bilar, dygnspris som sjunker med fler dagar och bokning via WhatsApp.",
+  "df_turizm": "Turism",
+  "dm_ad": "Öppna exemplen med ert eget namn",
+  "dm_adp": "Företagets namn",
+  "dm_ok": "Exemplen öppnas nu med detta namn.",
+  "sek_y": "Finns inte ert yrke med? Skriv till oss, så börjar vi med det exempel som ligger närmast."
  },
  "ex": {
   "types": [
@@ -272,133 +271,6 @@
   "err": "Meddelandet kunde inte skickas. Kontakta oss på WhatsApp:",
   "wa": "WhatsApp öppnas. Skicka meddelandet för att slutföra förfrågan."
  },
- "demo": [
-  [
-   "Känn till era rättigheter.",
-   "Straff-, familje-, arbets- och fastighetsrätt.",
-   "Boka ett första möte"
-  ],
-  [
-   "En undersökning som ser hela er hälsa.",
-   "Invärtesmedicin, kontroller och bokning.",
-   "Boka tid"
-  ],
-  [
-   "Ändra kosten från grunden.",
-   "Hållbara, personliga planer.",
-   "Boka ett samtal"
-  ],
-  [
-   "Varje leende, en pärla.",
-   "Implantat, leendedesign och skenor.",
-   "Boka tid"
-  ],
-  [
-   "Kolgrill, en tålmodig mästare.",
-   "Meny i lira, bordskalkyl och bokning.",
-   "Boka bord"
-  ],
-  [
-   "Varje slinga, en signatur.",
-   "Färglabb och onlinebokning.",
-   "Boka nu"
-  ],
-  [
-   "En bra rakning, en bra dag.",
-   "Klippning, skägg och varm handduk; boka online.",
-   "Boka stol"
-  ],
-  [
-   "Stillsam elegans för händerna.",
-   "Färgkarta och onlinebokning.",
-   "Välj färg"
-  ],
-  [
-   "Låt bilen glänsa som ny.",
-   "Välj bil och se priset direkt.",
-   "Se priset"
-  ],
-  [
-   "Varje smycke har en historia.",
-   "Katalog, varukorg och beställning via WhatsApp.",
-   "Se kollektionen"
-  ],
-  [
-   "En trygg plats att bli hörd på.",
-   "Barn, unga, vuxna och familjer.",
-   "Boka ett samtal"
-  ],
-  [
-   "Er stora dag, precis som ni tänkt er.",
-   "Förlovningar, hennakvällar och privata fester.",
-   "Kolla datum"
-  ],
-  [
-   "Vi förbereder marken, ni bygger resten.",
-   "Schaktning, rivning och maskinuthyrning.",
-   "Begär offert"
-  ],
-  [
-   "Varje rum börjar med en linje.",
-   "Arkitektur, inredning och utförande.",
-   "Projektmöte"
-  ],
-  [
-   "Låt den glänsa livet ut.",
-   "Designa ringen, fråga om guldpriset.",
-   "Designa ringen"
-  ],
-  [
-   "Beställ från bordet.",
-   "QR-meny; beställningen kommer till WhatsApp.",
-   "Öppna menyn"
-  ],
-  [
-   "Nytt från ugnen.",
-   "Meny, varukorg och beställning via WhatsApp.",
-   "Se menyn"
-  ],
-  [
-   "Taxi och flygplatstransfer.",
-   "Ring med ett tryck, skicka er position.",
-   "Ring nu"
-  ],
-  [
-   "Ert paket är på väg.",
-   "Spårning och hämtning vid dörren.",
-   "Spåra paket"
-  ],
-  [
-   "Totalrenovering, nyckelfärdigt.",
-   "Offert med bild, välj dag för besök.",
-   "Begär offert"
-  ],
-  [
-   "Rätt hem, rätt pris.",
-   "Annonser, lånekalkyl och visningar.",
-   "Se annonser"
-  ],
-  [
-   "Se klart. Se bra ut.",
-   "Kollektion och linskalkylator.",
-   "Välj båge"
-  ],
-  [
-   "Vi gör drömtårtan tillsammans.",
-   "Galleri, priser och beställning via WhatsApp.",
-   "Beställ tårta"
-  ],
-  [
-   "Säg det med blommor.",
-   "Bukettkatalog och beställning via WhatsApp.",
-   "Välj bukett"
-  ],
-  [
-   "Utvalda begagnade bilar. Öppen besiktning.",
-   "Bilar, lackschema och inbyte.",
-   "Se bilarna"
-  ]
- ],
  "f": {
   "q1": "Vilken typ av företag har ni?",
   "q2": "Vad behöver ni?",
