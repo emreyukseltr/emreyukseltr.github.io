@@ -375,7 +375,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       </div>
       <div class="cfg-win" id="cfgWin">
         <div class="cfg-fb m0 s1" id="cfgFb"></div>
-        <p class="cfg-tag" id="cfgTag" aria-live="polite">Sarı altın · 4 mm · Parlak · Tek taş</p>
+        <p class="cfg-tag" id="cfgTag" aria-live="polite">Sarı altın · 2 mm · Parlak · Tek taş</p>
       </div>
       <form class="cfg-form" id="cfgForm" onsubmit="return false" novalidate>
         <fieldset class="grp"><legend>Metal</legend>
@@ -386,8 +386,8 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
           </div>
         </fieldset>
         <div class="grp">
-          <label class="lb" for="fW"><span>Genişlik</span><output id="oW" for="fW">4 mm</output></label>
-          <input type="range" id="fW" min="2" max="8" step="0.5" value="4" aria-describedby="rW">
+          <label class="lb" for="fW"><span>Genişlik</span><output id="oW" for="fW">2 mm</output></label>
+          <input type="range" id="fW" min="2" max="8" step="0.5" value="2" aria-describedby="rW">
           <div class="rng" id="rW"><span>2 mm · ince</span><span>8 mm · geniş</span></div>
         </div>
         <fieldset class="grp"><legend>Yüzey</legend>
@@ -608,7 +608,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
 
   /* ---------- Alyans yapılandırıcı ---------- */
   var MET = ['Sarı altın', 'Beyaz altın', 'Rose altın'], FIN = ['Parlak', 'Mat'], STN = ['Taşsız', 'Tek taş', 'Sıra taş'];
-  var CFG = { metal: 0, width: 4, fin: 0, stone: 1, text: '', size: '', pair: false, name: '', rev: 0 };
+  var CFG = { metal: 0, width: 2, fin: 0, stone: 1, text: '', size: '', pair: false, name: '', rev: 0 };
   var fS = $('#fS');
   for (var n = 6; n <= 28; n++) { var o = D.createElement('option'); o.value = String(n); o.textContent = n + ' numara'; fS.appendChild(o); }
   var form = $('#cfgForm'), fW = $('#fW'), fT = $('#fT'), fN = $('#fN'), fP = $('#fP'), fb = $('#cfgFb');
@@ -1102,7 +1102,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     var KM = [S(.5, .285, .62, .30, -.12, 0, 0, .32, 1, 1), S(.5, .33, 2.2, .66, .02, .5, 1, .1, 0, .8), S(.52, .33, .84, -.08, .45, 1.4, .12, .18, .5, 1), S(.5, .33, .80, 1.12, .12, 2.2, 0, .16, .35, 1), S(.5, .44, .62, .32, -.06, 3.1, 0, .28, 1, 1)];
     var CF = S(0, 0, 0, .5, -.16, 3.1, 0, .22, .7, 1);
     var cur = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), tgt = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), first = true;
-    var mCur = 0, rCur = 0.12, wCur = 1, dCur = 1, rowCur = 0, turn = 0, dragV = 0, mx = 0, my = 0, mxC = 0, myC = 0;
+    var inceM = 1, mCur = 0, rCur = 0.12, wCur = 1, dCur = 1, rowCur = 0, turn = 0, dragV = 0, mx = 0, my = 0, mxC = 0, myC = 0;
     var smooth = function (t) { return t * t * (3 - 2 * t); };
     var cl = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
@@ -1178,12 +1178,14 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       metalCol.setRGB(mc[0], mc[1], mc[2]);
       eMat.color.setRGB(mc[0] * 0.5, mc[1] * 0.5, mc[2] * 0.5);
       rCur += ((CFG.fin ? 0.4 : 0.12) * kk + 0.12 * (1 - kk) - rCur) * a; metal.roughness = rCur;
-      wCur += ((CFG.width / 4) * kk + (1 - kk) - wCur) * a; band.scale.z = wCur; bandMat.roughness = rCur; band.morphTargetInfluences[0] = 1 - kk; var ince = cl(1 - kk * 2.2, 0, 1); pave.visible = beads.visible = ince > 0.02; if (pave.visible) { pave.scale.setScalar(0.94 + 0.06 * ince); beads.scale.copy(pave.scale); }
+      /* tasarım 2 mm'de hikâyedeki ince yüzükle başlar; çubukla kalınlaştıkça klasik alyans kesitine döner */
+      var tekt = 1 - kk * smooth(cl((CFG.width - 2) / 2.5, 0, 1)); inceM += (tekt - inceM) * a;
+      var gMm = 1.8 * inceM + 4 * (1 - inceM); wCur += ((CFG.width / gMm) * kk + (1 - kk) - wCur) * a; band.scale.z = wCur; bandMat.roughness = rCur; band.morphTargetInfluences[0] = inceM; engr.scale.z = 1 - 0.56 * inceM; var ince = cl(inceM * 5 - 4, 0, 1) * (kk < 0.5 || CFG.stone === 1 ? 1 : dCur); pave.visible = beads.visible = ince > 0.02; if (pave.visible) { pave.scale.setScalar(0.94 + 0.06 * ince); beads.scale.copy(pave.scale); }
       var showD = kk < 0.5 || CFG.stone === 1, showR = kk >= 0.5 && CFG.stone === 2;
       dCur += ((showD ? 1 : 0) - dCur) * Math.min(1, a * 1.6); rowCur += ((showR ? 1 : 0) - rowCur) * Math.min(1, a * 1.6);
       head.visible = diamond.visible = dCur > 0.02; head.scale.setScalar(Math.max(0.001, dCur)); head.position.y = (1 - dCur) * 1.1;
       diamond.scale.setScalar(GR * Math.max(0.001, dCur)); diamond.position.y = GY * dCur + (1 - dCur) * 1.18;
-      row.visible = rowCur > 0.02; row.scale.setScalar(0.4 + 0.6 * rowCur);
+      row.visible = rowCur > 0.02; row.scale.setScalar((0.4 + 0.6 * rowCur) * (1 - 0.052 * inceM));
       if (CFG.text && kk > 0.5) { if (engrText !== CFG.text && ex.font !== undefined) drawEngr(CFG.text); engr.visible = true; } else engr.visible = false;
 
       /* dönüş */
