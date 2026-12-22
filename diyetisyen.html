@@ -195,6 +195,7 @@
 
   /* ---------- Hero ---------- */
   .hero{
+    padding:0;
     background:radial-gradient(120% 100% at 50% 0%, #1C2E1F 0%, var(--forest) 55%, #101A13 100%);
     color:var(--paper);
     position:relative;
@@ -207,12 +208,12 @@
     pointer-events:none;
   }
   .hero-inner{
-    padding:56px 28px 110px;
-    display:grid; gap:44px;
+    padding:24px 28px 110px;
+    display:grid; gap:30px;
     position:relative; z-index:1;
   }
   @media(min-width:920px){
-    .hero-inner{grid-template-columns: 1.05fr 0.85fr; align-items:center; padding:70px 28px 150px; min-height:82vh;}
+    .hero-inner{grid-template-columns: 1.05fr 0.85fr; align-items:center; padding:clamp(28px,6vh,72px) 28px clamp(110px,16vh,170px);}
   }
   .heritage{
     font-size:0.72rem; color:#C7D2C1; letter-spacing:0.06em; margin-bottom:18px;
@@ -871,12 +872,31 @@ window.EY_PAGE_DICT = {
 </script>
 
 <script>
+/* ?m= ile gelen işletme adı: "kök" ve "Dyt. Elif Kaya" yerine yazılır, çeviri tablosu dahil */
+(function(){
+  var M=(new URLSearchParams(location.search).get('m')||'').replace(/[<>&"]/g,'').replace(/\s+/g,' ').trim().slice(0,48);if(!M)return;
+  function f(s){
+    return s.replace(/^(\s*[^,.]+), [^,.]*?(?:Dyt\. )?(?:Elif Kaya|Элиф Кая)[^]*$/,function(t,a){return /portre|portrait|Porträt|retrato|portret|ritratto|портрет/i.test(t)?M:a+'.'})
+      .replace(/(?:Dyt\. |Dietitian |Ernährungsberaterin |la dietista |diëtist |la diététicienne |диетологом )?(?:Elif Kaya|Элиф Кая)/g,M)
+      .replace(/^(© 20\d\d )kök .*$/,'$1'+M).replace(/(^|[^a-zçğıöşü])kök(?![a-zçğıöşü])/g,'$1'+M);
+  }
+  var D=window.EY_PAGE_DICT||{};Object.keys(D).forEach(function(k){D[k].forEach(function(r){for(var i=0;i<r.length;i++)r[i]=f(r[i])})});
+  document.title=f(document.title);
+  var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())if(!/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)){var y=f(n.nodeValue);if(y!==n.nodeValue)n.nodeValue=y}
+  [].forEach.call(document.querySelectorAll('[alt],[aria-label]'),function(e){['alt','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v)e.setAttribute(a,f(v))})});
+  if(M.length>12)[].forEach.call(document.querySelectorAll('.wordmark'),function(e){e.style.fontSize=M.length>22?'1.05rem':'1.25rem';e.style.lineHeight='1.15';var a=e.querySelector('span');if(a)a.style.display='none'});
+})();
+</script>
+
+<script>
 /* EY Studios TR - Ortak Çeviri Motoru */
 (function () {
   var LANGS = ['tr', 'en', 'de', 'es', 'nl', 'fr', 'it', 'ru'];
   var INFO = { tr: ['tr', 'TR', 'Türkçe'], en: ['gb', 'EN', 'English'], de: ['de', 'DE', 'Deutsch'], es: ['es', 'ES', 'Español'], nl: ['nl', 'NL', 'Nederlands'], fr: ['fr', 'FR', 'Français'], it: ['it', 'IT', 'Italiano'], ru: ['ru', 'RU', 'Русский'] };
   var cur = 'tr', MAP = {};
   var norm = function (s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); };
+  /* ekrandaki çeviriden Türkçe aslına dön: işletmeye giden mesaj hep Türkçe olsun */
+  window.eyTR = function (s) { var k = norm(s), d = (window.EY_PAGE_DICT || {}).diyetisyen || []; for (var i = 0; i < d.length; i++) for (var j = 0; j < d[i].length; j++) if (norm(d[i][j]) === k) return d[i][0]; return s; };
   window.eyT = function (s) { var r = MAP[norm(s)]; return (r && cur !== 'tr') ? (r[LANGS.indexOf(cur)] || r[1] || s) : s; };
 
   var key = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
@@ -1068,7 +1088,7 @@ window.EY_PAGE_DICT = {
       return;
     }
 
-    var text = 'Merhaba, ön görüşme talep ediyorum.\nAd Soyad: ' + ad + '\nTelefon: ' + tel + '\nE-posta: ' + mail + '\nİlgilenilen Hizmet: ' + (window.eyT ? window.eyT(ilgi) : ilgi) + '\nMesaj: ' + (mesaj || '-');
+    var text = 'Merhaba, ön görüşme talep ediyorum.\nAd Soyad: ' + ad + '\nTelefon: ' + tel + '\nE-posta: ' + mail + '\nİlgilenilen Hizmet: ' + (window.eyTR ? window.eyTR(ilgi) : ilgi) + '\nMesaj: ' + (mesaj || '-');
 
     msg.textContent = window.eyT ? window.eyT('WhatsApp açılıyor. Mesajı göndererek talebinizi tamamlayın.') : 'WhatsApp açılıyor. Mesajı göndererek talebinizi tamamlayın.';
     msg.classList.add('show');
