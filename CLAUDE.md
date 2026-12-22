@@ -82,6 +82,13 @@ self-contained HTML file in the repo root.
 - **Sample links.** `?m=` name, `?c=` city or address, `?w=` WhatsApp number, `?ig=` Instagram. Test names with Turkish letters
   (`İnci Işığı Çiğ`): a logo with `overflow:hidden` needs block padding, otherwise the dot of İ and the tail of ş/ç are cut off.
   Every sample has a share picture (`<!-- ey-og -->`, `media/paylas/<page>.jpg`); renew it when the page's look changes.
+- **Interactive section per sample.** 13 older samples have one trade-specific section between `<!-- ey-oyun -->` marks (guard clipper in `berber`, venue planner in
+  `davet`, deadline calendar in `avukat`, pulse counter in `doktor`, province map in `kargo` …). Edit `araclar/etkilesim/<page>.html` (English: `<page>.en.json`,
+  sentences with numbers: regexes at the end of `media/dil/ornek/<page>.js`), then `python3 araclar/etkilesim/uygula.py <page>`; never edit the block in the page.
+  Photos or photoreal renders only, no drawings (owner's taste); render scripts are in `araclar/etkilesim/uretim`. Canvases stop off-screen and never block scrolling.
+  `avukat` lists public holidays by date only up to 2027: add the religious holidays of new years to `DN`, and keep the legal articles next to each deadline.
+- **Café menu (`masa.html`).** The table stays visible and shrinks while scrolling on phones and tablets. `python3 araclar/masa-paket/kur.py` builds the stand-alone
+  package for a café (settings in its `ayar.js`); run it again after changing `masa.html`.
 - **Health and law samples.** No fee, discount or "ücretsiz", no patient or client comments, no before/after pictures, no "uzman/en iyi" claims;
   health pages name an editor and show the last update date. Estate agents and hotels show a document number.
 - **Sample design.** Every sample has its own palette, typeface and one signature interaction; no fake reviews or ratings, no emoji icons, no
