@@ -1,4 +1,5 @@
-eyOrnek({"Çın Temizlik": "Çın Cleaning",
+eyOrnek({"Parlak yüzeyi bezle silen el":"A hand wiping a glossy surface with a cloth",
+"Çın Temizlik": "Çın Cleaning",
 "Bu camı silin": "Wipe this window",
 "Fiyat": "Prices",
 "Güneş alan, tertemiz beyaz bir mutfak": "A spotless white kitchen in the sun",

@@ -128,14 +128,14 @@ section{padding:4.2rem 0}
 .sh h2{font-size:clamp(1.9rem,6.5vw,2.9rem);margin-top:.7rem}
 .sh p{color:var(--muted);margin-top:.8rem}
 .svc{display:grid;gap:1rem}
-.svc article{background:var(--card);border-radius:var(--r);padding:1.4rem;border:1px solid #E8E6E1;transition:transform .3s var(--ease),box-shadow .3s}
+.svc article{background:var(--card);border-radius:var(--r);overflow:hidden;padding:0 0 1.4rem;border:1px solid #E8E6E1;transition:transform .3s var(--ease),box-shadow .3s}
 .svc article:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.25)}
-.svc .ic{width:46px;height:46px;border-radius:13px;background:#FFF4DC;color:#B07300;display:grid;place-items:center;margin-bottom:1rem}
-.svc .ic .ico{width:24px;height:24px}
+.svc .fo{position:relative;aspect-ratio:3/2;overflow:hidden;background:#d9d6cf;margin-bottom:1.15rem}.svc .fo img,.svc .fo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),opacity .5s}.svc .fo video{opacity:0}.svc .fo video.on{opacity:1}.svc article:hover .fo img{transform:scale(1.05)}.svc h3,.svc article>p{padding-inline:1.4rem}
 .svc h3{font-size:1.15rem}
 .svc p{color:var(--muted);font-size:.94rem;margin-top:.4rem}
 
 .steps{display:grid;gap:1rem;counter-reset:s}
+.bnt{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;margin-bottom:1rem;background:#7d7a77}.bnt img,.bnt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bnt video{opacity:0;transition:opacity .5s}.bnt video.on{opacity:1}@media(min-width:900px){.bnt{aspect-ratio:21/8}}
 .steps li{list-style:none;background:var(--ink);color:#fff;border-radius:var(--r);padding:1.4rem 1.4rem 1.4rem 4.4rem;position:relative;counter-increment:s}
 .steps li::before{content:counter(s);position:absolute;left:1.3rem;top:1.3rem;width:2.2rem;height:2.2rem;border-radius:10px;background:var(--amber);color:#14110A;display:grid;place-items:center;font:800 1rem var(--disp)}
 .steps b{font:700 1.05rem var(--disp)}
@@ -215,7 +215,7 @@ footer .copy a{color:var(--amber)}
 </style>
 <!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
 <style>.ey-wait body{opacity:0}</style>
-<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/kargo'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=6d5e3a';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/kargo'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=7d5e3a';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -264,12 +264,12 @@ footer .copy a{color:var(--amber)}
   <div class="wrap">
     <div class="sh rv"><p class="kick">Hizmetler</p><h2>Küçük paketten koliye, her gönderi özenle.</h2><p>Bireysel ve kurumsal gönderiler için esnek çözümler.</p></div>
     <div class="svc">
-      <article class="rv"><div class="ic"><svg class="ico"><use href="#i-bolt"/></svg></div><h3>Aynı gün teslim</h3><p>Şehir içi gönderilerde, öğlene kadar verilen siparişler aynı gün kapıda.</p></article>
-      <article class="rv"><div class="ic"><svg class="ico"><use href="#i-route"/></svg></div><h3>Şehirler arası</h3><p>Türkiye'nin her yerine kargo; takip numarasıyla yol boyunca izleme.</p></article>
-      <article class="rv"><div class="ic"><svg class="ico"><use href="#i-door"/></svg></div><h3>Kapıdan alım</h3><p>Evden ya da iş yerinden çağırın, kuryemiz gelip gönderinizi alsın.</p></article>
-      <article class="rv"><div class="ic"><svg class="ico"><use href="#i-cart"/></svg></div><h3>E-ticaret gönderileri</h3><p>Online satış yapan işletmeler için toplu gönderi ve düzenli alım.</p></article>
-      <article class="rv"><div class="ic"><svg class="ico"><use href="#i-build"/></svg></div><h3>Kurumsal anlaşma</h3><p>Düzenli gönderisi olan firmalara özel fiyat ve aylık fatura.</p></article>
-      <article class="rv"><div class="ic"><svg class="ico"><use href="#i-cash"/></svg></div><h3>Kapıda ödeme</h3><p>Alıcıdan tahsilatlı gönderi seçeneği, tutar size aktarılır.</p></article>
+      <article class="rv"><div class="fo"><img src="media/kargo/ayni-gun.webp" width="900" height="600" alt="Sarı motosikletiyle dağıtıma çıkan kurye" loading="lazy" decoding="async"></div><h3>Aynı gün teslim</h3><p>Şehir içi gönderilerde, öğlene kadar verilen siparişler aynı gün kapıda.</p></article>
+      <article class="rv"><div class="fo"><picture><source media="(max-width:899px)" srcset="media/kargo/yol-m.webp"><img src="media/kargo/yol.webp" width="960" height="506" alt="Tarlaların arasındaki yolda ilerleyen tır" loading="lazy" decoding="async"></picture><video data-v="media/kargo/yol.mp4" data-vm="media/kargo/yol-m.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div><h3>Şehirler arası</h3><p>Türkiye'nin her yerine kargo; takip numarasıyla yol boyunca izleme.</p></article>
+      <article class="rv"><div class="fo"><img src="media/kargo/alim.webp" width="900" height="600" alt="Koliyi elden teslim alan kurye" loading="lazy" decoding="async"></div><h3>Kapıdan alım</h3><p>Evden ya da iş yerinden çağırın, kuryemiz gelip gönderinizi alsın.</p></article>
+      <article class="rv"><div class="fo"><img src="media/kargo/paket.webp" width="900" height="600" alt="Koliyi bantlayan işletme çalışanı" loading="lazy" decoding="async"></div><h3>E-ticaret gönderileri</h3><p>Online satış yapan işletmeler için toplu gönderi ve düzenli alım.</p></article>
+      <article class="rv"><div class="fo"><img src="media/kargo/depo.webp" width="900" height="600" alt="Yüksek raflı depoda çalışanlar" loading="lazy" decoding="async"></div><h3>Kurumsal anlaşma</h3><p>Düzenli gönderisi olan firmalara özel fiyat ve aylık fatura.</p></article>
+      <article class="rv"><div class="fo"><img src="media/kargo/kart.webp" width="900" height="600" alt="Temassız kartla kapıda ödeme" loading="lazy" decoding="async"></div><h3>Kapıda ödeme</h3><p>Alıcıdan tahsilatlı gönderi seçeneği, tutar size aktarılır.</p></article>
     </div>
   </div>
 </section>
@@ -277,6 +277,7 @@ footer .copy a{color:var(--amber)}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sh rv"><p class="kick">Nasıl çalışır?</p><h2>Dört adımda kapıdan kapıya.</h2></div>
+    <div class="bnt"><picture><source media="(max-width:899px)" srcset="media/kargo/bant-m.webp"><img src="media/kargo/bant.webp" width="1280" height="720" alt="Ayırma merkezinde bant üzerinde ilerleyen koliler" loading="lazy" decoding="async"></picture><video data-v="media/kargo/bant.mp4" data-vm="media/kargo/bant-m.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
     <ol class="steps" style="padding:0">
       <li class="rv"><b>Talep oluşturun</b><p>Formdan ya da WhatsApp'tan kapıdan alım isteyin.</p></li>
       <li class="rv"><b>Kurye gelir</b><p>Gönderiniz alınır, takip numaranız SMS ile iletilir.</p></li>
@@ -533,6 +534,10 @@ if('IntersectionObserver'in window)new IntersectionObserver(function(e,o){if(e[e
   }).observe(f);
 })();
 </script>
+<!-- ey-video: gerçek çekimler sayfa yüklendikten sonra, görünürken oynar; hareket azaltma ve veri tasarrufunda fotoğraf kalır -->
+<script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-v]')),c=navigator.connection||{};if(!v.length||c.saveData||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var g=[];function oyna(x){var p=x.play();if(p)p.catch(function(){})}function go(){var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target,i=g.indexOf(x);if(e.isIntersecting){if(i<0)g.push(x);if(!x.src){x.muted=true;x.addEventListener('timeupdate',function(){x.classList.add('on')},{once:true});x.src=matchMedia('(max-width:899px)').matches&&x.getAttribute('data-vm')||x.getAttribute('data-v')}oyna(x)}else{if(i>-1)g.splice(i,1);if(x.src)x.pause()}})},{rootMargin:'160px 0px'});v.forEach(function(x){o.observe(x)})}
+if(document.readyState=='complete')setTimeout(go,200);else addEventListener('load',function(){setTimeout(go,200)});['touchend','click'].forEach(function(t){addEventListener(t,function(){g.forEach(function(x){if(x.paused)oyna(x)})},{passive:true})})})();</script>
+<!-- /ey-video -->
 <!-- ey-alt: ince altbilgi (araclar/altbilgi/uygula.py) --><style>footer.ey-son{padding-top:20px!important;padding-bottom:10px!important;margin-top:0!important;min-height:0!important;font-size:14px}footer.ey-son .fgrid{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 34px;padding:0;margin:0;border:0}footer.ey-son .yok{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}footer.ey-son ul{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0;padding:0}footer.ey-son p,footer.ey-son li{margin:0!important}footer.ey-son .fgrid>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}footer.ey-son .copy{padding-right:64px}footer.ey-son .copy{margin:12px 0 0;padding:12px 0 0;gap:3px 24px;font-size:13px;line-height:1.5}</style>
 <!-- ey-geri: geri bağlantısı her sayfada ovaldir ve sayfanın dibinde de görünür (altbilgi altında ona yer ayrılır); telefonda yazısı hep görünür, yalnız biraz küçüktür -->
 <style>.demo-back,.ey-demo-back{border-radius:99px!important;padding-inline:17px}body footer.ey-son{border-bottom:58px solid transparent!important;background-clip:border-box!important}html.ey-sag .demo-back,html.ey-sag .ey-demo-back{left:auto!important;right:var(--ey-k,16px)!important}html.ey-dip .demo-back,html.ey-dip .ey-demo-back{opacity:1!important;visibility:visible!important;pointer-events:auto!important;box-shadow:inset 0 0 0 1.5px currentColor!important}@media(max-width:640px),(max-height:640px){.demo-back,.ey-demo-back{box-sizing:border-box;min-height:36px!important;height:36px;padding:0 13px!important;display:inline-flex!important;align-items:center;font-size:12px!important;line-height:1!important;white-space:nowrap}}</style>

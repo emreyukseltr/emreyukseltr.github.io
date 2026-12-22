@@ -113,6 +113,8 @@ a{color:inherit}
 .nas{padding:72px 0}
 .nas .iz{display:grid;gap:24px;margin-top:24px}
 .nas article{background:#fff;border:1.5px solid #8fa3c4;border-radius:3px;padding:20px 22px 22px}
+.nas .fo{position:relative;aspect-ratio:3/2;margin:-20px -22px 18px;overflow:hidden;background:#cfd8e6;border-radius:2px 2px 0 0}.nas .fo img,.nas .fo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nas .fo video{opacity:0;transition:opacity .5s}.nas .fo video.on{opacity:1}
+.gfo{border-top:2px solid var(--mur);overflow:hidden;background:#cdbfae}.gfo img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
 .nas article h3{font-size:22px;line-height:30px;color:var(--yaz)}
 .nas article p{margin-top:8px;color:var(--soluk)}
 .rap{background:#fff;border:2px solid var(--mur);border-radius:3px;padding:22px 20px 24px;position:relative}
@@ -147,8 +149,10 @@ a{color:inherit}
 .pln .kap{padding-block:72px}
 .pln .ar{grid-template-columns:360px 1fr;gap:60px}
 .nas{padding:96px 0}
-.nas .iz{grid-template-columns:1.25fr 1fr;gap:36px}
-.nas .uc{display:grid;gap:18px}
+.nas .iz{grid-template-columns:1fr;gap:28px}
+.nas .uc{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gfo img{aspect-ratio:auto;height:min(56vh,560px);object-position:50% 18%}
+.rap{display:grid;grid-template-columns:1.2fr 1fr;gap:0 44px;padding:28px 30px}.rap h3{grid-column:1/-1}.rap table{grid-row:2/4}.rap p{align-self:end;font-size:22px;line-height:33px}
 .sor .kap{display:grid;grid-template-columns:1fr 1.7fr;gap:60px}.sor dl{margin:0}
 }
 @media(max-width:959px){.nas .uc{display:grid;gap:16px}}
@@ -157,7 +161,7 @@ a{color:inherit}
 </style>
 <!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
 <style>.ey-wait body{opacity:0}</style>
-<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/kurs'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=3';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/kurs'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=4';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 </head>
 <body>
 <main>
@@ -167,6 +171,8 @@ a{color:inherit}
   <p class="g">Sınıfını, derslerini ve boş günlerini seç. Planın aşağıdaki kareli sayfaya yazılsın.</p></div>
   <div class="say" id="say"></div></div></div>
 </header>
+
+<figure class="gfo"><picture><source media="(max-width:699px)" srcset="media/kurs/grup-m.webp"><img src="media/kurs/grup.webp" width="1600" height="727" alt="Kütüphanede birlikte ders çalışan beş öğrenci" fetchpriority="high"></picture></figure>
 
 <section class="pln" id="plan" aria-labelledby="p1"><div class="kap"><h2 id="p1">Haftalık planın</h2><div class="ar">
   <div>
@@ -179,9 +185,9 @@ a{color:inherit}
 </div></div></section>
 
 <section class="nas" id="nasil" aria-labelledby="n1"><div class="kap"><h2 id="n1">Altı kişilik sınıf, haftada bir deneme</h2><div class="iz">
-  <div class="uc"><article><h3>Önce eksik haritası</h3><p>İlk gün kısa bir deneme çözersin. Hangi konuda takıldığını görür, planı ona göre kurarız.</p></article>
-  <article><h3>Sonra küçük sınıf</h3><p>En çok altı öğrenci. Anlamadığını sormak için sıra beklemezsin.</p></article>
-  <article><h3>Her cumartesi deneme</h3><p>Süre tutulur, yanlışlar aynı gün çözülür. Haftalık plan sonuca göre yeniden yazılır.</p></article></div>
+  <div class="uc"><article><div class="fo"><img src="media/kurs/kitap.webp" width="900" height="600" alt="Kitapların üzerinde soru çözen iki öğrenci" loading="lazy" decoding="async"></div><h3>Önce eksik haritası</h3><p>İlk gün kısa bir deneme çözersin. Hangi konuda takıldığını görür, planı ona göre kurarız.</p></article>
+  <article><div class="fo"><img src="media/kurs/tahta.webp" width="900" height="600" alt="Tahtada geometri anlatan öğretmen ve öğrencisi" loading="lazy" decoding="async"></div><h3>Sonra küçük sınıf</h3><p>En çok altı öğrenci. Anlamadığını sormak için sıra beklemezsin.</p></article>
+  <article><div class="fo"><picture><source media="(max-width:899px)" srcset="media/kurs/yaz-m.webp"><img src="media/kurs/yaz.webp" width="960" height="540" alt="Deftere kalemle yazan el" loading="lazy" decoding="async"></picture><video data-v="media/kurs/yaz.mp4" data-vm="media/kurs/yaz-m.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div><h3>Her cumartesi deneme</h3><p>Süre tutulur, yanlışlar aynı gün çözülür. Haftalık plan sonuca göre yeniden yazılır.</p></article></div>
   <div class="rap"><h3>Veliye giden haftalık rapor</h3><table><thead><tr><th>Ders</th><th>Doğru, yanlış</th><th>Net</th></tr></thead><tbody><tr><td>Matematik</td><td>14, 4</td><td>12,7</td></tr><tr><td>Fen bilimleri</td><td>17, 2</td><td>16,3</td></tr><tr><td>Türkçe</td><td>15, 5</td><td>13,3</td></tr><tr><td>İnkılap tarihi</td><td>9, 1</td><td>8,7</td></tr></tbody></table><p>Üslü sayılarda çok iyi. Paragrafta süre yetmedi, salı günü birlikte çalışacağız.</p><small>Örnek rapor. Her pazar akşamı WhatsApp'tan gelir.</small></div>
 </div></div></section>
 
@@ -248,6 +254,10 @@ liste();yaz();
 (function(){var b=document.querySelector('.demo-back'),f=document.querySelector('footer');if(!b||!f||!('IntersectionObserver' in window))return;b.style.transition='opacity .35s';
 new IntersectionObserver(function(e){var on=e[0].isIntersecting;b.style.opacity=on?'0':'';b.style.pointerEvents=on?'none':'';if(on){b.setAttribute('tabindex','-1');b.setAttribute('aria-hidden','true')}else{b.removeAttribute('tabindex');b.removeAttribute('aria-hidden')}}).observe(f)})();
 </script>
+<!-- ey-video: gerçek çekimler sayfa yüklendikten sonra, görünürken oynar; hareket azaltma ve veri tasarrufunda fotoğraf kalır -->
+<script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-v]')),c=navigator.connection||{};if(!v.length||c.saveData||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var g=[];function oyna(x){var p=x.play();if(p)p.catch(function(){})}function go(){var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target,i=g.indexOf(x);if(e.isIntersecting){if(i<0)g.push(x);if(!x.src){x.muted=true;x.addEventListener('timeupdate',function(){x.classList.add('on')},{once:true});x.src=matchMedia('(max-width:899px)').matches&&x.getAttribute('data-vm')||x.getAttribute('data-v')}oyna(x)}else{if(i>-1)g.splice(i,1);if(x.src)x.pause()}})},{rootMargin:'160px 0px'});v.forEach(function(x){o.observe(x)})}
+if(document.readyState=='complete')setTimeout(go,200);else addEventListener('load',function(){setTimeout(go,200)});['touchend','click'].forEach(function(t){addEventListener(t,function(){g.forEach(function(x){if(x.paused)oyna(x)})},{passive:true})})})();</script>
+<!-- /ey-video -->
 <!-- ey-alt: ince altbilgi (araclar/altbilgi/uygula.py) --><style>footer.ey-son{padding-top:20px!important;padding-bottom:10px!important;margin-top:0!important;min-height:0!important;font-size:14px}footer.ey-son .kap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}footer.ey-son .kap>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;border:0;padding:0}footer.ey-son b{font-size:1.2rem;line-height:1.25;margin:0}footer.ey-son p{margin:0;font-size:14px}footer.ey-son .im,footer.ey-son .kap>div.im{margin:0 0 0 auto;padding:0;border:0;font-size:14px;line-height:1.45;gap:2px 18px;justify-content:flex-start;align-items:baseline}@media(max-width:900px){footer.ey-son .im,footer.ey-son .kap>div.im{flex-basis:100%;margin:0}}</style>
 <!-- ey-geri: geri bağlantısı her sayfada ovaldir ve sayfanın dibinde de görünür (altbilgi altında ona yer ayrılır); telefonda yazısı hep görünür, yalnız biraz küçüktür -->
 <style>.demo-back,.ey-demo-back{border-radius:99px!important;padding-inline:17px}body footer.ey-son{border-bottom:58px solid transparent!important;background-clip:border-box!important}html.ey-sag .demo-back,html.ey-sag .ey-demo-back{left:auto!important;right:var(--ey-k,16px)!important}html.ey-dip .demo-back,html.ey-dip .ey-demo-back{opacity:1!important;visibility:visible!important;pointer-events:auto!important;box-shadow:inset 0 0 0 1.5px currentColor!important}@media(max-width:640px),(max-height:640px){.demo-back,.ey-demo-back{box-sizing:border-box;min-height:36px!important;height:36px;padding:0 13px!important;display:inline-flex!important;align-items:center;font-size:12px!important;line-height:1!important;white-space:nowrap}}</style>
