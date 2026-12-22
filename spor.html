@@ -101,6 +101,8 @@ html[lang=en] .esn{font-size:calc((min(100vw,1360px) - 2*var(--y))/6.66)}
 .gns ol{list-style:none;margin-top:28px}
 .gns li{border-top:2px solid var(--mur);padding:16px 0 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px}
 .gns li b{font:800 clamp(2.3rem,10.4vw,5.6rem)/.95 var(--d);letter-spacing:-.045em;white-space:nowrap}
+.gns li b{font-stretch:var(--g);transition:font-stretch 1.1s cubic-bezier(.3,.7,.2,1)}.gns li.dar b{font-stretch:50%}
+.gns li img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:#e9c04f;margin:4px 0 6px}
 .gns li p{max-width:46ch}.gns li p strong{font-weight:600}
 .fts{display:grid;background:#fff}
 .fts img{width:100%;height:100%;object-fit:cover}
@@ -113,6 +115,7 @@ html[lang=en] .esn{font-size:calc((min(100vw,1360px) - 2*var(--y))/6.66)}
 .hfl{display:flex;gap:8px;margin-top:18px}
 .hfl button{flex:1;min-height:58px;border:2px solid #8f7cc0;border-radius:16px;font:700 1.35rem/1 var(--d);color:#fff}
 .hfl button[aria-pressed=true]{background:var(--gun);border-color:var(--gun);color:var(--mur)}
+.sag img{width:100%;height:auto;border-radius:14px;margin-bottom:22px}
 .snc b{display:block;font:800 clamp(2.4rem,11vw,5rem)/1 var(--d);letter-spacing:-.04em;color:#fff;white-space:nowrap}
 .snc p{margin-top:8px;max-width:40ch;min-height:3em}
 .uye ul{list-style:none;margin-top:18px}.uye li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(221,211,242,.35)}
@@ -129,18 +132,17 @@ html[lang=en] .esn{font-size:calc((min(100vw,1360px) - 2*var(--y))/6.66)}
 .g-b{grid-area:b}.g-s{grid-area:s;padding-top:6px}.g-p{grid-area:p}.g-f{grid-area:f;margin-top:0;grid-template-columns:1fr 1fr;align-items:end;gap:12px 14px}.g-f .drm,.g-f .hata{grid-column:1/-1}.esn{padding-bottom:.19em}
 .gir .g{margin-top:0;font-size:19px}.gnl button{font-size:15px;min-height:60px}.gnl button b{font-size:20px}
 .sln{margin-top:0}.drs{margin-top:18px}.drs b{font-size:1.7rem}
-.gns li{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;padding:12px 0 14px}
+.gns li{grid-template-columns:minmax(0,1.55fr) minmax(0,.72fr) minmax(0,.8fr);align-items:center;padding:14px 0}.gns li img{margin:0}
 .gns li b{font-size:min(7.2vw,104px)}
 .fts{grid-template-columns:1.25fr 1fr}.fts .yz{align-self:center;padding:56px max(var(--y),calc((100vw - 1360px)/2 + var(--y))) 56px 60px}
-.uye .iz{grid-template-columns:1fr 1.1fr;gap:80px;align-items:end}
+.uye .iz{grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-#kisi .ten{stroke:var(--t)}#kisi .ten2{fill:var(--t)}
 .demo-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:#24123a;color:#fff;font:600 12.5px/1 var(--m);padding:11px 15px;border-radius:20px;text-decoration:none;box-shadow:0 6px 20px rgba(36,18,58,.35)}
 </style>
 <!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
 <style>.ey-wait body{opacity:0}</style>
-<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/spor'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=3';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/spor'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=4';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 </head>
 <body>
 <main>
@@ -151,17 +153,17 @@ html[lang=en] .esn{font-size:calc((min(100vw,1360px) - 2*var(--y))/6.66)}
     <div class="gnl" id="gnl" role="group" aria-label="Gün"></div><div class="stl" id="stl" role="group" aria-label="Ders saati"></div>
     <div class="drs" role="status"><b id="dAd"></b><span id="dBl"></span></div></div>
 
-  <div class="g-p"><div class="sln" id="sln"><svg id="pln" viewBox="0 0 1000 850" aria-hidden="true"><defs><g id="kisi"><ellipse cx="0" cy="4" rx="19" ry="34"/><path d="M-15-22L-33 18M15-22L33 18" stroke-width="11" stroke-linecap="round" class="ten"/><path d="M-9 34L-14 82M9 34L14 82" stroke="#2f2147" stroke-width="15" stroke-linecap="round"/><circle cy="-50" r="16" class="ten2"/><path d="M-16-52a16 16 0 0 1 32 0q-6-7-16-7t-16 7z" fill="#3a2418"/></g><clipPath id="oda"><rect width="1000" height="800"/></clipPath><radialGradient id="lmb"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient></defs>
-    <rect width="1000" height="850" fill="#24123a"/><rect id="zmn" width="1000" height="800"/><g id="tht" stroke="#24123a" stroke-opacity=".13" stroke-width="2"></g><g id="cam"></g><g id="mnd"></g><g id="gnA" clip-path="url(#oda)" style="mix-blend-mode:soft-light"></g><g id="gns" clip-path="url(#oda)"></g><g id="lbl"></g>
-    <g fill="#2f7a4c"><g transform="translate(66 70)"><path d="M0 0Q-50-20-56-60-14-52 0 0Q-10-52 22-66 30-26 0 0Q38-36 62-18 40 12 0 0Q46 14 44 48 8 40 0 0Q-8 46-42 42-38 8 0 0Q-46 14-62-14-30-24 0 0"/></g><g transform="translate(934 70)"><path d="M0 0Q-50-20-56-60-14-52 0 0Q-10-52 22-66 30-26 0 0Q38-36 62-18 40 12 0 0Q46 14 44 48 8 40 0 0Q-8 46-42 42-38 8 0 0Q-46 14-62-14-30-24 0 0"/></g></g></svg><div class="yrl" id="yrl" role="group" aria-label="Minderler"></div></div></div>
+  <div class="g-p"><div class="sln" id="sln"><svg id="pln" viewBox="0 0 1000 850" aria-hidden="true"><defs><clipPath id="oda"><rect width="1000" height="800"/></clipPath><radialGradient id="lmb"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1000" height="850" fill="#24123a"/><image id="zmnF" width="1000" height="800" href="media/spor/salon-m.webp"/><g id="cam"></g><g id="mnd"></g><rect id="zmn" width="1000" height="800" fill="#1c1046" style="mix-blend-mode:multiply"/><g id="gnA" clip-path="url(#oda)" style="mix-blend-mode:soft-light;filter:blur(1.5px)"></g><g id="gns" clip-path="url(#oda)" style="mix-blend-mode:overlay;filter:blur(1.5px)"></g><g id="lbl"></g>
+</svg><div class="yrl" id="yrl" role="group" aria-label="Minderler"></div></div></div>
   <form id="frm" novalidate class="adi g-f"><div class="drm"><p><b id="yer"></b></p><p class="gs" id="isikY"></p></div><div><label for="ad">Adınız</label><input type="text" id="ad" maxlength="40" autocomplete="name"></div><p class="hata" id="hata" role="alert"></p><button class="dgm" type="submit">WhatsApp'tan ayırt</button></form>
 </section></div>
 
 <section class="gns" id="dersler" aria-labelledby="d1"><div class="kap"><h2 id="d1">Yazı ne kadar genişse, duruş o kadar uzun</h2><p class="a">Dersler arasındaki asıl fark bu: bir hareketin içinde ne kadar kalıyorsunuz.</p><ol id="lst"></ol></div></section>
 
-<section class="fts" id="ilk" aria-labelledby="i1"><picture><source media="(max-width:760px)" srcset="media/spor/mekik-m.webp"><img src="media/spor/mekik.webp" width="1300" height="867" alt="Büyük pencerenin önünde, minderde karın çalışması yapan sporcu" loading="lazy"></picture><div class="yz"><h2 id="i1">İlk dersinize gelirken</h2><ul><li>Rahat bir kıyafet yeter. Minder, blok ve kemer bizde var.</li><li>On dakika erken gelin, salonu gösterelim.</li><li>Son iki saatte ağır yemek yemeyin.</li><li>Ağrınız, ameliyatınız ya da gebeliğiniz varsa ders başlamadan söyleyin. Hareketi size göre değiştiririz.</li></ul></div></section>
+<section class="fts" id="ilk" aria-labelledby="i1"><picture><source media="(max-width:760px)" srcset="media/spor/mekik-m.webp" width="780" height="520"><img src="media/spor/mekik.webp" width="1300" height="867" alt="Büyük pencerenin önünde, minderde karın çalışması yapan sporcu" loading="lazy"></picture><div class="yz"><h2 id="i1">İlk dersinize gelirken</h2><ul><li>Rahat bir kıyafet yeter. Minder, blok ve kemer bizde var.</li><li>On dakika erken gelin, salonu gösterelim.</li><li>Son iki saatte ağır yemek yemeyin.</li><li>Ağrınız, ameliyatınız ya da gebeliğiniz varsa ders başlamadan söyleyin. Hareketi size göre değiştiririz.</li></ul></div></section>
 
-<section class="uye" id="uyelik" aria-labelledby="u1"><div class="kap iz"><div><h2 id="u1">Haftada kaç gün gelirsiniz?</h2><div class="hfl" id="hfl" role="group" aria-label="Haftada kaç gün"></div><ul><li><span>Tek ders</span><b>350 TL</b></li><li><span>8 ders, iki ay geçerli</span><b>2.200 TL</b></li><li><span>Sınırsız ay</span><b>3.200 TL</b></li></ul></div><div class="snc" role="status"><b id="sT"></b><p id="sA"></p></div></div></section>
+<section class="uye" id="uyelik" aria-labelledby="u1"><div class="kap iz"><div><h2 id="u1">Haftada kaç gün gelirsiniz?</h2><div class="hfl" id="hfl" role="group" aria-label="Haftada kaç gün"></div><ul><li><span>Tek ders</span><b>350 TL</b></li><li><span>8 ders, iki ay geçerli</span><b>2.200 TL</b></li><li><span>Sınırsız ay</span><b>3.200 TL</b></li></ul></div><div class="sag"><img src="media/spor/sinif.webp" width="1080" height="720" alt="Stüdyoda altı kişilik ders, herkes minderinde öne uzanmış" loading="lazy" decoding="async"><div class="snc" role="status"><b id="sT"></b><p id="sA"></p></div></div></div></section>
 </main>
 <footer class="son"><div class="kap"><div><b data-ad>Kavis Stüdyo</b><p data-il>Kuşadası, Aydın</p></div><div class="im"><span>Bu bir örnek sitedir. Dersler, doluluk ve ücretler örnektir.</span><a href="/">Tasarım &amp; geliştirme: EY Studios</a></div></div></footer>
 <a class="demo-back" href="/">← EY Studios örnek çalışma</a>
@@ -196,18 +198,21 @@ function ic(p,x,y){for(var i=0,j=p.length-1,c=false;i<p.length;j=i++)if((p[i][1]
 /* minderler: 3 sıra, 4 yan yana */
 var MX=[140,380,620,860],MY=[272,466,660],bg=new Date(),GL=[],gi=0,di=0,sec=-1,dolu=[];
 for(var i=0;i<8&&GL.length<7;i++){var d0=new Date(bg.getFullYear(),bg.getMonth(),bg.getDate()+i),P=prg(d0).filter(function(x){return i||x[0]>bg.getHours()+bg.getMinutes()/60+.25});if(P.length)GL.push({d:d0,p:P,b:i})}
-var th='';for(i=1;i<13;i++)th+='<path d="M0 '+i*62+'H1000"/>';$('#tht').innerHTML=th;
+if(innerWidth*(devicePixelRatio||1)>1100)$('#zmnF').setAttribute('href','media/spor/salon.webp');
 $('#cam').innerHTML=[[70,310],[385,615],[690,930]].map(function(w){return '<rect x="'+w[0]+'" y="800" width="'+(w[1]-w[0])+'" height="17" fill="#bfe3f5"/>'}).join('')+'<rect x="300" y="6" width="400" height="9" fill="#bfe3f5"/>';
 $('#lbl').innerHTML='<text x="500" y="842" style="font-size:22px">Pencere tarafı</text>';
 $('#gnl').innerHTML=GL.map(function(g){return '<button type="button"><span>'+(g.b===0?'Bugün':Gk[g.d.getDay()])+'</span><b>'+g.d.getDate()+'</b></button>'}).join('');
 $('#yrl').innerHTML=MY.map(function(y,s){return MX.map(function(x,k){return '<button type="button" style="left:'+x/10+'%;top:'+(y/8.5).toFixed(2)+'%"></button>'}).join('')}).join('');
-var YB=$$('#yrl button'),TS=['#f0c7a2','#c98d62','#8a5a3b','#e5b48c'],GY=['#ffffff','#f4b740','#2a9d8f','#e76f51','#8ecae6'];
+var YB=$$('#yrl button');
 function rnd(k){var h=2166136261;for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296}}
 function ders(){var g=GL[gi];return{g:g,h:g.p[di][0],k:g.p[di][1],t:DR[g.p[di][1]]}}
 function kisiler(){var x=ders(),r=rnd(x.g.d.toDateString()+x.h),n=4+Math.floor(r()*5),a=[0,1,2,3,4,5,6,7,8,9,10,11];for(var i=11;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}dolu=a.slice(0,n)}
 function gnsl(i){var x=ders(),H=hzm(gunes(x.g.d,x.h+.4)),mx=MX[i%4],my=MY[Math.floor(i/4)],n=0;[-32,0,32].forEach(function(a){[-60,-20,20,60].forEach(function(b){if(H.some(function(p){return ic(p,mx+a,my+b)}))n++})});return n>=4}
-function mnd(){var s='<rect x="406" y="56" width="188" height="94" rx="9" fill="#ffd766"/><g transform="translate(500 103) rotate(90) scale(1.02)" fill="#c7390b" stroke="none"><use href="#kisi" style="--t:#e5b48c"/></g>';for(var i=0;i<12;i++){var x=MX[i%4],y=MY[Math.floor(i/4)],d=dolu.indexOf(i)>-1,b=i===sec;s+='<rect x="'+(x-50)+'" y="'+(y-88)+'" width="100" height="176" rx="9" fill="'+(b?'#c7390b':d?['#54378f','#3f6f8f','#7a3d7c','#3d5fa0'][i%4]:'#f4f0ff')+'"'+(b?' stroke="#fff" stroke-width="6"':'')+'/>';if(d)s+='<g transform="translate('+x+' '+(y-8)+')" fill="'+GY[(i*7+gi+di)%5]+'"><use href="#kisi" style="--t:'+TS[(i*5+di)%4]+'"/></g>';else if(b)s+='<text x="'+x+'" y="'+(y+10)+'" style="font-size:31px">Siz</text>'}$('#mnd').innerHTML=s}
-var sg=null,oy=0;function isik(anim){var x=ders(),yeni=x.h+.4,es=sg===null?yeni:sg;cancelAnimationFrame(oy);function ciz(h){sg=h;var g=gunes(x.g.d,h),H=hzm(g),q=Math.max(0,Math.min(1,(g.y+6)/26)),r=function(a,b){return Math.round(a+(b-a)*q)};$('#zmn').setAttribute('fill','rgb('+r(78,178)+','+r(64,166)+','+r(118,214)+')');var o=Math.min(1,(g.y-1)/12),k='',u='';if(H.length){var M=H.map(function(p){return 'M'+p.map(function(c){return c[0].toFixed(0)+' '+c[1].toFixed(0)}).join('L')+'z'}).join('');u='<path d="'+M+'" fill="#fff" fill-opacity="'+o.toFixed(2)+'"/>';k='<path d="'+M+'" fill="'+(g.y<14?'#ffa83d':'#ffd257')+'" fill-opacity="'+(.4*o).toFixed(2)+'"/>'};if(g.y<4)k+='<g opacity="'+Math.min(1,(4-g.y)/7).toFixed(2)+'"><circle cx="180" cy="370" r="300" fill="url(#lmb)"/><circle cx="820" cy="370" r="300" fill="url(#lmb)"/><circle cx="500" cy="640" r="270" fill="url(#lmb)"/></g>';$('#gnA').innerHTML=u;$('#gns').innerHTML=k}
+/* minderler ve kişiler üstten çekilmiş gerçek fotoğraf: media/spor/mat-*, k-*; KO = kişinin plandaki ölçüsü (en, boy) */
+var KO=[[106,204],[106,204],[120,129],[112,141]];
+function gr(f,x,y,w,h,a){return '<image href="media/spor/'+f+'.webp" x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" transform="translate('+x+' '+y+')'+(a||'')+'"/>'}
+function mnd(){var s=gr('mat-a',500,103,100,204,' rotate(90)')+(ders().t[1]==='Mert'?gr('k-3',500,102,116,125):gr('k-4',500,102,108,136));for(var i=0;i<12;i++){var x=MX[i%4],y=MY[Math.floor(i/4)],n=dolu.indexOf(i),b=i===sec;s+=gr('mat-'+(b?'sec':n>-1?'abcd'.charAt((i+gi)%4):'bos'),x,y,100,204);if(n>-1){var k=(n+gi+di)%4,o=KO[k];s+=gr('k-'+(k+1),x,y-2,o[0],o[1],n>3?' scale(-1 1)':'')}else if(b)s+='<text x="'+x+'" y="'+(y+10)+'" style="font-size:31px">Siz</text>'}$('#mnd').innerHTML=s}
+var sg=null,oy=0;function isik(anim){var x=ders(),yeni=x.h+.4,es=sg===null?yeni:sg;cancelAnimationFrame(oy);function ciz(h){sg=h;var g=gunes(x.g.d,h),H=hzm(g),q=Math.max(0,Math.min(1,(g.y+6)/26)),o;$('#zmn').setAttribute('fill-opacity',(.62*(1-q)).toFixed(2));o=Math.min(1,(g.y-1)/12);var k='',u='';if(H.length){var M=H.map(function(p){return 'M'+p.map(function(c){return c[0].toFixed(0)+' '+c[1].toFixed(0)}).join('L')+'z'}).join('');u='<path d="'+M+'" fill="#fff" fill-opacity="'+(.42*o).toFixed(2)+'"/>';k='<path d="'+M+'" fill="'+(g.y<14?'#ffa83d':'#ffd257')+'" fill-opacity="'+(.46*o).toFixed(2)+'"/>'};if(g.y<4)k+='<g opacity="'+Math.min(1,(4-g.y)/7).toFixed(2)+'"><circle cx="180" cy="370" r="300" fill="url(#lmb)"/><circle cx="820" cy="370" r="300" fill="url(#lmb)"/><circle cx="500" cy="640" r="270" fill="url(#lmb)"/></g>';$('#gnA').innerHTML=u;$('#gns').innerHTML=k}
  if(!anim||es===yeni){ciz(yeni);return}var t0=0;oy=requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/750),e=p<.5?2*p*p:1-Math.pow(2-2*p,2)/2;ciz(es+(yeni-es)*e);if(p<1)oy=requestAnimationFrame(f)})}
 var SR=['Önden birinci sıra','Orta sıra','Pencere önü'],YN=['sol baş','soldan ikinci','sağdan ikinci','sağ baş'];
 function yaz(anim){var x=ders(),bos=12-dolu.length;$$('#gnl button').forEach(function(b,i){b.setAttribute('aria-pressed',i===gi)});$('#stl').innerHTML=x.g.p.map(function(p,i){return '<button type="button" aria-pressed="'+(i===di)+'">'+ss(p[0])+'</button>'}).join('');$('#dAd').textContent=x.t[0];$('#dBl').innerHTML='<span>'+x.t[1]+' ile, '+x.t[2]+'</span><br><span>'+bos+' yer boş</span>';
@@ -219,7 +224,9 @@ $('#yrl').addEventListener('click',function(e){var b=e.target.closest('button');
 $('#frm').addEventListener('submit',function(e){e.preventDefault();if(sec<0){$('#hata').textContent='Önce salondan boş bir minder seçin.';return}var x=ders(),a=temiz($('#ad').value,40);yolla('Merhaba '+BIZ.ad+', ders için yer ayırtmak istiyorum.\nDers: '+x.t[0]+', '+x.t[1]+' ile\nGün: '+x.g.d.getDate()+' '+AY[x.g.d.getMonth()]+' '+x.g.d.getFullYear()+' '+GUN[x.g.d.getDay()]+', '+ss(x.h)+'\nMinder: '+SR[Math.floor(sec/4)]+', '+YN[sec%4]+(gnsl(sec)?' (güneşte)':'')+(a?'\nAd: '+a:''))});
 /* açılışta gün ışığı olan ilk derse dur */
 GL.some(function(g,i){return g.p.some(function(p,j){if(gunes(g.d,p[0]+.4).y>12){gi=i;di=j;return true}})});kisiler();yaz();
-$('#lst').innerHTML=['y','h','p','v'].map(function(k){var t=DR[k];return '<li><b style="font-stretch:'+t[4]+(parseInt(t[4])<80?';letter-spacing:-.005em':'')+'">'+t[0]+'</b><p><strong>'+t[5]+'</strong><br><span>'+t[6]+'</span></p></li>'}).join('');
+$('#lst').innerHTML=['y','h','p','v'].map(function(k){var t=DR[k];return '<li><b style="--g:'+t[4]+(parseInt(t[4])<80?';letter-spacing:-.005em':'')+'">'+t[0]+'</b><img src="media/spor/'+{y:'yin',h:'hatha',p:'pilates',v:'vinyasa'}[k]+'.webp" width="900" height="600" loading="lazy" decoding="async" alt="'+{y:'Yin: minderde uzun süren çocuk duruşu',h:'Hatha: tek ayak üzerinde denge duruşu',p:'Mat pilates: minderde önkol plank',v:'Vinyasa: yana açılan savaşçı duruşu'}[k]+'"><p><strong>'+t[5]+'</strong><br><span>'+t[6]+'</span></p></li>'}).join('');
+/* ders adı ekrana girerken kendi genişliğine esner */
+if('IntersectionObserver' in window)(function(){var o=new IntersectionObserver(function(g){g.forEach(function(e){e.target.classList.toggle('dar',!e.isIntersecting)})},{rootMargin:'-12% 0px -12% 0px'});$$('#lst li').forEach(function(l){l.classList.add('dar');o.observe(l)})})();
 /* üyelik */
 var hf=2;$('#hfl').innerHTML=[1,2,3,4,5].map(function(n){return '<button type="button">'+n+'</button>'}).join('');
 function uye(){$$('#hfl button').forEach(function(b,i){b.setAttribute('aria-pressed',i+1===hf)});var n=Math.round(hf*4.33),s=[['Tek ders',n*350],['8 ders',n*275],['Sınırsız ay',3200]].sort(function(a,b){return a[1]-b[1]})[0];$('#sT').textContent=s[0]==='Sınırsız ay'?s[0]:'8 ders';$('#sA').textContent=s[0]==='Sınırsız ay'?'Ayda '+n+' ders, ders başı '+tl(3200/n)+'. Paketten ucuza gelir.':'Ayda '+n+' ders, ders başı 275 TL. '+(hf===1?'Paket iki ayda biter.':'Paket bir ayda biter.')}
