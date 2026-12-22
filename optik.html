@@ -28,9 +28,11 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- ey-yazi: yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/inter-tr-e3f2b.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/inter-8143a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <link rel="preload" as="image" href="media/optik/hero-c-m.webp" media="(max-width:760px)">
 <link rel="preload" as="image" href="media/optik/hero-c.webp" media="(min-width:761px)">
 <style>
@@ -171,6 +173,10 @@ footer .wrap{border-top:1px solid var(--hair);padding-top:16px;display:flex;flex
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.in{animation:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 </style>
+<!-- ey-oto: dil seçilmemişse tarayıcının dili; Türkiye'deki İngilizce telefonlar ve arama robotları Türkçe görür -->
+<style>.ey-wait body{opacity:0}</style>
+<script>function eyDil(){var s=null,z='',n=(navigator.language||'tr').slice(0,2).toLowerCase();try{s=localStorage.getItem('ey-lang')}catch(e){}if(s)return s;try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n}
+(function(){var h=document.documentElement;if(eyDil()=='tr')return;function a(){h.classList.remove('ey-wait')}h.classList.add('ey-wait');document.addEventListener('DOMContentLoaded',a);setTimeout(a,2500)})();</script>
 </head>
 <body>
 <div class="gnav"><div class="wrap">
@@ -200,7 +206,7 @@ footer .wrap{border-top:1px solid var(--hair);padding-top:16px;display:flex;flex
 
 <section class="band" id="koleksiyon">
   <div class="wide hrow rv"><h2 data-i="k_h">Koleksiyon.</h2><a class="more" href="#ziyaret" data-i="k_l">Mağazada tümünü deneyin</a></div>
-  <div class="car" id="car"></div>
+  <div class="car" id="car" tabindex="0" role="region" aria-label="Gözlük koleksiyonu"></div>
   <div class="ctrl"><button class="arr" type="button" id="cPrev" aria-label="Önceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="dots" aria-hidden="true"></div><button class="arr" type="button" id="cNext" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
@@ -291,7 +297,7 @@ var CARDS=[['c4','Numaralı','Optical','İnce siyah çerçeve','Slim black frame
 var TYPES=[['tek','Tek odak','Single vision',[900,1600,2600,4200]],['oku','Okuma','Reading',[800,1400,2400,3900]],['pro','Progresif','Progressive',[4500,6500,8500,11000]]];
 var IDX=[[1.5,'Standart','Standard'],[1.6,'İnce','Thin'],[1.67,'Ekstra ince','Extra thin'],[1.74,'En ince','Thinnest']];
 var EXT=[['mavi','Mavi ışık filtresi','Blue light filter',600],['foto','Güneşte kararan','Light-reactive',1400],['pol','Polarize (güneş)','Polarised (sun)',1200]];
-var lang='tr';try{var L=localStorage.getItem('ey-lang');if(L&&L!=='tr')lang='en'}catch(e){}
+var lang='tr';if(eyDil()!=='tr')lang='en';
 if(M||C)lang='tr';
 var en=function(){return lang==='en'};
 var orig={};$$('[data-i]').forEach(function(el,i){el.setAttribute('data-k',i);orig[i]=el.innerHTML});

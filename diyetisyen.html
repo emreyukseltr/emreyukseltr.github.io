@@ -24,9 +24,20 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#16231A">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- ey-yazi: yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/fraunces-tr-b85aa.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/fraunces-0e9bf.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/fraunces-i-85520.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/worksans-tr-94b95.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/worksans-f7b83.woff2" crossorigin>
+<style>
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 500;font-display:swap;src:url(/media/fonts/d/fraunces-i-tr-65499.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 500;font-display:swap;src:url(/media/fonts/d/fraunces-i-85520.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 600;font-display:swap;src:url(/media/fonts/d/fraunces-tr-b85aa.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 600;font-display:swap;src:url(/media/fonts/d/fraunces-0e9bf.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(/media/fonts/d/worksans-tr-94b95.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(/media/fonts/d/worksans-f7b83.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
   :root{
     --paper:#EEF1E7;
@@ -278,7 +289,7 @@
   }
   .principle:last-child{border-bottom:1px solid var(--line);}
   .principle .num{font-family:'Fraunces',serif; font-size:2.1rem; color:var(--wine); font-weight:400;}
-  .principle h3{font-size:1.15rem; font-weight:600; font-family:'Work Sans',sans-serif; margin-bottom:6px;}
+  .principle h2{font-size:1.15rem; font-weight:600; font-family:'Work Sans',sans-serif; margin-bottom:6px;}
   .principle p{color:var(--ink-soft); font-size:0.98rem;}
 
   /* ---------- about ---------- */
@@ -462,6 +473,10 @@
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
+<!-- ey-oto: dil seçilmemişse tarayıcının dili; Türkiye'deki İngilizce telefonlar ve arama robotları Türkçe görür -->
+<style>.ey-wait body{opacity:0}</style>
+<script>function eyDil(){var s=null,z='',n=(navigator.language||'tr').slice(0,2).toLowerCase();try{s=localStorage.getItem('ey-lang')}catch(e){}if(s)return s;try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n}
+(function(){var h=document.documentElement;if(eyDil()=='tr')return;function a(){h.classList.remove('ey-wait')}h.classList.add('ey-wait');document.addEventListener('DOMContentLoaded',a);setTimeout(a,2500)})();</script>
 </head>
 <body>
 
@@ -516,7 +531,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       </div>
     </div>
     <div class="hero-art">
-      <figure class="hero-photo"><img src="media/diyet/s1.webp" alt="Sebze, nohut ve avokadolu renkli bir öğün kasesi" width="900" height="675" fetchpriority="high"></figure>
+      <figure class="hero-photo"><picture><source media="(max-width:760px)" srcset="media/diyet/s1-m.webp"><img src="media/diyet/s1.webp" alt="Sebze, nohut ve avokadolu renkli bir öğün kasesi" width="900" height="675" fetchpriority="high"></picture></figure>
     </div>
     </div>
   </section>
@@ -541,15 +556,15 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       <div class="principles">
         <div class="principle">
           <span class="num">1</span>
-          <div><h3>Dinle</h3><p>Sağlık geçmişini, rutinini ve hedeflerini gerçekten anlamadan hiçbir öneri vermem.</p></div>
+          <div><h2>Dinle</h2><p>Sağlık geçmişini, rutinini ve hedeflerini gerçekten anlamadan hiçbir öneri vermem.</p></div>
         </div>
         <div class="principle">
           <span class="num">2</span>
-          <div><h3>Anla</h3><p>Kan değerlerin, uyku düzenin ve stres seviyen kadar; hangi öğünü asla vazgeçemeyeceğini de önemsiyorum.</p></div>
+          <div><h2>Anla</h2><p>Kan değerlerin, uyku düzenin ve stres seviyen kadar; hangi öğünü asla vazgeçemeyeceğini de önemsiyorum.</p></div>
         </div>
         <div class="principle">
           <span class="num">3</span>
-          <div><h3>Uygula</h3><p>Plan kağıt üzerinde değil, mutfağında işe yaramalı. Birlikte test eder, birlikte düzeltiriz.</p></div>
+          <div><h2>Uygula</h2><p>Plan kağıt üzerinde değil, mutfağında işe yaramalı. Birlikte test eder, birlikte düzeltiriz.</p></div>
         </div>
       </div>
     </div>
@@ -940,8 +955,7 @@ window.EY_PAGE_DICT = {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') drop.classList.remove('show'); });
 
   setBtn();
-  var start = null; try { start = localStorage.getItem('ey-lang'); } catch (e) {}
-  if (!start) { var n = (navigator.language || 'tr').slice(0, 2).toLowerCase(); start = n === 'ku' || (n === 'en' && (function(){try{return /Istanbul|Turkey/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return false}})()) ? 'tr' : n; }
+  var start = eyDil();
   if (!INFO[start]) start = 'en';
   if (start && start !== 'tr' && INFO[start]) apply(start, true);
 })();

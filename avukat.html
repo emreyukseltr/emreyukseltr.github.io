@@ -33,13 +33,24 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 </script>
 <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a101c'/%3E%3Cpath d='M32 12v38M14 24h36M20 24l-7 14h14zM44 24l-7 14h14zM22 52h20' stroke='%23d6ad66' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- ey-yazi: yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/cormorantgaramond-tr-90768.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/cormorantgaramond-2fed1.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/cormorantgaramond-i-25e30.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/manrope-tr-4f185.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/manrope-66cfc.woff2" crossorigin>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 600;font-display:swap;src:url(/media/fonts/d/cormorantgaramond-i-tr-a89ed.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 600;font-display:swap;src:url(/media/fonts/d/cormorantgaramond-i-25e30.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(/media/fonts/d/cormorantgaramond-tr-90768.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(/media/fonts/d/cormorantgaramond-2fed1.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(/media/fonts/d/manrope-tr-4f185.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(/media/fonts/d/manrope-66cfc.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{
   --ink:#0a101c;--ink2:#0e1626;--ink3:#152037;--line:rgba(214,178,112,.2);--line2:rgba(214,178,112,.38);
-  --brass:#c9a15f;--brass2:#e4c78d;--brassD:#8d6a35;
+  --brass:#c9a15f;--brass2:#e4c78d;--brassD:#846330;
   --tx:#ebe5d8;--mut:#a9b2c1;--mut2:#7d889a;
   --paper:#f3eee5;--paper2:#e9e1d3;--ptx:#18202f;--pmut:#5a6272;--pline:rgba(24,32,47,.14);
   --serif:'Cormorant Garamond','EB Garamond',Garamond,'Iowan Old Style','Palatino Linotype',Georgia,'Times New Roman',serif;
@@ -118,7 +129,7 @@ em{font-style:italic;color:var(--brass2)}
 section.sec{padding:84px 0;position:relative}
 .paper{background:var(--paper);color:var(--ptx)}
 .paper em{color:#8a6230}
-.paper .kick{color:#8d6a35}
+.paper .kick{color:#846330}
 .sec h2{font-size:clamp(38px,8.8vw,64px);margin:16px 0 18px}
 .lead{font-size:16.5px;color:var(--mut);max-width:36em}
 .paper .lead{color:var(--pmut)}
@@ -126,11 +137,11 @@ section.sec{padding:84px 0;position:relative}
 .areas{display:grid;gap:40px}
 .alist{list-style:none;margin:0;padding:0;border-top:1px solid var(--pline)}
 .alist li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:24px 0 22px;border-bottom:1px solid var(--pline)}
-.alist .n{font:500 italic 22px/1.2 var(--serif);color:#8d6a35}
+.alist .n{font:500 italic 22px/1.2 var(--serif);color:#846330}
 .alist h3{font-size:clamp(25px,6.4vw,32px);line-height:1.08}
 .alist p{grid-column:2;color:var(--pmut);font-size:15px;margin-top:6px}
 .alist .ask{grid-column:2;justify-self:start;margin-top:10px;display:inline-flex;align-items:center;gap:8px;min-height:40px;font:600 13px/1.2 var(--sans);color:#6b4f24;text-decoration:none;border-bottom:1px solid rgba(141,106,53,.35)}
-.alist .ask:hover{color:#3d2c12;border-bottom-color:#8d6a35}
+.alist .ask:hover{color:#3d2c12;border-bottom-color:#846330}
 .alist .ask svg{width:14px;height:14px;flex:none}
 
 .ink2{background:var(--ink2)}
@@ -150,7 +161,7 @@ section.sec{padding:84px 0;position:relative}
 .card{background:#fbf8f2;border:1px solid var(--pline);padding:26px 22px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
 .card svg{grid-row:span 3;width:76px;height:76px}
 .card h3{font-size:26px;line-height:1.1}
-.card .t{font:600 11.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8d6a35}
+.card .t{font:600 11.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#846330}
 .card p{color:var(--pmut);font-size:14.5px;line-height:1.5}
 .note{margin-top:18px;font-size:13px;color:var(--pmut)}
 
@@ -365,10 +376,10 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
       <h2 id="h-ekip">Dosyanızla <em>ilgilenecek ekip</em></h2>
     </div>
     <div class="team">
-      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#8d6a35" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#8d6a35" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">DA</text></svg><h3>Av. Defne Aksoy</h3><div class="t">Kurucu ortak</div><p>Aile, miras ve gayrimenkul hukuku</p></article>
-      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#8d6a35" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#8d6a35" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">BK</text></svg><h3>Av. Burak Kaya</h3><div class="t">Kurucu ortak</div><p>Ceza, iş ve idare hukuku</p></article>
-      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#8d6a35" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#8d6a35" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">SA</text></svg><h3>Av. Selin Arıkan</h3><div class="t">Avukat</div><p>Ticaret ve şirketler hukuku</p></article>
-      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#8d6a35" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#8d6a35" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">ET</text></svg><h3>Av. Emir Tunç</h3><div class="t">Avukat</div><p>Kira hukuku ve icra takipleri</p></article>
+      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#846330" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#846330" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">DA</text></svg><h3>Av. Defne Aksoy</h3><div class="t">Kurucu ortak</div><p>Aile, miras ve gayrimenkul hukuku</p></article>
+      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#846330" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#846330" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">BK</text></svg><h3>Av. Burak Kaya</h3><div class="t">Kurucu ortak</div><p>Ceza, iş ve idare hukuku</p></article>
+      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#846330" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#846330" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">SA</text></svg><h3>Av. Selin Arıkan</h3><div class="t">Avukat</div><p>Ticaret ve şirketler hukuku</p></article>
+      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#846330" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#846330" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">ET</text></svg><h3>Av. Emir Tunç</h3><div class="t">Avukat</div><p>Kira hukuku ve icra takipleri</p></article>
     </div>
     <p class="note">Ekip kartları örnek içeriktir; büronun kendi bilgileriyle güncellenir.</p>
   </div>

@@ -28,9 +28,21 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#140E0B">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- ey-yazi: yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/fraunces-tr-b85aa.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/fraunces-0e9bf.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/fraunces-i-tr-b2099.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/fraunces-i-401ef.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/manrope-tr-4f185.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/manrope-66cfc.woff2" crossorigin>
+<style>
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(/media/fonts/d/fraunces-i-tr-b2099.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(/media/fonts/d/fraunces-i-401ef.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/fraunces-tr-b85aa.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/fraunces-0e9bf.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(/media/fonts/d/manrope-tr-4f185.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(/media/fonts/d/manrope-66cfc.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <link rel="preload" as="image" href="media/ocakbasi/hero-m.webp" media="(max-width:760px)">
 <link rel="preload" as="image" href="media/ocakbasi/hero.webp" media="(min-width:761px)">
 <style>
@@ -46,7 +58,7 @@ p,li,span,b,label{overflow-wrap:break-word}
 .k{font:700 12px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ember2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s;-webkit-tap-highlight-color:transparent}
 .btn svg{width:18px;height:18px;flex:none}
-.btn-e{background:var(--ember);color:#fff;box-shadow:0 14px 34px -14px rgba(232,98,42,.8)}
+.btn-e{background:var(--ember);color:#1b0d05;box-shadow:0 14px 34px -14px rgba(232,98,42,.8)}
 .btn-e:hover{transform:translateY(-1px);background:#F06E34}
 .btn-g{border-color:rgba(244,234,223,.3);color:var(--ink);background:rgba(20,14,11,.35)}
 .btn-g:hover{border-color:var(--ink)}
@@ -130,7 +142,7 @@ section{scroll-margin-top:72px}
 .ppl small{color:var(--ink2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink2);font:600 14px/1 var(--sans);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
+.chip[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#1b0d05}
 .table{position:relative;z-index:1;background:rgba(244,234,223,.04);border:1px solid var(--line);border-radius:24px;padding:24px}
 .plates{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;margin-bottom:18px}
 .plate{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--c,#E8622A) 0 42%,#F4EADF 44% 62%,#D9CBBB 64%);box-shadow:0 8px 16px -8px rgba(0,0,0,.6);animation:drop .5s cubic-bezier(.2,1.4,.4,1) both}
@@ -176,11 +188,11 @@ form{background:var(--cream);color:#2A1D16;border-radius:28px;padding:32px}
 .day[aria-pressed="true"] b{color:#fff}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1 1 0;min-width:92px;min-height:46px;border:1px solid #DCCFC1;background:#FFFBF6;border-radius:12px;font:600 14px/1 var(--sans);color:#5A463A;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
-form .btn{width:100%;background:#1F8F57;color:#fff;margin-top:4px;box-shadow:0 12px 28px -14px rgba(31,143,87,.8)}
+.seg button[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#1b0d05}
+form .btn{width:100%;background:#1c8250;color:#fff;margin-top:4px;box-shadow:0 12px 28px -14px rgba(31,143,87,.8)}
 .msg{min-height:22px;font-size:14px;margin-top:10px;color:#B3261E}
 .msg.ok{color:#1F7A4A}
-.priv{font-size:12.5px;color:#8A7564;margin-top:8px}
+.priv{font-size:12.5px;color:#756354;margin-top:8px}
 @media(max-width:900px){.book{grid-template-columns:1fr;gap:34px}}
 @media(max-width:520px){form{padding:22px 16px;border-radius:22px}.two{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,1fr)}}
 /* footer */
@@ -199,6 +211,10 @@ footer a{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .in,.mi,.plate{animation:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--ember2);outline-offset:3px}
 </style>
+<!-- ey-oto: dil seçilmemişse tarayıcının dili; Türkiye'deki İngilizce telefonlar ve arama robotları Türkçe görür -->
+<style>.ey-wait body{opacity:0}</style>
+<script>function eyDil(){var s=null,z='',n=(navigator.language||'tr').slice(0,2).toLowerCase();try{s=localStorage.getItem('ey-lang')}catch(e){}if(s)return s;try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n}
+(function(){var h=document.documentElement;if(eyDil()=='tr')return;function a(){h.classList.remove('ey-wait')}h.classList.add('ey-wait');document.addEventListener('DOMContentLoaded',a);setTimeout(a,2500)})();</script>
 </head>
 <body>
 <header class="hd" id="hd"><div class="wrap">
@@ -226,8 +242,8 @@ footer a{text-decoration:none}
 
 <section class="sec" id="yildiz">
   <div class="wrap">
-    <div class="sh rv"><div><div class="k" data-i="s_k">Ocağın yıldızları</div><h2 data-i="s_h">Ateşten masaya, sıcak sıcak.</h2></div><p data-i="s_p">Her şiş siparişle hazırlanır; porsiyonlar lavaş, közlenmiş biber-domates ve sumaklı soğanla gelir.</p></div>
-    <div class="stars rv">
+    <div class="sh rv"><div><div class="k" data-i="s_k">Ocağın yıldızları</div><h2 id="starsH" data-i="s_h">Ateşten masaya, sıcak sıcak.</h2></div><p data-i="s_p">Her şiş siparişle hazırlanır; porsiyonlar lavaş, közlenmiş biber-domates ve sumaklı soğanla gelir.</p></div>
+    <div class="stars rv" tabindex="0" role="group" aria-labelledby="starsH">
       <article class="st"><img src="media/ocakbasi/adana.webp" width="640" height="800" alt="Lavaş üstünde Adana kebap, közlenmiş domates, biber ve sumaklı soğanla" loading="lazy"><div><h3 data-i="y1">Adana Kebap</h3><span><span data-i="y1d">Zırh kıyma, acılı</span><b>520 ₺</b></span></div></article>
       <article class="st"><img src="media/ocakbasi/sis.webp" width="640" height="800" alt="Kuzu şiş tabağı" loading="lazy"><div><h3 data-i="y2">Kuzu Şiş</h3><span><span data-i="y2d">Kuzu but, kekikli</span><b>640 ₺</b></span></div></article>
       <article class="st"><img src="media/ocakbasi/kofte.webp" width="640" height="800" alt="Izgara köfte" loading="lazy"><div><h3 data-i="y3">Izgara Köfte</h3><span><span data-i="y3d">Dana-kuzu karışık</span><b>420 ₺</b></span></div></article>
@@ -368,7 +384,7 @@ var MENU=[
   ['Çay','Turkish Tea','İnce belli bardakta','In a tulip glass',30,'',''],
   ['Türk Kahvesi','Turkish Coffee','Lokumla','With Turkish delight',90,'','']]}
 ];
-var lang='tr';try{var L=localStorage.getItem('ey-lang');if(L&&L!=='tr')lang='en'}catch(e){}
+var lang='tr';if(eyDil()!=='tr')lang='en';
 if(M||C)lang='tr';
 var orig={};$$('[data-i]').forEach(function(el,i){el.setAttribute('data-k',i);orig[i]=el.innerHTML});
 var en=function(){return lang==='en'};

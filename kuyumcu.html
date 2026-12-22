@@ -24,13 +24,25 @@
 <title>Aurum Kuyumculuk — Alyans, Tektaş & Altın · Aydın</title>
 <meta name="description" content="Alyans, tektaş pırlanta, set, bilezik ve çeyrek–gram altın. Alyansını tasarla, ölçünü al, iç yazını seç; talebini WhatsApp'tan gönder.">
 <meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a09'/%3E%3Ccircle cx='32' cy='39' r='15' fill='none' stroke='%23dcae5a' stroke-width='5'/%3E%3Cpath d='M23 10h18l5 7-14 12-14-12z' fill='%23fff2c8'/%3E%3C/svg%3E">
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- ey-yazi: yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/cormorantgaramond-2fed1.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/cormorantgaramond-i-tr-a89ed.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/cormorantgaramond-i-25e30.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/manrope-tr-4f185.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/manrope-66cfc.woff2" crossorigin>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 400;font-display:swap;src:url(/media/fonts/d/cormorantgaramond-i-tr-a89ed.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 400;font-display:swap;src:url(/media/fonts/d/cormorantgaramond-i-25e30.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 500;font-display:swap;src:url(/media/fonts/d/cormorantgaramond-tr-90768.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 500;font-display:swap;src:url(/media/fonts/d/cormorantgaramond-2fed1.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/manrope-tr-4f185.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/manrope-66cfc.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{
   --ink:#0b0a09;--ink2:#110f0d;--ink3:#191612;--iv:#f3ece0;--iv2:#cdc4b4;--mu:#968d7f;--ch:#dcc394;--go:#c9a35e;
@@ -387,7 +399,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
         </div>
         <div class="grp">
           <span class="lb"><span>Gönderilecek mesaj</span></span>
-          <pre class="sum" id="sum"></pre>
+          <pre class="sum" id="sum" tabindex="0"></pre>
         </div>
         <a class="btn btn-p send" id="send" href="https://wa.me/905306284284" target="_blank" rel="noopener">WhatsApp'tan gönder</a>
       </form>

@@ -28,12 +28,20 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBFAF8">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="media/mimar/hero.webp" fetchpriority="high">
+<!-- ey-yazi: yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/intertight-tr-37513.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/intertight-1bf6b.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/inter-tr-e3f2b.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/inter-8143a.woff2" crossorigin>
 <style>
-:root{--bg:#FBFAF8;--paper:#FFFFFF;--ink:#111111;--ink2:#55524D;--mute:#8C8882;--line:#E7E4DF;--acc:#1C2E4A;--sand:#EFEAE2;--r:28px;--disp:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--pad:22px}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/inter-tr-e3f2b.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/inter-8143a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/intertight-tr-37513.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 600;font-display:swap;src:url(/media/fonts/d/intertight-1bf6b.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<link rel="preload" as="image" href="media/mimar/hero-m.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="media/mimar/hero.webp" media="(min-width:761px)" fetchpriority="high">
+<style>
+:root{--bg:#FBFAF8;--paper:#FFFFFF;--ink:#111111;--ink2:#55524D;--mute:#716e69;--line:#E7E4DF;--acc:#1C2E4A;--sand:#EFEAE2;--r:28px;--disp:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--pad:22px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
@@ -160,7 +168,7 @@ form{display:grid;gap:22px}
 .m2{display:flex;align-items:center;gap:16px}
 .m2 input[type=range]{flex:1;accent-color:var(--ink);min-height:auto;padding:0;border:0;background:none}
 .m2 output{font:600 22px/1 var(--disp);min-width:96px;text-align:right;letter-spacing:-.02em}
-form .btn{justify-self:start;background:#1F8F57;color:#fff;min-height:54px;padding:0 28px}
+form .btn{justify-self:start;background:#1c8250;color:#fff;min-height:54px;padding:0 28px}
 .msg{min-height:22px;font-size:14px;color:#B3261E}.msg.ok{color:#1F7A4A}
 .priv{font-size:12.5px;color:var(--mute)}
 @media(max-width:900px){.cgrid{grid-template-columns:1fr;gap:36px}}
@@ -176,6 +184,10 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:.14em}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .in{animation:none}.stage figure{transform:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 </style>
+<!-- ey-oto: dil seçilmemişse tarayıcının dili; Türkiye'deki İngilizce telefonlar ve arama robotları Türkçe görür -->
+<style>.ey-wait body{opacity:0}</style>
+<script>function eyDil(){var s=null,z='',n=(navigator.language||'tr').slice(0,2).toLowerCase();try{s=localStorage.getItem('ey-lang')}catch(e){}if(s)return s;try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n}
+(function(){var h=document.documentElement;if(eyDil()=='tr')return;function a(){h.classList.remove('ey-wait')}h.classList.add('ey-wait');document.addEventListener('DOMContentLoaded',a);setTimeout(a,2500)})();</script>
 </head>
 <body>
 <header class="hd" id="hd"><div class="wrap">
@@ -193,7 +205,7 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:.14em}
     <p class="lead in" style="animation-delay:.14s" data-i="h_p">Konuttan villaya, ofisten mağazaya; ışığı, malzemeyi ve gündelik hayatı birlikte düşünen projeler. İlk eskizden anahtar teslimine kadar tek ekip.</p>
     <div class="cta in" style="animation-delay:.2s"><a class="btn btn-d" href="#iletisim" data-i="c1">Proje görüşmesi planla</a><a class="btn btn-l" href="#projeler" data-i="c2">Projeleri gör</a></div>
   </div>
-  <div class="stage"><figure id="heroFig"><img src="media/mimar/hero.webp" width="1600" height="900" alt="Havuzlu, beyaz cepheli modern villa" fetchpriority="high"><figcaption data-i="h_cap">Yalı Evi · Kuşadası</figcaption></figure></div>
+  <div class="stage"><figure id="heroFig"><picture><source media="(max-width:760px)" srcset="media/mimar/hero-m.webp"><img src="media/mimar/hero.webp" width="1600" height="900" alt="Havuzlu, beyaz cepheli modern villa" fetchpriority="high"></picture><figcaption data-i="h_cap">Yalı Evi · Kuşadası</figcaption></figure></div>
 </section>
 
 <section class="sec" id="hizmet">
@@ -313,7 +325,7 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var q=new URLSearchParams(location.search),M=(q.get('m')||'').trim().slice(0,48),C=(q.get('c')||'').trim().slice(0,90);
 var NAME=M||'Nehir Mimarlık';
 var EN={lg:'Architects',n1:'Projects',n2:'Line to space',n3:'Services',n4:'Process',n5:'Contact',n6:'Enquire',h_e:'Architecture · Interiors · Build — Aydın and the Aegean coast',h1a:'Every space',h1b:'begins with a line.',h_p:'From homes and villas to offices and shops: projects that think about light, material and everyday life together. One team from the first sketch to the handover of the keys.',c1:'Plan a project meeting',c2:'See projects',h_cap:'Yalı House · Kuşadası',d_e:'What we do',d_h:'Three disciplines. One view.',d_p:'We design the shell, the life inside it and the site at the same table, so what is drawn is exactly what gets built.',d1:'Architecture',d1p:'Concept, construction and permit drawings for villas, houses, apartment and commercial buildings.',d2:'Interior design',d2p:'Spatial planning, furniture and lighting design, material selection and 3D visualisation.',d3:'Build & site',d3p:'Survey, quantities, coordination of trades and a weekly photo site report.',p_e:'Selected projects',p_h:'Every project, shaped by its owner.',f0:'All',f1:'Architecture',f2:'Interiors',pr1:'Olive Villa',pr1d:'Kuşadası · Architecture + interiors · 420 m²',pr2:'Terrace House',pr2d:'Didim · Architecture · 210 m²',pr3:'Garden House',pr3d:'Efeler, Aydın · Architecture · 260 m²',pr4:'Kordon Apartment',pr4d:'İzmir · Interiors · 165 m²',pr5:'Light Room',pr5d:'Söke · Interiors · 140 m²',pr6:'Law Office',pr6d:'Efeler, Aydın · Interiors · 180 m²',l_e:'Line to space',l_h:'First on paper. Then in your life.',l_p:'Drag the line: every decision made in the sketch is in the same place on handover day.',l_l:'Sketch',l_r:'Handover',s1:'Sketch & concept',s1p:'Hand drawings and a material board set the character of the space.',s2:'3D & detail',s2p:'Every corner is visualised; joinery, sockets and lighting drawn to the millimetre.',s3:'Build',s3p:'Drawings are taken to site; changes happen only with your written approval.',r_e:'Process',r_h:'From the first coffee to the keys.',r1:'Meeting & survey',r1p:'We visit the plot or space and draw up the brief and budget together.',r2:'Concept',r2p:'First presentation with plan options, sketches and material ideas.',r3:'Drawings & permits',r3p:'Concept, construction and structural coordination; we follow the permit process.',r4:'Build',r4p:'Trades, procurement and schedule in one hand; a weekly photo report.',r5:'Handover',r5p:'Snag list closed, care and maintenance file handed over.',t_e:'Studio',t_h:'A small team, great care.',t_p1:'With our team of architects and interior designers we take on a few projects at a time, so you speak to the same people at every stage.',t_p2:'We know the Aegean light, wind and materials, and have worked with local craftsmen for a long time.',k1:'Region',k1v:'Aydın, İzmir, Muğla',k2:'Project types',k2v:'Homes, villas, offices, shops, restaurants',k3:'First meeting',k3v:'At the studio or online',i_e:'Project meeting',i_h:'Tell us about your project.',i_p:'Make a few choices; your request reaches the studio on WhatsApp and we get back to you to arrange a meeting.',hrs:'Weekdays 09:00–18:30 · Saturday by appointment',q1:'Project type',o1:'Villa',o2:'Detached house',o3:'Apartment',o4:'Office',o5:'Shop / restaurant',q2:'Service',h1:'Architecture',h2:'Interiors',h3:'Both',q3:'Approximate area',q4:'When would you like to start?',z1:'Right away',z2:'In 1–3 months',z3:'Just researching',q5:'Full name',q6:'Phone',q7:'Location (district / area)',q8:'Tell us briefly (optional)',send:'Send on WhatsApp',priv:'Your details are only used for the meeting. Photos are illustrative; your site shows your own projects.',back:'← EY Studios sample work'};
-var lang='tr';try{var L=localStorage.getItem('ey-lang');if(L&&L!=='tr')lang='en'}catch(e){}
+var lang='tr';if(eyDil()!=='tr')lang='en';
 if(M||C)lang='tr';
 var orig={};$$('[data-i]').forEach(function(el,i){el.setAttribute('data-k',i);orig[i]=el.innerHTML});
 var en=function(){return lang==='en'};

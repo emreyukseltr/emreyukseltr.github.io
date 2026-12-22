@@ -30,12 +30,16 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 </script>
 <script>
 /* açılış: kazı videosu, tozun içinden hero açılır (azaltılmış hareket, veri tasarrufu ya da ?intro=0 ile kapalı) */
-try{var c=navigator.connection;if(!/[?&](intro=0|rm=1)/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&(c.saveData||/2g/.test(c.effectiveType||''))))document.documentElement.classList.add('intro')}catch(e){}
+try{var c=navigator.connection;if(!/[?&](intro=0|rm=1)/.test(location.search)&&matchMedia('(min-width:641px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&(c.saveData||/2g/.test(c.effectiveType||''))))document.documentElement.classList.add('intro')}catch(e){}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23121110'/%3E%3Cpath d='M10 46h30l-6-11H16z' fill='%23E2A100'/%3E%3Cpath d='M33 35l11-15 9 7-6 5' stroke='%23E2A100' stroke-width='4' fill='none'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<!-- ey-yazi: yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/archivo-tr-c422b.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/d/archivo-b9202.woff2" crossorigin>
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(/media/fonts/d/archivo-tr-c422b.woff2) format('woff2');unicode-range:U+011E-011F,U+0130-0131,U+015E-015F,U+20BA}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(/media/fonts/d/archivo-b9202.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{
   --ink:#121110;--ink2:#181715;--ink3:#201E1B;--sand:#ECE4D6;--sand2:#CDBFA8;--mute:#9D9485;
@@ -99,6 +103,9 @@ img,svg{display:block}
 /* hero (saha videosu) */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#2a1d14}
 .vbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);pointer-events:none;-webkit-touch-callout:none;background:#2a1d14}
+video.vbg{background:none;opacity:0;transition:opacity .5s}
+video.vbg.on{opacity:1}
+@media(max-width:640px) and (orientation:portrait){.vbg{object-position:50% 50%}}
 .hshade,.bshade{position:absolute;inset:0;pointer-events:none}
 .hshade{background:linear-gradient(180deg,rgba(18,17,16,.62) 0,rgba(18,17,16,0) 22%,rgba(18,17,16,0) 34%,rgba(18,17,16,.72) 64%,rgba(18,17,16,.95) 100%),radial-gradient(120% 90% at 50% 42%,transparent 50%,rgba(10,9,8,.5) 100%)}
 .hcap{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:130px var(--pad) max(9vh,76px)}
@@ -322,13 +329,13 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
 
 <!-- Video: Pexels (Pexels License) -->
 <div class="iov" id="iov" aria-hidden="true">
-  <video id="vk" muted playsinline preload="none" poster="media/hafriyat/kazi-intro.jpg" disablepictureinpicture disableremoteplayback></video>
+  <video id="vk" muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
   <canvas id="dust"></canvas>
 </div>
 
 <main id="top">
 <section class="hero" id="hero" aria-labelledby="h-hero">
-  <video class="vbg" id="vh" data-auto muted playsinline loop preload="none" poster="media/hafriyat/saha.jpg" style="--op:46% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback><source src="media/hafriyat/saha.mp4" type="video/mp4"></video>
+  <picture><source media="(max-width:640px) and (orientation:portrait)" srcset="media/hafriyat/saha-m.jpg"><img class="vbg" src="media/hafriyat/saha.jpg" alt="" width="1280" height="720" style="--op:46% 50%" fetchpriority="high" decoding="async"></picture><video class="vbg" id="vh" data-auto data-v="media/hafriyat/saha" data-t="" muted playsinline loop preload="none" style="--op:46% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
   <div class="hshade" aria-hidden="true"></div>
   <div class="hcap">
     <div class="in" id="hin">
@@ -347,7 +354,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
 
 <section class="film" id="saha" aria-label="Sahadan: kazıdan teslime">
   <article class="band" aria-labelledby="h-b1">
-    <video class="vbg" data-auto muted playsinline loop preload="none" poster="media/hafriyat/kazi.jpg" style="--op:64% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback><source src="media/hafriyat/kazi.mp4" type="video/mp4"></video>
+    <picture><source media="(max-width:640px) and (orientation:portrait)" srcset="media/hafriyat/kazi-m.jpg"><img class="vbg" src="media/hafriyat/kazi.jpg" alt="" width="1280" height="720" style="--op:64% 50%" loading="lazy" decoding="async"></picture><video class="vbg" data-auto data-v="media/hafriyat/kazi" data-t="" muted playsinline loop preload="none" style="--op:64% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
     <div class="bshade" aria-hidden="true"></div>
     <span class="bno" aria-hidden="true">01</span>
     <div class="wrap bwrap">
@@ -360,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
     </div>
   </article>
   <article class="band r bright" aria-labelledby="h-b2">
-    <video class="vbg" data-auto muted playsinline loop preload="none" poster="media/hafriyat/filo.jpg" style="--op:46% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback><source src="media/hafriyat/filo.mp4" type="video/mp4"></video>
+    <picture><source media="(max-width:640px) and (orientation:portrait)" srcset="media/hafriyat/filo-m.jpg"><img class="vbg" src="media/hafriyat/filo.jpg" alt="" width="1280" height="720" style="--op:46% 50%" loading="lazy" decoding="async"></picture><video class="vbg" data-auto data-v="media/hafriyat/filo" data-t="" muted playsinline loop preload="none" style="--op:46% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
     <div class="bshade" aria-hidden="true"></div>
     <span class="bno" aria-hidden="true">02</span>
     <div class="wrap bwrap">
@@ -373,7 +380,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
     </div>
   </article>
   <article class="band" aria-labelledby="h-b3">
-    <video class="vbg" data-auto muted playsinline loop preload="none" poster="media/hafriyat/saha5.jpg" style="--op:48% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback><source src="media/hafriyat/saha.mp4#t=5" type="video/mp4"></video>
+    <picture><source media="(max-width:640px) and (orientation:portrait)" srcset="media/hafriyat/saha5-m.jpg"><img class="vbg" src="media/hafriyat/saha5.jpg" alt="" width="1280" height="720" style="--op:48% 50%" loading="lazy" decoding="async"></picture><video class="vbg" data-auto data-v="media/hafriyat/saha" data-t="#t=5" muted playsinline loop preload="none" style="--op:48% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
     <div class="bshade" aria-hidden="true"></div>
     <span class="bno" aria-hidden="true">03</span>
     <div class="wrap bwrap">
@@ -724,7 +731,11 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
 
   /* ---------- videolar: yalnızca en çok görünen video oynar ---------- */
   var vids = [].slice.call(D.querySelectorAll('video[data-auto]')), R = vids.map(function () { return 0; }), hold = introOn;
+  /* telefon dikeyken aynı videonun kenarları kesilmiş, üçte bir boyuttaki hali iner */
+  var DIK = matchMedia('(max-width:640px) and (orientation:portrait)').matches;
+  function kaynak(v) { if (!v.src) { v.src = v.getAttribute('data-v') + (DIK ? '-m' : '') + '.mp4' + v.getAttribute('data-t'); v.addEventListener('playing', function () { v.classList.add('on'); }); } }
   function play(v) {
+    kaynak(v);
     if (v.preload !== 'auto') v.preload = 'auto';
     if (!v.paused) return;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
@@ -735,7 +746,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
     if (!LITE && !hold && !D.hidden) R.forEach(function (r, i) { if (r > br) { br = r; best = i; } });
     vids.forEach(function (v, i) { if (i === best) play(v); else pause(v); });
   }
-  if (!LITE && !introOn) vh.preload = 'auto';
+  if (!LITE && !introOn) { kaynak(vh); vh.preload = 'auto'; }
   if ('IntersectionObserver' in W) {
     var vio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { R[vids.indexOf(e.target)] = e.isIntersecting ? e.intersectionRatio : 0; });
@@ -750,7 +761,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
   if (!introOn) return;
 
   /* ---------- açılış ---------- */
-  var DUST0 = 1.8, SWAP = 2.75, END = 4.4;      // sn, kazı videosu oynamaya başladıktan sonra
+  var DUST0 = .75, SWAP = 1.65, END = 3.3;      // sn, kazı videosu oynamaya başladıktan sonra
   var phase = 1, t0 = 0, raf = 0, swapped = false, dust = null, waitT = 0;   // phase: 1 video bekleniyor, 2 oynuyor, 0 bitti
   function cleanSoon(ms) { setTimeout(function () { H.classList.remove('intro', 'rev', 'fast'); }, ms); }
   function release() {
@@ -762,7 +773,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
     }
   }
   function reveal(fast) {
-    hold = false; if (!LITE) vh.preload = 'auto'; pick();
+    hold = false; if (!LITE) { kaynak(vh); vh.preload = 'auto'; } pick();
     H.classList.add('rev'); if (fast) H.classList.add('fast');
     cleanSoon(fast ? 450 : (LAST + 1.15) * 1000);
   }
@@ -780,7 +791,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
     phase = 0; hold = false;
     H.classList.remove('intro', 'rev', 'fast');
     release();
-    if (!LITE) vh.preload = 'auto';
+    if (!LITE) { kaynak(vh); vh.preload = 'auto'; }
     pick();
   }
   function frame(now) {
@@ -793,7 +804,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
   function start() {
     if (phase !== 1) return;
     phase = 2; clearTimeout(waitT);
-    if (!LITE) vh.preload = 'auto';           // hero videosu açılış sürerken arabelleğe alınsın
+    if (!LITE) { kaynak(vh); vh.preload = 'auto'; }           // hero videosu açılış sürerken arabelleğe alınsın
     t0 = performance.now();
     raf = requestAnimationFrame(frame);
   }
@@ -881,11 +892,12 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { W.addEventListener(ev, skip, { passive: true }); });
   W.addEventListener('scroll', function () { if (W.pageYOffset > 2) skip(); }, { passive: true });
   hero.addEventListener('focusin', skip);
-  waitT = setTimeout(abort, 3000);
+  waitT = setTimeout(abort, 1600);
+  vk.poster = 'media/hafriyat/kazi-intro.jpg';
   vk.muted = true;
   vk.addEventListener('playing', start);
   vk.addEventListener('error', abort);
-  vk.src = 'media/hafriyat/kazi-intro.mp4';
+  vk.src = 'media/hafriyat/kazi-intro.mp4#t=1.05';
   var pr = vk.play(); if (pr && pr.catch) pr.catch(abort);
   try { dust = makeDust(cv); } catch (e) { dust = null; }
 })();
