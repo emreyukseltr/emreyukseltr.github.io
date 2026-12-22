@@ -76,7 +76,7 @@
   "dl_pide": "Pide och lahmacun",
   "dd_pide": "Meny, varukorg och beställning via WhatsApp med leveransuppgifter.",
   "dl_masa": "Kafé · QR-meny",
-  "dd_masa": "Gästen skannar QR-koden och beställningen kommer till WhatsApp med bordsnumret.",
+  "dd_masa": "Beställning plats för plats vid ett ritat bord, med ingredienser, allergener och delad nota.",
   "dl_kuafor": "Salong · barberare · naglar",
   "dd_kuafor": "Färglabb, tjänstekorg och bokning efter stylist och tid.",
   "dl_berber": "Barberare",

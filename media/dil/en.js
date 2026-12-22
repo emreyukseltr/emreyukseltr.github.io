@@ -76,7 +76,7 @@
   "dl_pide": "Pide & lahmacun",
   "dd_pide": "Menu, basket and WhatsApp orders with delivery details.",
   "dl_masa": "Café · QR menu",
-  "dd_masa": "Guests scan the QR; the order reaches you on WhatsApp with the table number.",
+  "dd_masa": "Orders placed seat by seat on a drawn table, with ingredients, allergens and a split bill.",
   "dl_kuafor": "Salon · barber · nails",
   "dd_kuafor": "Colour lab, service basket and booking by stylist and time.",
   "dl_berber": "Barber",

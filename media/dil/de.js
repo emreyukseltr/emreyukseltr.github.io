@@ -76,7 +76,7 @@
   "dl_pide": "Pide & Lahmacun",
   "dd_pide": "Speisekarte, Warenkorb und WhatsApp-Bestellung mit Lieferadresse.",
   "dl_masa": "Café · QR-Speisekarte",
-  "dd_masa": "Gäste scannen den QR-Code; die Bestellung kommt mit Tischnummer per WhatsApp an.",
+  "dd_masa": "Bestellung pro Sitzplatz am gezeichneten Tisch, mit Zutaten, Allergenen und geteilter Rechnung.",
   "dl_kuafor": "Friseur · Beautysalon",
   "dd_kuafor": "Farblabor, Leistungskorb und Termin nach Stylist und Uhrzeit.",
   "dl_berber": "Barbier",

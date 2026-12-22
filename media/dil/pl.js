@@ -76,7 +76,7 @@
   "dl_pide": "Pide i lahmacun",
   "dd_pide": "Menu, koszyk i zamówienia przez WhatsApp z danymi dostawy.",
   "dl_masa": "Kawiarnia · menu QR",
-  "dd_masa": "Gość skanuje kod QR, a zamówienie trafia na WhatsApp z numerem stolika.",
+  "dd_masa": "Zamówienie dla każdego miejsca przy narysowanym stole, składniki, alergeny i podzielony rachunek.",
   "dl_kuafor": "Salon · barber · paznokcie",
   "dd_kuafor": "Laboratorium koloru, koszyk usług i termin według stylisty i godziny.",
   "dl_berber": "Barber",

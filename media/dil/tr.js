@@ -76,7 +76,7 @@
   "dl_pide": "Pide ve lahmacun",
   "dd_pide": "Menü, sepet ve adresle birlikte WhatsApp siparişi.",
   "dl_masa": "Kafe · QR menü",
-  "dd_masa": "Müşteri QR’ı okutur, siparişi masa numarasıyla WhatsApp’a düşer.",
+  "dd_masa": "Masa üstünde kişi kişi sipariş, içerik ve alerjen bilgisi, paylaşılan hesap.",
   "dl_kuafor": "Kuaför · berber · tırnak",
   "dd_kuafor": "Renk laboratuvarı, hizmet sepeti, uzman ve saat seçerek randevu.",
   "dl_berber": "Berber",

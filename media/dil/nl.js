@@ -76,7 +76,7 @@
   "dl_pide": "Pide & lahmacun",
   "dd_pide": "Menu, winkelmand en WhatsApp-bestelling met bezorgadres.",
   "dl_masa": "Café · QR-menu",
-  "dd_masa": "Gasten scannen de QR-code; de bestelling komt met tafelnummer binnen via WhatsApp.",
+  "dd_masa": "Bestellen per stoel aan een getekende tafel, met ingrediënten, allergenen en gesplitste rekening.",
   "dl_kuafor": "Kapsalon · beautysalon",
   "dd_kuafor": "Kleurenlab, dienstenmandje en afspraak per stylist en tijd.",
   "dl_berber": "Barbier",

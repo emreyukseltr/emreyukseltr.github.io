@@ -76,7 +76,7 @@
   "dl_pide": "Pide și lahmacun",
   "dd_pide": "Meniu, coș și comenzi pe WhatsApp cu datele de livrare.",
   "dl_masa": "Cafenea · meniu QR",
-  "dd_masa": "Clientul scanează codul QR, iar comanda ajunge pe WhatsApp cu numărul mesei.",
+  "dd_masa": "Comandă pentru fiecare loc la o masă desenată, cu ingrediente, alergeni și notă împărțită.",
   "dl_kuafor": "Salon · frizerie · unghii",
   "dd_kuafor": "Laborator de culoare, coș de servicii și programare după stilist și oră.",
   "dl_berber": "Frizerie",
