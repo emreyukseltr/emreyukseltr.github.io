@@ -263,6 +263,9 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
 @media (max-height:620px) and (max-width:899px){.ch h1,.ch h2{font-size:clamp(34px,9.6vw,60px);margin-bottom:10px}.ch p{font-size:14.5px}.ch .acts{margin-top:14px}.hint{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hint::after{animation:none}.poster .pb,.poster .pp,.poster .rw{transition:none}}
 </style>
+<!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
+<style>.ey-wait body{opacity:0}</style>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/avukat-super'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=1';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 </head>
 <body>
 
@@ -641,5 +644,6 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
 <!-- ey-geri: telefonda geri bağlantısı birkaç saniye sonra küçük oka döner, düğmelerin üstünü kapatmaz -->
 <style>@media(max-width:640px),(max-height:640px){.demo-back.kucuk,.ey-demo-back.kucuk{box-sizing:border-box;width:42px;height:42px;min-height:0;padding:0;display:grid;place-items:center;font-size:0;border-radius:50%}.demo-back.kucuk *,.ey-demo-back.kucuk *{display:none}.demo-back.kucuk::before,.ey-demo-back.kucuk::before{content:"\2190";font-size:18px;line-height:1}}</style>
 <script>(function(){var b=document.querySelector('.demo-back,.ey-demo-back');if(!b)return;function k(){b.setAttribute('aria-label',b.textContent.trim());b.classList.add('kucuk');removeEventListener('scroll',k)}setTimeout(k,3500);setTimeout(function(){addEventListener('scroll',k,{passive:true})},900)})();</script>
+<!-- ey-dil-sec: altbilgide dil değiştirme --><script>(function(){var f=document.querySelectorAll('footer *'),k=null,i;for(i=0;i<f.length;i++)if(/Tasarım & geliştirme/.test(f[i].textContent)&&!/^(SCRIPT|STYLE)$/.test(f[i].nodeName))k=f[i];if(!k)return;var en=document.documentElement.hasAttribute('data-ey-en'),b=document.createElement('button');b.type='button';b.lang=en?'tr':'en';b.textContent=en?'Türkçe':'English';b.style.cssText='font:inherit;color:inherit;background:none;border:0;padding:8px 4px;margin-left:10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer';b.onclick=function(){try{localStorage.setItem('ey-lang',en?'tr':'en')}catch(e){}location.reload()};k.nodeName=='A'?k.parentNode.insertBefore(b,k.nextSibling):k.appendChild(b)})();</script>
 </body>
 </html>
