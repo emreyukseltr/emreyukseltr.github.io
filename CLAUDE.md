@@ -30,7 +30,7 @@ self-contained HTML file in the repo root.
   budget, no `backdrop-filter` over animated canvases, and pause rendering when off-screen.
 - **Demo conventions.** Demo pages are `noindex`. They have the fixed `← EY Studios örnek çalışma` link
   to `/`, an oval button that stays visible at the very bottom too (owner's request, 22 Dec): the `<!-- ey-geri -->` block
-  reserves 64 px under the footer so it never covers the credit "Tasarım & geliştirme: EY Studios". WhatsApp number is `905306284284`. The language choice is
+  reserves 58 px under the footer so it never covers the credit "Tasarım & geliştirme: EY Studios". WhatsApp number is `905306284284`. The language choice is
   stored in localStorage under `ey-lang`, and the default language is Turkish. Booking messages go
   to the business in Turkish.
 - **Home page language.** `eyPick()` (head of `index.html`, copied in `404.html`) opens the page in the visitor's browser
@@ -47,6 +47,10 @@ self-contained HTML file in the repo root.
   `data-tr` first. New Turkish text in such a demo needs a line in its file.
 - **Back link on phones.** The `← EY Studios örnek çalışma` text always stays visible (owner's request, 22 Dec: never shrink it to an arrow); the `<!-- ey-geri -->` block only makes it a little smaller. When something lies
   under it on the first screen and the bottom right corner is free, the block's script moves it to the right (`html.ey-sag`).
+- **Footers stay thin (owner's request, 22 Dec).** No giant brand words, photos or stacked columns: about 110-180 px on desktop and 140-300 px on phones
+  (legal and health texts may need more). Samples get this from `<!-- ey-alt -->`, written by `python3 araclar/altbilgi/uygula.py`; change it there.
+- **Jeweller demo.** `kuyumcu.html` first shows a picture of its own 3D ring (`media/kuyumcu/yuzuk-{d,m}.webp`), never a drawing. After changing the ring, the diamond or the first row of
+  `KD`/`KM`, run `node araclar/kuyumcu/ilk-kare.js`. The band is thin in the story and morphs into a plain wedding band in the designer. Cards move in whole steps, never half cut.
 - **Renovation demo.** The hero of `tadilat.html` stacks a drawing and the finished photo (`media/tadilat/cizim*.webp`, `mutfak-*.webp`, same frame, so replace
   them as a pair); the text exists twice, one copy per layer (the second is `aria-hidden`): change both.
 - **Dental demo film.** `dis-klinigi.html` (called `dis-klinigi-super.html` before 22 Dec 2026) draws ready-made frames from `media/dis/film/{d,m}/` (d 1920×1080, m 900×1500; positions in the
