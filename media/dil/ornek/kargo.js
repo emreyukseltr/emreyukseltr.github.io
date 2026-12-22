@@ -1,4 +1,13 @@
-eyOrnek({"Hızlı Kargo — Gönderi Takip ve Kurye · Aydın":"Hızlı Kargo — Parcel Tracking and Courier · Aydın",
+eyOrnek({"Komşu il":"Neighbouring province",
+"Şehir içi kurye":"City courier",
+"2 iş gününde teslim":"Delivered in 2 working days",
+"Ertesi gün teslim":"Next-day delivery",
+"Süreler örnektir; işletmenin kendi teslim süreleri girilir.":"Times are examples; the business enters its own delivery times.",
+"Bu yol için fiyat al":"Get a price for this route",
+"Çıkış ve varışı değiştir":"Swap origin and destination",
+"Haritada varış ilini seçin; paketin geçeceği yolu ve teslim süresini görün.":"Pick the destination on the map to see the route and delivery time.",
+"Paketiniz hangi yoldan gider?":"Which way does your parcel travel?",
+"Hızlı Kargo — Gönderi Takip ve Kurye · Aydın":"Hızlı Kargo — Parcel Tracking and Courier · Aydın",
 "Kargo Takip":"Track a Parcel",
 "Hizmetler":"Services",
 "Fiyat Al":"Get a Price",
@@ -102,4 +111,4 @@ eyOrnek({"Hızlı Kargo — Gönderi Takip ve Kurye · Aydın":"Hızlı Kargo �
 "Gönderinin nereye gideceğini yazın.":"Please enter where the parcel is going.",
 "Lütfen adınızı ve soyadınızı yazın.":"Please enter your full name.",
 "Tahmini teslim: bugün":"Estimated delivery: today",
-"Takip numarası 2 harf ve rakamlardan oluşur, örn. HK2611130042.":"A tracking number has 2 letters followed by digits, e.g. HK2611130042."},[]);
+"Takip numarası 2 harf ve rakamlardan oluşur, örn. HK2611130042.":"A tracking number has 2 letters followed by digits, e.g. HK2611130042."},[["^(\\d+) ilden geçerek$","Through $1 provinces"]]);

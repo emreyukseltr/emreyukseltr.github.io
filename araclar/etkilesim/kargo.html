@@ -1,0 +1,72 @@
+<style>
+#harita{background:var(--ink);color:#fff;overflow:hidden}
+#harita .sh{margin-bottom:1.4rem}#harita .sh p{color:#B8C1CC}
+.hrS{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.5fr) auto;gap:.8rem;align-items:end}
+.hrS label{font:600 .9rem/1.3 var(--sans);color:#B8C1CC;display:grid;gap:.45rem;min-width:0}
+.hrS select{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:var(--ink3);color:#fff;font:700 1.05rem var(--disp);padding:0 .9rem;cursor:pointer}
+.hrS select:focus-visible,#hrT:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#hrT{width:52px;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;display:grid;place-items:center;cursor:pointer}
+#hrT svg{width:22px;height:22px}
+.hrR{min-height:52px;padding-left:.8rem;display:grid;align-content:center;gap:.15rem}
+.hrR b{font:700 1.35rem/1.2 var(--disp);color:var(--amber)}.hrR span{color:#B8C1CC;font-size:.95rem}
+.hrM{position:relative;margin-top:1.2rem;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.hrM>svg{width:100%;height:auto;overflow:visible}
+.hrI path{fill:#252d39;stroke:#0E1116;stroke-width:2;transition:fill .7s}
+.hrI path.u{fill:#343f4f;transition-duration:.1s}
+.hrI path.g{fill:#8a6420;transition-duration:.25s}
+.hrI path.s{fill:var(--amber);transition-duration:.2s}
+.hrY{fill:none;stroke:var(--amber2);stroke-width:7;stroke-linecap:round}
+.hrG{fill:none;stroke:#000;stroke-opacity:.35;stroke-width:9;stroke-linecap:round}
+.hrE{position:absolute;left:0;top:0;padding:.45rem .8rem;border-radius:10px;background:#fff;color:#14171C;font:700 .95rem/1.1 var(--disp);white-space:nowrap;pointer-events:none;transition:opacity .25s}
+.hrE.a{background:var(--ink3);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.hrN{margin-top:1rem;color:#8f9aa6;font-size:.88rem}
+@media(max-width:900px){.hrS{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.hrR{grid-column:1/-1;padding-left:0;order:5}.hrS .btn{grid-column:1/-1;order:6}.hrM{margin:2.6rem -.9rem 0}}
+@media(max-width:400px){.hrS{gap:.5rem}.hrS select{font-size:1rem;padding:0 .6rem}#hrT{width:44px}}
+</style>
+<section id="harita">
+  <div class="wrap">
+    <div class="sh rv"><h2>Paketiniz hangi yoldan gider?</h2><p>Haritada varış ilini seçin; paketin geçeceği yolu ve teslim süresini görün.</p></div>
+    <div class="hrS">
+      <label>Nereden<select id="hrA"></select></label>
+      <button type="button" id="hrT" aria-label="Çıkış ve varışı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
+      <label>Nereye<select id="hrB"></select></label>
+      <div class="hrR" aria-live="polite"><b id="hrV"></b><span id="hrK"></span></div>
+      <a class="btn am" id="hrF" href="#fiyat">Bu yol için fiyat al</a>
+    </div>
+    <div class="hrM" id="hrM"><svg viewBox="30 270 2040 925" aria-hidden="true"></svg><span class="hrE a" id="hrEa"></span><span class="hrE" id="hrEb"></span></div>
+    <p class="hrN">Süreler örnektir; işletmenin kendi teslim süreleri girilir.</p>
+  </div>
+</section>
+<script>
+/* İl haritası: araclar/etkilesim/kargo-iller.js (sınırlar: turkey-map-react, MIT, © 2020 Erdi Gökçe) */
+(function(){var I=/*VERI*/{},d=document,$=function(i){return d.getElementById(i)},M=$('hrM'),v=M.firstChild,N='http://www.w3.org/2000/svg',az=matchMedia('(prefers-reduced-motion:reduce)').matches,A=8,B=60,yol=[],rf=0,k0=0,sure=1600,gor=0;
+var t='';I.forEach(function(q){t+='<path d="'+q[4]+'"/>'});
+v.innerHTML='<g id="hrU" transform="translate(0 16)" fill="#05070a" stroke="#05070a" stroke-width="5">'+t+'</g><g class="hrI">'+t+'</g><path class="hrG"/><path class="hrY"/><circle r="15" fill="#fff"/><circle r="11" fill="#FFB020" stroke="#fff" stroke-width="5"/><g><rect x="-17" y="-15" width="34" height="30" rx="5" fill="#E9B872" stroke="#fff" stroke-width="3"/><path d="M-4-14h8v12l-4-3-4 3z" fill="#9c6a2a"/></g>';
+var G=v.querySelector('.hrI').children,go=v.querySelector('.hrG'),yo=v.querySelector('.hrY'),ca=v.querySelectorAll('circle'),pk=v.lastChild,Z=I.map(function(q,i){return i}).sort(function(a,b){return I[a][0].localeCompare(I[b][0],'tr')}),op=Z.map(function(i){return'<option value="'+i+'">'+I[i][0]+'</option>'}).join('');
+$('hrA').innerHTML=$('hrB').innerHTML=op;
+try{var c=(new URLSearchParams(location.search).get('c')||'').toLocaleLowerCase('tr');I.forEach(function(q,i){if(c&&c.indexOf(q[0].toLocaleLowerCase('tr'))>=0)A=i})}catch(e){}if(A==B)B=5;
+function uz(a,b){return Math.hypot(I[a][1]-I[b][1],I[a][2]-I[b][2])}
+function bul(a,b){var m=I.map(function(){return 1e9}),o=[],s=I.map(function(){return 0}),i,k;m[a]=0;for(;;){k=-1;for(i=0;i<81;i++)if(!s[i]&&(k<0||m[i]<m[k]))k=i;if(k==b||m[k]>1e8)break;s[k]=1;I[k][3].forEach(function(j){var n=m[k]+uz(k,j);if(n<m[j]){m[j]=n;o[j]=k}})}for(i=[b];i[0]!=a;)i.unshift(o[i[0]]);return i}
+function et(e,i,ust){var w=M.clientWidth/2040,x=(I[i][1]-30)*w,y=(I[i][2]-270)*w,g=e.offsetWidth;x=Math.max(4,Math.min(M.clientWidth-g-4,x-g/2));e.style.transform='translate('+x.toFixed(1)+'px,'+(ust?y-e.offsetHeight-14:y+14).toFixed(1)+'px)'}
+function boya(k){for(var i=0;i<81;i++){var q=yol.indexOf(i);G[i].setAttribute('class',i==A||i==B&&k>=1?'s':q>0&&q<yol.length&&q/(yol.length-1)<=k?'g':'')}}
+var P=[];function nok(k){var a=I[A],b=I[B],m=1-k;return[m*m*a[1]+2*m*k*P[0]+k*k*b[1],m*m*a[2]+2*m*k*P[1]+k*k*b[2]]}
+function kare(k){var a=I[A],i,s='M'+a[1]+' '+a[2],g=s,p;for(i=1;i<=30;i++){p=nok(k*i/30);s+='L'+p[0].toFixed(1)+' '+p[1].toFixed(1);var u=k*i/30;g+='L'+(a[1]+(I[B][1]-a[1])*u).toFixed(1)+' '+(a[2]+(I[B][2]-a[2])*u+6).toFixed(1)}yo.setAttribute('d',s);go.setAttribute('d',g);p=nok(k);pk.setAttribute('transform','translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+') scale('+(M.clientWidth<700?1.7:1.15)+')');boya(k)}
+function adim(z){if(!k0)k0=z;var k=Math.min(1,(z-k0)/sure);kare(k<.5?2*k*k:1-Math.pow(2-2*k,2)/2);rf=k<1?requestAnimationFrame(adim):0;$('hrEb').style.opacity=k<.8?0:1}
+function kur(an){$('hrA').value=A;$('hrB').value=B;var a=I[A],b=I[B],u=uz(A,B);yol=bul(A,B);P=[(a[1]+b[1])/2,(a[2]+b[2])/2-Math.max(110,u*.5)];ca[0].setAttribute('cx',a[1]);ca[0].setAttribute('cy',a[2]);ca[1].setAttribute('cx',b[1]);ca[1].setAttribute('cy',b[2]);yo.style.strokeWidth=M.clientWidth<700?12:7;
+ $('hrV').textContent=A==B?'Aynı gün teslim':u<760?'Ertesi gün teslim':'2 iş gününde teslim';$('hrK').textContent=A==B?'Şehir içi kurye':yol.length==2?'Komşu il':(yol.length-2)+' ilden geçerek';
+ $('hrEa').textContent=a[0];$('hrEb').textContent=b[0];$('hrEb').hidden=A==B;var ust=a[2]<b[2];et($('hrEa'),A,ust);et($('hrEb'),B,!ust);
+ if(rf)cancelAnimationFrame(rf);rf=0;k0=0;sure=Math.min(2200,900+u*.9);if(az||an||A==B){kare(1);$('hrEb').style.opacity=1}else{kare(0);if(gor)rf=requestAnimationFrame(adim)}}
+function yer(e){var r=v.getBoundingClientRect(),x=30+(e.clientX-r.left)/r.width*2040,y=270+(e.clientY-r.top)/r.height*925,b=0,m=1e9;var h=d.elementFromPoint(e.clientX,e.clientY),i=h?[].indexOf.call(G,h):-1;if(i>=0)return i;I.forEach(function(q,i){var u=Math.hypot(q[1]-x,q[2]-y);if(u<m){m=u;b=i}});return m<90?b:-1}
+var u=-1,bs=0;function ustu(i){if(u>=0&&G[u].getAttribute('class')=='u')G[u].setAttribute('class','');u=i;if(i>=0&&!G[i].getAttribute('class'))G[i].setAttribute('class','u');}
+/* parmak sürerken üstündeki ilin adı büyük yazılır, bırakınca seçilir */
+M.addEventListener('pointerdown',function(e){bs=1;gez(e)},{passive:true});
+function gez(e){if(e.pointerType!='mouse'&&!bs)return;var i=yer(e);if(i==u)return;ustu(i);if(i>=0&&i!=A&&!rf){var q=$('hrEb');q.hidden=false;q.style.opacity=1;q.textContent=I[i][0];et(q,i,1)}}
+M.addEventListener('pointermove',gez,{passive:true});
+function geri(){bs=0;ustu(-1);if(!rf){var q=$('hrEb');q.textContent=I[B][0];q.hidden=A==B;et(q,B,I[A][2]>=I[B][2])}}
+M.addEventListener('pointerleave',geri);M.addEventListener('pointercancel',geri);
+M.addEventListener('pointerup',function(e){var i=yer(e);bs=0;ustu(-1);if(i>=0){B=i;kur()}});
+$('hrA').addEventListener('change',function(){A=+this.value;kur()});$('hrB').addEventListener('change',function(){B=+this.value;kur()});$('hrT').addEventListener('click',function(){var q=A;A=B;B=q;kur()});
+$('hrF').addEventListener('click',function(){$('qFrom').value=I[A][0];$('qTo').value=I[B][0]});
+kur(1);addEventListener('resize',function(){kur(1)});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){if(!rf)kur(1)});
+if('IntersectionObserver'in window)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){o.disconnect();gor=1;kur()}},{threshold:.5}).observe(M);else gor=1})();
+</script>
