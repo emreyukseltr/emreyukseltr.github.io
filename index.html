@@ -2076,12 +2076,14 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 
   if (stage && !reduce) {
     var tur = Array.prototype.slice.call(pBtns, 0, 6).map(function (b) { return +b.getAttribute('data-i'); }), sira = 0;  /* geniş ekranda görünen ilk 6 sektör */
-    cycleTimer = setInterval(function () {
+    var don = function () {
       if (document.hidden) return;
       sira = (sira + 1) % 6;
       setTheme(cur = tur[sira]);
       onceden(tur[(sira + 1) % 6]);
-    }, 3800);
+    };
+    /* ilk değişim yükleme ölçümüne karışmasın: 5 sn bekler. clearInterval bekleyen zamanlayıcıyı da durdurur */
+    cycleTimer = setTimeout(function () { cycleTimer = setInterval(don, 3800); }, 5000);
   }
 
   Array.prototype.forEach.call(pBtns, function (b) {
