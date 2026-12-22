@@ -25,7 +25,7 @@ self-contained HTML file in the repo root.
 - **Touch must work without a long press.** Use passive `touchstart`/`touchmove` for canvas effects,
   never block native scrolling, and disable text selection/callout on interactive heroes.
   Exception: a scroll-driven "film" section may limit each fast gesture to one chapter (see the
-  film script in `dis-klinigi-super.html`); it must release native scrolling at the film's start and end.
+  film script in `dis-klinigi.html`); it must release native scrolling at the film's start and end.
 - **Performance.** Keep WebGL/canvas pages smooth on phones: integer canvas sizes, a low pixel
   budget, no `backdrop-filter` over animated canvases, and pause rendering when off-screen.
 - **Demo conventions.** Demo pages are `noindex`. They have the fixed `← EY Studios örnek çalışma` link
@@ -46,7 +46,7 @@ self-contained HTML file in the repo root.
   change). The page script keeps working in Turkish, so WhatsApp messages stay Turkish; code that reads visible text must use
   `data-tr` first. New Turkish text in such a demo needs a line in its file.
 - **Back link on phones.** The `← EY Studios örnek çalışma` text always stays visible (owner's request, 22 Dec: never shrink it to an arrow); the `<!-- ey-geri -->` block only makes it a little smaller.
-- **Dental demo film.** `dis-klinigi-super.html` draws ready-made frames from `media/dis/film/{d,m}/` (d 1920×1080, m 900×1500; positions in the
+- **Dental demo film.** `dis-klinigi.html` (called `dis-klinigi-super.html` before 22 Dec 2026) draws ready-made frames from `media/dis/film/{d,m}/` (d 1920×1080, m 900×1500; positions in the
   `FP` list), no live 3D. To re-render: `cd araclar/dis-film; git show 8d35c68:dis-klinigi-super.html > h.html; patch h.html h.patch;
   node ren.js d|m; python3 web.py d|m` (last live-3D version of the page plus render hooks; delete `h.html` and `k_*` afterwards).
   `sw.js` skips these frames.
@@ -60,41 +60,19 @@ self-contained HTML file in the repo root.
   first. Headings use Onest 600 (`media/fonts/onest*.woff2`), never 700/800, max. ~4.5rem.
   No eyebrow labels above headings, no uppercase labels, no glow, ticker, grid pattern or scroll-reveal. Layout rules are in
   the "Sayfa düzeni" block at the end of the page's `<style>`. The share image is `og-image.jpg` (`og-image.png` is the old one, kept for old links).
-- `zeynep_alkoc.html` is now only a redirect to https://zeynepalkoc.av.tr (live since 14 Dec, CRLF line endings — preserve
-  them). Her site lives in the separate repo `emreyukseltr/zeynepalkoc` (CNAME zeynepalkoc.av.tr); make her changes there.
-  Her requests (13 Nov): no quotes/aphorisms, no script signature of her name, title written as "Arabulucu Avukat", address
-  "1. Noterliğin yanı, No: 2". A professional photo is coming to replace zeynep.jpg.
-- Luna Bijuteri's shop lives only at lunabijuteri.com, served from the separate repo `emreyukseltr/lunabijuteri`
-  (index.html, images in `img/`). Make every Luna change there. Products live in `products.json` (deleted ones go to `trash.json`, restorable in the panel; index.html keeps an inline
-  fallback list, used only if products.json fails to load); Yağmur edits them herself at lunabijuteri.com/panel.html, which writes to the repo through the GitHub API with a
-  fine-grained token (never handle or store that token). The owner locks the token with Yağmur's own password at
-  panel.html?kurulum (`panel-key.json` holds only the AES-GCM ciphertext); she logs in with the password. Her IBAN for
-  havale/EFT lives in `settings.json`, editable in the panel. She paid the 2.000 TL panel fee on 15 Dec 2026. Both free revisions are now used (2nd on 18 Dec: order codes + Facebook link); every further change is 500 TL. `luna.html` here is just a redirect to
-  lunabijuteri.com (noindex). Deal: 8.500 TL total, fully paid (last 3.000 on 10 Nov 2026); 2 free bulk
-  updates (one used on 10 Nov), then 500 TL per bulk update, or a one-time 2.000 TL self-service product panel. Products follow
-  Yağmur's stock table: each has a code (e.g. ELK003KK). Since 18 Dec 2026, at Yağmur's request, WhatsApp order and product-question messages show the code as "[Kod: ...]" after the name; product cards still show names only. Product names come from Yağmur herself.
+- **Client sites live in their own repos; make client changes there.** `luna.html` → lunabijuteri.com (`emreyukseltr/lunabijuteri`),
+  `zeynep_alkoc.html` → zeynepalkoc.av.tr (`emreyukseltr/zeynepalkoc`, CRLF line endings, preserve them), `tarhan.html` →
+  tarhangida.com (`emreyukseltr/tarhangida`): here they are only redirects. Never handle or store a client's panel token.
+- **This repo and this file are public.** No client details, prices, payments, contact data, prospect names or sales notes here.
+  `_config.yml` keeps `CLAUDE.md`, `araclar/` and changelogs off the website, but the repo itself can still be read by anyone.
 
 ## Workflow
 
-- **Start of every session:** read the private handover note in the Teklif Defteri artifact (collection `notes`,
-  doc `handover`) with ArtifactData before answering. It holds open jobs and client context; never ask the owner
-  to repeat it, and keep it updated there (never in this public repo) when a job moves forward.
-
+- **Start of every session:** read the private notes in the owner's Teklif Defteri artifact
+  (https://claude.ai/artifact/Pyk8zdrZEnmW6h4y75F1Wn, collection `notes`: docs `handover` and `kurallar`) with ArtifactData
+  before answering. They hold open jobs, client context and the sales rules; never ask the owner to repeat them, and keep them
+  updated there (never in this public repo) when a job moves forward.
+- **Before writing any offer** read `notes/kurallar`; every approved offer is logged in the same artifact (collection `outreach`).
 - Develop on the working branch, then fast-forward `main` (the owner approved direct publishing).
 - Talk to the owner in Turkish. When writing messages in another language for them, always add a
   Turkish translation below.
-- Sales outreach is an ongoing A/B test of opening angles. Every offer message the owner approves
-  is logged (business, sector, city, channel, opening angle, offer, full text, status) in the
-  owner's private "Teklif Defteri" artifact: https://claude.ai/artifact/Pyk8zdrZEnmW6h4y75F1Wn
-  (collection `outreach`). Give each new batch different opening angles; when a prospect replies,
-  read the log, say which angle worked and update its status. Never put prospect data in this repo.
-  Exception: a prospect's own logo for a sales preview may go in `onizleme/` (loaded by `taki.html?lg=`);
-  delete it if the deal does not happen.
-- Before writing any offer, check yourself (never ask the owner) whether the prospect already has a site: query
-  dns.google (allowed host) for name combinations (ad+soyad, soyad, dr/opdr/uzmdr/prof/av/dt + soyad, + branş) across
-  .com .com.tr .net .tr .av.tr .dr.tr .gen.tr .org .info, and web-search the name with city and specialty. Report only
-  real matches; parked domains (dns-parking, parity, afternic) don't count.
-- Every offer message includes both the prospect's own demo link and a live client site as proof
-  ("şu an yayında olan bir müşterimizin sitesi", e.g. lunabijuteri.com for shops/jewellery), plus
-  eystudios.com.tr and @eystudios.tr. Write to people the owner already knows from his personal
-  Instagram account; to strangers from @eystudios.tr.

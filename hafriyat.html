@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="tr">
+<!doctype html>
+<html lang="tr" class="no-js">
 <head>
 <meta charset="utf-8">
 <!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
@@ -19,276 +19,436 @@
 <noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
 <!-- /ey-guard -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nova Hafriyat — Kazı, Yıkım & İş Makinesi Kiralama</title>
-<meta name="description" content="Temel kazısı, yıkım, dolgu ve iş makinesi kiralama. İşinizi seçin, teklifinizi WhatsApp'tan tek dokunuşla isteyin.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#111214">
+<title>Nova Hafriyat — Kazı, Yıkım & İş Makinesi Kiralama</title>
+<meta name="description" content="Temel kazısı, bina yıkımı, dolgu & tesviye, kanal kazısı ve operatörlü iş makinesi kiralama. Ücretsiz keşif, teklif WhatsApp'tan tek dokunuşla.">
+<meta name="theme-color" content="#121110">
+<meta name="color-scheme" content="dark">
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111214'/%3E%3Cpath d='M12 44h28l-6-12H18z' fill='%23F5B301'/%3E%3Cpath d='M34 32l10-14 8 6-6 4' stroke='%23F5B301' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script>
+/* açılış: kazı videosu, tozun içinden hero açılır (azaltılmış hareket, veri tasarrufu ya da ?intro=0 ile kapalı) */
+try{var c=navigator.connection;if(!/[?&](intro=0|rm=1)/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&(c.saveData||/2g/.test(c.effectiveType||''))))document.documentElement.classList.add('intro')}catch(e){}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23121110'/%3E%3Cpath d='M10 46h30l-6-11H16z' fill='%23E2A100'/%3E%3Cpath d='M33 35l11-15 9 7-6 5' stroke='%23E2A100' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
 :root{
-  --bg:#111214; --bg2:#18191C; --card:#1D1F23; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
-  --tx:#F3F2EE; --mute:#9B9A94; --y:#F5B301; --y-hi:#FFC933; --y-d:#C98F00;
-  --disp:'Oswald', 'Arial Narrow', system-ui, sans-serif; --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --pad:clamp(16px, 5vw, 64px); --r:6px;
+  --ink:#121110;--ink2:#181715;--ink3:#201E1B;--sand:#ECE4D6;--sand2:#CDBFA8;--mute:#9D9485;
+  --y:#E2A100;--y2:#F2B526;--line:rgba(236,228,214,.1);--line2:rgba(236,228,214,.2);
+  --disp:'Archivo','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(16px,5vw,72px);--r:4px;--ease:cubic-bezier(.2,.7,.1,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font:400 16px/1.65 var(--sans);overflow-x:hidden;overflow-wrap:break-word}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ink);scroll-padding-top:calc(88px + env(safe-area-inset-top,0px))}
+body{background:var(--ink);color:var(--sand);font:400 16px/1.62 var(--sans);overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-.disp{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1}
-.kick{font:600 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--y)}
-h2.disp{font-size:clamp(34px,6.4vw,62px);margin:12px 0 14px}
-h2 em,h1 em{font-style:normal;color:var(--y)}
-.lead{color:var(--mute);max-width:620px}
-section{padding:clamp(64px,10vw,116px) 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r);font:600 15px/1 var(--sans);text-decoration:none;transition:background .2s,transform .2s;-webkit-tap-highlight-color:transparent;text-align:center}
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--y);color:#111;padding:10px 14px;border-radius:var(--r);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.disp{font-family:var(--disp);font-stretch:72%;font-weight:700;letter-spacing:-.012em;line-height:.96;hyphens:auto;-webkit-hyphens:auto}
+.disp em{font-style:normal;color:var(--y)}
+.kick{font:600 11.5px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--y)}
+.kick .dim{color:var(--mute)}
+.lead{color:var(--sand2);max-width:600px;font-size:clamp(16px,1.6vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:var(--r);font:600 15px/1.1 var(--sans);text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);-webkit-tap-highlight-color:transparent;text-align:center;white-space:nowrap}
 .btn:active{transform:scale(.97)}
-.btn-y{background:var(--y);color:#111}
-.btn-y:hover{background:var(--y-hi)}
-.btn-o{border:1px solid var(--line2)}
-.btn-o:hover{background:rgba(255,255,255,.06)}
-.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,#111 18px 36px)}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-y{background:var(--y);color:#15120c}
+.btn-y:hover{background:var(--y2)}
+.btn-o{border:1px solid var(--line2);color:var(--sand)}
+.btn-o:hover{border-color:var(--sand2);background:rgba(236,228,214,.05)}
 
-.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:12px;padding:14px var(--pad);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.hdr.solid{background:rgba(17,18,20,.94);border-color:var(--line)}
-.brand{font:700 21px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:14px var(--pad);padding-top:calc(14px + env(safe-area-inset-top,0px));transition:background .35s,border-color .35s,opacity .6s;border-bottom:1px solid transparent}
+.hdr.solid{background:#121110;border-color:var(--line)}
+.brand{font-family:var(--disp);font-stretch:72%;font-weight:800;font-size:22px;line-height:1.3;padding:.06em 0;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand i{font-style:normal;color:var(--y)}
-.hdr .btn{min-height:42px;padding:0 16px;font-size:14px;flex:none}
+.nav{display:flex;gap:26px;font-size:14px}
+.nav a{text-decoration:none;color:var(--sand2);position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover{color:var(--sand)}
+.nav a:hover::after{transform:none}
+.hbtn{min-height:42px;padding:0 18px;font-size:14px;flex:none}
 
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 50px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 50% at 78% 60%,rgba(245,179,1,.16),transparent 70%),linear-gradient(180deg,transparent 60%,rgba(0,0,0,.4))}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;width:100%}
-.hero h1{font-size:clamp(44px,8.8vw,98px);margin:16px 0 18px}
-.hero .lead{font-size:clamp(16px,2.2vw,19px)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--mute);font-size:14px}
-.meta b{color:var(--tx)}
-.dig{position:relative;aspect-ratio:1.35/1}
-.dig svg{width:100%;height:100%;overflow:visible}
-.arm{transform-origin:212px 150px;animation:arm 5s ease-in-out infinite}
-.stick{transform-origin:318px 92px;animation:stick 5s ease-in-out infinite}
-.bucket{transform-origin:392px 178px;animation:bucket 5s ease-in-out infinite}
-@keyframes arm{0%,100%{transform:rotate(0)}45%{transform:rotate(9deg)}70%{transform:rotate(-4deg)}}
-@keyframes stick{0%,100%{transform:rotate(0)}45%{transform:rotate(14deg)}70%{transform:rotate(-8deg)}}
-@keyframes bucket{0%,100%{transform:rotate(0)}45%{transform:rotate(-22deg)}70%{transform:rotate(18deg)}}
-.dust{animation:dust 5s ease-in-out infinite}
-@keyframes dust{0%,35%,100%{opacity:0;transform:translateY(0)}50%{opacity:.6}70%{opacity:0;transform:translateY(-14px)}}
-.rod{animation:rod 4s ease-in-out infinite}
-@keyframes rod{0%,100%{transform:translateY(0)}50%{transform:translateY(26px)}}
-.bit{transform-box:fill-box;transform-origin:center;animation:bit .5s linear infinite}
-@keyframes bit{to{transform:scaleX(-1)}}
-.paused .arm,.paused .stick,.paused .bucket,.paused .dust,.paused .rod,.paused .bit{animation-play-state:paused}
+/* açılış katmanı: kazı videosu + toz (yalnızca açılışta) */
+.iov{position:fixed;inset:0;z-index:80;display:none;pointer-events:none;background:#2a1d14;overflow:hidden}
+.intro .iov{display:block}
+.iov video,.iov canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.iov video{object-fit:cover;object-position:68% 50%;transition:opacity .3s linear}
+.iov.swap{background:transparent}
+.iov.swap video{opacity:0}
+.iov.out{opacity:0;transition:opacity .3s}
+.intro:not(.rev) .hdr,.intro:not(.rev) .demo-back,.intro .hint{opacity:0}
+.w{display:inline-block}
+.intro .iv{opacity:0;transform:translate3d(0,.45em,0)}
+.intro.rev .iv{opacity:1;transform:none;transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.intro.fast .iv{transition-duration:.35s;transition-delay:0s}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
-.stats div{padding:26px 12px;text-align:center;border-right:1px solid var(--line)}
+/* hero (saha videosu) */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#2a1d14}
+.vbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);pointer-events:none;-webkit-touch-callout:none;background:#2a1d14}
+.hshade,.bshade{position:absolute;inset:0;pointer-events:none}
+.hshade{background:linear-gradient(180deg,rgba(18,17,16,.62) 0,rgba(18,17,16,0) 22%,rgba(18,17,16,0) 34%,rgba(18,17,16,.72) 64%,rgba(18,17,16,.95) 100%),radial-gradient(120% 90% at 50% 42%,transparent 50%,rgba(10,9,8,.5) 100%)}
+.hcap{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:130px var(--pad) max(9vh,76px)}
+.hcap .in{max-width:720px}
+.hero h1{font-size:clamp(40px,6vw,86px);margin:12px 0}
+.hero p.t{color:#ddd2c1;font-size:clamp(15px,1.3vw,17px);max-width:500px}
+.hero .kick,.hero h1,.hero p.t{text-shadow:0 2px 22px rgba(10,8,6,.6)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips li{font:600 12px/1 var(--sans);letter-spacing:.03em;padding:8px 11px;border:1px solid rgba(236,228,214,.3);border-radius:99px;color:var(--sand);background:rgba(18,17,16,.5)}
+.chips li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--y);margin-right:7px;vertical-align:1px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hint{position:absolute;z-index:1;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:600 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(236,228,214,.75);transition:opacity .5s;pointer-events:none}
+.hint i{width:1px;height:38px;background:linear-gradient(var(--sand),transparent);transform-origin:top;animation:hint 2.2s var(--ease) infinite}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hint.off{opacity:0}
+
+/* sahadan: sinematik video bantları (yalnızca görünen video oynar) */
+.band{position:relative;min-height:clamp(560px,92vh,980px);display:flex;align-items:flex-end;overflow:hidden;background:#1a1612}
+.bshade{background:linear-gradient(180deg,var(--ink) 0,rgba(18,17,16,0) 18%,rgba(18,17,16,0) 42%,rgba(18,17,16,.74) 80%,var(--ink) 100%),radial-gradient(130% 100% at 50% 40%,transparent 48%,rgba(10,9,8,.55) 100%)}
+.band.bright .bshade{background:linear-gradient(180deg,var(--ink) 0,rgba(18,17,16,.34) 18%,rgba(18,17,16,.3) 40%,rgba(18,17,16,.84) 78%,var(--ink) 100%),radial-gradient(130% 100% at 50% 40%,rgba(10,9,8,.1) 40%,rgba(10,9,8,.62) 100%)}
+.bwrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(56px,10vh,120px)}
+.bcard{max-width:560px;background:rgba(18,17,16,.85);border:1px solid var(--line);border-left:2px solid var(--y);padding:28px 30px 30px}
+.band.r .bcard{margin-left:auto}
+.bcard h2{font-size:clamp(34px,4.6vw,64px);margin:12px 0}
+.bcard p.t{color:var(--sand2);font-size:clamp(15px,1.3vw,17px)}
+.spec{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.spec b{color:var(--sand);font-weight:600}
+.bcard .cta{margin-top:22px}
+.bno{position:absolute;z-index:1;top:clamp(64px,12vh,140px);right:var(--pad);font-family:var(--disp);font-stretch:72%;font-weight:800;font-size:clamp(84px,15vw,230px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(236,228,214,.42);pointer-events:none}
+.band.r .bno{right:auto;left:var(--pad)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:clamp(28px,4vw,48px) var(--pad);border-right:1px solid var(--line)}
 .stats div:last-child{border-right:0}
-.stats b{display:block;font:700 clamp(30px,4.6vw,46px)/1 var(--disp);color:var(--y)}
-.stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.stats b{display:block;font-family:var(--disp);font-stretch:72%;font-weight:700;font-size:clamp(44px,6vw,84px);line-height:.9;color:var(--sand);letter-spacing:-.02em}
+.stats b small{font-size:.45em;color:var(--y);margin-left:4px;letter-spacing:0}
+.stats span{display:block;margin-top:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative;overflow:hidden}
-.card::after{content:"";position:absolute;left:0;top:0;width:4px;height:0;background:var(--y);transition:height .4s}
-.card:hover::after{height:100%}
-.card .n{font:700 14px/1 var(--disp);color:var(--y);letter-spacing:.1em}
-.card h3{font:600 23px/1.15 var(--disp);text-transform:uppercase;margin:12px 0 8px}
-.card p{color:var(--mute);font-size:15px}
+section.sec{padding:clamp(80px,11vw,150px) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 60px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.sh h2{font-size:clamp(40px,6.4vw,92px);margin-top:14px}
 
-.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
-.mc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.mc .pic{height:150px;background:linear-gradient(160deg,#26282D,#17181B);display:grid;place-items:center;border-bottom:1px solid var(--line)}
-.mc .pic svg{width:70%;max-width:220px;height:auto}
-.mc .bd{padding:18px 20px 20px}
-.mc h3{font:600 21px/1.15 var(--disp);text-transform:uppercase}
-.mc p{color:var(--mute);font-size:14px;margin-top:4px}
-.mc .tg{display:inline-block;margin-top:12px;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#111;background:var(--y);padding:6px 9px;border-radius:4px}
-.fnote{font-size:13px;color:var(--mute);margin-top:14px}
+/* services */
+.svc{list-style:none;border-top:1px solid var(--line2)}
+.svc li{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:20px 30px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);position:relative}
+.svc li::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.svc li:hover::before{transform:none}
+.svc .n{font:600 13px/1 var(--sans);letter-spacing:.12em;color:var(--y)}
+.svc h3{font-family:var(--disp);font-stretch:72%;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1;transition:transform .5s var(--ease)}
+.svc li:hover h3{transform:translateX(8px)}
+.svc p{color:var(--sand2);font-size:15.5px}
+.svc .tg{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 
-.quote{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px;margin-top:38px;align-items:start}
+/* fleet */
+.fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.mc{background:var(--ink);padding:28px 28px 30px;display:flex;flex-direction:column;transition:background .4s}
+.mc:hover{background:var(--ink2)}
+.mc svg{width:100%;max-width:240px;height:auto;aspect-ratio:160/96;color:var(--sand2);margin:4px 0 22px}
+.mc svg .ac{stroke:var(--y)}
+.mc .no{font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--mute)}
+.mc h3{font-family:var(--disp);font-stretch:72%;font-weight:700;font-size:clamp(26px,2.4vw,32px);line-height:1;margin:10px 0 14px}
+.mc dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.mc dt{color:var(--mute)}
+.mc dd{text-align:right;color:var(--sand)}
+.mc .tg{align-self:flex-start;margin-top:18px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--y);border:1px solid rgba(226,161,0,.45);padding:7px 10px;border-radius:99px}
+.fnote{font-size:13px;color:var(--mute);margin-top:16px}
+
+/* quote */
+.quote{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
 .quote>*{min-width:0}
-.fc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3.4vw,30px)}
-.fl{display:block;font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:22px 0 12px}
+.fc{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3.4vw,36px)}
+.fl{display:block;font:600 11.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:26px 0 12px}
 .fl:first-child{margin-top:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{border:1px solid var(--line2);border-radius:var(--r);padding:10px 14px;font-size:15px;transition:all .2s}
-.opt[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:#111;font-weight:600}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.inp{width:100%;min-width:0;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r);padding:14px;font-size:16px;min-height:52px;-webkit-appearance:none;appearance:none}
-textarea.inp{min-height:90px;resize:vertical}
+.opt{border:1px solid rgba(236,228,214,.34);border-radius:99px;padding:12px 16px;font-size:15px;line-height:1.25;transition:background .2s,border-color .2s,color .2s;text-align:left}
+.opt:hover{border-color:var(--sand2)}
+.opt[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:#15120c;font-weight:600}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.inp{width:100%;min-width:0;background:var(--ink);border:1px solid rgba(236,228,214,.34);border-radius:var(--r);padding:14px;font-size:16px;min-height:52px;-webkit-appearance:none;appearance:none;color-scheme:dark}
+textarea.inp{min-height:96px;resize:vertical}
 .inp:focus{outline:none;border-color:var(--y)}
-.sum{position:sticky;top:84px;background:var(--y);color:#111;border-radius:var(--r);padding:26px}
-.sum h3{font:700 22px/1 var(--disp);text-transform:uppercase;margin-bottom:14px}
-.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px;margin-bottom:18px}
-.sum dt{opacity:.65}
+.inp::placeholder{color:#958c7e}
+.inp[aria-invalid="true"]{border-color:#e0703a}
+.ferr{color:#f0a070;font-weight:600;font-size:14px;margin-top:8px}
+.ferr:empty{display:none}
+.sum{position:sticky;top:90px;background:var(--y);color:#15120c;border-radius:var(--r);padding:28px}
+.sum h3{font-family:var(--disp);font-stretch:72%;font-weight:800;font-size:30px;line-height:1;margin-bottom:18px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 14px;font-size:14.5px;margin-bottom:20px;border-top:1px solid rgba(21,18,12,.2);padding-top:16px}
+.sum dt{opacity:.78}
 .sum dd{text-align:right;font-weight:600}
-.sum .btn{width:100%;background:#111;color:var(--y)}
+.sum .btn{width:100%;background:#15120c;color:var(--y);white-space:normal}
 .sum .btn:hover{background:#000}
 .err{font-weight:700;font-size:14px;min-height:1.3em;margin-top:10px;text-align:center}
-.sum .note{font-size:12.5px;opacity:.75;text-align:center;margin-top:8px}
+.sum .note{font-size:12.5px;opacity:.75;text-align:center;margin-top:6px}
 
-.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.areas span{border:1px solid var(--line2);border-radius:99px;padding:8px 14px;font-size:14px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px;counter-reset:s}
-.steps li{list-style:none;border-top:3px solid var(--y);padding-top:16px}
-.steps li::before{counter-increment:s;content:"0" counter(s);font:700 32px/1 var(--disp);color:var(--y);display:block;margin-bottom:8px}
-.steps b{display:block;font-size:17px;margin-bottom:4px}
-.steps p{color:var(--mute);font-size:14.5px}
+/* process */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line2);counter-reset:s}
+.steps li{padding:28px 28px 8px 0;position:relative}
+.steps li+li{padding-left:28px;border-left:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:"0" counter(s);display:block;font-family:var(--disp);font-stretch:72%;font-weight:700;font-size:clamp(56px,6vw,88px);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(226,161,0,.7);margin-bottom:18px}
+.steps b{display:block;font-size:18px;margin-bottom:6px}
+.steps p{color:var(--sand2);font-size:15px}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.areas span{border:1px solid var(--line2);border-radius:99px;padding:8px 14px;font-size:14px;color:var(--sand2)}
 
-.faq{max-width:820px;margin-top:30px}
-.faq details{border-bottom:1px solid var(--line2)}
-.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;position:relative}
+/* faq */
+.faq{border-top:1px solid var(--line2)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 48px 24px 0;font-size:clamp(17px,1.6vw,20px);font-weight:600;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:4px;top:15px;font-size:26px;color:var(--y);transition:transform .25s}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--y),var(--y)) center/14px 1.5px no-repeat,linear-gradient(var(--y),var(--y)) center/1.5px 14px no-repeat;transition:transform .35s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{color:var(--mute);padding:0 0 20px}
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
-.vbt{display:grid;gap:10px;margin-top:18px}
+.faq p{color:var(--sand2);padding:0 0 24px;max-width:760px}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px 72px}
 
-footer{border-top:1px solid var(--line);padding:64px 0 calc(34px + env(safe-area-inset-bottom,0px));overflow:hidden}
-.fbig{font:700 clamp(40px,11vw,150px)/.9 var(--disp);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(245,179,1,.35);white-space:nowrap;text-align:center;margin-bottom:38px}
+/* contact */
+.visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.vc{background:var(--ink);padding:30px}
+.vc h3{font:600 11.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.vc p{font-size:17px}
+.vc .btn{margin-top:22px;width:100%}
+.ctaband{margin-top:clamp(64px,9vw,120px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;border-top:1px solid var(--line2);padding-top:36px}
+.ctaband h2{font-size:clamp(40px,7vw,104px);max-width:900px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.fbig{font-family:var(--disp);font-stretch:72%;font-weight:800;font-size:clamp(48px,14vw,210px);line-height:.86;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(226,161,0,.42);white-space:nowrap;text-align:center;margin-bottom:44px;letter-spacing:-.01em}
 .frow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:22px}
-.frow a{color:var(--tx);text-underline-offset:4px}
-.demo-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:rgba(243,242,238,.95);color:#111;font:600 12px/1 var(--sans);padding:11px 15px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.frow a{color:var(--sand);text-underline-offset:4px}
+.demo-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:rgba(236,228,214,.95);color:#121110;font:600 12px/1 var(--sans);padding:11px 15px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.1,1)}
+.rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.arm,.stick,.bucket,.dust,.rod,.bit{animation:none}html{scroll-behavior:auto}}
+.no-js .rv{opacity:1;transform:none}
 
-@media (max-width:960px){
-  .hero .wrap{grid-template-columns:1fr}
-  .dig{order:-1;max-width:520px;width:100%;margin:0 auto -10px}
-  .hero{min-height:auto;padding-top:92px}
-  .svc,.fleet{grid-template-columns:1fr 1fr}
-  .quote,.visit{grid-template-columns:minmax(0,1fr)}
-  .sum{position:static}
-  .steps{grid-template-columns:1fr 1fr}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .hint i{animation:none}
+  .svc li::before,.svc h3,.btn svg{transition:none}
 }
-@media (max-width:600px){
-  .svc,.fleet,.steps,.row2{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
+@media (max-width:1020px){
+  .nav{display:none}
+  .quote{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static}
+  .fleet{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps li:nth-child(3){padding-left:0;border-left:0}
+  .visit{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .svc li{grid-template-columns:52px minmax(0,1fr) minmax(0,1.2fr)}
+  .svc .tg{display:none}
+}
+@media (max-width:760px){
+  .hcap{padding:110px var(--pad) calc(72px + env(safe-area-inset-bottom,0px))}
+  .hero h1{font-size:clamp(36px,10.6vw,52px);margin:10px 0 8px}
+  .hero p.t,.bcard p.t{font-size:14.5px}
+  .chips{margin-top:12px}
+  .cta{margin-top:18px}
+  .cta .btn{flex:1 1 auto;min-height:46px;padding:0 16px}
+  .hint{display:none}
+  .band{min-height:88vh;min-height:88svh}
+  .bwrap{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .bcard{padding:18px 18px 20px}
+  .bcard h2{font-size:clamp(30px,8.6vw,42px);margin:10px 0 8px}
+  .spec{font-size:12px;margin-top:12px;padding-top:10px}
+  .bno{font-size:76px;top:calc(76px + env(safe-area-inset-top,0px))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats div:nth-child(2){border-right:0}
   .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .cta .btn{flex:1 1 100%}
-  .hdr .btn{padding:0 12px}
-  .brand{font-size:18px}
+  .sh{grid-template-columns:minmax(0,1fr)}
+  .svc li{grid-template-columns:40px minmax(0,1fr);padding:24px 0}
+  .svc li p{grid-column:2}
+  .fleet{grid-template-columns:minmax(0,1fr)}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li,.steps li+li{padding:24px 0 8px;border-left:0;border-top:1px solid var(--line)}
+  .steps li:first-child{border-top:0}
+  .hdr{gap:12px}
+  .brand{font-size:19px}
+  .hbtn{padding:0 14px}
 }
-@media (max-width:359px){ .hdr .btn{display:none} }
+@media (max-width:760px) and (max-height:700px){
+  .hero .chips,.bcard .spec{display:none}
+  .hero p.t,.bcard p.t{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hero h1{font-size:clamp(30px,9vw,40px)}
+  .bcard h2{font-size:clamp(26px,7.4vw,34px)}
+  .cta .btn{min-height:44px;padding:0 12px;font-size:14px}
+}
+@media (max-width:760px) and (max-height:600px){
+  .hero p.t,.hero .cta .btn-o{display:none}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .hcap{padding:84px var(--pad) 18px}
+  .hero h1,.bcard h2{font-size:28px;margin:6px 0}
+  .hero p.t,.hero .chips,.bcard p.t,.spec,.bno{display:none}
+  .cta{margin-top:10px}
+  .cta .btn{min-height:40px}
+  .band{min-height:100vh}
+  .bcard{max-width:min(440px,58vw);padding:14px 16px}
+  .bwrap{padding-bottom:18px}
+}
+@media (max-width:359px){
+  .hbtn{padding:0 11px;font-size:13px;min-height:38px}
+  .brand{font-size:17px}
+  .cta .btn{font-size:14px}
+  .mc,.vc{padding:22px}
+}
 </style>
+<!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
+<style>.ey-wait body{opacity:0}</style>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/hafriyat'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=1';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 </head>
 <body>
-
+<a class="skip" href="#hizmetler">İçeriğe geç</a>
 <header class="hdr" id="hdr">
-  <a class="brand" href="#top">Nova <i>Hafriyat</i></a>
-  <a class="btn btn-y" href="#teklif">Teklif al</a>
+  <a class="brand" href="#top" id="brand" aria-label="Nova Hafriyat — başa dön">Nova <i>Hafriyat</i></a>
+  <nav class="nav" aria-label="Ana menü"><a href="#hizmetler">Hizmetler</a><a href="#makineler">Makine parkı</a><a href="#surec">Süreç</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></nav>
+  <a class="btn btn-y hbtn" href="#teklif">Teklif al</a>
 </header>
 
-<main id="top">
-<section class="hero" id="hero">
-  <div class="wrap">
-    <div>
-      <p class="kick"><span data-o="area">Efeler, Aydın</span> · Kazı · Yıkım · Kiralama</p>
-      <h1 class="disp">Zemini biz hazırlarız, <em>gerisi size kalır.</em></h1>
-      <p class="lead">Temel kazısı, bina yıkımı, dolgu ve iş makinesi kiralama. Kendi makine parkımızla, söz verdiğimiz günde sahadayız.</p>
-      <div class="cta">
-        <a class="btn btn-y" href="#teklif">Ücretsiz keşif & teklif →</a>
-        <a class="btn btn-o" href="#makineler">Makine parkı</a>
-      </div>
-      <div class="meta"><span><b>Ruhsatlı</b> döküm sahası</span><span><b>Sigortalı</b> operatörler</span><span><b>7/24</b> teklif talebi</span></div>
-    </div>
-    <div class="dig" aria-hidden="true">
-      <svg viewBox="0 0 520 385">
-        <path d="M0 330 Q120 310 260 322 T520 318 V385 H0Z" fill="#2A241A"/>
-        <path d="M330 330 Q380 300 440 312 Q470 320 480 336Z" fill="#3A3020"/>
-        <g class="dust"><circle cx="410" cy="300" r="14" fill="#8B7A5C" opacity=".5"/><circle cx="432" cy="292" r="10" fill="#8B7A5C" opacity=".4"/><circle cx="392" cy="290" r="8" fill="#8B7A5C" opacity=".35"/></g>
-        <!-- palet -->
-        <rect x="70" y="272" width="210" height="44" rx="22" fill="#2B2C30" stroke="#45474D" stroke-width="3"/>
-        <g fill="#45474D"><circle cx="96" cy="294" r="12"/><circle cx="140" cy="294" r="9"/><circle cx="175" cy="294" r="9"/><circle cx="210" cy="294" r="9"/><circle cx="254" cy="294" r="12"/></g>
-        <!-- gövde -->
-        <rect x="88" y="214" width="190" height="56" rx="6" fill="#F5B301"/>
-        <rect x="88" y="252" width="190" height="8" fill="#111" opacity=".25"/>
-        <path d="M96 214 V150 H170 L190 214Z" fill="#F5B301"/>
-        <path d="M108 160 H162 L176 206 H108Z" fill="#2C3E4E" opacity=".9"/>
-        <rect x="236" y="192" width="18" height="24" fill="#2B2C30"/>
-        <!-- bom / kol / kova -->
-        <g class="arm">
-          <path d="M200 160 L318 84 L332 98 L222 178Z" fill="#F5B301" stroke="#C98F00" stroke-width="2"/>
-          <g class="stick">
-            <path d="M312 88 L328 82 L402 172 L388 182Z" fill="#E0A400" stroke="#C98F00" stroke-width="2"/>
-            <g class="bucket">
-              <path d="M378 170 L414 168 L426 210 L398 222 L372 196Z" fill="#45474D" stroke="#2B2C30" stroke-width="2"/>
-              <path d="M398 222 l6 8 M410 216 l6 8 M420 210 l6 8" stroke="#9B9A94" stroke-width="3"/>
-            </g>
-          </g>
-        </g>
-        <path d="M212 150 L250 196" stroke="#9B9A94" stroke-width="7" stroke-linecap="round"/>
-      </svg>
-    </div>
-  </div>
-</section>
-<div class="stripe" aria-hidden="true"></div>
-<div class="stats">
-  <div><b>15+</b><span>İş makinesi</span></div>
-  <div><b>20 yıl</b><span>Sektör tecrübesi</span></div>
-  <div><b>1 gün</b><span>İçinde keşif</span></div>
-  <div><b>7/24</b><span>Teklif talebi</span></div>
+<!-- Video: Pexels (Pexels License) -->
+<div class="iov" id="iov" aria-hidden="true">
+  <video id="vk" muted playsinline preload="none" poster="media/hafriyat/kazi-intro.jpg" disablepictureinpicture disableremoteplayback></video>
+  <canvas id="dust"></canvas>
 </div>
 
-<section id="hizmetler">
-  <div class="wrap">
-    <p class="kick rv">Hizmetler</p>
-    <h2 class="disp rv">Kazıdan yıkıma, <em>tek elden.</em></h2>
-    <p class="lead rv">Konut, site ve sanayi projelerinde zemin hazırlığının her aşamasını kendi ekibimiz ve makinelerimizle yapıyoruz.</p>
-    <div class="svc">
-      <div class="card rv"><span class="n">01</span><h3>Temel kazısı</h3><p>Bina ve havuz temelleri için projeye uygun kot ve şevle kazı; hafriyatın döküm sahasına taşınması.</p></div>
-      <div class="card rv"><span class="n">02</span><h3>Bina yıkımı</h3><p>Ruhsatlı, kontrollü yıkım; moloz ayrıştırma ve yasal döküm sahasına nakil.</p></div>
-      <div class="card rv"><span class="n">03</span><h3>Dolgu & tesviye</h3><p>Arsa düzeltme, stabilize dolgu ve silindirle sıkıştırma.</p></div>
-      <div class="card rv"><span class="n">04</span><h3>Kanal & altyapı</h3><p>Su, kanalizasyon ve elektrik hatları için kanal kazısı ve geri dolgu.</p></div>
-      <div class="card rv"><span class="n">05</span><h3>Kum, çakıl, mıcır</h3><p>İnşaat malzemesi temini ve kamyonla şantiyeye teslim.</p></div>
-      <div class="card rv"><span class="n">06</span><h3>Makine kiralama</h3><p>Operatörlü ekskavatör, kepçe, kamyon ve vinç; saatlik, günlük ya da sefer bazlı.</p></div>
+<main id="top">
+<section class="hero" id="hero" aria-labelledby="h-hero">
+  <video class="vbg" id="vh" data-auto muted playsinline loop preload="none" poster="media/hafriyat/saha.jpg" style="--op:46% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback><source src="media/hafriyat/saha.mp4" type="video/mp4"></video>
+  <div class="hshade" aria-hidden="true"></div>
+  <div class="hcap">
+    <div class="in" id="hin">
+      <p class="kick"><span data-o="name">Nova Hafriyat</span> <span class="dim">/ <span data-o="area">Efeler, Aydın</span></span></p>
+      <h1 class="disp" id="h-hero">Her proje, sağlam bir <em>zeminle</em> başlar.</h1>
+      <p class="t">Temel kazısı, bina yıkımı, dolgu ve operatörlü iş makinesi kiralama. Kendi makine parkımızla, söz verdiğimiz günde sahadayız.</p>
+      <ul class="chips"><li>Ücretsiz keşif</li><li>Kendi makine parkı</li><li>Belgeli döküm</li></ul>
+      <div class="cta">
+        <a class="btn btn-y" href="#teklif">Ücretsiz keşif &amp; teklif <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-o" href="#hizmetler">Hizmetler</a>
+      </div>
     </div>
+  </div>
+  <div class="hint" id="hint" aria-hidden="true"><span>Kaydırın</span><i></i></div>
+</section>
+
+<section class="film" id="saha" aria-label="Sahadan: kazıdan teslime">
+  <article class="band" aria-labelledby="h-b1">
+    <video class="vbg" data-auto muted playsinline loop preload="none" poster="media/hafriyat/kazi.jpg" style="--op:64% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback><source src="media/hafriyat/kazi.mp4" type="video/mp4"></video>
+    <div class="bshade" aria-hidden="true"></div>
+    <span class="bno" aria-hidden="true">01</span>
+    <div class="wrap bwrap">
+      <div class="bcard rv">
+        <p class="kick">01 · Kazı &amp; temel</p>
+        <h2 class="disp" id="h-b1">Milimetrik kot, <em>temiz şev.</em></h2>
+        <p class="t">Projeye uygun derinlikte, basamaklı şevle temel kazısı. Deneyimli operatör, bakımlı makine; zemin etüdüne sadık uygulama.</p>
+        <p class="spec"><span><b>20–30 t</b> paletli ekskavatör</span><span><b>6,7 m</b> kazı derinliği</span></p>
+      </div>
+    </div>
+  </article>
+  <article class="band r bright" aria-labelledby="h-b2">
+    <video class="vbg" data-auto muted playsinline loop preload="none" poster="media/hafriyat/filo.jpg" style="--op:46% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback><source src="media/hafriyat/filo.mp4" type="video/mp4"></video>
+    <div class="bshade" aria-hidden="true"></div>
+    <span class="bno" aria-hidden="true">02</span>
+    <div class="wrap bwrap">
+      <div class="bcard rv">
+        <p class="kick">02 · Yükleme &amp; nakliye</p>
+        <h2 class="disp" id="h-b2">Sahada <em>bekleme yok.</em></h2>
+        <p class="t">Ekskavatör ve kamyon aynı ritimde çalışır. Hafriyat kendi damperli kamyonlarımızla belediye onaylı döküm sahasına gider; döküm belgeleri size iletilir.</p>
+        <p class="spec"><span><b>1,2 m³</b> kova</span><span><b>18 m³</b> damper</span><span><b>Belgeli</b> döküm</span></p>
+      </div>
+    </div>
+  </article>
+  <article class="band" aria-labelledby="h-b3">
+    <video class="vbg" data-auto muted playsinline loop preload="none" poster="media/hafriyat/saha5.jpg" style="--op:48% 50%" aria-hidden="true" disablepictureinpicture disableremoteplayback><source src="media/hafriyat/saha.mp4#t=5" type="video/mp4"></video>
+    <div class="bshade" aria-hidden="true"></div>
+    <span class="bno" aria-hidden="true">03</span>
+    <div class="wrap bwrap">
+      <div class="bcard rv">
+        <p class="kick">03 · Saha &amp; dolgu</p>
+        <h2 class="disp" id="h-b3">Temele hazır, <em>zamanında.</em></h2>
+        <p class="t">Tesviye edilmiş taban, katman katman sıkıştırılmış dolgu, temiz şevler ve düzenli bir saha. Sıradaki adım sizin projeniz.</p>
+        <div class="cta"><a class="btn btn-y" href="#teklif">Ücretsiz keşif &amp; teklif <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<div class="stats" id="stats">
+  <div class="rv"><b data-n="20">0<small>yıl</small></b><span>Sektör tecrübesi</span></div>
+  <div class="rv"><b data-n="15">0<small>+</small></b><span>İş makinesi</span></div>
+  <div class="rv"><b data-n="450">0<small>+</small></b><span>Tamamlanan proje</span></div>
+  <div class="rv"><b data-n="1">0<small>gün</small></b><span>İçinde ücretsiz keşif</span></div>
+</div>
+
+<section class="sec" id="hizmetler" aria-labelledby="h-svc">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="kick rv">Hizmetler</p><h2 class="disp rv" id="h-svc">Kazıdan yıkıma, <em>tek elden.</em></h2></div>
+      <p class="lead rv">Konut, site ve sanayi projelerinde zemin hazırlığının her aşamasını kendi ekibimiz ve makinelerimizle yapıyoruz.</p>
+    </div>
+    <ul class="svc">
+      <li class="rv"><span class="n">01</span><h3>Temel kazısı</h3><p>Bina ve havuz temelleri için projeye uygun kot ve basamaklı şevle kazı; hafriyatın döküm sahasına taşınması.</p><span class="tg">m³ / sefer</span></li>
+      <li class="rv"><span class="n">02</span><h3>Bina yıkımı</h3><p>Ruhsatlı, kontrollü yıkım; molozun ayrıştırılması ve yasal döküm sahasına nakli.</p><span class="tg">Anahtar teslim</span></li>
+      <li class="rv"><span class="n">03</span><h3>Dolgu &amp; tesviye</h3><p>Arsa düzeltme, stabilize dolgu, katman katman silindirle sıkıştırma.</p><span class="tg">m² / gün</span></li>
+      <li class="rv"><span class="n">04</span><h3>Kanal &amp; altyapı</h3><p>Su, kanalizasyon ve elektrik hatları için kanal kazısı, boru yatağı ve geri dolgu.</p><span class="tg">Metretül</span></li>
+      <li class="rv"><span class="n">05</span><h3>Kum, çakıl, mıcır</h3><p>İnşaat malzemesi temini; kamyonla şantiyenize, istediğiniz saatte teslim.</p><span class="tg">Ton / sefer</span></li>
+      <li class="rv"><span class="n">06</span><h3>Makine kiralama</h3><p>Operatörlü ekskavatör, kazıcı yükleyici, kamyon, silindir ve vinç; saatlik, günlük ya da sefer bazlı.</p><span class="tg">Saat / gün</span></li>
+    </ul>
   </div>
 </section>
 
-<section id="makineler" style="padding-top:0">
+<section class="sec" id="makineler" style="padding-top:0" aria-labelledby="h-fl">
   <div class="wrap">
-    <p class="kick rv">Makine parkı</p>
-    <h2 class="disp rv">Her işe <em>doğru makine.</em></h2>
+    <div class="sh">
+      <div><p class="kick rv">Makine parkı</p><h2 class="disp rv" id="h-fl">Her işe <em>doğru makine.</em></h2></div>
+      <p class="lead rv">Bakımları düzenli, sigortalı makineler ve belgeli operatörler. İşin ölçeğine göre doğru kombinasyonu birlikte seçeriz.</p>
+    </div>
     <div class="fleet" id="fleet"></div>
     <p class="fnote">Bu bir örnek sitedir; makine parkında işletmenin kendi makineleri ve fotoğrafları yer alır.</p>
   </div>
 </section>
 
-<section id="teklif" style="padding-top:0">
+<section class="sec" id="teklif" style="padding-top:0" aria-labelledby="h-q">
   <div class="wrap">
-    <p class="kick rv">Teklif al</p>
-    <h2 class="disp rv">İşinizi anlatın, <em>teklifi biz verelim.</em></h2>
-    <p class="lead rv">Birkaç seçim yapın; talebiniz tüm detaylarıyla WhatsApp'tan bize ulaşsın. Arsa ya da bina fotoğrafını da aynı sohbetten gönderebilirsiniz.</p>
+    <div class="sh">
+      <div><p class="kick rv">Teklif al</p><h2 class="disp rv" id="h-q">İşinizi anlatın, <em>teklifi biz verelim.</em></h2></div>
+      <p class="lead rv">Birkaç seçim yapın; talebiniz tüm detaylarıyla WhatsApp'tan bize ulaşsın. Arsa ya da bina fotoğrafını da aynı sohbetten gönderebilirsiniz.</p>
+    </div>
     <div class="quote">
       <div class="fc rv">
-        <span class="fl">İş türü</span>
-        <div class="opts" id="job"></div>
-        <span class="fl">Makine (birden fazla seçebilirsiniz)</span>
-        <div class="opts" id="mac"></div>
+        <span class="fl" id="l-job">İş türü</span>
+        <div class="opts" id="job" role="group" aria-labelledby="l-job"></div>
+        <span class="fl" id="l-mac">Makine (birden fazla seçebilirsiniz)</span>
+        <div class="opts" id="mac" role="group" aria-labelledby="l-mac"></div>
         <span class="fl">Konum ve tarih</span>
         <div class="row2">
           <input class="inp" id="loc" placeholder="İlçe / mahalle" aria-label="İlçe veya mahalle">
           <input class="inp" id="dt" type="date" aria-label="Başlangıç tarihi">
+        </div>
+        <span class="fl">İletişim</span>
+        <div class="row2">
           <input class="inp" id="nm" autocomplete="name" placeholder="Adınız" aria-label="Adınız">
           <input class="inp" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="Telefon" aria-label="Telefon">
         </div>
         <span class="fl">Kısa not (isteğe bağlı)</span>
         <textarea class="inp" id="nt" placeholder="Örnek: 400 m² arsa, 2 kat bodrum kazısı" aria-label="Kısa not"></textarea>
+        <p class="ferr" id="ferr" role="alert"></p>
       </div>
-      <aside class="sum rv" aria-live="polite">
+      <aside class="sum rv" aria-label="Talep özeti">
         <h3>Talep özeti</h3>
         <dl id="sl"></dl>
         <button class="btn" id="send" type="button">WhatsApp'tan teklif iste</button>
@@ -299,51 +459,50 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(34px + env(safe-area
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="sec" id="surec" style="padding-top:0" aria-labelledby="h-pr">
   <div class="wrap">
-    <p class="kick rv">Süreç</p>
-    <h2 class="disp rv">4 adımda <em>sahadayız.</em></h2>
+    <div class="sh">
+      <div><p class="kick rv">Süreç</p><h2 class="disp rv" id="h-pr">4 adımda <em>sahadayız.</em></h2></div>
+      <p class="lead rv">Net kapsam, yazılı fiyat ve verilen günde başlayan iş. Sürpriz maliyet yok.</p>
+    </div>
     <ol class="steps">
-      <li class="rv"><b>Talep</b><p>Formu doldurun ya da arayın; fotoğraf varsa gönderin.</p></li>
-      <li class="rv"><b>Ücretsiz keşif</b><p>Sahayı görür, işin kapsamını ve süresini çıkarırız.</p></li>
-      <li class="rv"><b>Yazılı teklif</b><p>Net fiyat ve tarih; sürpriz maliyet yok.</p></li>
-      <li class="rv"><b>Uygulama</b><p>Söz verilen günde makineler ve ekip sahada.</p></li>
+      <li class="rv"><b>Talep</b><p>Formu doldurun ya da WhatsApp'tan yazın; arsa fotoğrafı varsa gönderin.</p></li>
+      <li class="rv"><b>Ücretsiz keşif</b><p>Sahayı görür, kot, hacim ve erişimi yerinde çıkarırız.</p></li>
+      <li class="rv"><b>Yazılı teklif</b><p>Kalem kalem fiyat ve başlangıç tarihi; ne ödediğinizi bilirsiniz.</p></li>
+      <li class="rv"><b>Uygulama</b><p>Söz verilen günde makineler ve ekip sahada; iş bitince saha temiz.</p></li>
     </ol>
-    <p class="kick rv" style="margin-top:56px">Hizmet bölgeleri</p>
+    <p class="kick rv" style="margin-top:64px">Hizmet bölgeleri</p>
     <div class="areas rv" id="areas"></div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <p class="kick rv">Sık sorulanlar</p>
-    <h2 class="disp rv">Merak <em>edilenler</em></h2>
+<section class="sec" id="sss" style="padding-top:0" aria-labelledby="h-faq">
+  <div class="wrap two">
+    <div><p class="kick rv">Sık sorulanlar</p><h2 class="disp rv" id="h-faq" style="font-size:clamp(40px,6vw,84px);margin-top:14px">Merak <em>edilenler</em></h2></div>
     <div class="faq rv">
-      <details><summary>Keşif ücretli mi?</summary><p>Hayır. Sahayı ücretsiz görüp yazılı teklif veriyoruz.</p></details>
-      <details><summary>Hafriyat nereye dökülüyor?</summary><p>Belediye onaylı, ruhsatlı döküm sahalarına; gerekli döküm belgeleri tarafınıza iletilir.</p></details>
+      <details><summary>Keşif ücretli mi?</summary><p>Hayır. Sahayı ücretsiz görüp yazılı teklif veriyoruz; teklif sizi hiçbir şekilde bağlamaz.</p></details>
+      <details><summary>Hafriyat nereye dökülüyor?</summary><p>Belediye onaylı, ruhsatlı döküm sahalarına. Gerekli döküm belgeleri tarafınıza iletilir.</p></details>
       <details><summary>Yıkım ruhsatını siz mi alıyorsunuz?</summary><p>Ruhsat sürecinde yönlendirme yapıyor, gerekli evrakların hazırlanmasında destek oluyoruz.</p></details>
       <details><summary>Makineyi operatörsüz kiralayabilir miyim?</summary><p>Güvenlik ve sigorta nedeniyle makinelerimizi operatörlü kiralıyoruz.</p></details>
+      <details><summary>Ne kadar sürede başlayabilirsiniz?</summary><p>Keşif genellikle talebin ertesi günü yapılır; uygulama tarihi teklifte yazılı olarak belirtilir.</p></details>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="sec" id="iletisim" style="padding-top:0" aria-labelledby="h-ct">
   <div class="wrap">
-    <p class="kick rv">İletişim</p>
-    <h2 class="disp rv">Bize <em>ulaşın</em></h2>
-    <div class="visit">
-      <div class="card rv">
-        <h3>Adres</h3>
-        <p data-o="address">Mimar Sinan Mah. Sanayi Cd. No: 10, Efeler / Aydın</p>
-        <div class="vbt">
-          <a class="btn btn-y" id="waBtn" href="https://wa.me/905306284284" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
-          <a class="btn btn-o" id="mapBtn" href="#" target="_blank" rel="noopener">Yol tarifi al</a>
-        </div>
-      </div>
-      <div class="card rv">
-        <h3>Çalışma saatleri</h3>
-        <p>Pazartesi – Cumartesi: 07:00 – 19:00<br>Pazar: Acil işler için arayın<br><br>Teklif taleplerini 7/24 alıyor, mesai içinde aynı gün dönüyoruz.</p>
-      </div>
+    <div class="sh">
+      <div><p class="kick rv">İletişim</p><h2 class="disp rv" id="h-ct">Bize <em>ulaşın</em></h2></div>
+      <p class="lead rv">Teklif taleplerini 7/24 alıyor, mesai içinde aynı gün dönüyoruz.</p>
+    </div>
+    <div class="visit rv">
+      <div class="vc"><h3>Adres</h3><p data-o="address">Mimar Sinan Mah. Sanayi Cd. No: 10, Efeler / Aydın</p><a class="btn btn-o" id="mapBtn" href="#" target="_blank" rel="noopener">Yol tarifi al</a></div>
+      <div class="vc"><h3>Çalışma saatleri</h3><p>Pazartesi – Cumartesi<br>07:00 – 19:00<br><span style="color:var(--mute)">Pazar: acil işler için WhatsApp'tan yazın</span></p></div>
+      <div class="vc"><h3>WhatsApp</h3><p>Fotoğraf gönderin, aynı gün dönelim.</p><a class="btn btn-y" id="waBtn" href="https://wa.me/905306284284" target="_blank" rel="noopener">WhatsApp'tan yaz</a></div>
+    </div>
+    <div class="ctaband rv">
+      <h2 class="disp">Zemini biz hazırlarız, <em>gerisi size kalır.</em></h2>
+      <a class="btn btn-y" href="#teklif">Ücretsiz keşif &amp; teklif <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -355,7 +514,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(34px + env(safe-area
     <div class="frow">
       <span>© <span id="yr">2026</span> <span data-o="name">Nova Hafriyat</span></span>
       <span>Bu bir örnek sitedir; hizmetler, makineler ve görseller işletmenize göre düzenlenir.</span>
-      <a href="https://eystudios.com.tr" target="_blank" rel="noopener">Tasarım & geliştirme: EY Studios ↗</a>
+      <a href="https://eystudios.com.tr" target="_blank" rel="noopener">Tasarım &amp; geliştirme: EY Studios ↗</a>
     </div>
   </div>
 </footer>
@@ -365,167 +524,143 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(34px + env(safe-area
 <script>
 (function () {
   'use strict';
+  document.documentElement.classList.remove('no-js');
   /* =====================================================================
      FİRMA BİLGİLERİ — yeni bir firma için bu bloğu düzenleyin.
      Satış önizlemesi: ?m=Firma+Adı&c=İlçe,+Şehir (bilgi repoya girmez, yalnızca linkte durur)
      ===================================================================== */
-  /* Sondaj modu: ?s=sondaj (su kuyusu sondaj firmaları için satış önizlemesi) */
-  var SND = /[?&]s=sondaj\b/.test(location.search);
-  var BIZ = { name: SND ? 'Nova Sondaj' : 'Nova Hafriyat', area: 'Efeler, Aydın', address: 'Mimar Sinan Mah. Sanayi Cd. No: 10, Efeler / Aydın', wa: '905306284284' };
+  var BIZ = { name: 'Nova Hafriyat', area: 'Efeler, Aydın', address: 'Mimar Sinan Mah. Sanayi Cd. No: 10, Efeler / Aydın', wa: '905306284284' };
   try {
-    var q = new URLSearchParams(location.search), qm = (q.get('m') || '').trim().slice(0, 40), qc = (q.get('c') || '').trim().slice(0, 40);
+    var clean = function (v, n) { v = (v || '').replace(/\s+/g, ' ').trim(); var a = Array.from(v); if (a.length <= n) return v; v = a.slice(0, n).join(''); var k = v.lastIndexOf(' '); return (k > n * .6 ? v.slice(0, k) : v).trim(); };
+    var q = new URLSearchParams(location.search), qm = clean(q.get('m'), 48), qc = clean(q.get('c'), 48).split(',').map(function (x) { return x.trim(); }).filter(Boolean).join(', ');
     if (qm) BIZ.name = qm;
     if (qc) { BIZ.area = qc; BIZ.address = qc; }
   } catch (e) {}
+  window.__BIZ = BIZ;
 
   var $ = function (s) { return document.querySelector(s); };
-  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
 
-  if (SND) {
-    var H = function (s, h) { $(s).innerHTML = h; };
-    document.querySelector('meta[name="description"]').content = 'Tarla, bahçe, ev ve sanayi için su kuyusu sondajı, kuyu temizleme ve dalgıç pompa montajı. Teklifinizi WhatsApp\'tan isteyin.';
-    H('#hero .kick', '<span data-o="area"></span> · Su kuyusu · Sondaj · Pompa');
-    H('#hero h1', 'Suyunuza ulaşana kadar <em>derine iniyoruz.</em>');
-    H('#hero .lead', 'Tarla, bahçe, ev ve sanayi için su kuyusu açıyoruz. Arazi keşfinden sondaja, dalgıç pompa montajından DSİ evraklarına kadar süreci tek elden yürütüyoruz.');
-    H('#hero .cta', '<a class="btn btn-y" href="#teklif">Ücretsiz arazi keşfi →</a><a class="btn btn-o" href="#makineler">Ekipmanlarımız</a>');
-    H('#hero .meta', '<span><b>Ücretsiz</b> arazi keşfi</span><span><b>DSİ</b> belge desteği</span><span><b>Pompa montajı</b> dahil</span>');
-    H('.dig svg', '<path d="M0 330 Q120 310 260 322 T520 318 V385 H0Z" fill="#2A241A"/><g class="dust"><circle cx="300" cy="318" r="12" fill="#8B7A5C" opacity=".5"/><circle cx="322" cy="312" r="8" fill="#8B7A5C" opacity=".4"/><circle cx="282" cy="310" r="7" fill="#8B7A5C" opacity=".35"/></g>' +
-      '<rect x="40" y="262" width="250" height="40" rx="6" fill="#F5B301"/><path d="M290 262h70l40 30v10H290z" fill="#E0A400"/><path d="M302 270h44l26 20h-70z" fill="#2C3E4E" opacity=".9"/>' +
-      '<g fill="#2B2C30" stroke="#45474D" stroke-width="4"><circle cx="90" cy="306" r="20"/><circle cx="140" cy="306" r="20"/><circle cx="350" cy="306" r="20"/></g>' +
-      '<rect x="210" y="250" width="64" height="12" fill="#45474D"/>' +
-      '<g stroke="#F5B301" stroke-width="7" fill="none" stroke-linejoin="round"><path d="M232 252 V30 M268 252 V30 M226 30 H274"/></g><g stroke="#C98F00" stroke-width="3" fill="none"><path d="M232 60 L268 100 L232 140 L268 180 L232 220 M268 60 L232 100 L268 140 L232 180 L268 220"/></g>' +
-      '<g class="rod"><rect x="241" y="40" width="18" height="34" rx="3" fill="#45474D"/><rect x="246" y="74" width="8" height="244" fill="#9B9A94"/></g>' +
-      '<path class="bit" d="M240 318 h20 l-4 14 h-12z" fill="#45474D"/><path d="M250 322 V385" stroke="#3A3020" stroke-width="10" opacity=".6"/>');
-    H('.stats', '<div><b>20 yıl</b><span>Sektör tecrübesi</span></div><div><b>1 gün</b><span>İçinde keşif</span></div><div><b>DSİ</b><span>Belge desteği</span></div><div><b>7/24</b><span>Teklif talebi</span></div>');
-    H('#hizmetler h2', 'Kuyudan pompaya, <em>tek elden.</em>');
-    H('#hizmetler .lead', 'Tarım sulamasından ev ve sanayi ihtiyacına kadar, kuyunun açılmasından suyun yüzeye çıkmasına kadar her aşamayı kendi ekibimiz ve ekipmanımızla yapıyoruz.');
-    H('.svc', [['Su kuyusu açma', 'İhtiyaca ve araziye göre sığ ya da derin su kuyusu; borulama ve filtre yerleşimi.'], ['Artezyen / derin sondaj', 'Derin akiferlere ulaşmak için yüksek kapasiteli ekipmanla sondaj.'], ['Kuyu temizleme & revizyon', 'Debisi düşen veya kumlanan kuyularda temizlik, kompresörle yıkama ve bakım.'], ['Dalgıç pompa satış & montaj', 'Kuyu derinliği ve ihtiyaca uygun pompa seçimi, montajı ve elektrik bağlantısı.'], ['Kuyu ruhsatı (DSİ) başvuru desteği', 'Kuyu belgesi ve kullanım izni başvurularında evrak hazırlığı ve yönlendirme.'], ['Zemin etüdü sondajı', 'Yapı projeleri için numune alma ve zemin etüdüne yönelik sondaj.'], ['Güneş enerjili sulama (GES pompa)', 'Elektriğin olmadığı arazilerde güneş enerjili pompa sistemleri hakkında bilgi ve yönlendirme.']].map(function (c, i) { return '<div class="card rv"><span class="n">0' + (i + 1) + '</span><h3>' + c[0] + '</h3><p>' + c[1] + '</p></div>'; }).join(''));
-    H('#makineler .kick', 'Ekipmanlar');
-    H('#makineler h2', 'Her zemine <em>doğru ekipman.</em>');
-    H('#makineler .fnote', 'Bu bir örnek sitedir; ekipman bölümünde işletmenin kendi makineleri ve fotoğrafları yer alır.');
-    H('#teklif h2', 'Arazinizi anlatın, <em>teklifi biz verelim.</em>');
-    H('#teklif .lead', 'Birkaç seçim yapın; talebiniz WhatsApp\'tan bize ulaşsın. Arazinin konumunu ve fotoğrafını da aynı sohbetten gönderebilirsiniz.');
-    var fls = document.querySelectorAll('#teklif .fl');
-    fls[0].textContent = 'Amaç'; fls[1].textContent = 'Tahmini derinlik bilgisi'; fls[2].textContent = 'Arazi konumu ve istenen tarih';
-    $('#loc').placeholder = 'Arazi konumu (köy / mevki)'; $('#loc').setAttribute('aria-label', 'Arazi konumu');
-    $('#dt').setAttribute('aria-label', 'İstenen tarih');
-    $('#nt').placeholder = 'Örnek: 20 dönüm zeytinlik, komşu kuyular yaklaşık 150 m';
-    $('#send').textContent = 'WhatsApp\'tan sondaj teklifi iste';
-    $('#teklif .note').textContent = 'Arazi keşfi ücretsizdir. Fiyat; derinlik, zemin ve kuyu çapına göre keşiften sonra yazılı olarak verilir.';
-    var li = document.querySelectorAll('.steps li');
-    [['Talep', 'Formu doldurun ya da arayın; arazi konumunu gönderin.'], ['Ücretsiz arazi keşfi', 'Araziyi ve çevredeki kuyuları inceler, uygun noktayı birlikte belirleriz.'], ['Yazılı teklif', 'Metre, zemin ve çapa göre net teklif ve tarih.'], ['Sondaj & montaj', 'Kuyu açılır, borulanır; pompa montajı ve test yapılır.']].forEach(function (x, i) { li[i].innerHTML = '<b>' + x[0] + '</b><p>' + x[1] + '</p>'; });
-    H('.faq', [['Sondaj fiyatı neye göre değişir?', 'Fiyat; kuyunun derinliğine (metre), zeminin yapısına (toprak, çakıl, kaya), kuyu çapına, kullanılacak boru ve filtreye ve pompa ihtiyacına göre değişir. Net fiyat arazi keşfinden sonra yazılı olarak verilir.'], ['Kuyu açmak için ruhsat gerekir mi?', 'Yeraltı suyu kullanımı genellikle DSİ\'nin izin ve belge sürecine tabidir; gereken belgeler bölgeye ve kullanım amacına göre değişir. Başvuru evraklarının hazırlanmasında yönlendirme ve destek sağlıyoruz.'], ['Sondaj ne kadar sürer?', 'Süre; derinliğe, zemin yapısına ve hava koşullarına göre değişir. Keşiften sonra işinize özel tahmini bir süre paylaşırız.'], ['Su çıkmazsa ne olur?', 'Yeraltı suyunun varlığı ve debisi önceden kesin olarak bilinemez. Bu ihtimal ve izlenecek yol, işe başlamadan önce teklifte açıkça konuşulur ve yazılı olarak belirlenir.']].map(function (x) { return '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join(''));
-  }
-
-  var w = BIZ.name.split(' ');
-  $('.brand').innerHTML = esc(w.length > 1 ? w.slice(0, -1).join(' ') : w[0]) + (w.length > 1 ? ' <i>' + esc(w[w.length - 1]) + '</i>' : '');
+  var w = BIZ.name.split(/\s+/);
+  $('#brand').innerHTML = esc(w.length > 1 ? w.slice(0, -1).join(' ') : w[0]) + (w.length > 1 ? ' <i>' + esc(w[w.length - 1]) + '</i>' : '');
+  $('#brand').setAttribute('aria-label', BIZ.name + ' — başa dön');
   document.querySelectorAll('[data-o="name"]').forEach(function (e) { e.textContent = BIZ.name; });
   document.querySelectorAll('[data-o="area"]').forEach(function (e) { e.textContent = BIZ.area; });
   document.querySelectorAll('[data-o="address"]').forEach(function (e) { e.textContent = BIZ.address; });
-  document.title = BIZ.name + (SND ? ' — Su Kuyusu Sondajı & Dalgıç Pompa' : ' — Kazı, Yıkım & İş Makinesi Kiralama');
+  document.title = BIZ.name + ' — Kazı, Yıkım & İş Makinesi Kiralama';
   $('#waBtn').href = 'https://wa.me/' + BIZ.wa;
   $('#mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(BIZ.name + ' ' + BIZ.area);
   $('#yr').textContent = new Date().getFullYear();
 
   var city = BIZ.area.split(',').pop().trim();
-  $('#areas').innerHTML = [BIZ.area.split(',')[0].trim(), city + ' merkez', 'Tüm ilçeler', 'Çevre iller', 'Sanayi bölgeleri', SND ? 'Tarla & bahçeler' : 'Konut & site projeleri'].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('');
+  $('#areas').innerHTML = [BIZ.area.split(',')[0].trim(), city + ' merkez', 'Tüm ilçeler', 'Çevre iller', 'Sanayi bölgeleri', 'Konut & site projeleri'].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('');
 
-  var EXC = '<path d="M10 70h70l-8-16H18z" fill="#F5B301"/><rect x="8" y="70" width="80" height="14" rx="7" fill="#45474D"/><path d="M60 54l26-26 10 8-20 22" stroke="#F5B301" stroke-width="7" fill="none"/><path d="M92 34l8 18-12 4z" fill="#9B9A94"/>';
-  var LOAD = '<rect x="18" y="44" width="46" height="26" fill="#F5B301"/><path d="M24 44V26h22l8 18" fill="#F5B301"/><circle cx="28" cy="76" r="10" fill="#45474D"/><circle cx="66" cy="76" r="10" fill="#45474D"/><path d="M64 52l22 4 6 14H74" stroke="#F5B301" stroke-width="6" fill="none"/><path d="M8 50l14 4" stroke="#F5B301" stroke-width="5"/>';
-  var TRUCK = '<rect x="8" y="34" width="62" height="34" fill="#F5B301"/><path d="M70 44h16l10 12v12H70z" fill="#E0A400"/><circle cx="24" cy="74" r="9" fill="#45474D"/><circle cx="52" cy="74" r="9" fill="#45474D"/><circle cx="84" cy="74" r="9" fill="#45474D"/>';
-  var ROLL = '<circle cx="24" cy="66" r="16" fill="#45474D"/><rect x="38" y="40" width="44" height="22" fill="#F5B301"/><path d="M50 40V22h20l6 18" fill="#F5B301"/><circle cx="72" cy="72" r="10" fill="#45474D"/><path d="M24 50l16-6" stroke="#F5B301" stroke-width="5"/>';
-  var CRANE = '<rect x="14" y="60" width="54" height="16" fill="#F5B301"/><circle cx="24" cy="80" r="7" fill="#45474D"/><circle cx="58" cy="80" r="7" fill="#45474D"/><path d="M40 60L92 14" stroke="#F5B301" stroke-width="6"/><path d="M92 14v34" stroke="#9B9A94" stroke-width="2"/><rect x="87" y="48" width="10" height="8" fill="#9B9A94"/>';
-  var BREAK = '<path d="M10 70h56l-6-14H16z" fill="#F5B301"/><rect x="8" y="70" width="62" height="12" rx="6" fill="#45474D"/><path d="M50 56l22-22 9 7-16 18" stroke="#F5B301" stroke-width="6" fill="none"/><path d="M80 40l4 30" stroke="#9B9A94" stroke-width="6"/>';
+  /* Makine parkı — çizgi ikonlar */
+  var S = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  var IC = {
+    exc: '<path d="M14 82h74a8 8 0 0 0 0-16H22a8 8 0 0 0 0 16z"/><circle cx="22" cy="74" r="3.5"/><circle cx="88" cy="74" r="3.5"/><path d="M40 74h30"/><path d="M18 66V50h58l8 16"/><path d="M28 50V28h20l7 22"/><path d="M33 33h11l4 12H33z"/><path class="ac" d="M74 54l30-36 36 30"/><path class="ac" d="M80 52l25-28"/><path d="M140 48l3 18-16-3z"/><path d="M127 63l-3 5M133 64l-2 6M139 66l-1 6"/>',
+    jcb: '<circle cx="40" cy="72" r="14"/><circle cx="40" cy="72" r="5"/><circle cx="108" cy="76" r="10"/><circle cx="108" cy="76" r="3.5"/><path d="M24 60h100V48H74V26H46v22H30z"/><path d="M50 30h20v16H50z"/><path class="ac" d="M124 52l18 6 4 16h-18"/><path d="M28 54L12 32l-6 26 10 4"/><path d="M62 72h34"/>',
+    trk: '<path d="M10 64h86l6-30H22z"/><path d="M22 34l-4-8h80l4 8"/><path d="M104 64V40h20l14 14v10z"/><path d="M110 44h12l9 10h-21z"/><circle cx="30" cy="74" r="9"/><circle cx="54" cy="74" r="9"/><circle cx="122" cy="74" r="9"/><path class="ac" d="M28 48h66"/><path d="M8 64h132"/>',
+    rol: '<circle cx="38" cy="66" r="18"/><path d="M20 66h36"/><path d="M38 48V36h22"/><path d="M60 62V30h30l10 32"/><path d="M66 34h20l6 22H66z"/><path d="M58 62h56"/><circle cx="112" cy="70" r="12"/><circle cx="112" cy="70" r="4"/><path class="ac" d="M60 46h40"/>',
+    brk: '<path d="M14 82h74a8 8 0 0 0 0-16H22a8 8 0 0 0 0 16z"/><circle cx="22" cy="74" r="3.5"/><circle cx="88" cy="74" r="3.5"/><path d="M18 66V50h58l8 16"/><path d="M28 50V28h20l7 22"/><path class="ac" d="M74 54l34-34 26 26"/><path d="M128 42l12 12-8 8-12-12z"/><path d="M132 58l3 20"/><path d="M128 80h14"/>',
+    crn: '<path d="M14 70h94v-16H14z"/><path d="M108 70V46h18l10 12v12z"/><circle cx="28" cy="78" r="8"/><circle cx="50" cy="78" r="8"/><circle cx="120" cy="78" r="8"/><path d="M40 54V44h22v10"/><path class="ac" d="M50 44L146 10"/><path d="M146 10v38"/><path d="M141 48h10l-2 7h-6z"/>'
+  };
   var FLEET = [
-    { s: EXC, t: 'Paletli ekskavatör', d: 'Temel kazısı, yıkım ve kanal işleri · 20–30 ton', tg: 'Operatörlü' },
-    { s: LOAD, t: 'Kazıcı yükleyici (JCB)', d: 'Dar alanda kazı, yükleme ve taşıma', tg: 'Saatlik / günlük' },
-    { s: TRUCK, t: 'Damperli kamyon', d: 'Hafriyat ve malzeme nakli · sefer bazlı', tg: 'Sefer başı' },
-    { s: ROLL, t: 'Silindir', d: 'Dolgu ve yol sıkıştırma', tg: 'Günlük' },
-    { s: BREAK, t: 'Kırıcılı ekskavatör', d: 'Beton, kaya ve temel kırımı', tg: 'Operatörlü' },
-    { s: CRANE, t: 'Mobil vinç', d: 'Kaldırma ve montaj işleri', tg: 'Saatlik' }
+    { i: 'exc', t: 'Paletli ekskavatör', s: [['Sınıf', '20–30 ton'], ['Kova', '1,2 m³'], ['Kazı derinliği', '6,7 m']], tg: 'Operatörlü' },
+    { i: 'jcb', t: 'Kazıcı yükleyici', s: [['Sınıf', '8–9 ton'], ['Ön kova', '1,0 m³'], ['Kullanım', 'Dar alan']], tg: 'Saatlik / günlük' },
+    { i: 'trk', t: 'Damperli kamyon', s: [['Kapasite', '18 m³'], ['Aks', '6×4'], ['Nakil', 'Belgeli döküm']], tg: 'Sefer başı' },
+    { i: 'rol', t: 'Silindir', s: [['Ağırlık', '10–12 ton'], ['Bandaj', '2,1 m'], ['Kullanım', 'Dolgu & yol']], tg: 'Günlük' },
+    { i: 'brk', t: 'Kırıcılı ekskavatör', s: [['Sınıf', '20 ton'], ['Kırıcı', '1,7 ton'], ['Kullanım', 'Beton & kaya']], tg: 'Operatörlü' },
+    { i: 'crn', t: 'Mobil vinç', s: [['Kapasite', '50 ton'], ['Bom', '40 m'], ['Kullanım', 'Kaldırma & montaj']], tg: 'Saatlik' }
   ];
-  if (SND) {
-    var RIG = '<rect x="8" y="58" width="66" height="14" fill="#F5B301"/><path d="M74 58h14l8 10v4H74z" fill="#E0A400"/><circle cx="20" cy="78" r="7" fill="#45474D"/><circle cx="38" cy="78" r="7" fill="#45474D"/><circle cx="84" cy="78" r="7" fill="#45474D"/><path d="M40 58V8M54 58V8M38 8h18M40 20l14 12-14 12" stroke="#F5B301" stroke-width="4" fill="none"/><path d="M47 14v74" stroke="#9B9A94" stroke-width="3"/>';
-    var TRIG = '<rect x="10" y="66" width="84" height="16" rx="8" fill="#45474D"/><rect x="20" y="52" width="40" height="14" fill="#F5B301"/><path d="M66 66V6M80 66V6M64 6h18M66 20l14 12-14 12" stroke="#F5B301" stroke-width="4" fill="none"/><path d="M73 12v78" stroke="#9B9A94" stroke-width="3"/>';
-    var COMP = '<rect x="14" y="34" width="64" height="34" rx="6" fill="#F5B301"/><path d="M22 42h20M22 50h20M22 58h20" stroke="#C98F00" stroke-width="3"/><circle cx="60" cy="51" r="9" fill="#45474D"/><circle cx="28" cy="76" r="8" fill="#45474D"/><circle cx="64" cy="76" r="8" fill="#45474D"/><path d="M78 51h16" stroke="#9B9A94" stroke-width="4"/>';
-    var TANK = '<rect x="8" y="34" width="62" height="32" rx="16" fill="#9B9A94"/><path d="M20 44c4-6 8 6 12 0s8 6 12 0" stroke="#2C3E4E" stroke-width="3" fill="none"/><path d="M70 42h16l10 12v14H70z" fill="#F5B301"/><circle cx="24" cy="74" r="9" fill="#45474D"/><circle cx="52" cy="74" r="9" fill="#45474D"/><circle cx="84" cy="74" r="9" fill="#45474D"/>';
-    var PUMP = '<rect x="10" y="60" width="54" height="16" fill="#F5B301"/><circle cx="20" cy="80" r="7" fill="#45474D"/><circle cx="54" cy="80" r="7" fill="#45474D"/><path d="M36 60L74 14h10" stroke="#F5B301" stroke-width="6" fill="none"/><path d="M84 14v44" stroke="#9B9A94" stroke-width="2"/><rect x="79" y="58" width="10" height="26" rx="4" fill="#45474D"/>';
-    FLEET = [
-      { s: RIG, t: 'Kamyon üstü sondaj makinesi', d: 'Hızlı kurulum, derin su kuyusu sondajı', tg: 'Su kuyusu' },
-      { s: TRIG, t: 'Paletli sondaj makinesi', d: 'Engebeli ve yumuşak arazide sondaj', tg: 'Zorlu arazi' },
-      { s: COMP, t: 'Kompresör', d: 'Havalı sondaj ve kuyu temizleme', tg: 'Yüksek basınç' },
-      { s: TANK, t: 'Su tankeri', d: 'Sondaj sırasında su ve çamur ihtiyacı', tg: 'Destek' },
-      { s: PUMP, t: 'Pompa / çekme vinci', d: 'Dalgıç pompa indirme, çekme ve revizyon', tg: 'Montaj' }
-    ];
-  }
-  $('#fleet').innerHTML = FLEET.map(function (f) {
-    return '<div class="mc rv"><div class="pic"><svg viewBox="0 0 104 92" aria-hidden="true">' + f.s + '</svg></div><div class="bd"><h3>' + f.t + '</h3><p>' + f.d + '</p><span class="tg">' + f.tg + '</span></div></div>';
+  $('#fleet').innerHTML = FLEET.map(function (f, n) {
+    return '<article class="mc rv"><span class="no">' + ('0' + (n + 1)) + '</span><svg viewBox="0 0 160 96" ' + S + ' aria-hidden="true">' + IC[f.i] + '</svg><h3>' + f.t + '</h3><dl>' + f.s.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl><span class="tg">' + f.tg + '</span></article>';
   }).join('');
 
+  /* Teklif formu — hafriyat.html ile aynı davranış */
   var JOBS = ['Temel kazısı', 'Bina yıkımı', 'Dolgu & tesviye', 'Kanal kazısı', 'Malzeme (kum/çakıl)', 'Sadece makine kiralama'];
-  var MACS = ['Ekskavatör', 'JCB', 'Kamyon', 'Silindir', 'Kırıcı', 'Vinç', 'Emin değilim'];
-  if (SND) {
-    JOBS = ['Tarım sulama', 'Ev / bahçe', 'Sanayi', 'Hayvancılık'];
-    MACS = ['Bilmiyorum', '0–100 m', '100–200 m', '200 m+'];
-  }
+  var MACS = ['Ekskavatör', 'Kazıcı yükleyici (JCB)', 'Kamyon', 'Silindir', 'Kırıcı', 'Vinç', 'Emin değilim'];
   var st = { job: null, mac: {} };
   function render() {
-    $('#job').innerHTML = JOBS.map(function (j, i) { return '<button type="button" class="opt" data-j="' + i + '" aria-pressed="' + (st.job === i) + '">' + j + '</button>'; }).join('');
-    $('#mac').innerHTML = MACS.map(function (m, i) { return '<button type="button" class="opt" data-m="' + i + '" aria-pressed="' + !!st.mac[i] + '">' + m + '</button>'; }).join('');
+    $('#job').innerHTML = JOBS.map(function (j, i) { return '<button type="button" class="opt" data-j="' + i + '" aria-pressed="' + (st.job === i) + '">' + esc(j) + '</button>'; }).join('');
+    $('#mac').innerHTML = MACS.map(function (m, i) { return '<button type="button" class="opt" data-m="' + i + '" aria-pressed="' + !!st.mac[i] + '">' + esc(m) + '</button>'; }).join('');
     sum();
   }
   function macs() { return MACS.filter(function (m, i) { return st.mac[i]; }); }
   function fmt(v) { if (!v) return '—'; var d = new Date(v + 'T12:00:00'); return isNaN(d) ? v : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function sum() {
-    $('#sl').innerHTML = '<dt>' + (SND ? 'Amaç' : 'İş') + '</dt><dd>' + (st.job === null ? '—' : JOBS[st.job]) + '</dd><dt>' + (SND ? 'Derinlik' : 'Makine') + '</dt><dd>' + (macs().length ? esc(macs().join(', ')) : '—') + '</dd><dt>Konum</dt><dd>' + (esc($('#loc').value.trim()) || '—') + '</dd><dt>Tarih</dt><dd>' + esc(fmt($('#dt').value)) + '</dd>';
+    $('#sl').innerHTML = '<dt>İş</dt><dd>' + (st.job === null ? '—' : esc(JOBS[st.job])) + '</dd><dt>Makine</dt><dd>' + (macs().length ? esc(macs().join(', ')) : '—') + '</dd><dt>Konum</dt><dd>' + (esc($('#loc').value.trim()) || '—') + '</dd><dt>Tarih</dt><dd>' + esc(fmt($('#dt').value)) + '</dd>';
   }
   render();
-  (function () { var d = new Date(); $('#dt').min = d.toISOString().slice(0, 10); })();
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  $('#dt').min = today();
   ['loc', 'dt'].forEach(function (id) { $('#' + id).addEventListener('input', sum); $('#' + id).addEventListener('change', sum); });
   document.addEventListener('click', function (e) {
     var b;
-    if ((b = e.target.closest('[data-j]'))) { st.job = +b.dataset.j; render(); $('#err').textContent = ''; return; }
-    if ((b = e.target.closest('[data-m]'))) { var i = +b.dataset.m, on = !st.mac[i]; if (SND) st.mac = {}; st.mac[i] = on; render(); }
+    if ((b = e.target.closest('[data-j]'))) { st.job = +b.dataset.j; render(); clearErr(); var f = $('[data-j="' + st.job + '"]'); if (f) f.focus(); return; }
+    if ((b = e.target.closest('[data-m]'))) { var i = +b.dataset.m; st.mac[i] = !st.mac[i]; render(); var g = $('[data-m="' + i + '"]'); if (g) g.focus(); }
   });
+  /* hata mesajı, sorunlu alanın hemen altında gösterilir (telefonda da görünür) */
+  function clearErr() { $('#err').textContent = ''; $('#ferr').textContent = ''; document.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); }); }
+  function showErr(el, after, msg) {
+    clearErr(); var f = $('#ferr');
+    f.textContent = msg; $('#err').textContent = msg; after.after(f);
+    if (el.classList.contains('inp')) el.setAttribute('aria-invalid', 'true');
+    el.focus({ preventScroll: true }); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  }
+  ['loc', 'dt', 'nm', 'ph', 'nt'].forEach(function (id) { $('#' + id).addEventListener('input', function () { if ($('#ferr').textContent) clearErr(); }); });
   $('#send').addEventListener('click', function () {
-    var err = $('#err'), nm = $('#nm').value.trim(), ph = $('#ph').value.trim(), loc = $('#loc').value.trim(), nt = $('#nt').value.trim();
-    if (st.job === null) { err.textContent = SND ? 'Lütfen amacı seçin.' : 'Lütfen iş türünü seçin.'; $('#job').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    if (!loc) { err.textContent = SND ? 'Lütfen arazi konumunu yazın.' : 'Lütfen ilçe / mahalle yazın.'; $('#loc').focus(); return; }
-    if (!nm) { err.textContent = 'Lütfen adınızı yazın.'; $('#nm').focus(); return; }
-    if (ph.replace(/\D/g, '').length < 10) { err.textContent = 'Lütfen geçerli bir telefon yazın.'; $('#ph').focus(); return; }
-    err.textContent = '';
-    var msg = SND ? 'Merhaba ' + BIZ.name + ', su kuyusu sondajı için teklif almak istiyorum:\n\n' +
-      '💧 Amaç: ' + JOBS[st.job] + '\n' +
-      (macs().length ? '📏 Tahmini derinlik: ' + macs().join(', ') + '\n' : '') +
-      '📍 Arazi konumu: ' + loc + '\n' +
-      ($('#dt').value ? '📅 İstenen tarih: ' + fmt($('#dt').value) + '\n' : '') +
-      (nt ? '📝 Not: ' + nt + '\n' : '') +
-      '👤 Ad: ' + nm + '\n📞 Telefon: ' + ph + '\n\nArazi keşfi ve sondaj teklifi için dönüşünüzü bekliyorum. (Arazinin konumunu ve fotoğrafını bu sohbetten gönderebilirim.)' : 'Merhaba ' + BIZ.name + ', teklif almak istiyorum:\n\n' +
+    var nm = $('#nm').value.trim(), ph = $('#ph').value.replace(/[^\d+\s()\-]/g, '').replace(/\s+/g, ' ').trim(), loc = $('#loc').value.trim(), nt = $('#nt').value.trim(), dv = $('#dt').value;
+    var digits = ph.replace(/\D/g, '').length;
+    if (st.job === null) { showErr($('#job .opt'), $('#job'), 'Lütfen iş türünü seçin.'); return; }
+    if (!loc) { showErr($('#loc'), $('#loc').parentNode, 'Lütfen ilçe / mahalle yazın.'); return; }
+    if (dv && dv < today()) { showErr($('#dt'), $('#dt').parentNode, 'Lütfen bugün ya da sonraki bir tarih seçin.'); return; }
+    if (!nm) { showErr($('#nm'), $('#nm').parentNode, 'Lütfen adınızı yazın.'); return; }
+    if (digits < 10 || digits > 13) { showErr($('#ph'), $('#ph').parentNode, 'Lütfen geçerli bir telefon numarası yazın.'); return; }
+    clearErr();
+    var msg = 'Merhaba ' + BIZ.name + ', teklif almak istiyorum:\n\n' +
       '🚜 İş: ' + JOBS[st.job] + '\n' +
       (macs().length ? '🔧 Makine: ' + macs().join(', ') + '\n' : '') +
       '📍 Konum: ' + loc + '\n' +
-      ($('#dt').value ? '📅 Başlangıç: ' + fmt($('#dt').value) + '\n' : '') +
+      (dv ? '📅 Başlangıç: ' + fmt(dv) + '\n' : '') +
       (nt ? '📝 Not: ' + nt + '\n' : '') +
       '👤 Ad: ' + nm + '\n📞 Telefon: ' + ph + '\n\nKeşif için dönüşünüzü bekliyorum. (Arsa fotoğrafını bu sohbetten gönderebilirim.)';
     window.open('https://wa.me/' + BIZ.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
 
-  function fitBig() {
+  /* Footer'daki büyük isim: uzun isimler taşmasın */
+  var bigW = 0;
+  function fitBig(force) {
     var big = $('.fbig');
-    big.style.fontSize = '';
-    if (big.scrollWidth > big.clientWidth + 1) big.style.fontSize = (parseFloat(getComputedStyle(big).fontSize) * big.clientWidth / big.scrollWidth * .97) + 'px';
+    if (force !== true && innerWidth === bigW) return; bigW = innerWidth;
+    big.style.fontSize = ''; big.style.whiteSpace = ''; big.style.textWrap = '';
+    if (big.scrollWidth > big.clientWidth + 1) {
+      var fs = parseFloat(getComputedStyle(big).fontSize) * big.clientWidth / big.scrollWidth * .97;
+      if (fs < 32) { big.style.whiteSpace = 'normal'; big.style.textWrap = 'balance'; fs = Math.max(30, fs * 1.9); }
+      big.style.fontSize = fs + 'px';
+    }
   }
-  fitBig(); addEventListener('resize', fitBig);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBig);
+  fitBig(true); addEventListener('resize', fitBig);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitBig(true); });
 
-  var hdr = $('#hdr');
-  function onScroll() { hdr.classList.toggle('solid', scrollY > 30); }
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hdr = $('#hdr'), film = $('#hero');
+  function onScroll() { hdr.classList.toggle('solid', scrollY > film.offsetTop + film.offsetHeight - 70); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  function count(el) {
+    var n = +el.dataset.n, sm = el.querySelector('small'), t0 = 0;
+    if (RM) { el.firstChild.nodeValue = n; return; }
+    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400); k = 1 - Math.pow(1 - k, 3); el.firstChild.nodeValue = Math.round(n * k); if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+    void sm;
+  }
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); var b = e.target.querySelector('b[data-n]'); if (b) count(b); } }); }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
-    new IntersectionObserver(function (es) { $('#hero').classList.toggle('paused', !es[0].isIntersecting); }).observe($('#hero'));
-  } else document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
+  } else document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); var b = el.querySelector('b[data-n]'); if (b) b.firstChild.nodeValue = b.dataset.n; });
+
 })();
 </script>
 <script>
@@ -543,5 +678,220 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(34px + env(safe-area
   }).observe(f);
 })();
 </script>
+<script>
+/* =======================================================================
+   AÇILIŞ + VİDEOLAR — WebGL yok.
+   Açılış: kazı videosu → ekskavatör toprağı döker → yerden toz bulutu
+   yükselir → toz dağılırken hero (saha videosu) açılır. Toz, ekranın ~1/4
+   çözünürlüğünde küçük bir 2D canvas'ta, bir kez üretilen yumuşak toz
+   sprite'larıyla çizilir; yalnızca açılışta çalışır, sonra kaldırılır.
+   Videolar: yalnızca görünen (en çok görünen) video oynar.
+   ======================================================================= */
+(function () {
+  'use strict';
+  var D = document, H = D.documentElement, W = window;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, C = navigator.connection || {};
+  var LITE = RM || !!C.saveData || /2g/.test(C.effectiveType || '') || /[?&]rm=1/.test(location.search);
+  var hero = D.getElementById('hero'), vh = D.getElementById('vh'), hin = D.getElementById('hin'), hint = D.getElementById('hint');
+  var iov = D.getElementById('iov'), vk = D.getElementById('vk'), cv = D.getElementById('dust');
+  var introOn = H.classList.contains('intro') && !LITE;
+  if (!introOn) { H.classList.remove('intro'); if (iov.parentNode) iov.parentNode.removeChild(iov); }
+
+  /* hero metni kelime kelime açılır (yalnızca transform / opacity) */
+  var LAST = 0;
+  (function () {
+    var h1 = hin.querySelector('h1'), t = 0;
+    (function wrap(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = D.createDocumentFragment();
+          n.nodeValue.split(/(\s+)/).forEach(function (s) {
+            if (!s) return;
+            if (/^\s+$/.test(s)) frag.appendChild(D.createTextNode(s));
+            else { var sp = D.createElement('span'); sp.className = 'w'; sp.textContent = s; frag.appendChild(sp); }
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) wrap(n);
+      });
+    })(h1);
+    function put(el, d) { if (!el) return; el.classList.add('iv'); el.style.setProperty('--d', d.toFixed(2) + 's'); LAST = d; }
+    put(hin.querySelector('.kick'), .1);
+    [].forEach.call(h1.querySelectorAll('.w'), function (w, i) { put(w, t = .22 + i * .07); });
+    put(hin.querySelector('p.t'), t += .22);
+    [].forEach.call(hin.querySelectorAll('.chips li'), function (li) { put(li, t += .06); });
+    put(hin.querySelector('.cta'), t += .1);
+  })();
+
+  /* ---------- videolar: yalnızca en çok görünen video oynar ---------- */
+  var vids = [].slice.call(D.querySelectorAll('video[data-auto]')), R = vids.map(function () { return 0; }), hold = introOn;
+  function play(v) {
+    if (v.preload !== 'auto') v.preload = 'auto';
+    if (!v.paused) return;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function pause(v) { if (!v.paused) v.pause(); }
+  function pick() {
+    var best = -1, br = .15;
+    if (!LITE && !hold && !D.hidden) R.forEach(function (r, i) { if (r > br) { br = r; best = i; } });
+    vids.forEach(function (v, i) { if (i === best) play(v); else pause(v); });
+  }
+  if (!LITE && !introOn) vh.preload = 'auto';
+  if ('IntersectionObserver' in W) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { R[vids.indexOf(e.target)] = e.isIntersecting ? e.intersectionRatio : 0; });
+      pick();
+    }, { threshold: [0, .15, .3, .45, .6, .75, .9, 1] });
+    vids.forEach(function (v) { vio.observe(v); });
+  } else { R[0] = 1; pick(); }
+  D.addEventListener('visibilitychange', pick);
+
+  W.addEventListener('scroll', function () { if (hint) hint.classList.toggle('off', W.pageYOffset > 10); }, { passive: true });
+
+  if (!introOn) return;
+
+  /* ---------- açılış ---------- */
+  var DUST0 = 1.8, SWAP = 2.75, END = 4.4;      // sn, kazı videosu oynamaya başladıktan sonra
+  var phase = 1, t0 = 0, raf = 0, swapped = false, dust = null, waitT = 0;   // phase: 1 video bekleniyor, 2 oynuyor, 0 bitti
+  function cleanSoon(ms) { setTimeout(function () { H.classList.remove('intro', 'rev', 'fast'); }, ms); }
+  function release() {
+    cancelAnimationFrame(raf); clearTimeout(waitT);
+    if (dust) { dust.off(); dust = null; }
+    if (iov.parentNode) {
+      try { vk.pause(); vk.removeAttribute('src'); vk.load(); } catch (e) {}
+      iov.parentNode.removeChild(iov);
+    }
+  }
+  function reveal(fast) {
+    hold = false; if (!LITE) vh.preload = 'auto'; pick();
+    H.classList.add('rev'); if (fast) H.classList.add('fast');
+    cleanSoon(fast ? 450 : (LAST + 1.15) * 1000);
+  }
+  /* herhangi bir kaydırma / dokunma / tuş: açılışı hemen geç (dinleyiciler pasif; yerel kaydırma engellenmez) */
+  function skip() {
+    if (!phase) return;
+    phase = 0;
+    if (!swapped) reveal(true); else { H.classList.add('fast'); cleanSoon(450); }
+    iov.classList.add('out');
+    setTimeout(release, 320);
+  }
+  /* video gelmedi / oynatılamadı: hero hemen, poster üzerinde */
+  function abort() {
+    if (phase !== 1) return;
+    phase = 0; hold = false;
+    H.classList.remove('intro', 'rev', 'fast');
+    release();
+    if (!LITE) vh.preload = 'auto';
+    pick();
+  }
+  function frame(now) {
+    var t = (now - t0) / 1000;
+    if (dust && t >= DUST0) dust.draw(t - DUST0);
+    if (!swapped && t >= SWAP) { swapped = true; iov.classList.add('swap'); reveal(false); }
+    if (t >= END) { phase = 0; release(); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    if (phase !== 1) return;
+    phase = 2; clearTimeout(waitT);
+    if (!LITE) vh.preload = 'auto';           // hero videosu açılış sürerken arabelleğe alınsın
+    t0 = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* ---------- toz: düşük çözünürlüklü 2D canvas, prosedürel sprite'lar ---------- */
+  function makeDust(cv) {
+    var ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx) return null;
+    var w = 0, h = 0, m = 0, i, j, k, x, y;
+    function size() {
+      var cw = Math.max(1, W.innerWidth), ch = Math.max(1, W.innerHeight);
+      w = Math.round(Math.min(400, Math.max(150, cw / 4))); h = Math.max(1, Math.round(w * ch / cw)); m = Math.max(w, h);
+      if (cv.width !== w) cv.width = w;
+      if (cv.height !== h) cv.height = h;
+    }
+    size(); W.addEventListener('resize', size, { passive: true });
+    var sd = 11; function rnd() { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }
+    var P = new Uint8Array(512);
+    for (i = 0; i < 256; i++) P[i] = i;
+    for (i = 255; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); k = P[i]; P[i] = P[j]; P[j] = k; }
+    for (i = 0; i < 256; i++) P[i + 256] = P[i];
+    function hs(a, b) { return P[P[a & 255] + (b & 255)] / 255; }
+    function vn(px, py) {
+      var xi = Math.floor(px), yi = Math.floor(py), u = px - xi, v = py - yi, a = hs(xi, yi), b = hs(xi + 1, yi), c = hs(xi, yi + 1), d = hs(xi + 1, yi + 1);
+      u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    }
+    function fbm(px, py) { return (vn(px, py) * .5 + vn(px * 2.03, py * 2.03) * .25 + vn(px * 4.1, py * 4.1) * .125 + vn(px * 8.3, py * 8.3) * .0625) / .9375; }
+    function sst(a, b, v) { v = (v - a) / (b - a); v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); }
+    /* 5 toz sprite'ı: gürültülü kenar, içte kabarık doku, üstten aydınlık (kırmızı toprağa uygun ton) */
+    var SZ = 96, SPR = [];
+    for (k = 0; k < 5; k++) {
+      var c = D.createElement('canvas'); c.width = c.height = SZ;
+      var g = c.getContext('2d'), im = g.createImageData(SZ, SZ), dd = im.data, ox = k * 13.7 + 3.1, oy = k * 7.9 + 1.7;
+      for (y = 0; y < SZ; y++) for (x = 0; x < SZ; x++) {
+        var nx = (x + .5) / SZ * 2 - 1, ny = (y + .5) / SZ * 2 - 1, r0 = Math.sqrt(nx * nx + ny * ny),
+          n1 = fbm(nx * 1.7 + ox, ny * 1.7 + oy), n2 = fbm(nx * 4.3 + oy, ny * 4.3 + ox),
+          a = (1 - sst(.15, .95, r0 + (n1 - .5) * .9)) * (.3 + .95 * n2) * (1 - sst(.72, 1, r0)),
+          l = .92 + (n2 - .5) * .6 + (n1 - .5) * .3 - ny * .16, o = (y * SZ + x) * 4;
+        dd[o] = 214 * l; dd[o + 1] = 166 * l; dd[o + 2] = 122 * l; dd[o + 3] = 255 * (a > 1 ? 1 : a);
+      }
+      g.putImageData(im, 0, 0); SPR.push(c);
+    }
+    var N = 34, PS = [];
+    for (i = 0; i < N; i++) PS.push({
+      b: i / N * .7 + rnd() * .12, x: .5 + (rnd() - .5) * 1.3, y: 1.08 + rnd() * .22, r: .15 + rnd() * .13, g: 1.8 + rnd() * 1.3,
+      up: .5 + rnd() * .7, dx: (rnd() - .5) * .4, a0: rnd() * 6.283, sp: (rnd() - .5) * .6, al: .55 + rnd() * .4, s: i % 5
+    });
+    function draw(t) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      ctx.clearRect(0, 0, w, h);
+      /* yerden yükselen yoğun perde: değişim anında görüntüyü tamamen örter */
+      var V = .94 * sst(.3, .92, t) * (1 - sst(1.15, 2.05, t));
+      if (V > .003) {
+        var top = h * (1.05 - 1.5 * sst(.15, .9, t)), y0 = top - h * .3, f = Math.min(.95, Math.max(.05, h * .45 / Math.max(1, h - y0))),
+          gr = ctx.createLinearGradient(0, y0, 0, h), vs = V.toFixed(3);
+        gr.addColorStop(0, 'rgba(214,172,130,0)'); gr.addColorStop(f, 'rgba(206,162,120,' + vs + ')'); gr.addColorStop(1, 'rgba(160,112,78,' + vs + ')');
+        ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+      }
+      var G = 1 - sst(1.05, 2.5, t), L = [];
+      for (i = 0; i < N; i++) {
+        var p = PS[i], tau = t - p.b;
+        if (tau <= 0) continue;
+        var e = Math.min(1, tau / 2.4); e = 1 - Math.pow(1 - e, 2.2);
+        var al = p.al * Math.min(1, tau / .3) * G;
+        if (al < .004) continue;
+        var rr = p.r * m * (1 + (p.g - 1) * e), an = p.a0 + p.sp * tau, cs = Math.cos(an), sn = Math.sin(an);
+        ctx.globalAlpha = al;
+        ctx.setTransform(cs, sn, -sn, cs, (p.x + p.dx * e) * w, (p.y - p.up * e) * h);
+        ctx.drawImage(SPR[p.s], -rr, -rr, rr * 2, rr * 2);
+        if (i % 6 === 0) L.push(al, rr, cs, sn, (p.x + p.dx * e) * w, (p.y - p.up * e) * h, p.s);
+      }
+      /* güneşte parlayan birkaç kabarık bölge (toplamalı) */
+      ctx.globalCompositeOperation = 'lighter';
+      for (i = 0; i < L.length; i += 7) {
+        ctx.globalAlpha = L[i] * .16;
+        ctx.setTransform(L[i + 2], L[i + 3], -L[i + 3], L[i + 2], L[i + 4], L[i + 5]);
+        ctx.drawImage(SPR[L[i + 6]], -L[i + 1], -L[i + 1], L[i + 1] * 2, L[i + 1] * 2);
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    }
+    return { draw: draw, off: function () { W.removeEventListener('resize', size); } };
+  }
+
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { W.addEventListener(ev, skip, { passive: true }); });
+  W.addEventListener('scroll', function () { if (W.pageYOffset > 2) skip(); }, { passive: true });
+  hero.addEventListener('focusin', skip);
+  waitT = setTimeout(abort, 3000);
+  vk.muted = true;
+  vk.addEventListener('playing', start);
+  vk.addEventListener('error', abort);
+  vk.src = 'media/hafriyat/kazi-intro.mp4';
+  var pr = vk.play(); if (pr && pr.catch) pr.catch(abort);
+  try { dust = makeDust(cv); } catch (e) { dust = null; }
+})();
+</script>
+<!-- ey-geri: telefonda geri bağlantısının yazısı hep görünür, yalnız biraz küçüktür -->
+<style>@media(max-width:640px),(max-height:640px){.demo-back,.ey-demo-back{box-sizing:border-box;min-height:36px!important;height:36px;padding:0 13px!important;display:inline-flex!important;align-items:center;font-size:12px!important;line-height:1!important;white-space:nowrap}}</style>
+<!-- ey-dil-sec: altbilgide dil değiştirme --><script>(function(){var f=document.querySelectorAll('footer *'),k=null,i;for(i=0;i<f.length;i++)if(/Tasarım & geliştirme/.test(f[i].textContent)&&!/^(SCRIPT|STYLE)$/.test(f[i].nodeName))k=f[i];if(!k)return;var en=document.documentElement.hasAttribute('data-ey-en'),b=document.createElement('button');b.type='button';b.lang=en?'tr':'en';b.textContent=en?'Türkçe':'English';b.style.cssText='font:inherit;color:inherit;background:none;border:0;padding:8px 4px;margin-left:10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer';b.onclick=function(){try{localStorage.setItem('ey-lang',en?'tr':'en')}catch(e){}location.reload()};k.nodeName=='A'?k.parentNode.insertBefore(b,k.nextSibling):k.appendChild(b)})();</script>
 </body>
 </html>
