@@ -1,4 +1,6 @@
-eyOrnek({"Meltem Araç Kiralama": "Meltem Car Rental",
+eyOrnek({"Bir el, araç anahtarını müşterinin avucuna bırakıyor":"A hand drops the car key into the customer's palm",
+"Denizin yanından kıvrılan sahil yolu, havadan":"Coast road winding along the sea, from the air",
+"Meltem Araç Kiralama": "Meltem Car Rental",
 "Sayfa": "Page",
 "Hesap": "Price",
 "Teslim": "Pick-up",

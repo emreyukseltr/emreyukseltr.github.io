@@ -1,4 +1,6 @@
-eyOrnek({"Omuz Nakliyat": "Omuz Movers",
+eyOrnek({"İki taşıyıcı kolileri evden kamyona götürüyor":"Two movers carry boxes from the house to the truck",
+"Streç sarılmış koltuk araca yükleniyor":"A wrapped armchair is loaded into the van",
+"Omuz Nakliyat": "Omuz Movers",
 "Sayfa": "Page",
 "Taşınma günü": "Moving day",
 "Kırılacaklar": "Fragile items",
