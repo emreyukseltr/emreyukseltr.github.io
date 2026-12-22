@@ -1,0 +1,26 @@
+<style>
+.stage figure{touch-action:pan-y;cursor:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.oz{position:absolute;inset:0;clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%));will-change:clip-path;pointer-events:none}
+.oz.ta{transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.ozh{position:absolute;left:0;top:0;width:calc(2*var(--r,0px));height:calc(2*var(--r,0px));margin:calc(-1*var(--r,0px)) 0 0 calc(-1*var(--r,0px));border-radius:50%;box-shadow:0 0 0 3px #fff,0 18px 50px -10px rgba(0,0,0,.5);pointer-events:none;transition:opacity .3s}
+.tam .ozh{opacity:0}
+.stage figcaption{z-index:2;pointer-events:none}
+.ozb{position:absolute;right:16px;bottom:14px;z-index:3;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:600 15px/1.2 var(--sans);cursor:pointer;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}
+.ozb:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+</style>
+<script>
+/* Mercek: villanın fotoğrafında gezdirilir, altından ozalit çizimi çıkar. Çizim: araclar/etkilesim/mimar-cizim.py */
+(function(){var f=document.getElementById('heroFig');if(!f)return;var d=document,m=matchMedia,az=m('(prefers-reduced-motion:reduce)').matches,o=d.createElement('div'),h=d.createElement('div'),b=d.createElement('button'),im,tam=0,dok=0,bas=0,rf=0,x=.2,y=.42,hx=x,hy=y,R=0;
+o.className='oz';h.className='ozh';b.className='ozb';b.type='button';f.appendChild(o);f.appendChild(h);f.appendChild(b);
+function yaz(){var t=d.documentElement.lang=='tr';b.textContent=tam?(t?'Fotoğrafa dön':'Back to the photo'):(t?'Çizimin tamamı':'Full drawing')}
+function boy(){R=Math.round(Math.min(f.offsetWidth*.24,f.offsetHeight*.3,190));if(!tam)o.style.setProperty('--r',R+'px');h.style.setProperty('--r',R+'px');koy()}
+function koy(){o.style.setProperty('--x',(x*100).toFixed(2)+'%');o.style.setProperty('--y',(y*100).toFixed(2)+'%');h.style.transform='translate('+(x*f.offsetWidth).toFixed(1)+'px,'+(y*f.offsetHeight).toFixed(1)+'px)'}
+function adim(){rf=0;x+=(hx-x)*.22;y+=(hy-y)*.22;koy();if(Math.abs(hx-x)+Math.abs(hy-y)>.0008)rf=requestAnimationFrame(adim)}
+function git(e){if(tam||!R)return;dok=1;var r=f.getBoundingClientRect();hx=(e.clientX-r.left)/r.width;hy=(e.clientY-r.top)/r.height;if(!rf)rf=requestAnimationFrame(adim)}
+f.addEventListener('pointermove',git,{passive:true});f.addEventListener('pointerdown',function(e){if(e.target!=b)git(e)},{passive:true});
+b.style.cursor='pointer';b.addEventListener('click',function(){tam=!tam;dok=1;f.classList.toggle('tam',tam);o.classList.add('ta');o.style.setProperty('--r',tam?Math.ceil(Math.hypot(f.offsetWidth,f.offsetHeight))+'px':R+'px');setTimeout(function(){o.classList.remove('ta')},950);yaz()});
+function gez(t){if(dok)return;if(!bas)bas=t;var k=Math.min(1,(t-bas)/2600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;x=hx=.2+.3*e;y=hy=.42+.1*Math.sin(e*Math.PI);koy();if(k<1)requestAnimationFrame(gez)}
+function kur(){if(im)return;im=new Image;im.alt='';im.draggable=false;im.decoding='async';im.onload=function(){o.appendChild(im);boy();if(az){x=hx=.5;y=hy=.45;koy()}else requestAnimationFrame(gez);addEventListener('resize',boy)};im.src='/media/mimar/ozalit'+(m('(max-width:760px)').matches?'-m':'')+'.webp'}
+yaz();new MutationObserver(yaz).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+if('IntersectionObserver'in window)new IntersectionObserver(function(e,g){if(e[e.length-1].isIntersecting){g.disconnect();if(d.readyState=='complete')kur();else addEventListener('load',kur)}},{threshold:.45}).observe(f);else addEventListener('load',kur)})();
+</script>

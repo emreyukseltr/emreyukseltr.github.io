@@ -5,7 +5,7 @@ import json,re,sys,pathlib
 K=pathlib.Path(__file__).resolve().parents[2]; B=K/'araclar/etkilesim'
 YER={ # sayfa: bloğun önüne konacağı metin (sayfada bir kez geçer)
  'taki':'<section class="sec" id="koleksiyon">',
- 'tirnak':'<section class="sec" id="kartela"','emlak':'<section class="sec" id="sat"','oto':None,'galeri':'  <section class="intro">','mimar':None,'kargo':None,'davet':None,
+ 'tirnak':'<section class="sec" id="kartela"','emlak':'<section class="sec" id="sat"','oto':None,'galeri':'  <section class="intro">','mimar':'<section class="sec" id="hizmet">','kargo':None,'davet':None,
  'restoran-ocakbasi':None,'pide':None,'berber':None,'avukat':None,'doktor':None}
 def isle(s):
     f=K/f'{s}.html'; t=f.read_bytes().decode('utf-8'); b='<!-- ey-oyun -->\n'+(B/f'{s}.html').read_text('utf-8').strip()+'\n<!-- /ey-oyun -->\n'
