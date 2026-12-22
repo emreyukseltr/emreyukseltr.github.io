@@ -242,6 +242,33 @@ footer{background:var(--carbon);color:var(--white);padding:56px 0}
     </picture>
   </div>
 
+<!-- ey-oyun -->
+<style>
+.hero{position:relative}
+.hero .gl{position:absolute;inset:0;width:100%;height:100%;max-height:none;opacity:0;animation:none}
+.hero .gg{transition:opacity .7s}.hero .gf{transition:opacity .12s}
+.hero.ac .gg{opacity:1}.hero.ac .gf{opacity:1;animation:gyan 1.15s linear both}
+@keyframes gyan{0%,34%{opacity:0}35%,41%{opacity:.75}42%,52%{opacity:.08}53%,60%{opacity:.85}61%,66%{opacity:.35}80%,100%{opacity:1}}
+.gk{position:absolute;right:var(--g);bottom:clamp(16px,3vw,32px);z-index:2;display:flex;align-items:center;gap:12px;border:0;background:rgba(18,18,18,.82);color:#fff;font:500 15px/1.2 var(--font);padding:6px 20px 6px 6px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.gk i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#2c2c2c;box-shadow:inset 0 0 0 2px #575757;transition:box-shadow .3s,color .3s}
+.gk svg{width:22px;height:22px}
+.gk:active i{background:#1b1b1b}
+.hero.ac .gk i{color:#cfe6ff;box-shadow:inset 0 0 0 2px #cfe6ff,0 0 14px rgba(180,215,255,.55)}
+.gk:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero .gl{transition:none!important;animation:none!important}}
+</style>
+<script>
+/* Kontak: aynı fotoğrafın gece ve farları yanan hâli. Resimler: araclar/etkilesim/galeri-far.py */
+(function(){var h=document.querySelector('.hero');if(!h)return;var d=document,k,b,y=0;
+function r(n,c){var p=d.createElement('picture');p.innerHTML='<source media="(max-width:700px)" srcset="/media/galeri/'+n+'-m.webp"><img class="gl '+c+'" src="/media/galeri/'+n+'.webp" alt="" aria-hidden="true" decoding="async">';h.insertBefore(p,b);return p.lastChild}
+b=d.createElement('button');b.type='button';b.className='gk';b.setAttribute('aria-pressed','false');b.innerHTML='<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v8M7.2 6.8a7.2 7.2 0 1 0 9.6 0"/></svg></i><span></span>';h.appendChild(b);
+function yaz(){var tr=d.documentElement.lang=='tr',a=h.classList.contains('ac');b.lastChild.textContent=a?(tr?'Farları kapat':'Turn lights off'):(tr?'Farları yak':'Turn lights on')}
+function yukle(){if(!y)y=Promise.all([r('gece','gg'),r('far','gf')].map(function(i){return i.decode?i.decode().catch(function(){}):1}));return y}
+b.addEventListener('click',function(){k=!k;yukle().then(function(){requestAnimationFrame(function(){h.classList.toggle('ac',k);b.setAttribute('aria-pressed',!!k);yaz()})})});
+yaz();new MutationObserver(yaz).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+addEventListener('load',function(){setTimeout(yukle,2500)});b.addEventListener('pointerenter',yukle)})();
+</script>
+<!-- /ey-oyun -->
   <section class="intro">
     <div class="wrap">
       <h1 class="disp" data-i="h1">Seçilmiş ikinci el.<br>Ekspertizi açık.</h1>
