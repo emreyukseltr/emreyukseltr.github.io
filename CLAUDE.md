@@ -29,8 +29,8 @@ self-contained HTML file in the repo root.
 - **Performance.** Keep WebGL/canvas pages smooth on phones: integer canvas sizes, a low pixel
   budget, no `backdrop-filter` over animated canvases, and pause rendering when off-screen.
 - **Demo conventions.** Demo pages are `noindex`. They have the fixed `← EY Studios örnek çalışma` link
-  to `/`, which hides while the footer is visible so it never covers the footer credit
-  "Tasarım & geliştirme: EY Studios". WhatsApp number is `905306284284`. The language choice is
+  to `/`, an oval button that stays visible at the very bottom too (owner's request, 22 Dec): the `<!-- ey-geri -->` block
+  reserves 64 px under the footer so it never covers the credit "Tasarım & geliştirme: EY Studios". WhatsApp number is `905306284284`. The language choice is
   stored in localStorage under `ey-lang`, and the default language is Turkish. Booking messages go
   to the business in Turkish.
 - **Home page language.** `eyPick()` (head of `index.html`, copied in `404.html`) opens the page in the visitor's browser
@@ -51,7 +51,8 @@ self-contained HTML file in the repo root.
   node ren.js d|m; python3 web.py d|m` (last live-3D version of the page plus render hooks; delete `h.html` and `k_*` afterwards).
   `sw.js` skips these frames.
   The player (`EN` in the page script) runs in a worker on an OffscreenCanvas, with an in-page fallback; test both (`delete window.OffscreenCanvas`).
-  Wheel/touch listeners are non-passive only while the film is on screen. Do not add letter-spacing, blur or per-word opacity transitions back.
+  Wheel/touch listeners are non-passive only while the film is on screen. A wheel that never pauses must keep
+  moving through the film (short rest at each stop), otherwise the page looks frozen; test with continuous wheel events for 15 s. Do not add letter-spacing, blur or per-word opacity transitions back.
 - **Home page sections.** In every language each section fills one screen on common sizes, with the content centred; layouts exist from watch to 4K.
   Check a change at 360×740, 390×844, 1366×768 and 1920×1080 in the longest languages (de, el, ru).
 - **Home page speed.** PageSpeed is 100 on phone and desktop; keep it: no layout reads (`scrollY`, `getBoundingClientRect`, `offset*`)

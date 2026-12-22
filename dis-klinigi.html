@@ -516,11 +516,12 @@ function EN(T,FP,FQ,base,small,mk,wake,say){let set="",blobs={},busy={},bm=new M
 const l=(e,t,n)=>e<t?t:e>n?n:e;
 const bmp=typeof createImageBitmap=="function"?b=>createImageBitmap(b):b=>new Promise((y,n)=>{const i=new Image;i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>y(i));i.onerror=n;i.src=URL.createObjectURL(b)});
 const nm=k=>typeof k=="number"?String(k).padStart(3,"0"):k;
-function pump(){while(run<6&&q0.length){const k=q0.shift();if(blobs[k])continue;const g=gen;run++;blobs[k]=1;fetch(`${base}/media/dis/film/${set}/${nm(k)}.webp`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(g===gen){blobs[k]=b;(want.has(k)||!rdy)&&dec(k)}}).catch(()=>{if(g===gen){delete blobs[k];setTimeout(()=>{g===gen&&(q0.push(k),pump())},2500)}}).finally(()=>{run--;pump()})}}
+function pump(){while(run<6&&q0.length){const k=q0.shift();if(blobs[k])continue;const g=gen;run++;blobs[k]=1;const ac=typeof AbortController=="function"?new AbortController:null,sa=setTimeout(()=>ac&&ac.abort(),12e3);fetch(`${base}/media/dis/film/${set}/${nm(k)}.webp`,ac?{signal:ac.signal}:{}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(g===gen){blobs[k]=b;(want.has(k)||!rdy)&&dec(k)}}).catch(()=>{if(g===gen){delete blobs[k];setTimeout(()=>{g===gen&&(q0.push(k),pump())},2500)}}).finally(()=>{clearTimeout(sa);run--;pump()})}}
 let want=new Set;
+T.addEventListener&&["contextlost","contextrestored"].forEach(o=>T.addEventListener(o,()=>{bm.forEach(i=>i.close&&i.close());bm.clear();key="";fd=null;o==="contextrestored"&&wake()}));
 function dec(k){if(bm.has(k)||busy[k])return;const b=blobs[k];if(!b){q0.unshift(k);pump();return}if(b===1)return;const g=gen;busy[k]=1;bmp(b).then(i=>{delete busy[k];if(g!==gen){i.close&&i.close();return}bm.set(k,i);(k===cu[0]||k===cu[1]||!key)&&(key="",wake());trim()}).catch(()=>{delete busy[k];delete blobs[k]})}
 let cu=[-1,-1];
-function trim(){const M=small?22:26;if(bm.size<=M)return;const c=last;[...bm.keys()].filter(k=>!want.has(k)).sort((a,b)=>(typeof b=="number"?Math.abs(b-c):50)-(typeof a=="number"?Math.abs(a-c):50)).slice(0,bm.size-M).forEach(k=>{const i=bm.get(k);bm.delete(k);i.close&&i.close()})}
+function trim(){const M=18;if(bm.size<=M)return;const c=last;[...bm.keys()].filter(k=>!want.has(k)).sort((a,b)=>(typeof b=="number"?Math.abs(b-c):50)-(typeof a=="number"?Math.abs(a-c):50)).slice(0,bm.size-M).forEach(k=>{const i=bm.get(k);bm.delete(k);i.close&&i.close()})}
 function put(a,b,f,now){cu=[a,b];const A=bm.get(a),B=b==null?null:bm.get(b);if(!A&&!B)return!1;let v=0;if(fd!==null&&(v=1-(now-fd)/350)<=0)v=0,fd=null,key="";
 const g=A&&B&&blend?Math.round(f*32)/32:A&&(!B||f<.5)?0:1,k=a+"|"+b+"|"+g+"|"+(A?1:0)+(B?1:0);if(k===key&&!v)return!0;key=k;if(T.width!==(A||B).width){T.width=(A||B).width;T.height=(A||B).height}
 g<1&&(ctx.globalAlpha=1,ctx.drawImage(A,0,0));g>0&&(ctx.globalAlpha=g,ctx.drawImage(B,0,0));v&&(ctx.globalAlpha=v*v*(3-2*v),ctx.drawImage(sn,0,0,T.width,T.height));ctx.globalAlpha=1;return!0}
@@ -555,7 +556,7 @@ let FS="",fw=1,fh=1,fx=0,fy=0;function Vt(){ie=w.clientWidth||innerWidth;se=w.cl
   var film = document.getElementById('film'), stage = document.getElementById('stage'), root = document.documentElement;
   if (!film || !stage || root.classList.contains('no-js') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var P = [0, .15, .2, .317, .442, .562, .696, .85, .965, 1];   /* bölüm durakları (film ilerlemesi) */
-  var pts = [], top0 = 0, end = 0, target = null, raf = 0, last = 0;
+  var pts = [], top0 = 0, end = 0, target = null, raf = 0, last = 0, yer = 0, varis = 0;
   var g0 = 0, acc = 0, gWheel = 0, gTimer = 0, touching = false, ty = 0, tlast = 0, tv = 0;
   function layout() {
     var j = Math.max(1, film.offsetHeight - stage.offsetHeight);
@@ -577,19 +578,22 @@ let FS="",fw=1,fh=1,fx=0,fy=0;function Vt(){ie=w.clientWidth||innerWidth;se=w.cl
     t = dir > 0 ? Math.min(t, lim) : Math.max(t, lim);
     /* hareket bölümün üçte birini geçtiyse ya da hızlı savrulduysa durağa kadar tamamla */
     if (finish && (fling || Math.abs(t - g0) > 0.35 * Math.abs(lim - g0))) t = lim;
+    if (!raf && Math.abs(t - scrollY) < 1) { target = null; return; }   /* zaten durakta: varış anı yenilenmesin */
     target = t;
-    if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    if (!raf) { last = performance.now(); yer = scrollY; raf = requestAnimationFrame(step); }
   }
   function step(now) {
     raf = 0;
     if (target === null) return;
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    var d = target - scrollY;
-    if (Math.abs(d) < 0.8) { scrollTo(0, target); target = null; return; }
+    /* Konumu kendimiz tutarız: tarayıcı scrollY'yi yuvarladığı için hızlı ekranlarda küçük adımlar kaybolup takılıyordu */
+    if (Math.abs(yer - scrollY) > 4) yer = scrollY;
+    var d = target - yer;
+    if (Math.abs(d) < 0.8) { scrollTo(0, target); target = null; varis = now; return; }
     var mv = d * Math.min(1, dt * 7), vmax = 1.8 * innerHeight * dt;   /* yumuşak ve hız sınırlı */
     mv = Math.max(-vmax, Math.min(vmax, mv));
     if (Math.abs(mv) < 0.8) mv = d > 0 ? 0.8 : -0.8;
-    scrollTo(0, scrollY + mv);
+    yer += mv; scrollTo(0, yer);
     raf = requestAnimationFrame(step);
   }
   /* Film dışına çıkıldı (başta yukarı, sonda aşağı): kendi animasyonumuzu iptal et.
@@ -607,6 +611,9 @@ let FS="",fw=1,fh=1,fx=0,fy=0;function Vt(){ie=w.clientWidth||innerWidth;se=w.cl
     if (e.ctrlKey) return;
     var dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1), now = performance.now();
     if (now - gWheel > 240) startGesture();
+    /* Tekerlek hiç bırakılmadan çevriliyorsa durakta kısa bir an beklenir, sonra film devam eder (yoksa sayfa donmuş gibi kalıyordu).
+       Touchpad savurmasının sönen kuyruğu küçük adımlardır; o daha uzun beklenir. */
+    else if (target === null && acc && now - varis > (Math.abs(dy) >= 40 ? 260 : 900)) { g0 = scrollY; acc = 0; }
     gWheel = now;
     if (!on || !inFilm(g0, acc + dy || dy)) { release(); return; }
     if (e.cancelable) e.preventDefault();
@@ -648,7 +655,8 @@ let FS="",fw=1,fh=1,fx=0,fy=0;function Vt(){ie=w.clientWidth||innerWidth;se=w.cl
   document.querySelectorAll('.cl,.map').forEach(function (e) { io.observe(e); });
 })();
 </script>
-<!-- ey-geri: telefonda geri bağlantısının yazısı hep görünür, yalnız biraz küçüktür -->
-<style>@media(max-width:640px),(max-height:640px){.demo-back,.ey-demo-back{box-sizing:border-box;min-height:36px!important;height:36px;padding:0 13px!important;display:inline-flex!important;align-items:center;font-size:12px!important;line-height:1!important;white-space:nowrap}}</style>
+<!-- ey-geri: geri bağlantısı her sayfada ovaldir ve sayfanın dibinde de görünür (altbilgi altında ona yer ayrılır); telefonda yazısı hep görünür, yalnız biraz küçüktür -->
+<style>.demo-back,.ey-demo-back{border-radius:99px!important;padding-inline:17px}body footer.ey-son{border-bottom:64px solid transparent!important;background-clip:border-box!important}html.ey-dip .demo-back,html.ey-dip .ey-demo-back{opacity:1!important;visibility:visible!important;pointer-events:auto!important;box-shadow:inset 0 0 0 1.5px currentColor!important}@media(max-width:640px),(max-height:640px){.demo-back,.ey-demo-back{box-sizing:border-box;min-height:36px!important;height:36px;padding:0 13px!important;display:inline-flex!important;align-items:center;font-size:12px!important;line-height:1!important;white-space:nowrap}}</style>
+<script>(function(){var f=document.querySelectorAll('footer');f=f[f.length-1];if(!f)return;f.classList.add('ey-son');if('IntersectionObserver' in window)new IntersectionObserver(function(e){document.documentElement.classList.toggle('ey-dip',e[e.length-1].isIntersecting)}).observe(f)})();</script>
 </body>
 </html>
