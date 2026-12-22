@@ -22,8 +22,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Defne &amp; Kaya Hukuk Bürosu · Aydın</title>
-<link rel="preload" as="image" href="media/avukat/adalet-m.webp" media="(max-width:899px)">
-<link rel="preload" as="image" href="media/avukat/adalet-d.webp" media="(min-width:900px)">
+<link rel="preload" as="image" href="media/avukat/heykel-m.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="media/avukat/heykel-d.webp" media="(min-width:900px)">
 <meta name="description" content="Çalışma alanları, ön görüşme süreci ve genel bilgi notları. Bu sayfa yalnızca bilgilendirme amaçlıdır.">
 <!-- ey-og: bağlantı paylaşılınca görünen başlık, açıklama ve resim -->
 <meta property="og:type" content="website"><meta property="og:site_name" content="EY Studios"><meta property="og:locale" content="tr_TR">
@@ -101,16 +101,15 @@ em{font-style:italic;color:var(--brass2)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(120% 90% at 66% 46%,#121b2e 0%,#0a101c 52%,#05080e 100%)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s ease}
 .gl-on canvas{opacity:1}
-.poster{position:absolute;inset:0;transition:opacity .8s ease}
-.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.poster img{object-position:50% 100%;transform-origin:55% 60%;will-change:transform;filter:saturate(.92) contrast(1.04)}
-.poster{top:34%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%);mask-image:linear-gradient(180deg,transparent 0,#000 28%)}
-@media (min-width:900px){.poster{top:0;left:30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}.poster img{object-position:50% 50%;transform-origin:62% 45%}}
-.gl-on .poster{opacity:0}
-.gl-done .poster{visibility:hidden}
-.poster .pb,.poster .pp,.poster .rw{transition:transform 1.4s cubic-bezier(.3,.7,.2,1),opacity 1s}
-.poster .pb{transform-box:view-box;transform-origin:300px 230px}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,19,.9) 0%,rgba(7,11,19,.62) 34%,rgba(7,11,19,0) 58%),radial-gradient(130% 100% at 50% 60%,transparent 55%,rgba(3,5,9,.55) 100%)}
+.poster{position:absolute;left:0;right:0;bottom:0;top:calc(var(--hh) + env(safe-area-inset-top,0px) + 236px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%);mask-image:linear-gradient(180deg,transparent 0,#000 9%)}
+.pin{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform}
+.pin img,.pin video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.pin video{opacity:0;transition:opacity .5s}.pin video.on{opacity:1}
+@media (max-width:899px) and (max-height:700px){.poster{top:calc(var(--hh) + env(safe-area-inset-top,0px) + 212px)}}
+@media (min-width:600px) and (max-width:899px){.poster{top:calc(var(--hh) + 300px)}}
+@media (min-width:900px){.poster{top:var(--hh);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%);mask-image:linear-gradient(180deg,transparent 0,#000 7%)}.pin img,.pin video{object-position:75% 100%}}
+@media (min-width:900px) and (min-aspect-ratio:8/5){.pin img,.pin video{object-fit:contain;object-position:100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 42%);mask-image:linear-gradient(90deg,transparent 12%,#000 42%)}}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,19,.5) 0%,rgba(7,11,19,.3) 34%,rgba(7,11,19,0) 46%)}
 .chs{position:absolute;inset:0;pointer-events:none}
 .ch{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--hh) + env(safe-area-inset-top,0px) + 22px);will-change:opacity,transform}
 .js .ch{opacity:0;visibility:hidden}
@@ -164,7 +163,6 @@ section.sec{padding:84px 0;position:relative}
 
 .team{display:grid;gap:14px;margin-top:40px}
 .card{background:#fbf8f2;border:1px solid var(--pline);padding:26px 22px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
-.card svg{grid-row:span 3;width:76px;height:76px}
 .card h3{font-size:26px;line-height:1.1}
 .card .t{font:600 11.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#846330}
 .card p{color:var(--pmut);font-size:14.5px;line-height:1.5}
@@ -177,6 +175,36 @@ section.sec{padding:84px 0;position:relative}
 .art p{color:var(--mut);font-size:15px}
 .art .meta{margin-top:auto;padding-top:12px;font-size:12.5px;color:var(--mut2);display:flex;align-items:center;gap:8px}
 .art .meta::before{content:"";width:18px;height:1px;background:var(--brassD)}
+
+/* gerçek görüntüler */
+@media (max-width:599px){.ch .acts{flex-wrap:nowrap;gap:8px}.ch .acts .btn{padding-inline:14px;white-space:nowrap}.rail{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:374px){.ch .acts .btn-b~.btn-g{display:none}}
+@media (max-width:599px){.poster{bottom:44px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 94%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 94%,transparent)}}
+@media (max-width:599px) and (max-height:700px){.poster{bottom:52px}}
+.aimg{position:relative;overflow:hidden;background:#1a2132}
+.aimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.09);transition:opacity .55s,transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.aimg img.on{opacity:1;transform:none}
+
+.alist h3{transition:color .35s}.js .alist.iz li.on h3{color:#8a6230}
+@media (max-width:899px){.areas{display:block}.aimg{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px));z-index:2;height:clamp(150px,27svh,250px);margin:30px calc(var(--pad)*-1) 0}}
+#surec{padding-top:0}
+.tband{position:relative;height:62vh;height:62svh;min-height:380px;max-height:760px;overflow:hidden}
+.tband img,.tband video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:63% 50%}
+.tband video{opacity:0;transition:opacity .5s}.tband video.on{opacity:1}
+.tband::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(14,22,38,.1) 30%,var(--ink2) 100%)}
+.thead{margin-top:-104px;position:relative;z-index:1}
+.bring{overflow:hidden}
+.bring img{width:calc(100% + 44px);max-width:none;height:230px;object-fit:cover;object-position:50% 45%;margin:-28px -22px 4px}
+.card{padding:0;display:flex;flex-direction:column;align-items:stretch;gap:0;overflow:hidden}
+.card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;filter:grayscale(1) contrast(1.04) sepia(.1);transition:filter .5s}
+.card h3{padding:18px 16px 0}.card .t{padding:4px 16px 0}.card p{padding:6px 16px 20px}
+@media (hover:hover){.card:hover img{filter:none}}
+@media (max-width:599px){.team{grid-template-columns:1fr 1fr;gap:10px}.card h3{font-size:21px;padding:14px 12px 0}.card .t{font-size:10.5px;letter-spacing:.08em;padding:4px 12px 0}.card p{font-size:13.5px;padding:6px 12px 16px}}
+.kband{position:absolute;left:0;right:0;top:0;height:min(560px,70vh);overflow:hidden}
+.kband img{width:100%;height:100%;object-fit:cover}
+.kband::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(10,16,28,.72),rgba(10,16,28,.8) 45%,var(--ink) 100%)}
+#notlar .wrap{position:relative}
+#notlar .art{background:#111a2c}
 
 /* form */
 .req{background:radial-gradient(90% 70% at 85% 0%,rgba(201,161,95,.1),transparent 60%),var(--ink)}
@@ -245,7 +273,7 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
 @media (min-width:900px){
   :root{--pad:40px;--hh:74px}
   .film{height:280vh}
-  .shade{background:linear-gradient(90deg,rgba(7,11,19,.86) 0%,rgba(7,11,19,.55) 30%,rgba(7,11,19,0) 52%),linear-gradient(180deg,rgba(7,11,19,.5) 0%,rgba(7,11,19,0) 18%),radial-gradient(120% 110% at 62% 52%,transparent 50%,rgba(3,5,9,.6) 100%)}
+  .shade{background:linear-gradient(90deg,rgba(7,11,19,.8) 0%,rgba(7,11,19,.5) 32%,rgba(7,11,19,0) 54%)}
   .ch{top:50%;right:auto;width:min(560px,44vw);left:max(var(--pad),5.5vw);transform:translateY(-50%)}
   .ch h1,.ch h2{font-size:clamp(64px,6.4vw,96px)}
   .ch p{font-size:17px}
@@ -254,15 +282,15 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
   .hint{display:flex;left:max(var(--pad),5.5vw);transform:none;bottom:40px;align-items:flex-start}
   section.sec{padding:130px 0}
   .areas{grid-template-columns:5fr 7fr;gap:70px;align-items:start}
-  .areas .head{position:sticky;top:120px}
+  .areas{grid-template-rows:auto 1fr;row-gap:36px}.areas .head{grid-column:1}.aimg{grid-column:1;grid-row:2;align-self:start;position:sticky;top:110px;aspect-ratio:4/3}.areas .alist{grid-column:2;grid-row:1/span 2}
+  .alist li{cursor:default}
   .alist li{grid-template-columns:64px 1fr auto;padding:28px 0}
   .alist .ask{grid-column:3;grid-row:1/span 2;align-self:center;margin:0}
   .steps{grid-template-columns:repeat(4,1fr)}
-  .bring{grid-template-columns:4fr 8fr;padding:34px 36px;align-items:start}
-  .bring ul{grid-template-columns:1fr 1fr;gap:12px 30px}
+  .bring{grid-template-columns:3.4fr 3fr 5fr;gap:36px;padding:0 36px 0 0;align-items:center}.bring img{width:100%;height:100%;min-height:300px;margin:0}
+  .thead{margin-top:-190px}
+  .bring ul{padding:34px 0}
   .team{grid-template-columns:repeat(4,1fr)}
-  .card{grid-template-columns:1fr;padding:30px 26px;gap:8px}
-  .card svg{grid-row:auto;margin-bottom:14px}
   .notes{grid-template-columns:repeat(3,1fr)}
   .rgrid{grid-template-columns:7fr 5fr;gap:28px;align-items:start}
   .fbox{padding:40px 40px 36px}
@@ -277,11 +305,11 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
 }
 @media (max-height:720px) and (max-width:899px){.ch .btn-g{display:none}.ch p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ch .kick{font-size:10.5px;margin-bottom:10px}}
 @media (max-height:620px) and (max-width:899px){.ch h1,.ch h2{font-size:clamp(34px,9.6vw,60px);margin-bottom:10px}.ch p{font-size:14.5px}.ch .acts{margin-top:14px}.hint{display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hint::after{animation:none}.poster .pb,.poster .pp,.poster .rw{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hint::after{animation:none}}
 </style>
 <!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
 <style>.ey-wait body{opacity:0}</style>
-<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/avukat'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=e495fd';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/avukat'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=79f633';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 <style>/* adın noktası ve kuyruğu (İ, ş, ç, ğ) kesilmesin */.bname{padding-block:.28em;margin-block:-.28em}.bname.l2{padding-bottom:.1em;margin-bottom:-.1em}</style>
 </head>
 <body>
@@ -301,20 +329,20 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
 <section class="film" id="top" aria-label="Giriş">
   <div class="stage" id="stage">
     <div class="poster" id="poster" aria-hidden="true">
-      <picture><source media="(max-width:899px)" srcset="media/avukat/adalet-m.webp"><img src="media/avukat/adalet-d.webp" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"></picture>
+      <div class="pin" id="pin"><picture><source media="(max-width:899px)" srcset="media/avukat/heykel-m.webp"><img src="media/avukat/heykel-d.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"></picture><video data-v="media/avukat/heykel-d.mp4" data-vm="media/avukat/heykel-m.mp4" muted loop playsinline preload="none" tabindex="-1"></video></div>
     </div>
     <div class="shade" aria-hidden="true"></div>
     <div class="chs">
       <div class="ch c0" data-i="0">
         <div class="kick"><span><b data-o="name">Defne &amp; Kaya Hukuk Bürosu</b> · <span data-o="area">Aydın</span></span></div>
         <h1>Hakkınızı <em>bilin.</em></h1>
-        <p>Hukuki bir sorunla karşılaştığınızda ilk adım, haklarınızı ve yasal süreleri doğru öğrenmektir. Bu sayfada çalışma alanlarımızı ve ön görüşme sürecini bulabilirsiniz.</p>
+        <p>Hukuki bir sorunda ilk adım, haklarınızı ve yasal süreleri doğru öğrenmektir. Dosyanızı birlikte okuyalım.</p>
         <div class="acts"><a class="btn btn-b" href="#gorusme">Ön görüşme talebi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="#alanlar">Çalışma alanları</a></div>
       </div>
       <div class="ch" data-i="1">
         <div class="kick">II · Süreç</div>
         <h2>Süreci birlikte <em>planlayalım.</em></h2>
-        <p>Her dosya kendi koşullarıyla ele alınır. Belgeleriniz incelenir; izlenebilecek yollar, yasal süreler ve olası adımlar açık bir dille anlatılır.</p>
+        <p>Belgeleriniz incelenir; yollar, yasal süreler ve adımlar açık bir dille anlatılır.</p>
         <div class="acts"><a class="btn btn-g" href="#surec">Süreç nasıl işler?</a></div>
       </div>
       <div class="ch" data-i="2">
@@ -336,7 +364,8 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
       <h2 id="h-alan">Hangi konularda <em>bilgi alabilirsiniz?</em></h2>
       <p class="lead">Büromuz <span data-o="area">Aydın</span> ve çevresinde bireylere ve şirketlere danışmanlık ve dava takibi hizmeti vermektedir. Aşağıdaki başlıklar, sık karşılaşılan konulara dair genel bir çerçeve sunar.</p>
     </div>
-    <ol class="alist rv">
+    <div class="aimg" id="aimg" aria-hidden="true"><img class=on src="media/avukat/alan-1.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><img src="media/avukat/alan-2.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><img src="media/avukat/alan-3.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><img src="media/avukat/alan-4.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><img src="media/avukat/alan-5.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><img src="media/avukat/alan-6.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><img src="media/avukat/alan-7.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+    <ol class="alist" id="alist">
       <li><span class="n">01</span><h3>Ceza Hukuku</h3><p>Soruşturma ve kovuşturma aşamalarında müdafilik, katılan ve mağdur vekilliği.</p><a class="ask" href="#gorusme" data-konu="Ceza Hukuku">Bu konuda ön görüşme <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li><span class="n">02</span><h3>Aile Hukuku &amp; Boşanma</h3><p>Anlaşmalı ve çekişmeli boşanma, velayet, nafaka, kişisel ilişki ve mal rejimi süreçleri.</p><a class="ask" href="#gorusme" data-konu="Aile Hukuku ve Boşanma">Bu konuda ön görüşme <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li><span class="n">03</span><h3>İş Hukuku</h3><p>İşçi ve işveren tarafında kıdem ve ihbar tazminatı, işe iade, zorunlu arabuluculuk süreçleri.</p><a class="ask" href="#gorusme" data-konu="İş Hukuku">Bu konuda ön görüşme <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -349,8 +378,9 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
 </section>
 
 <section class="sec ink2" id="surec" aria-labelledby="h-surec">
+  <div class="tband" aria-hidden="true"><img src="media/avukat/terazi.webp" alt="" width="1280" height="675" loading="lazy" decoding="async"><video data-v="media/avukat/terazi.mp4" muted loop playsinline preload="none" tabindex="-1"></video></div>
   <div class="wrap">
-    <div class="rv">
+    <div class="rv thead">
       <div class="kick">Ön görüşme</div>
       <h2 id="h-surec">İlk görüşme <em>nasıl işler?</em></h2>
       <p class="lead">Süreç, sizi dinlemekle başlar. Aşağıdaki adımlar, talebinizden görüşmeye kadar neler olacağını özetler.</p>
@@ -362,6 +392,7 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
       <li class="rv"><span class="num">4</span><h3>Yol haritası</h3><p>Süreci birlikte yürütmeye karar verirseniz vekâletname ve yazılı sözleşmeyle dosya takibine başlanır.</p></li>
     </ol>
     <div class="bring rv">
+      <img src="media/avukat/imza.webp" alt="Masada sözleşme imzalayan avukatın elleri" width="1200" height="1200" loading="lazy" decoding="async">
       <h3>Görüşmeye gelirken yanınızda bulunması faydalı olanlar</h3>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12.5 4.2 4L19 7"/></svg>Kimlik belgeniz</li>
@@ -382,16 +413,17 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
       <h2 id="h-ekip">Dosyanızla <em>ilgilenecek ekip</em></h2>
     </div>
     <div class="team">
-      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#846330" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#846330" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">DA</text></svg><h3>Av. Defne Aksoy</h3><div class="t">Kurucu ortak</div><p>Aile, miras ve gayrimenkul hukuku</p></article>
-      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#846330" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#846330" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">BK</text></svg><h3>Av. Burak Kaya</h3><div class="t">Kurucu ortak</div><p>Ceza, iş ve idare hukuku</p></article>
-      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#846330" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#846330" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">SA</text></svg><h3>Av. Selin Arıkan</h3><div class="t">Avukat</div><p>Ticaret ve şirketler hukuku</p></article>
-      <article class="card rv"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#846330" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="#846330" stroke-width=".6" stroke-dasharray="1.5 3"/><text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-style="italic" fill="#18202f">ET</text></svg><h3>Av. Emir Tunç</h3><div class="t">Avukat</div><p>Kira hukuku ve icra takipleri</p></article>
+      <article class="card rv"><img src="media/avukat/ekip-1.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><h3>Av. Defne Aksoy</h3><div class="t">Kurucu ortak</div><p>Aile, miras ve gayrimenkul hukuku</p></article>
+      <article class="card rv"><img src="media/avukat/ekip-2.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><h3>Av. Burak Kaya</h3><div class="t">Kurucu ortak</div><p>Ceza, iş ve idare hukuku</p></article>
+      <article class="card rv"><img src="media/avukat/ekip-3.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><h3>Av. Selin Arıkan</h3><div class="t">Avukat</div><p>Ticaret ve şirketler hukuku</p></article>
+      <article class="card rv"><img src="media/avukat/ekip-4.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><h3>Av. Emir Tunç</h3><div class="t">Avukat</div><p>Kira hukuku ve icra takipleri</p></article>
     </div>
-    <p class="note">Ekip kartları örnek içeriktir; büronun kendi bilgileriyle güncellenir.</p>
+    <p class="note">Ekip adları ve fotoğrafları örnektir; büronun kendi ekibiyle güncellenir.</p>
   </div>
 </section>
 
 <section class="sec" id="notlar" aria-labelledby="h-not">
+  <div class="kband" aria-hidden="true"><img src="media/avukat/kitap.webp" alt="" width="1600" height="1100" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="rv">
       <div class="kick">Bilgi notları</div>
@@ -643,15 +675,15 @@ hesap();if('IntersectionObserver'in window)new IntersectionObserver(function(e,o
 </script>
 <script>
 /* =========================================================================
-   Kaydırma filmi: üç bölüm metni + gerçek fotoğraf (adalet heykeli), kaydırdıkça yavaşça yakınlaşır.
-   Fotoğraf: Unsplash (ücretsiz lisans), aynalanmış ve kırpılmış.
+   Giriş: üç bölüm metni + heykelin çevresinde dönen gerçek çekim (media/avukat/heykel-*.mp4, Adobe Stock ücretsiz).
+   Kadraj araclar/gorsel/heykel-kadraj.py ile kuruldu; telefonda heykel uçtan kaideye görünür.
    ========================================================================= */
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement;
   var film = D.getElementById('top'), stage = D.getElementById('stage'), cv = D.getElementById('gl'), hdr = D.getElementById('hdr');
   var chs = Array.prototype.slice.call(D.querySelectorAll('.ch')), ticks = Array.prototype.slice.call(D.querySelectorAll('.rail i'));
-  var railN = D.getElementById('railN'), hint = D.getElementById('hint'), pImg = D.querySelector('#poster img');
+  var railN = D.getElementById('railN'), hint = D.getElementById('hint'), pImg = D.getElementById('pin');
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = W.matchMedia && W.matchMedia('(pointer: fine)').matches;
   var P = { t: 0, c: 0 }, filmTop = 0, span = 1, stH = 1, visible = true, running = false, last = 0, idleUntil = 0, GL = null;
@@ -661,21 +693,8 @@ hesap();if('IntersectionObserver'in window)new IntersectionObserver(function(e,o
   function ss(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
   function measure() { filmTop = film.offsetTop; stH = stage.offsetHeight; span = Math.max(1, film.offsetHeight - stH); P.t = clamp((W.pageYOffset - filmTop) / span, 0, 1); }
 
-  /* poster (SVG) terazisi bölümlere göre dengelenir */
-  var pB = D.getElementById('pBeam'), pL = D.getElementById('pL'), pR = D.getElementById('pR'), rw = [D.getElementById('rw0'), D.getElementById('rw1'), D.getElementById('rw2')];
-  function poster(ch) {
-    if (!pB) return;
-    var th = [13, 7, 0][ch] * Math.PI / 180, c = Math.cos(th), s = Math.sin(th);
-    pB.style.transform = 'rotate(' + (-th * 180 / Math.PI) + 'deg)';
-    /* halka noktası pivot'a göre (-216, 14) / (216, 14) */
-    var lx = -216 * c + 14 * s, ly = 216 * s + 14 * c, rx = 216 * c + 14 * s, ry = -216 * s + 14 * c;
-    pL.style.transform = 'translate(' + (lx + 216).toFixed(2) + 'px,' + (ly - 14).toFixed(2) + 'px)';
-    pR.style.transform = 'translate(' + (rx - 216).toFixed(2) + 'px,' + (ry - 14).toFixed(2) + 'px)';
-    for (var i = 0; i < 3; i++) { var on = ch === 2 || (ch === 1 && i === 1); rw[i].style.opacity = on ? 1 : 0; rw[i].style.transform = on ? '' : 'translateY(-40px)'; }
-  }
-
   function ui(p) {
-    if (pImg && !RM) pImg.style.transform = 'scale(' + (1.02 + .16 * p).toFixed(4) + ') translate3d(0,' + (-3 * p).toFixed(2) + '%,0)';
+    if (pImg && !RM) pImg.style.transform = 'scale(' + (1 + .05 * p).toFixed(4) + ')';
     for (var i = 0; i < 3; i++) {
       var a = i / 3, b = (i + 1) / 3, op;
       if (i === 0) op = 1 - ss(b - .085, b - .015, p);
@@ -695,7 +714,6 @@ hesap();if('IntersectionObserver'in window)new IntersectionObserver(function(e,o
       curCh = ch;
       ticks.forEach(function (t, k) { t.classList.toggle('on', k === ch); });
       railN.textContent = ['I', 'II', 'III'][ch] + ' / III';
-      poster(ch);
     }
     var ho = 1 - ss(.005, .05, p);
     if (Math.abs(ho - hintOp) > .01) { hintOp = ho; hint.style.opacity = ho.toFixed(2); }
@@ -729,6 +747,13 @@ hesap();if('IntersectionObserver'in window)new IntersectionObserver(function(e,o
 
 })();
 </script>
+<script>/* çalışma alanları: okunan konunun fotoğrafı görünür */
+(function(){var l=document.getElementById('alist'),g=document.querySelectorAll('#aimg img'),n=l.children,c=0,h=0;if(!('IntersectionObserver'in window))return;l.classList.add('iz');function sec(i){if(i==c&&n[i].classList.contains('on'))return;c=i;for(var k=0;k<n.length;k++){n[k].classList.toggle('on',k==i);g[k].classList.toggle('on',k==i)}}
+sec(0);var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!h)sec([].indexOf.call(n,e.target))})},{rootMargin:'-52% 0px -46% 0px'});[].forEach.call(n,function(x,i){o.observe(x);x.addEventListener('mouseenter',function(){h=1;sec(i)});x.addEventListener('focusin',function(){sec(i)})});l.addEventListener('mouseleave',function(){h=0})})();</script>
+<!-- ey-video: gerçek çekimler sayfa yüklendikten sonra, görünürken oynar; hareket azaltma ve veri tasarrufunda fotoğraf kalır -->
+<script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-v]')),c=navigator.connection||{};if(!v.length||c.saveData||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var g=[];function oyna(x){var p=x.play();if(p)p.catch(function(){})}function go(){var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target,i=g.indexOf(x);if(e.isIntersecting){if(i<0)g.push(x);if(!x.src){x.muted=true;x.addEventListener('timeupdate',function(){x.classList.add('on')},{once:true});x.src=matchMedia('(max-width:899px)').matches&&x.getAttribute('data-vm')||x.getAttribute('data-v')}oyna(x)}else{if(i>-1)g.splice(i,1);if(x.src)x.pause()}})},{rootMargin:'160px 0px'});v.forEach(function(x){o.observe(x)})}
+if(document.readyState=='complete')setTimeout(go,200);else addEventListener('load',function(){setTimeout(go,200)});['touchend','click'].forEach(function(t){addEventListener(t,function(){g.forEach(function(x){if(x.paused)oyna(x)})},{passive:true})})})();</script>
+<!-- /ey-video -->
 <a class="ey-skip hide" id="eySkip" href="#alanlar">Girişi atla ↓</a>
 <script>(function(){var b=document.getElementById('eySkip'),t=document.getElementById('alanlar'),s=document.getElementById('top');if(!b||!t)return;function u(){var y=scrollY,e=t.getBoundingClientRect().top+y-innerHeight*.6;b.classList.toggle('hide',!(y>40&&y<e))}addEventListener('scroll',u,{passive:true});u();b.addEventListener('click',function(ev){ev.preventDefault();var h=document.documentElement,o=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,t.getBoundingClientRect().top+scrollY-10);h.style.scrollBehavior=o})})();</script>
 <!-- ey-alt: ince altbilgi (araclar/altbilgi/uygula.py) --><style>footer.ey-son{padding-top:20px!important;padding-bottom:10px!important;margin-top:0!important;min-height:0!important;font-size:14px}footer.ey-son .fgrid{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 34px;padding:0;margin:0;border:0}footer.ey-son h4{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}footer.ey-son ul{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0;padding:0}footer.ey-son p,footer.ey-son li{margin:0!important}footer.ey-son .fgrid>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;flex-basis:100%}footer.ey-son .fbrand{font-size:21px}footer.ey-son .legal .ad{font-size:13px}@media(max-width:640px){footer.ey-son .fgrid>div:nth-child(2){display:none}}footer.ey-son .legal{margin:12px 0 0;padding:12px 0 0;gap:3px 24px;font-size:13px;line-height:1.5}</style>
