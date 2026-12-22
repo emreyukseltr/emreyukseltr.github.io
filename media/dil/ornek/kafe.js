@@ -1,4 +1,5 @@
-eyOrnek({"Telve Kahve": "Telve Coffee",
+eyOrnek({"Barista, sıcak sütü fincandaki espressoya döküyor":"The barista pouring hot milk into an espresso",
+"Telve Kahve": "Telve Coffee",
 "Sayfa": "Page",
 "Kahveler": "Coffees",
 "Gel al": "Pick up",
