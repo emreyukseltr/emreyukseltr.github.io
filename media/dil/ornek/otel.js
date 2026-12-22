@@ -74,4 +74,6 @@ eyOrnek({"Taş Avlu Pansiyon": "Taş Avlu Guest House",
 "Bu tarihlerde dolu": "Taken on these dates",
 "Tarihi buna getir": "Use this date",
 "Işığı yanan diğer odalara bakabilirsiniz.": "Have a look at the other lit rooms.",
+"Belge": "Licence",
+"Turizm işletmesi belgesi, no 09-1234. Numaramızı bakanlığın sitesinden sorgulayabilirsiniz.": "Tourism business licence no. 09-1234. You can check the number on the ministry website.",
 "Taş Avlu Pansiyon · Köy evinde altı oda": "Taş Avlu Guest House · Six rooms in a village home"},[["^1 oda boş, (\\d+) gece\\.$", "1 room free, nights: $1."], ["^(\\d+) oda boş, (\\d+) gece\\.$", "$1 rooms free, nights: $2."], ["^Bu tarihlerde boş oda yok, \\d+ gece\\.$", "No free rooms on these dates."], ["^En çok (\\d) kişi$", "Up to $1 guests"], ["^En çok (\\d) kişi kalabilir$", "Sleeps up to $1"], ["^(\\d) kişilik, (\\d+ m²)$", "Sleeps $1, $2"], ["^1 gece (\\S+ TL)$", "$1 for 1 night"], ["^(\\d+) gece (\\S+ TL)$", "$2 for $1 nights"], ["^Gecelik (\\S+ TL)\\. Kahvaltı dahil\\.$", "$1 per night, breakfast included."], ["^En yakın boş giriş: (.+)\\.$", "Next free arrival: $1."]]);

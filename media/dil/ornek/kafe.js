@@ -100,4 +100,5 @@ eyOrnek({"Telve Kahve": "Telve Coffee",
 "Dondurma": "Ice cream",
 "2 top": "2 scoops",
 "Kapalı, yarın açığız": "Closed, back tomorrow",
+"Süt, soya, badem ya da gluten hassasiyetiniz varsa sipariş ederken söyleyin. Bütün içeceklerin içerik listesi kasada durur.": "Tell us when ordering if you are sensitive to milk, soy, almond or gluten. The ingredients of every drink are listed at the till.",
 "Telve Kahve · Kahvenizi bulun, gel alın": "Telve Coffee · Find your coffee, pick it up"},[["^Açık, (\\S+) kapanış$", "Open until $1"], ["^Kapalı, (\\S+) açılış$", "Closed, opens at $1"], ["^(.+) azalt$", "Fewer $1"], ["^(.+) artır$", "More $1"]]);

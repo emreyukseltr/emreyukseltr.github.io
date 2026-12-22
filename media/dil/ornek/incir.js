@@ -81,4 +81,6 @@ eyOrnek({"Sarılop İncir": "Sarılop Figs",
 "Lütfen gönderilecek şehri yazın.": "Please write the city we should ship to.",
 "Bu bir örnek sitedir. Ürünler, ücretler ve kargo koşulları örnektir.": "This is a sample site. Products, prices and shipping terms are examples.",
 "Tasarım & geliştirme: EY Studios": "Design & development: EY Studios",
+"İçinde ne var?": "What is in it?",
+"Çikolatalıda süt ve soya, cevizli ve bademlide kabuklu yemiş bulunur. Hepsi aynı tezgâhta dizilir.": "The chocolate ones contain milk and soy, the walnut and almond ones contain nuts. All are packed on the same counter.",
 "Sarılop İncir · Kutunuzu siz dizin": "Sarılop Figs · Fill your own box"},[["^(\\d+) gözlü kutu$", "Box of $1"], ["^(\\d+) gözlü$", "Box of $1"], ["^(\\d+) göz boş$", "$1 spaces left"], ["^Kutu dolu, net (\\d+) gram$", "The box is full, $1 grams net"], ["^(\\d+)\\. göz, (.+)$", "Space $1, $2"]]);

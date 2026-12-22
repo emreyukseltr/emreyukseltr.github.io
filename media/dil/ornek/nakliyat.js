@@ -81,4 +81,6 @@ eyOrnek({"Omuz Nakliyat": "Omuz Movers",
 "Yan yana duran eski, mavi yeşil kamyonetler": "Old teal vans parked side by side",
 "Bu bir örnek sitedir. Hacimler, tutarlar ve sigorta örnektir.": "This is a sample site. Volumes, prices and insurance are examples.",
 "Tasarım & geliştirme: EY Studios": "Design & development: EY Studios",
+"Yetki belgesi:": "Licence:",
+"K3, no 34.0000. Numarası sözleşmede ve aracın kapısında da yazar.": "K3 removals licence, no. 34.0000. It is also printed in the contract and on the van door.",
 "Omuz Nakliyat · Evinizi kamyona yerleştirin": "Omuz Movers · Load your home into the truck"},[["^(\\d+) kişi, yaklaşık (\\d+) saat$", "$1 people, about $2 hours"], ["^(\\d+)\\. kat$", "Floor $1"], ["^(.+) azalt$", "Remove $1"]]);

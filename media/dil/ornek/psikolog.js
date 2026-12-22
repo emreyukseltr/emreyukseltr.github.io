@@ -137,4 +137,6 @@ eyOrnek({"Psk. Deniz Arslan": "Deniz Arslan, Psychologist",
 "Kapalı": "Closed",
 "Bu bir örnek sitedir. Metinler ve bilgiler danışmanınıza göre düzenlenir.": "This is a sample site. Texts and details are adapted to the therapist.",
 "Tasarım & geliştirme: EY Studios": "Design & development: EY Studios",
+"Site editörü:": "Site editor:",
+"Son güncelleme: 22 Aralık 2026.": "Last updated: 22 December 2026.",
 "Psk. Deniz Arslan · Bir ucundan tutalım": "Deniz Arslan, Psychologist · Let us find one end"});
