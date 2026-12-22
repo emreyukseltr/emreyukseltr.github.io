@@ -6,7 +6,7 @@ K=pathlib.Path(__file__).resolve().parents[2]; B=K/'araclar/etkilesim'
 YER={ # sayfa: bloğun önüne konacağı metin (sayfada bir kez geçer)
  'taki':'<section class="sec" id="koleksiyon">',
  'tirnak':'<section class="sec" id="kartela"','emlak':'<section class="sec" id="sat"','oto':'<section id="once-sonra"','galeri':'  <section class="intro">','mimar':'<section class="sec" id="hizmet">','kargo':'<section id="fiyat"','davet':None,
- 'restoran-ocakbasi':None,'pide':None,'berber':None,'avukat':None,'doktor':None}
+ 'restoran-ocakbasi':'<section class="sec" id="menu"','pide':'<section style="padding-top:0">\n  <div class="wrap">\n    <h2 class="rv">Usulüyle, sabırla.','berber':'<section class="sec" id="koltuk"','avukat':None,'doktor':None}
 def isle(s):
     f=K/f'{s}.html'; t=f.read_bytes().decode('utf-8'); b='<!-- ey-oyun -->\n'+(B/f'{s}.html').read_text('utf-8').strip()+'\n<!-- /ey-oyun -->\n'
     v=B/f'{s}.json'

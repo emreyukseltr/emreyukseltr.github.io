@@ -1,4 +1,9 @@
-eyOrnek({"Ne yersiniz?":"What would you like?",
+eyOrnek({"1 kişilik":"for 1 person",
+"Dilediğiniz uzunlukta kıymalı, karış fiyatı":"Minced meat, any length you like, price per hand span",
+"Karışla Etli Ekmek":"Etli Ekmek by the span",
+"Etli ekmeğin uzunluğu, karış":"Length of the etli ekmek, in hand spans",
+"Kaç karış olsun?":"How long shall we make it?",
+"Ne yersiniz?":"What would you like?",
 "Usulüyle, sabırla.":"The proper way, with patience.",
 "Bizi bulun.":"Come and find us.",
 "Bol kıymalı, ince hamur. Gluten içerir.":"Generous minced meat, thin dough. Contains gluten.",
@@ -97,4 +102,4 @@ eyOrnek({"Ne yersiniz?":"What would you like?",
 "İnce hamur, bol yeşillik ve limonla":"Thin dough with plenty of greens and lemon",
 "Lütfen adınızı ve soyadınızı yazın.":"Please enter your full name.",
 "Lütfen teslimat adresini yazın.":"Please enter the delivery address.",
-"Sepetiniz boş.":"Your basket is empty."},[["^(.+) ekle$", "Add $1"]]);
+"Sepetiniz boş.":"Your basket is empty."},[["^(\\d+) karış$","$1 hand spans"],["^(\\d+) karış sepete ekle$","Add $1 hand spans"],["^yaklaşık (\\d+) cm$","about $1 cm"],["^([\\d-]+) kişilik$","for $1 people"],["^(.+) ekle$", "Add $1"]]);
