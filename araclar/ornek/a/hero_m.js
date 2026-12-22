@@ -1,0 +1,4 @@
+// node hero_m.js <port> <no:sayfa,…> → pay/m/<no>.png (780x1688, telefon görünümü, geri bağlantısı gizli)
+const {chromium}=require('playwright');const [,,P,S]=process.argv;require('./srv')(+P);const O='../pay/m/';require('fs').mkdirSync(O,{recursive:true});
+(async()=>{const b=await chromium.launch();await Promise.all(S.split(',').map(async w=>{const [n,s]=w.split(':');const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block',locale:'tr-TR',timezoneId:'Europe/Istanbul'});const g=await c.newPage();
+ await g.goto(`http://localhost:${P}/${s}`,{waitUntil:'load'});await g.addStyleTag({content:'.demo-back,.demoback{visibility:hidden!important}'});await g.waitForTimeout(4000);await g.screenshot({path:O+n+'.png'});await c.close()}));await b.close();process.exit(0)})();

@@ -41,7 +41,7 @@ self-contained HTML file in the repo root.
   `tr.js` and the other nineteen files, then raise `eyDV` in the head. Address visitors formally in every language.
 - **Legal pages and 404 languages.** `kvkk`, `acik-riza`, `cerez-politikasi` hold the Turkish text (the binding one); other languages are in
   `media/dil/yasal-<lang>.js`, loaded by `media/dil/sayfa.js` (raise `V` there and `?v=` in the pages after a change).
-- **Demo languages.** Demos without their own language menu (12 of them) are written in Turkish and shown in English to foreign visitors:
+- **Demo languages.** Demos without their own language menu are written in Turkish and shown in English to foreign visitors:
   `<!-- ey-dil -->` block in the head, translator `media/dil/ornek.js`, texts `media/dil/ornek/<page>.js` (Turkish → English; raise `?v=` after a
   change). The page script keeps working in Turkish, so WhatsApp messages stay Turkish; code that reads visible text must use
   `data-tr` first. New Turkish text in such a demo needs a line in its file.
@@ -60,6 +60,19 @@ self-contained HTML file in the repo root.
   first. Headings use Onest 600 (`media/fonts/onest*.woff2`), never 700/800, max. ~4.5rem.
   No eyebrow labels above headings, no uppercase labels, no glow, ticker, grid pattern or scroll-reveal. Layout rules are in
   the "Sayfa düzeni" block at the end of the page's `<style>`. The share image is `og-image.jpg` (`og-image.png` is the old one, kept for old links).
+- **Home page samples.** 41 sample cards, the profession index and the 20 language files come from data: `araclar/ornek/yeni/ana/uygula.py`
+  (read `araclar/ornek/README.md`). The name box (`eyBag()`, sessionStorage `ey-ad`) adds `?m=` to every sample link. Index links carry
+  `data-sek` (label key) and `data-d` (sample address): in Turkish they open the profession page, in other languages the sample.
+- **Profession pages.** 18 Turkish pages (`/avukat-web-sitesi`, `/qr-menu` …) are generated, never edited by hand: texts in
+  `araclar/meslek/veri.py`, layout in `kur.py`, `sayfa.css`, `sayfa.js`; run `python3 araclar/meslek/kur.py` (also writes the sitemap). Pictures: `cek.js`,
+  then `resim.py`. They are indexed, so each needs its own real content. Rules stated there keep their source link and careful wording. Prices must match the home page.
+- **Sample links.** `?m=` name, `?c=` city or address, `?w=` WhatsApp number, `?ig=` Instagram. Test names with Turkish letters
+  (`İnci Işığı Çiğ`): a logo with `overflow:hidden` needs block padding, otherwise the dot of İ and the tail of ş/ç are cut off.
+  Every sample has a share picture (`<!-- ey-og -->`, `media/paylas/<page>.jpg`); renew it when the page's look changes.
+- **Health and law samples.** No fee, discount or "ücretsiz", no patient or client comments, no before/after pictures, no "uzman/en iyi" claims;
+  health pages name an editor and show the last update date. Estate agents and hotels show a document number.
+- **Sample design.** Every sample has its own palette, typeface and one signature interaction; no fake reviews or ratings, no emoji icons, no
+  `hyphens:auto` on headings.
 - **Client sites live in their own repos; make client changes there.** `luna.html` → lunabijuteri.com (`emreyukseltr/lunabijuteri`),
   `zeynep_alkoc.html` → zeynepalkoc.av.tr (`emreyukseltr/zeynepalkoc`, CRLF line endings, preserve them), `tarhan.html` →
   tarhangida.com (`emreyukseltr/tarhangida`): here they are only redirects. Never handle or store a client's panel token.

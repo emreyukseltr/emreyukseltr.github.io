@@ -1,0 +1,4 @@
+// node basl.js <port> <sayfa,…> : sayfadaki başlıklar, düğmeler (Türkçe)
+const { chromium } = require('playwright');require('./srv')(+process.argv[2]);
+(async()=>{const b=await chromium.launch();for(const s of process.argv[3].split(',')){const c=await b.newContext({viewport:{width:1366,height:768},serviceWorkers:'block',locale:'tr-TR',timezoneId:'Europe/Istanbul'}),g=await c.newPage();await g.goto('http://localhost:'+process.argv[2]+'/'+s+'.html',{waitUntil:'load'});await g.waitForTimeout(900);
+console.log('\n### '+s+'\n'+await g.evaluate(()=>{const t=e=>e.innerText.replace(/\s+/g,' ').trim();const O=[];document.querySelectorAll('h1,h2,h3,legend').forEach(e=>{const x=t(e);if(x&&x.length<130)O.push(e.tagName.toLowerCase()+': '+x)});const B=[...new Set([...document.querySelectorAll('button,a.btn,a[class*=b]')].map(t).filter(x=>x&&x.length<50))].slice(0,40);return O.slice(0,40).join('\n')+'\nDÜĞME: '+B.join(' / ')}));await c.close()}await b.close();process.exit()})()

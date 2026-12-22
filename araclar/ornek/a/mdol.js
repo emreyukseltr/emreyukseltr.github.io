@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');const P=+process.argv[2];require('./srv')(P);
+const U=[['cay',1],['cheesecake',1],['latte',2],['tost',2],['limonata',2],['salata','o'],['soda','o'],['turk',1]];
+(async()=>{const b=await chromium.launch();const S=async(w,h,d,f,mob)=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:d,isMobile:!!mob,hasTouch:!!mob,serviceWorkers:'block',locale:'tr-TR',timezoneId:'Europe/Istanbul'}),g=await c.newPage();await g.goto('http://localhost:'+P+'/masa.html?masa=7');await g.waitForTimeout(900);
+const v=await g.evaluate(()=>[...document.querySelectorAll('input[name=kt]')].map(e=>e.value));
+for(const [u,k] of U){await g.evaluate(([u,k])=>{const L=[...document.querySelectorAll('input[name=kt]')],e=k==='o'?document.querySelector('.dnt input'):L.find(x=>x.value==k-1);e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('.koy[data-u='+u+']').click()},[u,k]);await g.waitForTimeout(120)}
+await g.addStyleTag({content:'html body .demo-back,html body.cb .demo-back,#duy{visibility:hidden!important}html{scrollbar-width:none}'});await g.evaluate(()=>{document.activeElement.blur();document.documentElement.style.scrollBehavior='auto';scrollTo(0,0)});await g.waitForTimeout(1500);await g.screenshot({path:f});console.log(f,v.join());await c.close()};
+await Promise.all([S(1440,900,1920/1440,'../pay/v/masa.png'),S(1440,756,2400/1440,'../pay/h/masa.png')]);await S(390,844,2,'../pay/m/15.png',1);await b.close();process.exit()})()

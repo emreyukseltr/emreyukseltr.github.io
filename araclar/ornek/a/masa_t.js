@@ -1,0 +1,30 @@
+// node masa_t.js <port> <gen> <yuk> <dil|-> <cikti öneki> : masa örneğinin akışı (koy, düzenle, adisyon, garson, karekod)
+const { chromium } = require('playwright');
+const P = +process.argv[2], W = +process.argv[3], H = +process.argv[4], DIL = process.argv[5], O = process.argv[6];
+require('./srv')(P);
+const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1';
+(async () => {
+  const b = await chromium.launch(), o = { viewport: { width: W, height: H }, isMobile: W < 700, hasTouch: W < 700, serviceWorkers: 'block', locale: DIL === '-' ? 'tr-TR' : DIL, timezoneId: DIL === '-' ? 'Europe/Istanbul' : 'Europe/Berlin' };
+  if (DIL !== '-') o.userAgent = UA;
+  const c = await b.newContext(o), g = await c.newPage();g.setDefaultTimeout(5000); const M = [];
+  g.on('pageerror', e => console.log('HATA', e.message)); g.on('console', m => m.type() === 'error' && console.log('KONSOL', m.text()));
+  await c.route(/wa\.me/, r => { M.push(decodeURIComponent(r.request().url().split('text=')[1] || '')); r.fulfill({ status: 200, body: 'ok' }) });
+  await g.goto('http://localhost:' + P + '/masa.html?masa=7', { waitUntil: 'load' }); await g.waitForTimeout(1200);
+  const shot = async (n, t = 900) => { await g.waitForTimeout(t); await g.screenshot({ path: O + n + '.png' }) };
+  const koy = async u => { await g.evaluate(u => document.querySelector('.koy[data-u=' + u + ']').scrollIntoView({ block: 'center', behavior: 'instant' }), u); await g.click('.koy[data-u=' + u + ']') };
+  await koy('cay'); await g.waitForTimeout(260); await g.screenshot({ path: O + '0u.png' });
+  await g.waitForTimeout(700); await koy('cheesecake'); await shot(1);
+  await g.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0) }); await shot(2);
+  await g.locator('#tbl input[value="1"]').check({ force: true }); await koy('latte'); await koy('tost'); await koy('limonata');
+  await g.evaluate(() => scrollTo(0, 0)); await g.waitForTimeout(500);
+  await g.locator('.dnt input').check({ force: true }); await koy('salata'); await koy('soda');
+  await g.evaluate(() => scrollTo(0, 0)); await shot(3, 1200);
+  await g.click('.bil[data-b=turk]'); await shot(4); await g.locator('#uF .sc label').first().click(); await g.click('#uF .ade [data-d="1"]'); await shot('4b', 300); await g.click('#uF button[type=submit]'); await g.waitForTimeout(1200);
+  await g.evaluate(() => scrollTo(0, 0)); await g.waitForTimeout(400); await g.locator('.sp').nth(1).click(); await shot(5); await g.click('#uF .kp');
+  await g.evaluate(() => document.querySelector('.bl#b2').scrollIntoView({ behavior: 'instant' })); await g.waitForTimeout(500);
+  await g.click(W < 1000 ? '#cA' : '#hs .dg'); await shot(6); await g.fill('#aF [data-ad_="0"]', 'Ayşe'); await g.fill('#nt_', 'Tatlı yemekten sonra gelsin'); await g.click('#gon'); await g.waitForTimeout(600);
+  for (const p of c.pages()) if (p !== g) await p.close(); await g.bringToFront(); await shot(7); await g.click('#aF .kp'); await g.evaluate(() => scrollTo(0, 0)); await shot(8);
+  await g.click('#zil'); await shot(9); await g.locator('#gF .sc label').nth(1).click(); await g.locator('#gF .sc label').nth(3).click(); await g.click('#gCa'); await g.waitForTimeout(400); for (const p of c.pages()) if (p !== g) await p.close();
+  await g.click('#zil'); await g.locator('#gF [name=hb][value=A]').check({ force: true }); await g.click('#gHe'); await g.waitForTimeout(400); for (const p of c.pages()) if (p !== g) await p.close();
+  await g.click('#krt'); await shot(10); await b.close(); console.log(M.join('\n-----\n')); process.exit();
+})().catch(e => { console.log('!!', e.message.slice(0, 600)); process.exit(1) });
