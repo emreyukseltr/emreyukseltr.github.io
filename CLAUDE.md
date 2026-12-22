@@ -87,6 +87,12 @@ self-contained HTML file in the repo root.
   sentences with numbers: regexes at the end of `media/dil/ornek/<page>.js`), then `python3 araclar/etkilesim/uygula.py <page>`; never edit the block in the page.
   Photos or photoreal renders only, no drawings (owner's taste); render scripts are in `araclar/etkilesim/uretim`. Canvases stop off-screen and never block scrolling.
   `avukat` lists public holidays by date only up to 2027: add the religious holidays of new years to `DN`, and keep the legal articles next to each deadline.
+- **Real pictures only (owner's request, 22 Dec).** No drawn scenes in the samples: photos, video or photoreal pieces cut from photos. On phones the main subject of
+  a photo must stay whole (`object-position` or a separate `-m` crop); check at 390. Video blocks come from `araclar/gorsel/video.html` (`<!-- ey-video -->`): muted, loaded
+  only when near, paused off-screen, poster always present; encode with `vd.sh`. Photo search in the free Pexels archive: `al.py` + `bul.py` (index files are not in the repo).
+  Movable parts are separate cut-outs over a photo: needle in `oto-servis` (angle = -100.6 + 35.15 × value), lit windows in `otel` (`ev-isik` over `ev`), garden textures per season in
+  `peyzaj`, yarn in `psikolog` (`iplik.py`), eight dyed versions of one hair photo in `kuafor` (`ton-N.webp`, order of `TONES`), furniture in `nakliyat`, figs in `incir`, mats in `spor`,
+  cup and foam in `kafe`. Scripts are in `araclar/gorsel` (one-off versions in `ornek/`, paths inside need adjusting).
 - **Café menu (`masa.html`).** The table stays visible and shrinks while scrolling on phones and tablets. `python3 araclar/masa-paket/kur.py` builds the stand-alone
   package for a café (settings in its `ayar.js`); run it again after changing `masa.html`.
 - **Health and law samples.** No fee, discount or "ücretsiz", no patient or client comments, no before/after pictures, no "uzman/en iyi" claims;

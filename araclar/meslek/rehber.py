@@ -103,7 +103,7 @@ DILSEC=''
 def fiyat():
     global DILSEC
     u='/web-sitesi-fiyatlari';soz=K+'/media/dil/ornek/web-sitesi-fiyatlari.js';v=hashlib.md5(open(soz,'rb').read()).hexdigest()[:6]
-    dil=re.search(r'<!-- ey-dil: .*?</script>\n',pd,re.S).group(0).replace("'ornek/pide'","'ornek/web-sitesi-fiyatlari'").replace('?v=3','?v='+v);assert 'fiyatlari' in dil and v in dil
+    dil=re.search(r'<!-- ey-dil: .*?</script>\n',pd,re.S).group(0).replace("'ornek/pide'","'ornek/web-sitesi-fiyatlari'");dil=re.sub(r'\?v=\w+','?v='+v,dil);assert 'fiyatlari' in dil and v in dil
     DILSEC='''<script>(function(){var k=document.querySelector('.alt'),en=document.documentElement.hasAttribute('data-ey-en'),b=document.createElement('button');b.type='button';b.lang=en?'tr':'en';b.textContent=en?'Türkçe':'English';b.style.cssText='font:inherit;color:inherit;background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer';b.onclick=function(){try{localStorage.setItem('ey-lang',en?'tr':'en')}catch(e){}location.reload()};k.appendChild(b)})();</script>
 '''
     kut=lambda n,v,ad,ac,k='':f'<label><input type="checkbox" name="{n}" value="{v}" data-ad="{e(ad)}"{k}><span><b>{e(ad)}</b><small>{e(ac)}</small></span></label>'

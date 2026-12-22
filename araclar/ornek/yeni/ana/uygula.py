@@ -6,7 +6,7 @@ from kart2 import K2
 from kart3 import K3
 K={**K1,**K2}
 R='/home/user/emreyukseltr.github.io/'
-V='12'  # resim sürümü
+V='16'  # resim sürümü
 DILLER='tr en de nl fr it es pt sv pl ro bg el ru uk az ar fa zh ja'.split()
 YENI='guzellik otel veteriner fotografci kafe kurs otoservis cekici peyzaj nakliyat tekne spor temizlik incir kiralama'.split()
 # anahtar: (adres, resim, grup, kart başlığı, dizindeki Türkçe ad, dizin için dil anahtarı)

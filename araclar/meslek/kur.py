@@ -2,7 +2,7 @@
 """Meslek sayfalarını üretir: python3 araclar/meslek/kur.py   (metinler veri.py, resimler cek.js + resim.py)"""
 import os,re,json,html,urllib.parse
 from veri import S,KOD
-K=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'));SITE='https://eystudios.com.tr';V='2';TARIH='2026-12-22'
+K=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'));SITE='https://eystudios.com.tr';V='3';TARIH='2026-12-22'
 kv=open(K+'/kvkk.html',encoding='utf-8').read()
 GUARD=kv[kv.index('<!-- ey-guard'):kv.index('<meta name="viewport"')]
 FONT='\n'.join(l for l in kv.splitlines() if '@font-face' in l and not re.search('cyr|yunan|arap',l))

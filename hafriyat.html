@@ -567,16 +567,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
   var city = BIZ.area.split(',').pop().trim();
   $('#areas').innerHTML = [BIZ.area.split(',')[0].trim(), city + ' merkez', 'Tüm ilçeler', 'Çevre iller', 'Sanayi bölgeleri', 'Konut & site projeleri'].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('');
 
-  /* Makine parkı — çizgi ikonlar */
-  var S = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
-  var IC = {
-    exc: '<path d="M14 82h74a8 8 0 0 0 0-16H22a8 8 0 0 0 0 16z"/><circle cx="22" cy="74" r="3.5"/><circle cx="88" cy="74" r="3.5"/><path d="M40 74h30"/><path d="M18 66V50h58l8 16"/><path d="M28 50V28h20l7 22"/><path d="M33 33h11l4 12H33z"/><path class="ac" d="M74 54l30-36 36 30"/><path class="ac" d="M80 52l25-28"/><path d="M140 48l3 18-16-3z"/><path d="M127 63l-3 5M133 64l-2 6M139 66l-1 6"/>',
-    jcb: '<circle cx="40" cy="72" r="14"/><circle cx="40" cy="72" r="5"/><circle cx="108" cy="76" r="10"/><circle cx="108" cy="76" r="3.5"/><path d="M24 60h100V48H74V26H46v22H30z"/><path d="M50 30h20v16H50z"/><path class="ac" d="M124 52l18 6 4 16h-18"/><path d="M28 54L12 32l-6 26 10 4"/><path d="M62 72h34"/>',
-    trk: '<path d="M10 64h86l6-30H22z"/><path d="M22 34l-4-8h80l4 8"/><path d="M104 64V40h20l14 14v10z"/><path d="M110 44h12l9 10h-21z"/><circle cx="30" cy="74" r="9"/><circle cx="54" cy="74" r="9"/><circle cx="122" cy="74" r="9"/><path class="ac" d="M28 48h66"/><path d="M8 64h132"/>',
-    rol: '<circle cx="38" cy="66" r="18"/><path d="M20 66h36"/><path d="M38 48V36h22"/><path d="M60 62V30h30l10 32"/><path d="M66 34h20l6 22H66z"/><path d="M58 62h56"/><circle cx="112" cy="70" r="12"/><circle cx="112" cy="70" r="4"/><path class="ac" d="M60 46h40"/>',
-    brk: '<path d="M14 82h74a8 8 0 0 0 0-16H22a8 8 0 0 0 0 16z"/><circle cx="22" cy="74" r="3.5"/><circle cx="88" cy="74" r="3.5"/><path d="M18 66V50h58l8 16"/><path d="M28 50V28h20l7 22"/><path class="ac" d="M74 54l34-34 26 26"/><path d="M128 42l12 12-8 8-12-12z"/><path d="M132 58l3 20"/><path d="M128 80h14"/>',
-    crn: '<path d="M14 70h94v-16H14z"/><path d="M108 70V46h18l10 12v12z"/><circle cx="28" cy="78" r="8"/><circle cx="50" cy="78" r="8"/><circle cx="120" cy="78" r="8"/><path d="M40 54V44h22v10"/><path class="ac" d="M50 44L146 10"/><path d="M146 10v38"/><path d="M141 48h10l-2 7h-6z"/>'
-  };
+  /* Makine parkı: fotoğraflar media/hafriyat/ */
   var FLEET = [
     { i: 'ekskavator', t: 'Paletli ekskavatör', s: [['Sınıf', '20–30 ton'], ['Kova', '1,2 m³'], ['Kazı derinliği', '6,7 m']], tg: 'Operatörlü' },
     { i: 'yukleyici', t: 'Kazıcı yükleyici', s: [['Sınıf', '8–9 ton'], ['Ön kova', '1,0 m³'], ['Kullanım', 'Dar alan']], tg: 'Saatlik / günlük' },
@@ -658,7 +649,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 calc(34px + env(safe-area
 
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hdr = $('#hdr'), film = $('#hero');
-  function onScroll() { hdr.classList.toggle('solid', scrollY > film.offsetTop + film.offsetHeight - 70); }
+  function onScroll() { hdr.classList.toggle('solid', scrollY > 48); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   function count(el) {
