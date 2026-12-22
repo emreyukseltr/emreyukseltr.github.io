@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');
+module.exports=async(port)=>{const srv=http.createServer((q,r)=>{r.setHeader('content-type','text/html');if(q.url.startsWith('/h'))r.end(fs.readFileSync(__dirname+'/h.html'));else{r.statusCode=404;r.end()}}).listen(port);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const g=await b.newPage({viewport:{width:1000,height:600}});g.on('pageerror',e=>console.log('ERR',e.message));
+await g.goto(`http://localhost:${port}/h?q=2`);for(let i=0;i<120;i++){const s=await g.evaluate(()=>window.__R?__R.ready():0);if(s===1)break;if(s===-1)throw 'shader';await g.waitForTimeout(500)}
+await g.evaluate(()=>{window.X=p=>3+p*26;window.shot=(p,W,H,now)=>{__R.draw(p,X(p),now??1e6);const c=window._c||(window._c=document.createElement('canvas'));if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(__R.T,0,0,W,H);return c}});return {g,end:async()=>{await b.close();srv.close()}}};
