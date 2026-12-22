@@ -37,8 +37,20 @@ self-contained HTML file in the repo root.
   language, with unsupported languages falling back to English. Search engine crawlers and English-language phones in
   Türkiye get Turkish. Never switch on `navigator.language` alone: Googlebot reports en-US and would index the page in English.
   `index.html` itself is written in Turkish; every language's full texts (Turkish included, for switching back) are in
-  `media/dil/<lang>.js`, downloaded only when needed. When a text changes: edit `index.html`, `tr.js` and the other seven files,
-  then raise `eyDV` in the head. Address visitors formally in every language.
+  `media/dil/<lang>.js` (20 languages; ar/fa are right-to-left), downloaded only when needed. When a text changes: edit `index.html`,
+  `tr.js` and the other nineteen files, then raise `eyDV` in the head. Address visitors formally in every language.
+- **Legal pages and 404 languages.** `kvkk`, `acik-riza`, `cerez-politikasi` hold the Turkish text (the binding one); other languages are in
+  `media/dil/yasal-<lang>.js`, loaded by `media/dil/sayfa.js` (raise `V` there and `?v=` in the pages after a change).
+- **Demo languages.** Demos without their own language menu (12 of them) are written in Turkish and shown in English to foreign visitors:
+  `<!-- ey-dil -->` block in the head, translator `media/dil/ornek.js`, texts `media/dil/ornek/<page>.js` (Turkish → English; raise `?v=` after a
+  change). The page script keeps working in Turkish, so WhatsApp messages stay Turkish; code that reads visible text must use
+  `data-tr` first. New Turkish text in such a demo needs a line in its file.
+- **Back link on phones.** The `<!-- ey-geri -->` block shrinks the `← EY Studios örnek çalışma` link to a small arrow after 3.5 s or the first scroll.
+- **Dental demo film.** `dis-klinigi-super.html` draws ready-made frames from `media/dis/film/{d,m}/` (d 1920×1080, m 900×1500; positions in the
+  `FP` list), no live 3D. To re-render, use `araclar/dis-film/` with the last live-3D version of the page (`git show 8d35c68:dis-klinigi-super.html`).
+  `sw.js` skips these frames.
+- **Home page sections.** In every language each section fills one screen on common sizes, with the content centred; layouts exist from watch to 4K.
+  Check a change at 360×740, 390×844, 1366×768 and 1920×1080 in the longest languages (de, el, ru).
 - **Home page speed.** PageSpeed is 100 on phone and desktop; keep it: no layout reads (`scrollY`, `getBoundingClientRect`, `offset*`)
   while the page loads, and hero shots need their small phone versions (`media/hero/d-N-s.webp` 680 px, `m-N-s.webp` 240 px).
 - **Home page design.** Flat cobalt opening and closing (`.hero-shell`, `.closing`), two quiet tones in between, real clients
