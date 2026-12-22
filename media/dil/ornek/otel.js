@@ -1,4 +1,5 @@
-eyOrnek({"Taş Avlu Pansiyon": "Taş Avlu Guest House",
+eyOrnek({"Pansiyonun gece görünüşü: beyaz badanalı taş ev, üstte üç, altta üç pencere":"The guest house at night: a whitewashed stone house with three windows above and three below",
+"Taş Avlu Pansiyon": "Taş Avlu Guest House",
 "Sayfa": "Page",
 "Odalar": "Rooms",
 "Avluda bir gün": "A day in the courtyard",

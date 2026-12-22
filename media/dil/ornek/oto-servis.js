@@ -1,4 +1,5 @@
-eyOrnek({"Devir Oto Servis": "Devir Car Service",
+eyOrnek({"Karanlıkta parlayan devir saati":"A rev counter glowing in the dark",
+"Devir Oto Servis": "Devir Car Service",
 "Sayfa": "Page",
 "Uyarı ışıkları": "Warning lights",
 "Bakım takvimi": "Service schedule",

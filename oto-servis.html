@@ -78,10 +78,13 @@ a{color:inherit}
 .ust nav{display:none;gap:28px;font-weight:500}
 .ust nav a{padding:10px 0;text-decoration:none;color:#c8cdd2}.ust nav a:hover{color:#fff}
 .gos h1{font-size:clamp(3.5rem,15.6vw,8.4rem);line-height:.84;margin-top:8px}
-.kdr{position:relative;max-width:430px;margin:14px auto 0}
-.kdr svg{display:block;width:100%;height:auto;overflow:visible}
-.kdr text{font:600 17px var(--m);fill:#aab1b8;text-anchor:middle}
-.kdr .ib{transform-origin:200px 200px;transform:rotate(-72deg);transition:transform .9s cubic-bezier(.3,1.35,.5,1)}
+.kdr{position:relative;max-width:min(430px,84vw);margin:14px auto 0}
+/* gerçek devir saati fotoğrafı, ibresi ayrı katman: 0 = -100.6 derece, her bölüm 35.15 derece */
+.kdr .ds{position:relative;aspect-ratio:1000/934;margin:0 -6px}
+.kdr .ds>img{position:absolute;inset:0;width:100%;height:100%}
+.kdr .ib{position:absolute;left:46%;top:4.44%;width:8%;height:40.26%;transform-origin:50% 128.6%;transform:rotate(-69deg);transition:transform .9s cubic-bezier(.3,1.35,.5,1)}
+.kdr .ib img{display:block;width:100%;height:100%;transform-origin:50% 128.6%;animation:rol 1.1s ease-in-out infinite alternate}
+@keyframes rol{0%{transform:rotate(-.5deg)}35%{transform:rotate(.45deg)}60%{transform:rotate(-.2deg)}100%{transform:rotate(.6deg)}}
 .kdr .hm{margin-top:2px;min-height:2.1em;text-align:center;font:700 clamp(1.5rem,5.6vw,2.1rem)/1.05 var(--d);padding:0 8px}
 .isk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
 .is{position:relative;min-width:0;min-height:88px;border-radius:8px;border:1px solid #2b3036;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 3px 8px;color:#8b949d;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s,border-color .2s}
@@ -157,7 +160,7 @@ a{color:inherit}
 @media(min-width:1000px){
 .gos .iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:0 64px;align-items:start;padding-block:10px 24px}
 .gos h1{margin-top:14px}
-.kdr{margin:26px 0 0;max-width:480px}
+.kdr{margin:14px 0 0;max-width:min(470px,54vh)}
 .kdr .hm{font-size:2.3rem}
 .isk{margin-top:26px;gap:10px}.is{min-height:112px}.is svg{width:52px;height:52px}.is span{font-size:15.5px}
 .ekr{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;padding:26px 28px;min-height:250px;align-content:start}
@@ -171,14 +174,14 @@ a{color:inherit}
 </style>
 <!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
 <style>.ey-wait body{opacity:0}</style>
-<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/oto-servis'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=3';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/oto-servis'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=4';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 </head>
 <body>
 <main>
 <section class="gos" id="gosterge" aria-labelledby="h"><div class="kap">
   <div class="ust"><a class="logo" href="#gosterge" data-ad>Devir Oto Servis</a><nav aria-label="Sayfa"><a href="#gosterge">Uyarı ışıkları</a><a href="#kilometre">Bakım takvimi</a><a href="#randevu">Randevu</a></nav></div>
   <div class="iki"><div><h1 id="h">Hangi ışık yandı?</h1>
-    <div class="kdr"><svg viewBox="0 0 400 236" aria-hidden="true"><g id="cnt"></g><g class="ib" id="ibre"><path d="M196 208L200 44l4 164z" fill="#ff7a1a"/></g><circle cx="200" cy="200" r="15" fill="#22262b" stroke="#4b535b" stroke-width="2"/></svg><p class="hm" id="hm" role="status"></p></div></div>
+    <div class="kdr"><div class="ds"><img src="media/oto-servis/kadran.webp" width="900" height="841" alt="Karanlıkta parlayan devir saati" fetchpriority="high"><span class="ib" id="ibre" aria-hidden="true"><img src="media/oto-servis/ibre.webp" width="72" height="338" alt=""></span></div><p class="hm" id="hm" role="status"></p></div></div>
   <div><div class="isk" id="isk" role="group" aria-label="Uyarı ışıkları"></div>
     <div class="ekr" id="ekr" aria-live="polite"></div></div></div>
 </div></section>
@@ -236,11 +239,7 @@ var I=[
 ['Kızdırma bujisi',A,1,'Dizel motorda ilk çalıştırmayı kolaylaştıran bujiler ısınmıyor.',['Kontağı açıp ışık sönene kadar bekleyin','Sürerken yanarsa bir hafta içinde gelin','Kışın araç çalışmayabilir, ertelemeyin'],'<path d="M3 26h5c0-13 12-13 12-2 0 8-8 8-8 0 0-11 13-11 13 0 0 8-8 8-8 0 0-11 13-11 13 0 0 8-8 8-8 0 0-11 12-11 12 2h6"/>'],
 ['Partikül filtresi',A,1,'Kısa mesafeli kullanımda filtre kurumla doldu.',['Şehir dışında yirmi dakika sabit hızla sürün','Işık sönmezse temizlik gerekir','Gaz yemiyorsa beklemeden gelin'],'<path d="M10 14h28v20H10zM2 24h8M38 24h8M42 20l4 4-4 4"/><path d="M17 20v.2M24 20v.2M31 20v.2M17 28v.2M24 28v.2M31 28v.2M20.500 24v.2M27.500 24v.2" stroke-width="3.6"/>'],
 ['Bakım zamanı',A,1,'Araç yağ değişimi ya da periyodik bakım istiyor.',['Bir ay içinde randevu alın','Aşağıdaki listeden neyin geldiğine bakın','Bakımdan sonra ışığı biz sıfırlarız'],'<path d="M35 8a10 10 0 0 0-12 13L8 36a4.200 4.200 0 0 0 6 6l15-15a10 10 0 0 0 13-12l-6 6-6-1-1-6z"/>']];
-/* kadran: 0–8, 6'dan sonrası kırmızı */
-(function(){var h='',i,a,s,c,k;function n(r,a){return (200+r*Math.sin(a)).toFixed(1)+' '+(200-r*Math.cos(a)).toFixed(1)}
- h+='<path d="M'+n(176,-1.5)+'A176 176 0 0 1 '+n(176,.75)+'" fill="none" stroke="#5b636b" stroke-width="5"/><path d="M'+n(176,.78)+'A176 176 0 0 1 '+n(176,1.5)+'" fill="none" stroke="#ff4a3d" stroke-width="9"/>';
- for(i=0;i<=32;i++){a=-1.5+i*3/32;k=i%4===0;h+='<path d="M'+n(k?150:160,a)+'L'+n(171,a)+'" stroke="'+(i>=24?'#ff4a3d':'#e7eaed')+'" stroke-width="'+(k?3.4:1.6)+'"/>';if(k)h+='<text x="'+(200+130*Math.sin(a)).toFixed(0)+'" y="'+(206-130*Math.cos(a)).toFixed(0)+'"'+(i>=24?' style="fill:#ff7d73"':'')+'>'+i/4+'</text>'}$('#cnt').innerHTML=h})();
-function don(v){$('#ibre').style.transform='rotate('+((-1.5+v*3/8)*57.2958).toFixed(1)+'deg)'}
+function don(v){$('#ibre').style.transform='rotate('+(-100.6+v*35.15).toFixed(1)+'deg)'}
 var sec=[],HM=['Kontak açık','Birkaç gün içinde gelin','Yavaşça servise gelin','Durun, motoru kapatın'],DV=[.9,2.7,4.8,7.3];
 $('#isk').innerHTML=I.map(function(x,i){return '<button class="is" type="button" data-i="'+i+'" aria-pressed="false" style="--r:'+x[1]+'"><svg viewBox="0 0 48 48" aria-hidden="true">'+x[5]+'</svg><span>'+x[0]+'</span></button>'}).join('');
 function yaz(){var n=0;sec.forEach(function(i){n=Math.max(n,I[i][2])});don(DV[n]);$('#hm').textContent=HM[n];$('#hm').style.color=n===3?'#ff7d73':n?'#ffc55c':'';

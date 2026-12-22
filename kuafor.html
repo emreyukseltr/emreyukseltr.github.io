@@ -129,9 +129,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:95;opa
 
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;background:radial-gradient(120% 90% at 82% 18%,#2a1e18 0%,var(--ink) 58%);color:var(--ivory);display:flex;flex-direction:column;justify-content:flex-end;padding:130px var(--pad) 76px;overflow:hidden;isolation:isolate}
-#silk{position:absolute;inset:0;width:100%;height:100%;z-index:-2;touch-action:pan-y}
-.hero-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.6;filter:saturate(.8) contrast(1.05)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(14,11,10,.55) 0%,rgba(14,11,10,.35) 35%,rgba(14,11,10,.92) 100%),radial-gradient(120% 90% at 82% 18%,rgba(42,30,24,.35),rgba(14,11,10,.7) 60%);pointer-events:none}
+.hero-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;object-position:60% 40%;animation:yak 26s ease-in-out infinite alternate}
+@keyframes yak{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.2%,1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(14,11,10,.62) 0%,rgba(14,11,10,.12) 26%,rgba(14,11,10,.18) 45%,rgba(14,11,10,.86) 100%),linear-gradient(90deg,rgba(14,11,10,.72),rgba(14,11,10,.1) 62%);pointer-events:none}
 .salon-ph{border-radius:28px;overflow:hidden;aspect-ratio:16/8;margin-bottom:44px}
 .salon-ph img{width:100%;height:100%;object-fit:cover}
 .salon-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
@@ -204,13 +204,16 @@ h2 em{font-style:italic;color:var(--tone-lo);transition:color .6s}
 .sw i{width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.6),rgba(255,255,255,0) 46%),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .sw b{display:block;font-weight:600;font-size:15px;line-height:1.25}
 .sw small{display:block;color:var(--mute);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.tone-card{position:relative;border-radius:30px;overflow:hidden;background:var(--ink);color:var(--ivory);min-height:480px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
-.tone-card canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.tone-info{padding:clamp(24px,3.4vw,44px);background:linear-gradient(rgba(14,11,10,0),rgba(14,11,10,.9) 45%)}
+.tone-card{position:relative;border-radius:30px;overflow:hidden;background:var(--ink);color:var(--ivory);min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.tone-ph{position:absolute;inset:0;z-index:-1}
+.tone-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.tone-ph img.ak{animation:ak 1.15s cubic-bezier(.6,.05,.25,1) both}
+@keyframes ak{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.tone-info{padding:clamp(80px,9vw,120px) clamp(24px,3.4vw,44px) clamp(24px,3.4vw,40px);background:linear-gradient(rgba(14,11,10,0),rgba(14,11,10,.8) 44%,rgba(14,11,10,.92))}
 .tone-no{font:italic 400 16px var(--serif);color:var(--tone-hi)}
 .tone-info h3{font:400 clamp(38px,4.8vw,68px)/1 var(--serif);margin:8px 0 12px;letter-spacing:-.02em}
 .tone-info p{margin:0 0 24px;color:rgba(244,238,230,.76);max-width:40ch}
-.tone-hex{position:absolute;top:22px;right:24px;font-size:11px;letter-spacing:.2em;opacity:.6}
+.tone-hex{position:absolute;top:22px;right:24px;font-size:11px;letter-spacing:.14em;padding:6px 11px;border-radius:20px;background:rgba(14,11,10,.72)}
 
 /* ---------- Hizmet menüsü ---------- */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
@@ -273,8 +276,9 @@ h1,h2,h3{overflow-wrap:break-word}
 .team-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .mem{border:1px solid var(--line);border-radius:26px;padding:30px;background:var(--paper);display:flex;flex-direction:column;gap:16px;transition:transform .5s var(--ease),box-shadow .5s}
 .mem:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(14,11,10,.08)}
-.mem-av{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font:italic 400 36px var(--serif);color:#fff;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.5),rgba(255,255,255,0) 52%),var(--c);overflow:hidden}
-.mem-av img{width:100%;height:100%;object-fit:cover}
+.mem{overflow:hidden}
+.mem-av{margin:-30px -30px 6px;aspect-ratio:520/560;display:grid;place-items:center;font:italic 400 64px var(--serif);color:#fff;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.4),rgba(255,255,255,0) 52%),var(--c);overflow:hidden}
+.mem-av img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}.mem:hover .mem-av img{transform:scale(1.04)}
 .mem h3{font:400 30px/1.1 var(--serif);margin:6px 0 0}
 .mem p{margin:0;color:var(--mute-d);font-size:15px}
 .mem .btn{align-self:flex-start;min-height:46px;padding:0 20px;font-size:14px;margin-top:auto}
@@ -427,7 +431,8 @@ legend.ph+*{clear:both}
 .gift-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
 .gcard{position:relative;aspect-ratio:1.586;width:100%;max-width:520px;justify-self:center;border-radius:26px;overflow:hidden;background:radial-gradient(120% 120% at 100% 0%,var(--tone) 0%,rgba(22,17,14,0) 58%),#16110E;color:var(--ivory);box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 0 0 1px rgba(244,238,230,.14);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;transform:rotate(-4deg);transition:transform .9s var(--ease)}
 .gcard:hover{transform:rotate(0deg) translateY(-6px)}
-.gcard canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.gsac{position:absolute;inset:0;z-index:-1;background:url(media/kuafor/sac-doku.webp) center/cover}
+.gsac::before,.gsac::after{content:"";position:absolute;inset:0}.gsac::before{background:var(--tone);mix-blend-mode:color}.gsac::after{background:linear-gradient(120deg,rgba(14,11,10,.86) 22%,rgba(14,11,10,.38))}
 .gcard .gl{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
 .gcard .gb{font:400 clamp(20px,2.2vw,26px)/1 var(--serif);letter-spacing:0;text-transform:none}
 .gcard .gb i{font-style:italic;color:var(--tone-hi)}
@@ -466,7 +471,7 @@ legend.ph+*{clear:both}
   .gcard{transform:rotate(-2deg)}
   .bag{position:static}
   .hero-row{grid-template-columns:minmax(0,1fr)}
-  .tone-card{min-height:400px}
+  .tone-card{min-height:600px}
   .nav{display:none}
   .burger{display:block}
 }
@@ -569,8 +574,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 
 <main id="icerik">
   <section class="hero" id="top" aria-labelledby="h1">
-    <picture><source media="(max-width:760px) and (orientation:portrait)" srcset="media/kuafor/salon-m.webp"><img class="hero-ph" src="media/kuafor/salon.webp" alt="" width="1600" height="1067" fetchpriority="high"></picture>
-    <canvas id="silk" aria-hidden="true"></canvas>
+    <picture><source media="(max-width:760px) and (orientation:portrait)" srcset="media/kuafor/hero-m.webp"><img class="hero-ph" src="media/kuafor/hero.webp" alt="" width="1920" height="1281" fetchpriority="high"></picture>
     <p class="eyebrow fade"><span data-salon="area">Nişantaşı, İstanbul</span><span class="dot" aria-hidden="true">·</span><span data-i="hEy">Saç & Güzellik Atölyesi</span></p>
     <h1 class="h1" id="h1"><span class="ln"><span data-i="h1a">Her tel,</span></span><span class="ln"><span><em data-i="h1b">bir imza.</em></span></span></h1>
     <div class="hero-row">
@@ -598,7 +602,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     <div class="lab-grid">
       <div class="swatches" id="sw" role="radiogroup" aria-labelledby="labH" data-r></div>
       <div class="tone-card" data-r style="--d:.12s">
-        <canvas id="toneCv" aria-hidden="true"></canvas>
+        <div class="tone-ph" id="tonePh"><img src="media/kuafor/ton-2.webp" alt="Salonda arkadan çekilmiş dalgalı saç, seçilen tonda" width="880" height="1242" loading="lazy"></div>
         <span class="tone-hex" id="toneHex">#D8B88A</span>
         <div class="tone-info" aria-live="polite">
           <span class="tone-no" id="toneNo">03 / 08</span>
@@ -685,7 +689,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   <section class="sec dark" id="hediye" aria-labelledby="giftH" style="padding-top:0">
     <div class="gift-g">
       <div class="gcard" id="gcard" data-r aria-hidden="true">
-        <canvas id="giftCv"></canvas>
+        <i class="gsac"></i>
         <div class="gl"><span class="gb" data-salon="brand">Maison <i>Nova</i></span><span data-i="giftLabel">Hediye kartı</span></div>
         <div class="ga" id="gAmt">₺2.500</div>
         <div class="gl"><span data-salon="area">Nişantaşı, İstanbul</span><span data-i="giftValid">12 ay geçerli</span></div>
@@ -898,9 +902,9 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   ];
 
   var STAFF = [
-    { id: 'ece', name: 'Ece Yıldız', c: '#C8924F', yrs: 12, img: '', tr: 'Renk uzmanı', en: 'Colour specialist' },
-    { id: 'mert', name: 'Mert Aydın', c: '#4E3124', yrs: 9, img: '', tr: 'Kesim & stil', en: 'Cut & style' },
-    { id: 'selin', name: 'Selin Kara', c: '#7A2436', yrs: 7, img: '', tr: 'Tırnak & bakış', en: 'Nails & brows' }
+    { id: 'ece', name: 'Ece Yıldız', c: '#C8924F', yrs: 12, img: 'media/kuafor/ece.webp', tr: 'Renk uzmanı', en: 'Colour specialist' },
+    { id: 'mert', name: 'Mert Aydın', c: '#4E3124', yrs: 9, img: 'media/kuafor/mert.webp', tr: 'Kesim & stil', en: 'Cut & style' },
+    { id: 'selin', name: 'Selin Kara', c: '#7A2436', yrs: 7, img: 'media/kuafor/selin.webp', tr: 'Tırnak & bakış', en: 'Nails & brows' }
   ];
 
   var LOOKS = [
@@ -2237,85 +2241,26 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     return { tone: h, hi: hex(hi), lo: hex(lo), on: contrast(c, INK) >= contrast(c, WHITE) ? '#0E0B0A' : '#FFFFFF', draw: lum(c) < .12 ? mix(c, WHITE, .28) : c };
   }
 
-  /* ---------- İpek saç telleri (canvas) ---------- */
-  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t2 = Math.imul(seed ^ seed >>> 15, 1 | seed); t2 = t2 + Math.imul(t2 ^ t2 >>> 7, 61 | t2) ^ t2; return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296; }; }
-  function Silk(cv, o) {
-    this.cv = cv; this.ctx = cv.getContext('2d'); this.o = o;
-    this.col = o.color.slice(); this.target = o.color.slice();
-    this.t = o.t0 || 0; this.px = -1e4; this.py = -1e4; this.pi = 0; this.pin = 0;
-    var r = rng(o.seed || 7); this.s = [];
-    for (var i = 0; i < o.n; i++) {
-      var g = (r() + r() + r() - 1.5) / 1.5;
-      this.s.push({ off: g, a: .05 + .26 * Math.pow(r(), 1.6), w: .5 + r() * .9, k1: .45 + r() * .7, k2: 1.2 + r() * 1.6, p1: r() * 6.28, p2: r() * 6.28, sp: .22 + r() * .32, a1: .07 + r() * .07, a2: .01 + r() * .025, hi: r() < .2 });
-    }
-    this.resize();
-  }
-  Silk.prototype.resize = function () {
-    var w = this.cv.clientWidth, h = this.cv.clientHeight;
-    if (!w || !h) return;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-    this.W = w; this.H = h;
-    this.cv.width = Math.round(w * this.dpr); this.cv.height = Math.round(h * this.dpr);
-  };
-  Silk.prototype.draw = function () {
-    var c = this.ctx, W = this.W, H = this.H, o = this.o;
-    if (!W) return;
-    for (var k = 0; k < 3; k++) this.col[k] += (this.target[k] - this.col[k]) * .07;
-    this.pi += (this.pin - this.pi) * .06;
-    c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    c.clearRect(0, 0, W, H);
-    c.globalCompositeOperation = 'lighter';
-    var col = this.col, hiC = mix(col, WHITE, .55);
-    var rgba = function (q, a) { return 'rgba(' + (q[0] | 0) + ',' + (q[1] | 0) + ',' + (q[2] | 0) + ',' + a + ')'; };
-    var g1 = c.createLinearGradient(0, 0, W, 0), g2 = c.createLinearGradient(0, 0, W, 0);
-    [[0, 0], [.2, 1], [.8, 1], [1, 0]].forEach(function (s) { g1.addColorStop(s[0], rgba(col, s[1])); g2.addColorStop(s[0], rgba(hiC, s[1])); });
-    var S = o.seg, cy = H * o.cy, tilt = o.tilt * H, band = o.band * H, t = this.t, R = o.r, R2 = R * R, px = this.px, py = this.py, pi = this.pi;
-    var xs = new Float32Array(S + 1), ys = new Float32Array(S + 1);
-    for (var i = 0; i < this.s.length; i++) {
-      var s = this.s[i];
-      for (var j = 0; j <= S; j++) {
-        var u = j / S, x = -.06 * W + 1.12 * W * u, sn = Math.sin(Math.PI * u);
-        var y = cy + (u - .5) * tilt + s.off * band * (.45 + .55 * sn)
-          + Math.sin(u * s.k1 * 6.283 + t * s.sp + s.p1) * s.a1 * H * (.35 + .65 * sn)
-          + Math.sin(u * s.k2 * 6.283 - t * s.sp * .7 + s.p2) * s.a2 * H;
-        if (pi > .01) {
-          var dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
-          if (d2 < R2 * 5) y += (dy >= 0 ? 1 : -1) * Math.exp(-d2 / R2) * R * .6 * pi;
-        }
-        xs[j] = x; ys[j] = y;
-      }
-      c.beginPath(); c.moveTo(xs[0], ys[0]);
-      for (j = 1; j < S; j++) c.quadraticCurveTo(xs[j], ys[j], (xs[j] + xs[j + 1]) / 2, (ys[j] + ys[j + 1]) / 2);
-      c.lineTo(xs[S], ys[S]);
-      c.lineWidth = s.w * (o.lw || 1); c.globalAlpha = Math.min(1, s.a * (s.hi ? 1.4 : 1) * (o.boost || 1)); c.strokeStyle = s.hi ? g2 : g1; c.stroke();
-    }
-    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-  };
-  Silk.prototype.setColor = function (c, now) { this.target = c.slice(); if (now) this.col = c.slice(); };
-
-  var small = window.innerWidth < 700;
-  var animated = [];
-  function addSilk(cv, o, live) {
-    var s = new Silk(cv, o);
-    s.visible = true;
-    if (live) {
-      animated.push(s);
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { s.visible = es[0].isIntersecting; }, { rootMargin: '80px' }).observe(cv);
-    } else s.draw();
-    return s;
-  }
-
   /* ---------- Ton uygulama ---------- */
-  var heroSilk, toneSilk, giftSilk, looksSilk = [];
+  /* gerçek saç fotoğrafı, her ton ayrı kare: yeni renk yukarıdan aşağı akar */
+  var tonIs = 0;
+  function tonFoto(i) {
+    var kut = $('#tonePh'), im = new Image(), is = ++tonIs;
+    im.width = 880; im.height = 1242; im.alt = kut.firstElementChild.alt;
+    im.onload = function () {
+      if (is !== tonIs) return;
+      im.className = reduce ? '' : 'ak'; kut.appendChild(im);
+      setTimeout(function () { while (kut.children.length > 1 && kut.lastElementChild === im) kut.removeChild(kut.firstElementChild); }, reduce ? 0 : 1250);
+    };
+    im.src = 'media/kuafor/ton-' + i + '.webp';
+  }
   function applyTone(i, now) {
     var v = toneVars(TONES[i].hex);
     root.style.setProperty('--tone', v.tone);
     root.style.setProperty('--tone-hi', v.hi);
     root.style.setProperty('--tone-lo', v.lo);
     root.style.setProperty('--on-tone', v.on);
-    if (heroSilk) heroSilk.setColor(v.draw, now);
-    if (toneSilk) toneSilk.setColor(v.draw, now);
-    if (giftSilk) giftSilk.setColor(v.draw, now);
+    if (!now && i !== state.view) tonFoto(i);
     state.view = i;
     renderToneCard();
     $$('.sw').forEach(function (b) { b.setAttribute('aria-checked', String(+b.dataset.tn === i)); b.tabIndex = +b.dataset.tn === i ? 0 : -1; });
@@ -2355,22 +2300,15 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     $('#band').innerHTML = items + items;
   }
   function renderLooks() {
-    looksSilk = [];
     $('#look').innerHTML = LOOKS.map(function (lk, i) {
-      var v = lk.img ? '<img src="' + esc(lk.img) + '" alt="' + esc(L(lk)) + '" loading="lazy">' : '<canvas aria-hidden="true"></canvas>';
+      var v = '<img src="' + esc(lk.img) + '" alt="' + esc(L(lk)) + '" loading="lazy">';
       var gc = rgb(TONES[lk.tone].hex);
       return '<figure class="lk"><div class="lk-v" style="--glow:rgba(' + gc.join(',') + ',.38);--glow2:rgba(' + gc.join(',') + ',.16)">' + v + '<span class="lk-no">' + ('0' + (i + 1)).slice(-2) + '</span><span class="lk-sw" style="--c:' + TONES[lk.tone].hex + '"></span></div><figcaption><b>' + esc(L(lk)) + '</b><small>' + esc(lk.by) + ' · ' + dur(lk.m) + '</small></figcaption></figure>';
     }).join('');
-    $$('#look .lk').forEach(function (fig, i) {
-      var cv = $('canvas', fig);
-      if (!cv) return;
-      var v = toneVars(TONES[LOOKS[i].tone].hex);
-      looksSilk.push(addSilk(cv, { n: small ? 44 : 60, seg: 30, boost: 2.1, lw: 1.15, cy: .32 + (i % 3) * .17, tilt: [.5, -.6, .3, -.4, .65, -.2][i], band: .22 + (i % 2) * .1, r: 1, color: v.draw, seed: 11 + i * 7, t0: i * 3.1 }, false));
-    });
   }
   function renderTeam() {
     $('#team').innerHTML = STAFF.map(function (m, i) {
-      var av = m.img ? '<img src="' + esc(m.img) + '" alt="">' : m.name.split(' ').map(function (w) { return w[0]; }).join('');
+      var av = m.img ? '<img src="' + esc(m.img) + '" alt="" width="520" height="598" loading="lazy">' : m.name.split(' ').map(function (w) { return w[0]; }).join('');
       return '<article class="mem" data-r style="--d:' + (i * .08) + 's"><div class="mem-av" style="--c:' + m.c + '" aria-hidden="true">' + av + '</div><div><h3>' + esc(m.name) + '</h3><p>' + esc(L(m)) + ' · ' + m.yrs + ' ' + t('yrs') + '</p></div><button type="button" class="btn ghost" data-pro="' + m.id + '">' + esc(t('withPro', m.name.split(' ')[0])) + '</button></article>';
     }).join('');
     observeReveals();
@@ -2796,31 +2734,11 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   applyLang();
   observeReveals();
 
-  var heroCv = $('#silk');
-  heroSilk = addSilk(heroCv, { n: small ? 40 : 92, seg: small ? 30 : 52, cy: small ? .36 : .44, tilt: small ? -.3 : -.5, band: small ? .2 : .2, r: small ? 90 : 150, color: toneVars(TONES[2].hex).draw, seed: 3, t0: 2 }, true);
-  toneSilk = addSilk($('#toneCv'), { n: small ? 40 : 66, seg: 36, boost: 1.5, cy: .36, tilt: -.35, band: .26, r: 100, color: toneVars(TONES[2].hex).draw, seed: 21, t0: 5 }, true);
-  giftSilk = addSilk($('#giftCv'), { n: small ? 30 : 44, seg: 30, boost: 1.6, cy: .55, tilt: -.5, band: .22, r: 80, color: toneVars(TONES[2].hex).draw, seed: 41, t0: 9 }, true);
   applyTone(2, true);
 
-  var hero = $('.hero');
-  hero.addEventListener('pointermove', function (e) { var r = heroCv.getBoundingClientRect(); heroSilk.px = e.clientX - r.left; heroSilk.py = e.clientY - r.top; heroSilk.pin = 1; }, { passive: true });
-  hero.addEventListener('pointerleave', function () { heroSilk.pin = 0; });
-  var tc = $('.tone-card');
-  tc.addEventListener('pointermove', function (e) { var r = tc.getBoundingClientRect(); toneSilk.px = e.clientX - r.left; toneSilk.py = e.clientY - r.top; toneSilk.pin = 1; }, { passive: true });
-  tc.addEventListener('pointerleave', function () { toneSilk.pin = 0; });
-
-  var last = 0;
-  function frame(ts) {
-    var dt = Math.min(ts - (last || ts), 50); last = ts;
-    animated.forEach(function (s) { if (s.visible) { s.t += dt * .001; s.draw(); } });
-    requestAnimationFrame(frame);
-  }
-  if (reduce) animated.forEach(function (s) { s.draw(); }); else requestAnimationFrame(frame);
 
   var rw = window.innerWidth;
   window.addEventListener('resize', function () {
-    animated.forEach(function (s) { s.resize(); s.draw(); });
-    looksSilk.forEach(function (s) { s.resize(); s.draw(); });
     lookProgress();
     fitHeader();
     if (Math.abs(window.innerWidth - rw) > 120) { rw = window.innerWidth; }
