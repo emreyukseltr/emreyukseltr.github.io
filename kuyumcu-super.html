@@ -699,7 +699,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   (function load() {
     var s = D.createElement('script'), done = false;
     var to = setTimeout(function () { if (!done) { done = true; fallback(); } }, 10000);
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.src = '/media/kuyumcu/three-r128.min.js';
     s.async = true; s.crossOrigin = 'anonymous';
     s.onload = function () { if (done) return; done = true; clearTimeout(to); if (!W.THREE) { fallback(); return; } try { boot(W.THREE); } catch (e) { if (W.console) console.warn('3B sahne açılamadı', e); fallback(); } };
     s.onerror = function () { if (done) return; done = true; clearTimeout(to); fallback(); };
@@ -1165,5 +1165,8 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
 </script>
 <a class="ey-skip hide" id="eySkip" href="#tasarla">Tasarıma geç ↓</a>
 <script>(function(){var b=document.getElementById('eySkip'),t=document.getElementById('tasarla'),s=document.getElementById('hero');if(!b||!t)return;function u(){var y=scrollY,e=t.getBoundingClientRect().top+y-innerHeight*.6;b.classList.toggle('hide',!(y>40&&y<e))}addEventListener('scroll',u,{passive:true});u();b.addEventListener('click',function(ev){ev.preventDefault();var h=document.documentElement,o=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,t.getBoundingClientRect().top+scrollY-10);h.style.scrollBehavior=o})})();</script>
+<!-- ey-geri: telefonda geri bağlantısı birkaç saniye sonra küçük oka döner, düğmelerin üstünü kapatmaz -->
+<style>@media(max-width:640px),(max-height:640px){.demo-back.kucuk,.ey-demo-back.kucuk{box-sizing:border-box;width:42px;height:42px;min-height:0;padding:0;display:grid;place-items:center;font-size:0;border-radius:50%}.demo-back.kucuk *,.ey-demo-back.kucuk *{display:none}.demo-back.kucuk::before,.ey-demo-back.kucuk::before{content:"\2190";font-size:18px;line-height:1}}</style>
+<script>(function(){var b=document.querySelector('.demo-back,.ey-demo-back');if(!b)return;function k(){b.setAttribute('aria-label',b.textContent.trim());b.classList.add('kucuk');removeEventListener('scroll',k)}setTimeout(k,3500);setTimeout(function(){addEventListener('scroll',k,{passive:true})},900)})();</script>
 </body>
 </html>

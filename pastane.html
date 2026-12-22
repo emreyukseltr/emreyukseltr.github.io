@@ -299,7 +299,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   /* Dil sırası: ?lang=de bağlantısı > daha önce seçilen dil (ey-lang) > Türkçe */
   var lang='tr';
   (function(){var p=(q.get('lang')||'').toLowerCase(),st=null;try{st=localStorage.getItem('ey-lang')}catch(e){}
-    if(LANGS[p]){lang=p;try{localStorage.setItem('ey-lang',p)}catch(e){}}else if(st&&LANGS[st])lang=st})();
+    if(LANGS[p]){lang=p;try{localStorage.setItem('ey-lang',p)}catch(e){}}else if(st)lang=LANGS[st]?st:'en'})();
   function t(k){var a=T[k];return a?(a[ORDER.indexOf(lang)]||a[0]):k}
 
   function g(k,n){return (q.get(k)||'').trim().slice(0,n)}
@@ -392,5 +392,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   new IntersectionObserver(function(es){document.body.classList.toggle('has-bar',es[0].isIntersecting)}).observe(f);
 })();
 </script>
+<!-- ey-geri: telefonda geri bağlantısı birkaç saniye sonra küçük oka döner, düğmelerin üstünü kapatmaz -->
+<style>@media(max-width:640px),(max-height:640px){.demo-back.kucuk,.ey-demo-back.kucuk{box-sizing:border-box;width:42px;height:42px;min-height:0;padding:0;display:grid;place-items:center;font-size:0;border-radius:50%}.demo-back.kucuk *,.ey-demo-back.kucuk *{display:none}.demo-back.kucuk::before,.ey-demo-back.kucuk::before{content:"\2190";font-size:18px;line-height:1}}</style>
+<script>(function(){var b=document.querySelector('.demo-back,.ey-demo-back');if(!b)return;function k(){b.setAttribute('aria-label',b.textContent.trim());b.classList.add('kucuk');removeEventListener('scroll',k)}setTimeout(k,3500);setTimeout(function(){addEventListener('scroll',k,{passive:true})},900)})();</script>
 </body>
 </html>

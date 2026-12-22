@@ -191,8 +191,8 @@ $('#tn').addEventListener('input',function(){$('#err').classList.remove('on')});
 /* kategori çubuğunda görünen bölüm vurgulansın */
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=x.target.id.slice(1);$$('.chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-c')===i)})}})},{rootMargin:'-80px 0px -65% 0px'}):null;
 var _r=render;render=function(){_r();if(io)$$('section.cat').forEach(function(s){io.observe(s)})};
-var init='tr';try{var s=localStorage.getItem('ey-lang');if(s&&T[s])init=s}catch(e){}
-setLang(init);
+var init='tr',eyL=null;try{eyL=localStorage.getItem('ey-lang');if(eyL)init=T[eyL]?eyL:'en'}catch(e){}
+setLang(init);if(eyL)try{localStorage.setItem('ey-lang',eyL)}catch(e){}
 /* footer görününce "örnek çalışma" düğmesi gizlensin; imzanın üstüne binmesin */
 var db=$('.demo-back'),f=$('footer');if(db&&f&&'IntersectionObserver' in window){new IntersectionObserver(function(e){var on=e[0].isIntersecting;db.style.opacity=on?'0':'';db.style.pointerEvents=on?'none':''}).observe(f)}
 })();
@@ -206,5 +206,8 @@ d.style.bottom=Math.max(base,need)+'px'}
 var t=0;function q(){clearTimeout(t);t=setTimeout(fit,60)}
 addEventListener('load',fit);addEventListener('resize',q);addEventListener('scroll',q,{passive:true});document.addEventListener('click',function(){setTimeout(fit,350)});setTimeout(fit,600)})();
 </script>
+<!-- ey-geri: telefonda geri bağlantısı birkaç saniye sonra küçük oka döner, düğmelerin üstünü kapatmaz -->
+<style>@media(max-width:640px),(max-height:640px){.demo-back.kucuk,.ey-demo-back.kucuk{box-sizing:border-box;width:42px;height:42px;min-height:0;padding:0;display:grid;place-items:center;font-size:0;border-radius:50%}.demo-back.kucuk *,.ey-demo-back.kucuk *{display:none}.demo-back.kucuk::before,.ey-demo-back.kucuk::before{content:"\2190";font-size:18px;line-height:1}}</style>
+<script>(function(){var b=document.querySelector('.demo-back,.ey-demo-back');if(!b)return;function k(){b.setAttribute('aria-label',b.textContent.trim());b.classList.add('kucuk');removeEventListener('scroll',k)}setTimeout(k,3500);setTimeout(function(){addEventListener('scroll',k,{passive:true})},900)})();</script>
 </body>
 </html>

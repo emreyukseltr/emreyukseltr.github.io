@@ -92,7 +92,7 @@
   }
   .nav{
     display:flex; align-items:center; justify-content:space-between;
-    padding:16px 0;
+    padding-block:16px;
   }
   .logo{
     font-family:'Fraunces', serif;
@@ -739,9 +739,9 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       <a href="#hakkimda">Hakkımda</a>
       <a href="#hizmetler">Hizmetler</a>
       <a href="#iletisim">İletişim</a>
-      <a href="#" onclick="return false;">Instagram</a>
     </div>
     <div class="foot-note">© 2026 kök beslenme danışmanlığı</div>
+    <div class="foot-note">Tasarım &amp; geliştirme: <a href="/" style="color:inherit">EY Studios</a></div>
   </div>
 </footer>
 
@@ -906,7 +906,7 @@ window.EY_PAGE_DICT = {
   }
   function apply(lang, instant) {
     if (lang === cur && !instant) return;
-    try { localStorage.setItem('ey-lang', lang); } catch (e) {}
+    if (!instant) try { localStorage.setItem('ey-lang', lang); } catch (e) {}
     if (instant) { swap(lang); return; }
     document.body.style.opacity = '0';
     setTimeout(function () { swap(lang); document.body.style.opacity = ''; }, 170);
@@ -914,25 +914,24 @@ window.EY_PAGE_DICT = {
 
   var css = document.createElement('style');
   css.textContent = 'body{transition:opacity .16s ease}' +
-    '#eyLang{position:fixed;right:12px;bottom:12px;z-index:9998;font-family:system-ui,sans-serif}' +
+    '#eyLang{position:relative;z-index:20;font-family:system-ui,sans-serif}' +
     '#eyLang button{font:600 13px/1 system-ui,sans-serif;cursor:pointer}' +
-    '#eyBtn{display:flex;align-items:center;gap:6px;background:#0C1020;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap}' +
+    '#eyBtn{display:flex;align-items:center;gap:6px;background:transparent;color:#EEF1E7;border:1px solid rgba(217,164,65,.45);border-radius:99px;min-height:42px;padding:8px 13px;white-space:nowrap}' +
     '#eyBtn img,.eyOpt img{width:20px;height:14px;object-fit:cover;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(128,128,128,.45)}' +
-    '#eyDrop{position:absolute;right:0;bottom:calc(100% + 8px);background:#fff;border:1px solid #D5D9E3;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.3);min-width:190px;overflow:hidden;display:none;flex-direction:column}' +
+    '#eyDrop{position:absolute;right:0;top:calc(100% + 8px);max-height:70vh;overflow:auto;background:#fff;border:1px solid #D5D9E3;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.3);min-width:190px;overflow:hidden;display:none;flex-direction:column}' +
     '#eyDrop.show{display:flex}' +
     '.eyOpt{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;background:none;border:0;text-align:left;color:#1B2BD0;white-space:nowrap}' +
-    '.eyOpt:hover,.eyOpt.on{background:#eef0ff;color:#0C1020}.eyOpt b{min-width:1.9rem}.eyOpt span{font-weight:500;opacity:.8}' +
-    '@media(max-width:700px){#eyLang{bottom:84px}}';
-  if (document.getElementById('btt')) css.textContent += '#eyLang{right:68px}';
+    'nav.links a{white-space:nowrap}@media(min-width:860px) and (max-width:1240px){nav.links{gap:20px}header .wordmark span{display:none}}@media(max-width:859px){#eyLang{margin:0 10px 0 auto}}@media(max-width:400px){header .wordmark span{display:none}header .wrap{padding-inline:18px}}' +
+    '.eyOpt:hover,.eyOpt.on{background:#eef0ff;color:#0C1020}.eyOpt b{min-width:1.9rem}.eyOpt span{font-weight:500;opacity:.8}';
   document.head.appendChild(css);
   var box = document.createElement('div'); box.id = 'eyLang';
   var FL = {"tr": "<rect width=\"20\" height=\"14\" fill=\"#E30A17\"/><circle cx=\"7.4\" cy=\"7\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"8.4\" cy=\"7\" r=\"2.9\" fill=\"#E30A17\"/><circle cx=\"12\" cy=\"7\" r=\"1\" fill=\"#fff\"/>", "gb": "<rect width=\"20\" height=\"14\" fill=\"#012169\"/><path d=\"M0 0L20 14M20 0L0 14\" stroke=\"#fff\" stroke-width=\"2.6\"/><path d=\"M0 0L20 14M20 0L0 14\" stroke=\"#C8102E\" stroke-width=\"1\"/><path d=\"M10 0V14M0 7H20\" stroke=\"#fff\" stroke-width=\"4.4\"/><path d=\"M10 0V14M0 7H20\" stroke=\"#C8102E\" stroke-width=\"2.4\"/>", "de": "<rect width=\"20\" height=\"4.7\" fill=\"#000\"/><rect y=\"4.7\" width=\"20\" height=\"4.7\" fill=\"#D00\"/><rect y=\"9.4\" width=\"20\" height=\"4.6\" fill=\"#FFCE00\"/>", "es": "<rect width=\"20\" height=\"14\" fill=\"#AA151B\"/><rect y=\"3.5\" width=\"20\" height=\"7\" fill=\"#F1BF00\"/>", "nl": "<rect width=\"20\" height=\"4.7\" fill=\"#AE1C28\"/><rect y=\"4.7\" width=\"20\" height=\"4.7\" fill=\"#fff\"/><rect y=\"9.4\" width=\"20\" height=\"4.6\" fill=\"#21468B\"/>", "fr": "<rect width=\"6.7\" height=\"14\" fill=\"#0055A4\"/><rect x=\"6.7\" width=\"6.6\" height=\"14\" fill=\"#fff\"/><rect x=\"13.3\" width=\"6.7\" height=\"14\" fill=\"#EF4135\"/>", "it": "<rect width=\"6.7\" height=\"14\" fill=\"#009246\"/><rect x=\"6.7\" width=\"6.6\" height=\"14\" fill=\"#fff\"/><rect x=\"13.3\" width=\"6.7\" height=\"14\" fill=\"#CE2B37\"/>", "ru": "<rect width=\"20\" height=\"4.7\" fill=\"#fff\"/><rect y=\"4.7\" width=\"20\" height=\"4.7\" fill=\"#0039A6\"/><rect y=\"9.4\" width=\"20\" height=\"4.6\" fill=\"#D52B1E\"/>"};
   var flag = function (c) { return '<img src="data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 14">' + FL[INFO[c][0]] + '</svg>') + '" alt="">'; };
   box.innerHTML = '<div id="eyDrop">' + LANGS.map(function (c) { return '<button type="button" class="eyOpt" data-l="' + c + '">' + flag(c) + '<b>' + INFO[c][1] + '</b><span>' + INFO[c][2] + '</span></button>'; }).join('') + '</div><button type="button" id="eyBtn" aria-haspopup="true"></button>';
-  document.body.appendChild(box);
+  var nv = document.querySelector('header .nav'); nv.insertBefore(box, nv.querySelector('.nav-cta,button') || null);
   var btn = document.getElementById('eyBtn'), drop = document.getElementById('eyDrop');
   function setBtn() {
-    btn.innerHTML = flag(cur) + ' ' + INFO[cur][1] + ' ▲'; btn.setAttribute('aria-label', INFO[cur][2]);
+    btn.innerHTML = flag(cur) + ' ' + INFO[cur][1] + ' <span aria-hidden="true" style="font-size:9px">▼</span>'; btn.setAttribute('aria-label', INFO[cur][2]);
     Array.prototype.forEach.call(drop.children, function (o) { o.classList.toggle('on', o.getAttribute('data-l') === cur); });
   }
   btn.addEventListener('click', function (e) { e.stopPropagation(); drop.classList.toggle('show'); });
@@ -942,7 +941,8 @@ window.EY_PAGE_DICT = {
 
   setBtn();
   var start = null; try { start = localStorage.getItem('ey-lang'); } catch (e) {}
-  if (!start) { var n = (navigator.language || 'tr').slice(0, 2).toLowerCase(); if (INFO[n]) start = n; }
+  if (!start) { var n = (navigator.language || 'tr').slice(0, 2).toLowerCase(); start = n === 'ku' || (n === 'en' && (function(){try{return /Istanbul|Turkey/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return false}})()) ? 'tr' : n; }
+  if (!INFO[start]) start = 'en';
   if (start && start !== 'tr' && INFO[start]) apply(start, true);
 })();
 </script>
@@ -1074,5 +1074,8 @@ window.EY_PAGE_DICT = {
   }).observe(f);
 })();
 </script>
+<!-- ey-geri: telefonda geri bağlantısı birkaç saniye sonra küçük oka döner, düğmelerin üstünü kapatmaz -->
+<style>@media(max-width:640px),(max-height:640px){.demo-back.kucuk,.ey-demo-back.kucuk{box-sizing:border-box;width:42px;height:42px;min-height:0;padding:0;display:grid;place-items:center;font-size:0;border-radius:50%}.demo-back.kucuk *,.ey-demo-back.kucuk *{display:none}.demo-back.kucuk::before,.ey-demo-back.kucuk::before{content:"\2190";font-size:18px;line-height:1}}</style>
+<script>(function(){var b=document.querySelector('.demo-back,.ey-demo-back');if(!b)return;function k(){b.setAttribute('aria-label',b.textContent.trim());b.classList.add('kucuk');removeEventListener('scroll',k)}setTimeout(k,3500);setTimeout(function(){addEventListener('scroll',k,{passive:true})},900)})();</script>
 </body>
 </html>
