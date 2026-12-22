@@ -281,7 +281,7 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
 </style>
 <!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
 <style>.ey-wait body{opacity:0}</style>
-<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/avukat'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=3';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/avukat'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=e495fd';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 <style>/* adın noktası ve kuyruğu (İ, ş, ç, ğ) kesilmesin */.bname{padding-block:.28em;margin-block:-.28em}.bname.l2{padding-bottom:.1em;margin-bottom:-.1em}</style>
 </head>
 <body>
@@ -410,6 +410,79 @@ footer h4{font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppe
   </div>
 </section>
 
+<!-- ey-oyun -->
+<style>
+#sureler{background:var(--ink2)}
+.srG{display:grid;gap:34px;margin-top:34px}
+.srF{display:grid;gap:18px;align-content:start}
+.srF label{display:grid;gap:8px;font:600 15px/1.3 var(--sans);color:var(--tx)}
+.srF select,.srF input{width:100%;min-width:0;min-height:52px;border:1px solid var(--line2);border-radius:2px;background:var(--ink);color:var(--tx);font:500 16px/1.2 var(--sans);padding:0 14px;color-scheme:dark}
+.srF select:focus-visible,.srF input:focus-visible{outline:2px solid var(--brass2);outline-offset:2px}
+.srO{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:8px}
+.srO span{color:var(--mut);font-size:15.5px;line-height:1.5}
+#srA{display:grid;gap:6px;margin-top:6px}
+.srO b{font:500 clamp(34px,4.4vw,54px)/1.05 var(--serif);color:var(--brass2)}
+.srO strong{font-weight:600;color:var(--tx);font-size:17px}
+.srT{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px 30px;align-content:start}
+.srT h3{font:500 21px/1.2 var(--serif);color:var(--tx);margin-bottom:12px;letter-spacing:0}
+.srT ol{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0;padding:0}
+.srT li{position:relative;aspect-ratio:1;display:grid;place-items:center;font:500 14px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--mut)}
+.srT li.a{color:var(--mut2)}
+.srT li:before{content:"";position:absolute;inset:0;border-radius:2px;background:rgba(201,161,95,.24);transform:scale(.3);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .2s}
+.srT li.s:before{transform:none;opacity:1}.srT li.s{color:var(--tx)}
+.srT li.t:not(.d):before{background:rgba(201,161,95,.1)}
+.srT li.b{box-shadow:inset 0 0 0 1.5px var(--brass);border-radius:2px;color:var(--brass2)}
+.srT li.d{z-index:1;font-weight:700}
+.srT li.d:before{background:linear-gradient(180deg,#e6c98f,#c39351);inset:-3px;border-radius:50%}.srT li.d.s{color:#121827}
+.srT li span{position:relative}
+.srT li.x:after{content:"";position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#d98c7a}
+.srN{margin-top:30px;color:var(--mut);font-size:15px;line-height:1.6;max-width:62em}
+@media(min-width:900px){.srG{grid-template-columns:minmax(300px,.8fr) 1.6fr;gap:60px}}
+@media(max-width:599px){.srT li{font-size:13px;aspect-ratio:1.15}}
+</style>
+<section class="sec ink2" id="sureler" aria-labelledby="h-sure">
+  <div class="wrap">
+    <h2 id="h-sure">Süreniz ne zaman doluyor?</h2>
+    <p class="lead">Elinize geçen evrakı ve tebliğ tarihini seçin; süre takvim üzerinde işlensin.</p>
+    <div class="srG">
+      <div class="srF">
+        <label>Konu<select id="srK"></select></label>
+        <label><span id="srL">Tebliğ tarihi</span><input type="date" id="srD"></label>
+        <div class="srO" aria-live="polite"><span>Son gün</span><b id="srS"></b><strong id="srQ"></strong><div id="srA"></div></div>
+        <a class="btn btn-b" href="#gorusme" id="srB">Ön görüşme talebi</a>
+      </div>
+      <div class="srT" id="srT" aria-hidden="true"></div>
+    </div>
+    <p class="srN">Bu hesap genel bilgi içindir, hukuki görüş yerine geçmez. Tebliğin usulüne uygunluğu, adli tatil ve özel kanunlardaki farklı süreler sonucu değiştirebilir; kesin tarih için dosyanız incelenmelidir.</p>
+  </div>
+</section>
+<script>
+(function(){var d=document,$=function(i){return d.getElementById(i)},AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],GN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],
+/* ad, sayı, birim (g/h/a), dayanak, nereye, başlangıç adı, form konusu, adli tatil notu */
+K=[['İcra ödeme emri geldi',7,'g','İİK m. 62','İtiraz icra dairesine yapılır.','Tebliğ tarihi','Diğer / emin değilim',0],
+['Dava dilekçesi geldi',2,'h','HMK m. 127','Cevap dilekçesi davanın görüldüğü mahkemeye verilir.','Tebliğ tarihi','Diğer / emin değilim',1],
+['Mahkeme kararı geldi (hukuk davası)',2,'h','HMK m. 345','İstinaf dilekçesi kararı veren mahkemeye verilir.','Kararın tebliğ tarihi','Diğer / emin değilim',1],
+['İşten çıkarıldım, geri dönmek istiyorum',1,'a','İş Kanunu m. 20','Önce arabulucuya başvurulur.','Fesih bildiriminin tebliğ tarihi','İş Hukuku',0],
+['Mirası reddetmek istiyorum',3,'a','TMK m. 606','Beyan sulh hukuk mahkemesine yapılır.','Ölümün öğrenildiği tarih','Miras Hukuku',0],
+['İdarenin işlemine dava açmak istiyorum',60,'g','İYUK m. 7','Dava idare mahkemesinde açılır.','Yazılı bildirim tarihi','İdare Hukuku',1]],
+TT={'1-1':1,'4-23':1,'5-1':1,'5-19':1,'7-15':1,'8-30':1,'10-29':1},DN={'2026-3-20':1,'2026-3-21':1,'2026-3-22':1,'2026-5-27':1,'2026-5-28':1,'2026-5-29':1,'2026-5-30':1,'2027-3-9':1,'2027-3-10':1,'2027-3-11':1,'2027-5-16':1,'2027-5-17':1,'2027-5-18':1,'2027-5-19':1},
+az=matchMedia('(prefers-reduced-motion:reduce)').matches,zm=0,gor=0;
+function gun(y,a,g){return new Date(y,a,g,12)}function ek(t,n){return gun(t.getFullYear(),t.getMonth(),t.getDate()+n)}function no(t){return Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)}
+function tatil(t){var w=t.getDay();return w==0||w==6||TT[(t.getMonth()+1)+'-'+t.getDate()]||DN[t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()]}
+function bitis(t,n,b){if(b=='g')return ek(t,n);if(b=='h')return ek(t,n*7);var s=gun(t.getFullYear(),t.getMonth()+n+1,0);return gun(s.getFullYear(),s.getMonth(),Math.min(t.getDate(),s.getDate()))}
+function hesap(){var k=K[$('srK').value],v=$('srD').value.split('-');if(v.length<3||+v[0]<2000)return;var b=gun(+v[0],v[1]-1,+v[2]),h=bitis(b,k[1],k[2]),s=h,i,o='';while(tatil(s))s=ek(s,1);
+ $('srL').textContent=k[5];$('srS').textContent=s.getDate()+' '+AY[s.getMonth()]+' '+s.getFullYear();var f=no(s)-no(new Date());$('srQ').textContent=GN[s.getDay()]+', '+(f>0?f+' gün kaldı':f==0?'bugün son gün':'süre geçmiş görünüyor');
+ $('srA').innerHTML=[k[4],'Dayanak: '+k[3],no(s)!=no(h)?'Son gün tatile geldiği için ilk iş gününe uzadı.':'',k[7]&&(s.getMonth()==7||s.getMonth()==6&&s.getDate()>=20)?'Bu tarih adli tatile rastlıyor, süre uzayabilir.':''].map(function(m){return m?'<span>'+m+'</span>':''}).join('');
+ var A=gun(b.getFullYear(),b.getMonth(),1);while(A<=s){var y=A.getFullYear(),a=A.getMonth(),son=gun(y,a+1,0).getDate(),bs=(A.getDay()+6)%7;o+='<div><h3>'+AY[a]+' '+y+'</h3><ol>';for(i=0;i<bs;i++)o+='<li></li>';for(i=1;i<=son;i++){var q=gun(y,a,i),n=no(q),c=n==no(b)?'b':n==no(s)?'d':n>no(b)&&n<no(s)?'g':'a';if(tatil(q))c+=' t';if(TT[(a+1)+'-'+i]||DN[y+'-'+(a+1)+'-'+i])c+=' x';o+='<li class="'+c+'"><span>'+i+'</span></li>'}o+='</ol></div>';A=gun(y,a+1,1)}
+ $('srT').innerHTML=o;isle()}
+function isle(){clearInterval(zm);var L=$('srT').querySelectorAll('.g,.d'),i=0;if(!gor&&!az)return;if(az){[].forEach.call(L,function(e){e.classList.add('s')});return}var ad=Math.max(1,Math.round(L.length/42));zm=setInterval(function(){for(var j=0;j<ad&&i<L.length;j++)L[i++].classList.add('s');if(i>=L.length)clearInterval(zm)},L.length<16?90:32)}
+$('srK').innerHTML=K.map(function(k,i){return'<option value="'+i+'">'+k[0]+'</option>'}).join('');
+var t=ek(new Date(),-2);while(tatil(t))t=ek(t,-1);$('srD').value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
+$('srK').addEventListener('change',hesap);$('srD').addEventListener('change',hesap);
+$('srB').addEventListener('click',function(){var k=K[$('srK').value],e=$('acik');$('konu').value=k[6];if(e&&(!e.value||e.dataset.sr)){e.value=k[0]+'. '+k[5]+': '+$('srD').value.split('-').reverse().join('.')+'.';e.dataset.sr=1}});
+hesap();if('IntersectionObserver'in window)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){o.disconnect();gor=1;isle()}},{threshold:.3}).observe($('srT'));else{gor=1;isle()}})();
+</script>
+<!-- /ey-oyun -->
 <section class="sec req" id="gorusme" aria-labelledby="h-form">
   <div class="wrap">
     <div class="rv">

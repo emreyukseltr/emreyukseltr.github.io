@@ -1,4 +1,15 @@
-eyOrnek({"Maison Lumière — Davet & Organizasyon":"Maison Lumière — Events & Celebrations",
+eyOrnek({"Bu sayıyla teklif alın":"Get a quote for this number",
+"Masa düzeni":"Table layout",
+"Uzun masa":"Long tables",
+"Yuvarlak masa":"Round tables",
+"Misafir":"Guests",
+"Dans":"Dancing",
+"Pasta":"Cake",
+"Yemek":"Dinner",
+"Karşılama":"Welcome",
+"Misafir sayısını ve masa düzenini seçin. Saat ilerledikçe gün ışığı yerini mumlara, mumlar da dansa bırakır.":"Choose the number of guests and the table layout. As the hours pass, daylight gives way to candles, and candles to dancing.",
+"Salonunuzu kurun, geceyi ilerletin":"Set up your venue, move the evening on",
+"Maison Lumière — Davet & Organizasyon":"Maison Lumière — Events & Celebrations",
 "Teklif al":"Get a quote",
 "· Davet & Organizasyon":"· Events & celebrations",
 "En özel gününüz,":"Your most special day,",
@@ -108,4 +119,4 @@ eyOrnek({"Maison Lumière — Davet & Organizasyon":"Maison Lumière — Events 
 "Lütfen adınızı yazın.":"Please enter your name.",
 "Lütfen bir tarih seçin.":"Please choose a date.",
 "Lütfen etkinlik türünü seçin.":"Please choose the type of event.",
-"Lütfen geçerli bir telefon numarası yazın.":"Please enter a valid phone number."},[]);
+"Lütfen geçerli bir telefon numarası yazın.":"Please enter a valid phone number."},[["^(\\d+) misafir için (\\d+) yuvarlak masa$","$2 round tables for $1 guests"],["^(\\d+) misafir için (\\d+) uzun masa$","$2 long tables for $1 guests"]]);

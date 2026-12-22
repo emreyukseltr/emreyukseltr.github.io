@@ -294,6 +294,72 @@ footer a{text-decoration:none;color:#DDE6E5}
   </div>
 </section>
 
+<!-- ey-oyun -->
+<style>
+#nabiz{padding-top:0}
+.nbG{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.nbF{position:relative;display:block;width:100%;min-height:460px;border:0;padding:0;background:#d9b48c;cursor:pointer;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nbF img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%;pointer-events:none}
+.nbF:focus-visible{outline:3px solid var(--acc);outline-offset:-5px}
+.nbF i{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:2px solid #fff;pointer-events:none;opacity:.9;box-shadow:0 0 0 1px rgba(20,35,43,.18)}
+.nbF i.v{animation:nbv .7s ease-out forwards}
+@keyframes nbv{from{transform:scale(.55);opacity:1;background:rgba(255,255,255,.35)}to{transform:scale(3.2);opacity:0;background:rgba(255,255,255,0)}}
+.nbF span{position:absolute;left:18px;bottom:18px;background:#fff;color:var(--ink);border-radius:999px;padding:12px 18px;font:600 15px/1.2 var(--sans);max-width:calc(100% - 36px)}
+.nbY{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:16px;min-width:0}
+.nbY h2{font-size:clamp(32px,3.6vw,46px)}
+.nbY>p{color:var(--ink2);margin:0}
+.nbR{display:flex;align-items:flex-end;gap:14px;margin-top:auto;padding-top:10px}
+.nbR b{font:400 clamp(68px,8vw,104px)/.9 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);min-width:1.12em}
+.nbR small{font:500 15px/1.35 var(--sans);color:var(--ink2)}
+.nbE{display:block;width:100%;height:112px;border-radius:12px;background-color:#fdf3f0;background-image:linear-gradient(#f0cfc8 1px,transparent 1px),linear-gradient(90deg,#f0cfc8 1px,transparent 1px),linear-gradient(#f8e3de 1px,transparent 1px),linear-gradient(90deg,#f8e3de 1px,transparent 1px);background-size:40px 40px,40px 40px,8px 8px,8px 8px}
+.nbY .no{font-size:14px;line-height:1.55;color:var(--mute)}
+@media(max-width:900px){.nbG{grid-template-columns:1fr}.nbF{min-height:0;aspect-ratio:1.18}.nbY{padding:24px 20px 26px}.nbR{margin-top:0}.nbE{height:96px}}
+@media(prefers-reduced-motion:reduce){.nbF i.v{animation-duration:.01s}}
+</style>
+<section class="sec" id="nabiz" aria-labelledby="nbH">
+  <div class="wrap">
+    <div class="nbG">
+      <button class="nbF" type="button" id="nbB"><img src="media/doktor/nabiz.webp" alt="" width="1400" height="878" loading="lazy" decoding="async"><i id="nbI"></i><span id="nbT"></span></button>
+      <div class="nbY">
+        <h2 id="nbH"></h2><p id="nbP"></p>
+        <div class="nbR"><b id="nbN">–</b><small id="nbS" role="status"></small></div>
+        <canvas class="nbE" id="nbE" aria-hidden="true"></canvas>
+        <p class="no" id="nbO"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var d=document,$=function(i){return d.getElementById(i)},
+M={tr:{H:'Nabzınızı birlikte sayalım.',P:'İki parmağınızı bileğinizin iç yüzüne, başparmağınızın altına koyun. Atımı hissedince her vuruşta fotoğrafa dokunun.',T:'Her atımda buraya dokunun',u:'atım / dakika',a:'Henüz sayım başlamadı',b:function(n){return n+' atım daha sayın'},c:'Saymaya devam ettikçe sonuç netleşir',s:'Sayım durdu. Yeniden dokununca baştan başlar.',
+O:'Yetişkinlerde dinlenirken nabız çoğunlukla dakikada 60 ile 100 arasındadır; yaş, ilaçlar ve spor alışkanlığı bunu değiştirir. Bu sayım tanı yerine geçmez. Göğüs ağrısı, nefes darlığı ya da bayılma varsa 112’yi arayın.'},
+en:{H:'Let’s count your pulse together.',P:'Place two fingers on the inside of your wrist, below the thumb. When you feel the beat, tap the photo each time.',T:'Tap here on every beat',u:'beats per minute',a:'Counting has not started yet',b:function(n){return'Count '+n+' more'+(n==1?' beat':' beats')},c:'The longer you count, the clearer the result',s:'Counting stopped. Tap again to start over.',
+O:'In adults, the resting pulse is usually between 60 and 100 beats per minute; age, medicines and training change this. This count is not a diagnosis. If you have chest pain, shortness of breath or fainting, call 112.'}},
+B=[],bpm=0,dur=0,son=0,cv=$('nbE'),c=cv.getContext('2d'),W=0,H=0,D=1,gor=0,ra=0,ts=[],HIZ=95;
+function m(){return M[d.documentElement.lang=='en'?'en':'tr']}
+function yaz(){var L=m();$('nbH').textContent=L.H;$('nbP').textContent=L.P;$('nbO').textContent=L.O;durum()}
+function durum(){var L=m();$('nbT').textContent=dur||!bpm?L.T:bpm+' '+L.u;$('nbN').textContent=bpm||'–';$('nbS').innerHTML=(bpm?L.u+'<br>':'')+(dur?L.s:!B.length?L.a:B.length<5?L.b(5-B.length):L.c)}
+function vur(e){var t=performance.now();if(t-son<220)return;if(dur||t-son>2600){B=[];bpm=0;dur=0}son=t;B.push(t);ts.push(t);if(B.length>21)B.shift();
+ if(B.length>=5){var a=[],i;for(i=1;i<B.length;i++)a.push(B[i]-B[i-1]);a.sort(function(x,y){return x-y});var k=a.length>5?a.slice(1,-1):a;bpm=Math.round(6e4/(k.reduce(function(x,y){return x+y},0)/k.length))}
+ var s=d.createElement('i');s.className='v';s.style.left=$('nbI').style.left;s.style.top=$('nbI').style.top;$('nbB').appendChild(s);setTimeout(function(){s.remove()},720);durum();basla()}
+/* bir atımın çizgisi: P, QRS, T */
+function dalga(x){function g(o,w,h){var q=(x-o)/w;return h*Math.exp(-q*q)}return g(-.16,.028,.13)+g(-.028,.009,-.12)+g(0,.011,1)+g(.03,.011,-.26)+g(.24,.05,.24)}
+function ciz(){ra=0;if(!gor)return;var t=performance.now(),x,y,i,z;if(B.length&&!dur&&t-son>2600){dur=1;durum()}
+ while(ts.length&&t-ts[0]>W/HIZ*1000+900)ts.shift();c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);c.beginPath();for(x=0;x<=W-10;x+=1.5){z=t-(W-10-x)/HIZ*1000-300;y=0;for(i=0;i<ts.length;i++){var f=(z-ts[i])/1000;if(f>-.35&&f<.5)y+=dalga(f)}y=H*.68-y*H*.5;x?c.lineTo(x,y):c.moveTo(x,y)}
+ c.lineWidth=2;c.lineJoin='round';c.strokeStyle='#14232B';c.stroke();c.beginPath();c.arc(W-10,y,4,0,7);c.fillStyle='#1D6B63';c.fill();if(ts.length||!dur&&B.length)basla()}
+function basla(){if(!ra&&gor)ra=requestAnimationFrame(ciz)}
+function boy(){W=Math.round(cv.clientWidth);H=Math.round(cv.clientHeight);D=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*D);cv.height=Math.round(H*D);
+ /* halka fotoğraftaki parmak uçlarında dursun */
+ var b=$('nbB'),w=b.clientWidth,h=b.clientHeight,o=Math.max(w/1400,h/878),fx=.505,fy=.555;$('nbI').style.left=(fx*1400*o-(1400*o-w)*.38)+'px';$('nbI').style.top=(fy*878*o-(878*o-h)*.5)+'px';basla()}
+$('nbB').addEventListener('pointerdown',function(e){if(e.pointerType!='touch'&&!e.button)vur()});
+$('nbB').addEventListener('touchstart',vur,{passive:true});
+$('nbB').addEventListener('keydown',function(e){if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();vur()}});
+$('nbB').addEventListener('click',function(e){if(e.detail==0&&performance.now()-son>400)vur()});
+yaz();if('MutationObserver'in window)new MutationObserver(yaz).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){gor=e[e.length-1].isIntersecting;if(gor)boy()},{rootMargin:'80px'}).observe($('nabiz'));else gor=1;
+if('ResizeObserver'in window)new ResizeObserver(boy).observe($('nbB'));else{addEventListener('resize',boy);boy()}})();
+</script>
+<!-- /ey-oyun -->
 <section class="sec" id="checkup" style="padding-top:0">
   <div class="wrap">
     <div class="plan rv">

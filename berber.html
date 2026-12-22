@@ -255,6 +255,66 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   </div>
 </section>
 
+<!-- ey-oyun -->
+<style>
+#makine .sh{margin-bottom:26px}
+.mkS{position:relative;height:clamp(420px,46vw,600px);overflow:hidden;background:#1b1614;touch-action:pan-y;cursor:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-shadow:0 0 0 1px var(--line)}
+.mkS canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mkI{position:absolute;left:0;top:0;width:410px;max-width:none;touch-action:none;cursor:grab;filter:drop-shadow(18px 22px 16px rgba(0,0,0,.5));will-change:transform;-webkit-user-drag:none}
+.mkA{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:20px}
+.mkN{display:flex;gap:8px}
+.mkN button{min-width:62px;min-height:58px;border:1px solid var(--line);background:none;color:var(--bone);cursor:pointer;display:grid;place-content:center;gap:3px;font:400 23px/1 var(--serif)}
+.mkN button small{font:500 12px/1 var(--mono);color:var(--bone2)}
+.mkN button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#120F0C}.mkN button[aria-pressed=true] small{color:#2a2117}
+.mkT{flex:1 1 240px;min-width:0;color:var(--bone2);font-size:16.5px;line-height:1.5}
+@media(max-width:700px){.mkS{height:440px;margin-inline:calc(-1*var(--pad))}.mkI{width:236px}.mkN{width:100%}.mkN button{flex:1;min-width:0}.mkA .btn{flex:1 1 auto}}
+</style>
+<section class="sec" id="makine" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2 id="mkH"></h2><p id="mkP"></p></div>
+    <div class="mkS" id="mkS"><img class="mkI" id="mkI" src="media/berber/makine.webp" width="410" height="435" alt="" loading="lazy" draggable="false"></div>
+    <div class="mkA"><div class="mkN" id="mkN" role="group"></div><p class="mkT" id="mkT" aria-live="polite"></p><button type="button" class="btn btn-o" id="mkR"></button><a class="btn btn-b" href="#koltuk" id="mkB"></a></div>
+  </div>
+</section>
+<script>
+(function(){var d=document,$=function(i){return d.getElementById(i)},S=$('mkS'),I=$('mkI'),az=matchMedia('(prefers-reduced-motion:reduce)').matches,AD=['0','1','2','3','4'],MM=['0,5','3','6','10','13'],g=2,
+TR={h:'Makineyi eline al.',p:'Numarayı seç, makineyi saçın üzerinde gezdir; hangi numara ne kadar kısa, kendin gör.',t:['Sıfır: ten görünür. Fade kesimin en altı buradan başlar.','Bir numara: çok kısa, saç derisi belli olur.','İki numara: kısa ve derli toplu, bakımı kolay.','Üç numara: yanlar için en sevilen boy.','Dört numara: dolgun durur, tepeyle yumuşak birleşir.'],r:'Saçı geri uzat',b:'Koltuğunu ayırt',n:'Makine numarası'},
+EN={h:'Take the clipper in hand.',p:'Pick a guard and run the clipper over the hair to see how short each number really is.',t:['Zero: skin shows. The base of a fade starts here.','One: very short, the scalp is visible.','Two: short and neat, easy to keep.','Three: the favourite length for the sides.','Four: stays full and blends softly into the top.'],r:'Grow it back',b:'Book your chair',n:'Clipper guard'};
+var im={},L=[],kt=null,W=0,H=0,o=1,bw=190,oran=.47,mx=0,my=0,hx=0,hy=0,tut=0,rf=0,P=[],son=0,kes=0,yuklu=0,gosteri=0;
+function dil(){return d.documentElement.lang=='tr'?TR:EN}
+function yaz(){var t=dil(),e=t==EN;$('mkH').textContent=t.h;$('mkP').textContent=t.p;$('mkR').textContent=t.r;$('mkB').textContent=t.b;$('mkN').setAttribute('aria-label',t.n);$('mkT').textContent=t.t[g];$('mkN').innerHTML=AD.map(function(a,i){return'<button type="button" data-g="'+i+'" aria-pressed="'+(i==g)+'">'+a+'<small>'+(e?MM[i].replace(',','.'):MM[i])+' mm</small></button>'}).join('')}
+yaz();new MutationObserver(yaz).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+function tuval(){var c=d.createElement('canvas');S.insertBefore(c,I);return c}
+/* alttan üste: uzun saç, 4, 3, 2, 1, 0 numara, düşen saçlar */
+var K=['u','4','3','2','1','0'].map(tuval),kt=tuval();
+function kapla(x,q){var s=Math.max(W/1200,H/800);x.drawImage(q,(W-1200*s)/2,(H-800*s)/2,1200*s,800*s)}
+function olc(){var w=S.clientWidth,h=S.clientHeight;if(w==W&&h==H)return;W=w;H=h;o=Math.min(devicePixelRatio||1,1.5);Z.fill(5);K.concat(kt).forEach(function(c){c.width=Math.round(W*o);c.height=Math.round(H*o);c.getContext('2d').setTransform(o,0,0,o,0,0)});oran=I.offsetWidth;bw=oran*.455;maske();
+ if(im.u&&im.u.naturalWidth)kapla(K[0].getContext('2d'),im.u);if(!tut)park()}
+/* bıçağın izi: kenarları saç telleri gibi düzensiz */
+var ms,mb;function maske(){var i,x;ms=d.createElement('canvas');ms.width=Math.ceil((bw+20)*o);ms.height=Math.ceil(46*o);x=ms.getContext('2d');x.scale(o,o);x.strokeStyle='#000';x.lineWidth=1.5;for(i=0;i<bw+16;i+=.9){var k=Math.min(1,Math.min(i,bw+16-i)/9);x.globalAlpha=.35+.65*k;var y=8+Math.random()*7+(1-k)*9;x.beginPath();x.moveTo(i+2,y);x.lineTo(i+2+(Math.random()-.5)*3,38-(1-k)*10+Math.random()*7);x.stroke()}mb=d.createElement('canvas');mb.width=ms.width;mb.height=ms.height}
+function bas(x,y){var t=mb.getContext('2d'),q=im[AD[g]],s=Math.max(W/1200,H/800);if(!q||!q.naturalWidth)return;var X=x-bw/2-10,Y=y-10;t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-over';t.clearRect(0,0,mb.width,mb.height);t.drawImage(ms,0,0);t.globalCompositeOperation='source-in';t.setTransform(o,0,0,o,-X*o,-Y*o);t.drawImage(q,(W-1200*s)/2,(H-800*s)/2,1200*s,800*s);K[5-g].getContext('2d').drawImage(mb,X,Y,mb.width/o,mb.height/o)}
+/* kesilen saç yalnız daha uzun yerden düşer */
+var Z=new Uint8Array(1600).fill(5);function hu(x,y){return Math.max(0,Math.min(39,y/H*40|0))*40+Math.max(0,Math.min(39,x/W*40|0))}function boy(x,y){return Z[hu(x,y)]}function isle(x,y){for(var i=-.46;i<.5;i+=.07){var q=hu(x+i*bw,y+8);if(Z[q]>g)Z[q]=g}}
+function git(x,y,ses){var u=Math.hypot(x-mx,y-my),n=Math.max(1,Math.ceil(u/9)),i;if(tut||ses){for(i=1;i<=n;i++)bas(mx+(x-mx)*i/n,my+(y-my)*i/n);if(u>2)for(i=0;i<3;i++){var a=x+(Math.random()-.5)*bw*.9,b=boy(a,y-14);if(b>g&&P.length<150)P.push({x:a,y:y-6,u:(Math.random()-.5)*60+(x-mx)*2,w:-50-Math.random()*70,a:Math.random()*6,v:(Math.random()-.5)*9,l:5+(b-g)*(3+Math.random()*4),o:1})}isle(x,y);kes=performance.now()}mx=x;my=y;yerles();bak()}
+function yerles(){var t=performance.now(),q=tut&&!az&&t-kes<200?Math.sin(t*.9)*.9:0;I.style.transform='translate3d('+(mx-oran*.235+q).toFixed(1)+'px,'+(my-oran*.02).toFixed(1)+'px,0)'}
+function park(){mx=W<700?W*.4:W*.62;my=H*.52;yerles()}
+function adim(z){var s=Math.min(.04,(z-son)/1000),x=kt.getContext('2d'),i,q;son=z;x.clearRect(0,0,W,H);x.strokeStyle='#17110e';x.lineWidth=1.3;x.lineCap='round';for(i=P.length;i--;){q=P[i];q.w+=620*s;q.x+=q.u*s;q.y+=q.w*s;q.a+=q.v*s;q.o-=s*.8;if(q.o<=0||q.y>H+20){P.splice(i,1);continue}x.globalAlpha=Math.min(1,q.o*1.6);x.beginPath();x.moveTo(q.x-Math.cos(q.a)*q.l,q.y-Math.sin(q.a)*q.l);x.quadraticCurveTo(q.x+3,q.y+3,q.x+Math.cos(q.a)*q.l,q.y+Math.sin(q.a)*q.l);x.stroke()}x.globalAlpha=1;yerles();rf=P.length||(tut&&z-kes<250)?requestAnimationFrame(adim):0}
+function bak(){if(!rf&&!az){son=performance.now();rf=requestAnimationFrame(adim)}}
+function yeri(e){var r=S.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+/* fare: basılı tutmadan da gezdirilir. dokunma: makineden tutulur; saça dokununca makine oraya gelir, sayfa kaydırması engellenmez */
+S.addEventListener('pointermove',function(e){var p=yeri(e);if(e.pointerType=='mouse'){gosteri=0;if(!tut){mx=p[0];my=p[1];tut=1}git(p[0],p[1])}else if(tut)git(p[0]+hx,p[1]+hy)});
+S.addEventListener('pointerleave',function(e){if(e.pointerType=='mouse')tut=0});
+S.addEventListener('pointerdown',function(e){if(e.pointerType=='mouse')return;gosteri=0;var p=yeri(e);if(e.target==I){hx=mx-p[0];hy=my-p[1];tut=1;try{I.setPointerCapture(e.pointerId)}catch(q){}}else{hx=0;hy=-26;tut=1;mx=p[0];my=p[1]-26;git(mx,my,1)}});
+['pointerup','pointercancel'].forEach(function(n){S.addEventListener(n,function(e){if(e.pointerType!='mouse')tut=0})});
+$('mkN').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g=+b.dataset.g;[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c==b)});$('mkT').textContent=dil().t[g]});
+$('mkR').addEventListener('click',function(){K.forEach(function(c,i){if(i)c.getContext('2d').clearRect(0,0,W,H)});Z.fill(5)});
+/* açılışta makine kendisi iki yol açar: soldaki bir, sağdaki üç numara */
+function goster(){var a=g,y=[[.2,1],[.43,3]],i=0,k=0;if(az){y.forEach(function(q){g=q[1];mx=W*q[0];my=H*1.02;git(mx,H*.12,1)});g=a;park();return}gosteri=1;tut=1;function f(){if(!gosteri){g=a;return}var q=y[i];if(k==0){mx=W*q[0];my=H*1.03;g=q[1]}k++;var t=k/62;git(W*q[0]+Math.sin(t*3)*8,H*(1.03-.93*(t*t*(3-2*t))),1);if(k>=62){k=0;i++}if(i<y.length)requestAnimationFrame(f);else{g=a;tut=0;gosteri=0;var X=mx,Y=my,j=0;(function w(){if(gosteri||tut)return;j++;var e=1-Math.pow(1-j/34,3);mx=X+(W*(W<700?.62:.72)-X)*e;my=Y+(H*.5-Y)*e;yerles();if(j<34)requestAnimationFrame(w)})()}}requestAnimationFrame(f)}
+function yukle(){if(yuklu)return;yuklu=1;var k=0;['u'].concat(AD).forEach(function(a){var q=im[a]=new Image();q.onload=function(){if(a=='u')kapla(K[0].getContext('2d'),q);if(++k==6)goster()};q.src='media/berber/sac-'+a+'.webp'})}
+olc();addEventListener('resize',olc);
+if('IntersectionObserver'in window)new IntersectionObserver(function(e,q){if(e[e.length-1].isIntersecting){q.disconnect();olc();yukle()}},{threshold:.35}).observe(S);else yukle()})();
+</script>
+<!-- /ey-oyun -->
 <section class="sec" id="koltuk" style="padding-top:0">
   <div class="wrap">
     <div class="sh rv"><div><div class="k" data-i="b_k">Randevu</div><h2 data-i="b_h">Koltuğunu dört adımda ayırt.</h2></div><p data-i="b_p">Seçtikçe fişin yazılır: süre, ücret ve usta. Gönderdiğinde mesaj WhatsApp'a hazır düşer.</p></div>
