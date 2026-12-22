@@ -5,10 +5,12 @@ import json,re,sys,pathlib
 K=pathlib.Path(__file__).resolve().parents[2]; B=K/'araclar/etkilesim'
 YER={ # sayfa: bloğun önüne konacağı metin (sayfada bir kez geçer)
  'taki':'<section class="sec" id="koleksiyon">',
- 'tirnak':'<section class="sec" id="kartela"','emlak':None,'oto':None,'galeri':None,'mimar':None,'kargo':None,'davet':None,
+ 'tirnak':'<section class="sec" id="kartela"','emlak':'<section class="sec" id="sat"','oto':None,'galeri':None,'mimar':None,'kargo':None,'davet':None,
  'restoran-ocakbasi':None,'pide':None,'berber':None,'avukat':None,'doktor':None}
 def isle(s):
     f=K/f'{s}.html'; t=f.read_bytes().decode('utf-8'); b='<!-- ey-oyun -->\n'+(B/f'{s}.html').read_text('utf-8').strip()+'\n<!-- /ey-oyun -->\n'
+    v=B/f'{s}.json'
+    if v.exists(): b=b.replace('/*VERI*/{}',v.read_text('utf-8').strip())
     r=re.compile(r'<!-- ey-oyun -->[\s\S]*?<!-- /ey-oyun -->\n')
     if r.search(t): t=r.sub(lambda m:b,t,1)
     else:
