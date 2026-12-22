@@ -1,4 +1,5 @@
-eyOrnek({"Ozan Kılıç — Gayrimenkul Danışmanı | Dijital Kartvizit":"Ozan Kılıç — Real Estate Consultant | Digital Business Card",
+eyOrnek({"Ova manzaralı arsa":"Plot with open views",
+"Ozan Kılıç — Gayrimenkul Danışmanı | Dijital Kartvizit":"Ozan Kılıç — Real Estate Consultant | Digital Business Card",
 "Gayrimenkul Danışmanı":"Real Estate Consultant",
 "Şu an kapalı":"Closed now",
 "Satılık–kiralık konut, arsa ve ticari gayrimenkulde danışmanlık. Net bilgi, şeffaf süreç; tapuya kadar yanınızdayım.":"Advice on homes for sale and rent, land and commercial property. Clear information and an open process; I’m with you until the title deed is signed.",

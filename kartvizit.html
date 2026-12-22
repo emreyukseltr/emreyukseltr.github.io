@@ -122,6 +122,10 @@ svg{display:block;flex:none}
 
 /* Kapak */
 .cover{position:relative;height:calc(172px + env(safe-area-inset-top,0px));background:var(--cover);overflow:hidden;color:var(--cover-tx)}
+.kpk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kpk 14s ease-out both}
+@keyframes kpk{from{transform:scale(1.12)}to{transform:none}}
+.kpk~.topbar{text-shadow:0 1px 10px rgba(0,0,0,.6);color:#fff}.kpk~.topbar .ibtn{color:#fff;background:rgba(12,14,20,.62);border-color:rgba(255,255,255,.28)}
+.kpk~.topbar{z-index:2}.cover:has(.kpk)::before{z-index:1;-webkit-mask:none;mask:none;background:linear-gradient(180deg,rgba(8,10,16,.82),rgba(8,10,16,.12) 62%,rgba(8,10,16,.4))}.cover:has(.kpk)::after{display:none}
 .cover::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 92% -18%,transparent 0 25px,var(--arc) 25px 26px);-webkit-mask:linear-gradient(205deg,#000 8%,transparent 70%);mask:linear-gradient(205deg,#000 8%,transparent 70%)}
 .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 92% -5%,var(--glow),transparent 70%)}
 .topbar{position:absolute;z-index:2;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;align-items:center;gap:10px;padding:14px var(--gut)}
@@ -201,43 +205,12 @@ svg{display:block;flex:none}
 .strip::after{content:"";flex:0 0 1px}
 .tile{position:relative;flex:0 0 72%;max-width:256px;height:214px;border-radius:22px;overflow:hidden;scroll-snap-align:start;text-align:left;color:#fff;isolation:isolate;box-shadow:0 1px 0 var(--hi) inset}
 .tile>span{position:absolute;display:block}
-.tile .cap{left:0;right:0;bottom:0;z-index:5;padding:46px 14px 13px;background:linear-gradient(180deg,transparent,rgba(8,8,10,.74))}
+.tile .cap{left:0;right:0;bottom:0;z-index:5;padding:56px 14px 13px;background:linear-gradient(180deg,transparent,rgba(8,8,10,.72) 55%,rgba(8,8,10,.86))}
 .tile .cap b{display:block;font-weight:800;font-size:14.5px;line-height:1.25}
 .tile .cap em{display:block;font-style:normal;font-size:12.5px;opacity:.82;font-weight:600;margin-top:1px}
 .tile .pr{top:12px;left:12px;z-index:5;background:rgba(255,255,255,.93);color:#16161A;font-weight:800;font-size:12.5px;line-height:1;padding:7px 10px;border-radius:99px}
-/* 1 — deniz manzaralı daire */
-.t1{background:linear-gradient(180deg,#F8DDBD 0%,#F0B08E 50%,#5C8EA6 50%,#36667E 100%)}
-.t1 .sun{left:57%;top:24%;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#FFF1D9 0 60%,rgba(255,241,217,0) 72%)}
-.t1 .sea{left:0;right:0;top:52%;height:30%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.22) 0 1px,transparent 1px 9px)}
-.t1 .b1{left:9%;bottom:26%;width:34%;height:60%;border-radius:4px 4px 0 0;background:conic-gradient(from 90deg at 4px 5px,#F6CB8E 25%,#2F3D4D 0) 3px 6px/12px 14px,#2F3D4D}
-.t1 .b2{left:40%;bottom:26%;width:16%;height:38%;border-radius:3px 3px 0 0;background:conic-gradient(from 90deg at 3px 4px,#F1BE86 25%,#40505F 0) 2px 5px/10px 12px,#40505F}
-.t1 .gr{left:0;right:0;bottom:0;height:27%;background:linear-gradient(180deg,#2A4A5A,#21394A)}
-/* 2 — bahçeli villa */
-.t2{background:linear-gradient(180deg,#BFDDF0 0%,#E7F1F4 62%,#9CC08A 62%,#6E9D63 100%)}
-.t2 .hill{left:-20%;right:-20%;bottom:22%;height:30%;border-radius:50%;background:#86B276}
-.t2 .hb{left:24%;bottom:24%;width:48%;height:32%;background:#F6EEE2;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
-.t2 .rf{left:19%;bottom:55%;width:58%;height:20%;background:#B5532F;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.t2 .dr{left:43%;bottom:24%;width:10%;height:17%;border-radius:10px 10px 0 0;background:#6B4A33}
-.t2 .w1,.t2 .w2{bottom:36%;width:9%;height:9%;border-radius:2px;background:#8FC3DE;box-shadow:inset 0 0 0 2px #F6EEE2}
-.t2 .w1{left:30%}.t2 .w2{left:59%}
-.t2 .tr{left:78%;bottom:24%;width:14%;height:30%;border-radius:50% 50% 40% 40%;background:#4F7F45}
-.t2 .tr2{left:8%;bottom:24%;width:11%;height:22%;border-radius:50% 50% 40% 40%;background:#5E8E50}
-.t2 .cl{left:12%;top:14%;width:26%;height:9%;border-radius:99px;background:rgba(255,255,255,.85);box-shadow:30px 10px 0 -4px rgba(255,255,255,.7)}
-/* 3 — zeytinlik arsa */
-.t3{background:linear-gradient(180deg,#F3E2B8 0%,#EAC98E 55%,#B49A55 100%)}
-.t3 .h1{left:-30%;right:10%;bottom:20%;height:52%;border-radius:50% 50% 0 0;background:#9AA35A}
-.t3 .h2{left:20%;right:-40%;bottom:0;height:48%;border-radius:50% 50% 0 0;background:#7B8A45}
-.t3 .ol{left:0;right:0;bottom:4%;height:40%;background:radial-gradient(circle,#4E5E2C 0 5px,transparent 5.6px) 6px 4px/26px 20px}
-.t3 .pin{left:62%;top:22%;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#C2452D;box-shadow:inset 0 0 0 7px #C2452D,inset 0 0 0 13px #fff}
-.t3 .sn{left:16%;top:15%;width:30px;height:30px;border-radius:50%;background:#FFF4D6;opacity:.9}
-/* 4 — köşe dükkân */
-.t4{background:linear-gradient(180deg,#E9D7C3 0%,#E2C8AC 100%)}
-.t4 .fc{left:8%;right:8%;top:16%;bottom:0;background:#2F3B37;border-radius:6px 6px 0 0}
-.t4 .sg{left:22%;right:22%;top:21%;height:11%;border-radius:4px;background:#F2D9A4}
-.t4 .aw{left:5%;right:5%;top:36%;height:13%;background:repeating-linear-gradient(90deg,#C9452E 0 14px,#F6EEE2 14px 28px);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);border-radius:3px 3px 0 0}
-.t4 .wn{left:15%;width:44%;top:52%;bottom:0;background:linear-gradient(135deg,#9FC7CE,#5E8C96);box-shadow:inset 0 0 0 4px #24302C}
-.t4 .dr{right:15%;width:18%;top:55%;bottom:0;background:#6B4A33;box-shadow:inset 0 0 0 4px #24302C}
-.t4 .pl{left:2%;bottom:0;width:12%;height:20%;border-radius:50% 50% 8px 8px;background:#5E8E50}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.tile:hover img{transform:scale(1.05)}}
 
 /* Google yorum */
 .rev{display:flex;align-items:center;gap:16px;padding:18px 18px 4px}
@@ -349,7 +322,7 @@ footer .cr:hover{color:var(--acc)}
 </style>
 <!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
 <style>.ey-wait body{opacity:0}</style>
-<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/kartvizit'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=3';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/kartvizit'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=4';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -378,6 +351,7 @@ footer .cr:hover{color:var(--acc)}
 
 <main class="card" id="card">
   <header class="cover">
+    <img class="kpk" id="kpk" src="media/kartvizit/kapak.webp" width="900" height="420" alt="" fetchpriority="high">
     <div class="topbar">
       <span class="bmk" id="bmk" aria-hidden="true">N</span>
       <span class="bnm" id="bnm">Nova Gayrimenkul</span>
@@ -388,7 +362,7 @@ footer .cr:hover{color:var(--acc)}
 
   <section class="prof" aria-labelledby="nm">
     <div class="av up" style="--i:0">
-      <div class="av-in" id="avIn" aria-hidden="true">OK</div>
+      <div class="av-in" id="avIn" aria-hidden="true"><img src="media/kartvizit/portre.webp" width="360" height="360" alt=""></div>
       <span class="st" id="avSt" aria-hidden="true"></span>
     </div>
     <h1 class="name up" style="--i:1" id="nm">Ozan Kılıç</h1>
@@ -712,7 +686,8 @@ var QRGen = (function () {
     phone: '905306284284',          /* arama + WhatsApp, ülke koduyla */
     email: 'ornek@eystudios.com.tr',
     web: 'eystudios.com.tr',
-    photo: '',                      /* isteğe bağlı: 'onizleme/foto.jpg' — boşsa baş harfler */
+    photo: 'media/kartvizit/portre.webp', /* boşsa baş harfler */
+    cover: 'media/kartvizit/kapak.webp', /* üstteki fotoğraf; boşsa düz renk */
     bio: 'Satılık–kiralık konut, arsa ve ticari gayrimenkulde danışmanlık. Net bilgi, şeffaf süreç; tapuya kadar yanınızdayım.',
     social: { ig: 'https://www.instagram.com/eystudios.tr/', li: '', tt: '', web: 'https://eystudios.com.tr' },  /* boş olan gizlenir */
     review: '',                     /* Google "yorum yaz" linki (search.google.com/local/writereview?placeid=…); boşsa Haritalar araması */
@@ -727,10 +702,10 @@ var QRGen = (function () {
       { t: 'Yatırım danışmanlığı', d: 'Kira getirisi ve değer artışı yüksek bölgeler için veriye dayalı öneriler.' }
     ],
     portfolio: [
-      { k: 't1', p: '₺7.450.000', t: 'Deniz manzaralı 3+1', d: '145 m² · site içinde', art: '<span class="sun"></span><span class="sea"></span><span class="b1"></span><span class="b2"></span><span class="gr"></span>' },
-      { k: 't2', p: '₺12.900.000', t: 'Bahçeli müstakil villa', d: '4+1 · 600 m² bahçe', art: '<span class="cl"></span><span class="hill"></span><span class="tr2"></span><span class="hb"></span><span class="rf"></span><span class="dr"></span><span class="w1"></span><span class="w2"></span><span class="tr"></span>' },
-      { k: 't3', p: '₺2.150.000', t: 'Zeytinlik arsa', d: '1.250 m² · imarlı yola cepheli', art: '<span class="sn"></span><span class="h1"></span><span class="h2"></span><span class="ol"></span><span class="pin"></span>' },
-      { k: 't4', p: '₺18.500 / ay', t: 'Köşe başı dükkân', d: '85 m² · kiralık', art: '<span class="fc"></span><span class="sg"></span><span class="aw"></span><span class="wn"></span><span class="dr"></span><span class="pl"></span>' }
+      { f: 'ilan-1', p: '₺7.450.000', t: 'Deniz manzaralı 3+1', d: '145 m² · site içinde' },
+      { f: 'ilan-2', p: '₺12.900.000', t: 'Bahçeli müstakil villa', d: '4+1 · 600 m² bahçe' },
+      { f: 'ilan-3', p: '₺2.150.000', t: 'Ova manzaralı arsa', d: '1.250 m² · imarlı yola cepheli' },
+      { f: 'ilan-4', p: '₺18.500 / ay', t: 'Köşe başı dükkân', d: '85 m² · kiralık' }
     ]
   };
   var THEMES = [
@@ -783,6 +758,7 @@ var QRGen = (function () {
     if (qm) PRO.name = qm;
     if (qu) PRO.title = qu;
     if (qc) PRO.city = qc;
+    if (personal) PRO.photo = '';            /* başkasının adına örnek yüz gösterme */
     if (personal) PRO.company = qf;          /* önizlemede firma yoksa uydurma firma gösterme */
     if (qp) {
       if (qp.charAt(0) === '0') qp = '9' + qp;
@@ -797,6 +773,7 @@ var QRGen = (function () {
         var sec = SECTORS.filter(function (x) { return x.re.test(PRO.name.toLocaleLowerCase('tr-TR').slice(0, 5)) || x.re.test((PRO.title + ' ' + PRO.company).toLocaleLowerCase('tr-TR')); })[0];
         PRO.services = sec ? sec.s : GENERIC;
         PRO.portfolio = [];
+        PRO.cover = '';
       }
     } else if (qig) PRO.social.ig = 'https://www.instagram.com/' + qig + '/';
     if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(qw.replace(/^https?:\/\//i, ''))) { PRO.web = qw.replace(/^https?:\/\//i, ''); PRO.social.web = 'https://' + PRO.web; }
@@ -872,6 +849,7 @@ var QRGen = (function () {
     $('avIn').textContent = ''; $('avIn').appendChild(img);
   } else $('avIn').textContent = ini;
   $('bgmono').textContent = ini;
+  if (!PRO.cover) $('kpk').remove(); else $('kpk').src = PRO.cover;
   $('bio').textContent = PRO.bio;
   document.title = PRO.name + ' — ' + PRO.title + ' | Dijital Kartvizit';
   if (personal) {
@@ -910,8 +888,8 @@ var QRGen = (function () {
       '<svg class="ico ch"><use href="#i-chev"/></svg></a>';
   }).join('');
   $('strip').innerHTML = PRO.portfolio.map(function (p) {
-    return '<a class="tile tap ' + p.k + '" target="_blank" rel="noopener" aria-label="' + esc(p.t + ', ' + p.p) + '" href="' + esc(waUrl('Merhaba ' + PRO.name + ', "' + p.t + '" (' + p.p + ') ilanı hakkında bilgi almak istiyorum.')) + '">' +
-      p.art + '<span class="pr">' + esc(p.p) + '</span><span class="cap"><b>' + esc(p.t) + '</b><em>' + esc(p.d) + '</em></span></a>';
+    return '<a class="tile tap" target="_blank" rel="noopener" aria-label="' + esc(p.t + ', ' + p.p) + '" href="' + esc(waUrl('Merhaba ' + PRO.name + ', "' + p.t + '" (' + p.p + ') ilanı hakkında bilgi almak istiyorum.')) + '">' +
+      '<img src="media/kartvizit/' + p.f + '.webp" width="512" height="428" alt="" loading="lazy" decoding="async"><span class="pr">' + esc(p.p) + '</span><span class="cap"><b>' + esc(p.t) + '</b><em>' + esc(p.d) + '</em></span></a>';
   }).join('');
 
   /* --- Çalışma saatleri + canlı rozet (Türkiye saati) --- */
