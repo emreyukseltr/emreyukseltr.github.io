@@ -50,6 +50,8 @@ self-contained HTML file in the repo root.
   `FP` list), no live 3D. To re-render: `cd araclar/dis-film; git show 8d35c68:dis-klinigi-super.html > h.html; patch h.html h.patch;
   node ren.js d|m; python3 web.py d|m` (last live-3D version of the page plus render hooks; delete `h.html` and `k_*` afterwards).
   `sw.js` skips these frames.
+  The player (`EN` in the page script) runs in a worker on an OffscreenCanvas, with an in-page fallback; test both (`delete window.OffscreenCanvas`).
+  Wheel/touch listeners are non-passive only while the film is on screen. Do not add letter-spacing, blur or per-word opacity transitions back.
 - **Home page sections.** In every language each section fills one screen on common sizes, with the content centred; layouts exist from watch to 4K.
   Check a change at 360×740, 390×844, 1366×768 and 1920×1080 in the longest languages (de, el, ru).
 - **Home page speed.** PageSpeed is 100 on phone and desktop; keep it: no layout reads (`scrollY`, `getBoundingClientRect`, `offset*`)
