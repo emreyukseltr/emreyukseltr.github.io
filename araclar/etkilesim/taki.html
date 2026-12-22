@@ -1,0 +1,113 @@
+<style>
+@font-face{font-family:'IsimZarif';font-display:swap;src:url(/media/taki/great-vibes-tr.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:'IsimZarif';font-display:swap;src:url(/media/taki/great-vibes-a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131}
+@font-face{font-family:'IsimSade';font-display:swap;src:url(/media/taki/allura-tr.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:'IsimSade';font-display:swap;src:url(/media/taki/allura-a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131}
+@font-face{font-family:'IsimCanli';font-display:swap;src:url(/media/taki/dancing-script-tr.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:'IsimCanli';font-display:swap;src:url(/media/taki/dancing-script-a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131}
+.isim{padding:44px 0 6px;scroll-margin-top:52px}
+.isim h2{font-size:clamp(34px,8vw,52px)}
+.isim h2 em{font-style:italic;color:var(--berry)}
+.isim-in{display:grid;border-radius:26px;overflow:hidden;background:var(--paper);border:1px solid var(--line);margin-top:18px}
+.isim-s{position:relative;aspect-ratio:5/4;background:#dccfbe url(/media/taki/keten.webp) 50% 50%/cover;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.isim-s canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.isim-k{padding:22px 20px 24px;display:grid;gap:18px;align-content:center;min-width:0}
+.isim-k label,.isim-k .l{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.isim-k input{width:100%;height:58px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:500 30px/1 var(--serif);color:var(--ink)}
+.isim-k input::placeholder{color:#a9999d}
+.isim-y{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.isim-y button{height:58px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:27px;line-height:1;overflow:hidden;white-space:nowrap;padding:0 4px}
+.isim-y button[aria-pressed="true"],.isim-m button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.isim-m{display:flex;flex-wrap:wrap;gap:8px}
+.isim-m button{display:flex;align-items:center;gap:8px;height:44px;padding:0 15px 0 9px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.isim-m i{width:26px;height:26px;border-radius:50%}
+.isim-n{font-size:13px;color:var(--mute);line-height:1.45}
+@media (min-width:860px){.isim{padding-top:60px}.isim-in{grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr)}.isim-s{aspect-ratio:auto;min-height:480px}.isim-k{padding:30px 32px}}
+html.soon .isim{display:none}
+</style>
+<section class="isim" id="isim">
+  <div class="wrap">
+    <h2>Adınızı yazın, <em>kolyeniz olsun</em></h2>
+    <div class="isim-in">
+      <div class="isim-s" id="isS"><canvas id="isC" role="img" aria-label="Yazdığınız isimle hazırlanan kolye"></canvas></div>
+      <div class="isim-k">
+        <div><label for="isI">İsim</label><input id="isI" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Zeynep" value="Zeynep"></div>
+        <div><span class="l">Yazı</span><div class="isim-y" id="isY"><button type="button" data-f="IsimZarif" aria-pressed="true" style="font-family:IsimZarif">Zarif</button><button type="button" data-f="IsimSade" aria-pressed="false" style="font-family:IsimSade">Sade</button><button type="button" data-f="IsimCanli" aria-pressed="false" style="font-family:IsimCanli;font-size:23px">Canlı</button></div></div>
+        <div><span class="l">Renk</span><div class="isim-m" id="isM"></div></div>
+        <button class="btn block" type="button" id="isA">Sepete ekle</button>
+        <p class="isim-n">Görüntü size fikir vermek içindir. Siparişinizi hazırlamadan önce son çizimi onayınıza göndeririz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+/* İsimli kolye: yazı maskesinden yükseklik haritası çıkarılır, her noktası altın gibi ışıklandırılır. Işık imleçle (telefonda kaydırmayla) gezer. */
+window.eyIsim=function(add,MET,tl,fiyat){
+  var S=document.getElementById('isS'),C=document.getElementById('isC'),I=document.getElementById('isI'),c=C.getContext('2d');
+  var F='IsimZarif',M='gold',W=0,H=0,dp=1,T=null,on=false,rf=0,lx=-.35,ly=-.5,hx=lx,hy=ly,yk={};
+  var PAL={gold:[[74,43,12],[196,139,54],[255,231,170]],silver:[[62,64,70],[158,162,170],[255,255,255]],rose:[[86,40,30],[205,131,108],[255,222,205]]};
+  function mk(w,h){var x=document.createElement('canvas');x.width=w;x.height=h;return x}
+  function ad(){var v=(I.value||I.placeholder).replace(/[^A-Za-zÇĞİÖŞÜçğıöşüÂâ' &]/g,'').replace(/\s+/g,' ').trim();if(!v)v=I.placeholder;
+    return v.split(' ').map(function(k){return k.charAt(0).toLocaleUpperCase('tr-TR')+k.slice(1).toLocaleLowerCase('tr-TR')}).join(' ')}
+  /* uzaklık dönüşümü (Felzenszwalb) */
+  function edt(f,w,h){var n=Math.max(w,h),d=new Float32Array(n),g=new Float32Array(n),v=new Int32Array(n),z=new Float32Array(n+1),x,y;
+    function bir(L){var k=0,q,s;v[0]=0;z[0]=-1e9;z[1]=1e9;for(q=1;q<L;q++){do{var r=v[k];s=((g[q]+q*q)-(g[r]+r*r))/(2*q-2*r)}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=1e9}k=0;for(q=0;q<L;q++){while(z[k+1]<q)k++;d[q]=(q-v[k])*(q-v[k])+g[v[k]]}}
+    for(x=0;x<w;x++){for(y=0;y<h;y++)g[y]=f[y*w+x];bir(h);for(y=0;y<h;y++)f[y*w+x]=d[y]}
+    for(y=0;y<h;y++){for(x=0;x<w;x++)g[x]=f[y*w+x];bir(w);for(x=0;x<w;x++)f[y*w+x]=Math.sqrt(d[x])}}
+  function yumusat(a,w,h){var b=new Float32Array(a.length),x,y,i;for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){i=y*w+x;b[i]=(a[i]*4+(a[i-1]+a[i+1]+a[i-w]+a[i+w])*2+a[i-w-1]+a[i-w+1]+a[i+w-1]+a[i+w+1])/16}return b}
+  function hazirla(){
+    var t=ad(),fs=H*.3,m=mk(W,H),g=m.getContext('2d',{willReadFrequently:true}),w,i,x,y;
+    g.font=fs+'px '+F;w=g.measureText(t).width;var en=W*(W<H*1.35?.58:.5);if(w>en){fs*=en/w;g.font=fs+'px '+F;w=g.measureText(t).width}
+    g.fillStyle=g.strokeStyle='#fff';g.lineJoin='round';g.lineWidth=Math.max(1.2,fs*(F=='IsimCanli'?.004:.013));g.textBaseline='alphabetic';
+    var x0=(W-w)/2,y0=H*.62;g.fillText(t,x0,y0);g.strokeText(t,x0,y0);
+    var bx=Math.max(0,Math.floor(x0-fs*.5)),by=Math.max(0,Math.floor(y0-fs*1.15)),bw=Math.min(W-bx,Math.ceil(w+fs)),bh=Math.min(H-by,Math.ceil(fs*1.75));
+    var id=g.getImageData(bx,by,bw,bh).data,A=new Uint8Array(bw*bh),D=new Float32Array(bw*bh),mn=bw,mx=0;
+    for(i=0;i<A.length;i++){A[i]=id[i*4+3];D[i]=A[i]>127?1e9:0;if(A[i]>127){x=i%bw;if(x<mn)mn=x;if(x>mx)mx=x}}
+    /* zincirin bağlanacağı uçlar */
+    function uc(a,b){var ey=1e9,ex=a;for(var x=a;x<b;x++)for(var y=0;y<bh;y++)if(A[y*bw+x]>127){if(y<ey){ey=y;ex=x}break}return[bx+ex,by+ey]}
+    var g8=Math.max(4,(mx-mn)*.13)|0,L=uc(mn,mn+g8),R=uc(mx-g8,mx);
+    edt(D,bw,bh);var r=Math.max(2.2,fs*.0165);for(i=0;i<D.length;i++){var q=Math.min(1,D[i]/r);D[i]=Math.sqrt(1-(1-q)*(1-q))*r}
+    D=yumusat(yumusat(D,bw,bh),bw,bh);
+    var N=new Uint8Array(bw*bh*2);
+    for(y=1;y<bh-1;y++)for(x=1;x<bw-1;x++){i=y*bw+x;if(!A[i])continue;var nx=(D[i-1]-D[i+1])*.5+(x/bw-.5)*.5+Math.sin(x*.021+y*.013)*.03,ny=(D[i-bw]-D[i+bw])*.5+(y/bh-.5)*.62,k=1/Math.sqrt(nx*nx+ny*ny+1);N[i*2]=127+nx*k*126;N[i*2+1]=127+ny*k*126}
+    T={A:A,N:N,bx:bx,by:by,bw:bw,bh:bh,L:L,R:R,c:mk(bw,bh),z:null,fs:fs};T.im=T.c.getContext('2d').createImageData(bw,bh);zincir();yk.m=''}
+  function zincir(){var z=mk(W,H),g=z.getContext('2d'),P=PAL[M],k=Math.max(.62,Math.min(1.5,H/560)),u=k*(W<900?.98:.86);
+    function yol(a,yon){var ex=W/2+yon*W*.33,B=[a[0]+yon*W*.02,a[1]-H*.16],D2=[ex-yon*W*.05,H*.18],E=[ex,-H*.04],p=[],i,t,m;
+      for(i=0;i<=600;i++){t=i/600;m=1-t;p.push([m*m*m*a[0]+3*m*m*t*B[0]+3*m*t*t*D2[0]+t*t*t*E[0],m*m*m*a[1]+3*m*m*t*B[1]+3*m*t*t*D2[1]+t*t*t*E[1]])}return p}
+    function rgb(q,a){return'rgba('+q.join(',')+','+(a==null?1:a)+')'}
+    function halka(x,y,ac,tek,b){g.save();g.translate(x,y);g.rotate(ac);g.lineCap='round';
+      var rx=(tek?4.9:4.7)*u*b,ry=(tek?.35:3)*u*b;
+      [[2.5,P[0],0,0],[1.75,P[1],0,0],[.8,P[2],-.35,-.55]].forEach(function(s,i){g.lineWidth=s[0]*u*(tek?1.12:1);g.strokeStyle=rgb(s[1],i==2?.95:1);g.beginPath();
+        if(i==2){if(tek){g.moveTo(-rx*.6,-.5*u);g.lineTo(rx*.5,-.5*u)}else{g.ellipse(0,0,rx,ry,0,Math.PI*1.08,Math.PI*1.72)}}else if(tek){g.moveTo(-rx,0);g.lineTo(rx,0)}else g.ellipse(0,0,rx,ry,0,0,6.3);g.stroke()});g.restore()}
+    [[T.L,-1],[T.R,1]].forEach(function(e){var a=[e[0][0],e[0][1]-3*u],p=yol([a[0]+e[1]*2*u,a[1]-6*u],e[1]),s=0,i,n=0,ad=7.1*u;
+      for(i=1;i<p.length;i++){var dx=p[i][0]-p[i-1][0],dy=p[i][1]-p[i-1][1];s+=Math.sqrt(dx*dx+dy*dy);if(s>=ad){s-=ad;if(n%2==0)halka(p[i][0],p[i][1],Math.atan2(dy,dx),0,1);n++}}
+      s=ad*0;n=0;for(i=1;i<p.length;i++){dx=p[i][0]-p[i-1][0];dy=p[i][1]-p[i-1][1];s+=Math.sqrt(dx*dx+dy*dy);if(s>=ad){s-=ad;if(n%2)halka(p[i][0],p[i][1],Math.atan2(dy,dx),1,1);n++}}
+      halka(a[0],a[1]-1*u,Math.PI/2,0,1.25)});
+    T.z=z}
+  var LUT=new Uint8Array(64*64*3);
+  function isik(){var P=PAL[M],i=0,x,y;for(y=0;y<64;y++)for(x=0;x<64;x++,i+=3){var nx=x/31.5-1,ny=y/31.5-1,n2=nx*nx+ny*ny,nz=Math.sqrt(Math.max(0,1-n2)),rx=2*nz*nx,ry=2*nz*ny;
+      var a=rx-hx,b=ry-hy,e=.40-ry*.34+1.05*Math.exp(-(a*a+b*b*1.6)/.15)+.5*Math.exp(-Math.pow((rx*.5+ry*.85-.55)/.16,2))-.42*Math.exp(-Math.pow((ry-.12-rx*.25)/.13,2))+.22*Math.exp(-Math.pow((rx-.75)/.2,2));
+      e=Math.max(0,Math.min(1.12,e));for(var k=0;k<3;k++){var v=e<.5?P[0][k]+(P[1][k]-P[0][k])*e*2:P[1][k]+(P[2][k]-P[1][k])*(e-.5)*2;LUT[i+k]=Math.max(0,Math.min(255,v))}}}
+  function ciz(){if(!T)return;isik();var d=T.im.data,A=T.A,N=T.N,i,j,n=A.length;
+    for(i=0;i<n;i++)if(A[i]){j=((N[i*2+1]>>2)*64+(N[i*2]>>2))*3;d[i*4]=LUT[j];d[i*4+1]=LUT[j+1];d[i*4+2]=LUT[j+2];d[i*4+3]=A[i]}
+    T.c.getContext('2d').putImageData(T.im,0,0);c.clearRect(0,0,W,H);
+    var s=H/560;c.save();c.shadowColor='rgba(70,48,26,.5)';c.shadowBlur=5*s;c.shadowOffsetX=3*s;c.shadowOffsetY=5*s;c.drawImage(T.z,0,0);
+    c.shadowColor='rgba(64,42,22,.62)';c.shadowBlur=6*s;c.shadowOffsetX=4*s;c.shadowOffsetY=6*s;c.drawImage(T.c,T.bx,T.by);c.restore()}
+  function kare(){rf=0;var a=lx-hx,b=ly-hy;hx+=a*.16;hy+=b*.16;ciz();if(on&&Math.abs(a)+Math.abs(b)>.004)iste()}
+  function iste(){if(!rf)rf=requestAnimationFrame(kare)}
+  function yeni(){if(!W)return;hazirla();ciz()}
+  function boyut(){var r=S.getBoundingClientRect();if(!r.width)return;dp=Math.min(2,devicePixelRatio||1);var k=Math.min(dp,1300/r.width);var w=Math.round(r.width*k),h=Math.round(r.height*k);if(w==W&&h==H)return;W=C.width=w;H=C.height=h;yeni()}
+  function yukle(f,g){if(yk[f])return g();var t=ad()+'aşğıİ';Promise.all([document.fonts.load('40px '+f,'Aa'),document.fonts.load('40px '+f,'ğŞİ')]).then(function(){yk[f]=1;g()},g)}
+  function fy(){document.getElementById('isA').textContent='Sepete ekle · '+tl(fiyat)}
+  document.getElementById('isM').innerHTML=['gold','silver','rose'].map(function(m){var q=MET[m].c;return'<button type="button" data-m="'+m+'" aria-pressed="'+(m==M)+'"><i style="background:linear-gradient(135deg,'+q[0]+','+q[2]+')"></i>'+MET[m].n+'</button>'}).join('');fy();
+  function sec(kap,oz,fn){kap.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(kap.children,function(x){x.setAttribute('aria-pressed',x==b)});fn(b.getAttribute(oz))})}
+  sec(document.getElementById('isM'),'data-m',function(m){M=m;zincir();ciz()});
+  sec(document.getElementById('isY'),'data-f',function(f){F=f;yukle(f,yeni)});
+  var zt;I.addEventListener('input',function(){clearTimeout(zt);zt=setTimeout(yeni,W>900?20:70)});
+  S.addEventListener('pointermove',function(e){if(e.pointerType=='touch')return;var r=S.getBoundingClientRect();lx=((e.clientX-r.left)/r.width-.5)*1.7;ly=((e.clientY-r.top)/r.height-.6)*1.5;iste()},{passive:true});
+  addEventListener('scroll',function(){if(!on||matchMedia('(hover:hover)').matches)return;var r=S.getBoundingClientRect(),k=(r.top+r.height/2)/innerHeight;lx=(k-.5)*-1.9;ly=-.55+(k-.5)*.5;iste()},{passive:true});
+  document.getElementById('isA').addEventListener('click',function(){add('isim',M,ad(),1)});
+  var ilk=0,io=new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!ilk){ilk=1;yukle(F,function(){boyut();yukle('IsimSade',function(){});yukle('IsimCanli',function(){})})}},{rootMargin:'300px'});io.observe(S);
+  if(window.ResizeObserver)new ResizeObserver(function(){if(ilk&&yk[F])boyut()}).observe(S);
+};
+</script>

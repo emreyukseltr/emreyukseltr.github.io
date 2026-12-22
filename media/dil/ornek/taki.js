@@ -1,4 +1,15 @@
-eyOrnek({"Mira Takı — El yapımı takılar":"Mira Takı — Handmade jewellery",
+eyOrnek({"Yazdığınız isimle hazırlanan kolye":"Necklace made with the name you type",
+"Yazdığınız isim, el yazısı biçiminde kesilir ve ince zincire bağlanır.":"Your name is cut in handwriting style and fixed to a fine chain.",
+"İsimli Kolye":"Name Necklace",
+"Görüntü size fikir vermek içindir. Siparişinizi hazırlamadan önce son çizimi onayınıza göndeririz.":"The picture gives you an idea. Before we make your order, we send you the final drawing to approve.",
+"Canlı":"Lively",
+"Sade":"Simple",
+"Zarif":"Elegant",
+"Yazı":"Lettering",
+"İsim":"Name",
+"kolyeniz olsun":"wear it as a necklace",
+"Adınızı yazın,":"Type your name,",
+"Mira Takı — El yapımı takılar":"Mira Takı — Handmade jewellery",
 "Koleksiyon":"Collection",
 "Nasıl sipariş verilir?":"How do I order?",
 "İletişim":"Contact",
@@ -111,4 +122,4 @@ eyOrnek({"Mira Takı — El yapımı takılar":"Mira Takı — Handmade jeweller
 "Tatlı su incisi görünümlü boncuk, çelik klips.":"Freshwater-pearl look beads with steel clips.",
 "Zirkon taşlı ince tektaş. Ayarlanabilir, her parmağa uyar.":"A slim zircon solitaire. Adjustable to fit any finger.",
 "İnce zincire asılı küçük hilal. Tek başına sade, katmanlı kombinde çok şık.":"A small crescent on a fine chain. Simple on its own, elegant when layered.",
-"İnce zincire tek nazar boncuğu. Kötü gözlerden korusun.":"A single evil eye bead on a fine chain, to keep you safe."},[["^(.+) detayını aç$", "Open $1 details"], ["^(.+) sepete ekle$", "Add $1 to basket"]]);
+"İnce zincire tek nazar boncuğu. Kötü gözlerden korusun.":"A single evil eye bead on a fine chain, to keep you safe."},[["^Sepete ekle · (.+)$", "Add to basket · $1"], ["^(.+) detayını aç$", "Open $1 details"], ["^(.+) sepete ekle$", "Add $1 to basket"]]);
