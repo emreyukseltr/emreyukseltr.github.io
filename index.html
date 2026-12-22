@@ -55,18 +55,18 @@
 /* Açılış dili: 1) ziyaretçinin seçtiği, 2) tarayıcısının dili, 3) Türkçe.
    Arama motorları dil tercihi bildirmez, varsayılanı (Türkçe) görür. Türkiye'deki İngilizce telefonlar da Türkçe açılır. */
 window.eyPick=function(){
-  var A=['tr','en','de','nl','es','fr','it','ru'],s=null;
+  var A=['tr','en','de','nl','fr','es','pt','it','pl','ro','sv','el','bg','uk','ru','az','ar','fa','zh','ja'],s=null;
   try{s=localStorage.getItem('ey-lang')}catch(e){}
   if(A.indexOf(s)>=0)return{l:s};
   if(/googlebot|google-inspectiontool|googleother|lighthouse|headlesschrome|bingbot|yandex\w*bot|applebot|duckduckbot|baiduspider|petalbot/i.test(navigator.userAgent))return{l:'tr'};
   var L=[].slice.call(navigator.languages||[navigator.language||'tr']).map(function(x){return String(x).slice(0,2).toLowerCase()}),n=L[0]||'tr',z='';
-  if(n==='az'||n==='ku')n='tr';
+  if(n==='ku')n='tr';
   if(A.indexOf(n)<0)n='en';
   try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='5';/* media/dil dosyaları değişince artır */
+window.eyDV='6';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -97,7 +97,16 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   /* Fontlar sitede barındırılır: Latin + Türkçe karakterler, tek dosya, değişken kalınlık */
   @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(media/fonts/onest.woff2) format('woff2'); unicode-range: U+0020-007E,U+00A0-00FF,U+0131,U+0152,U+0153,U+2013-2026; }
   @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(media/fonts/onest-tr.woff2) format('woff2'); unicode-range: U+011E,U+011F,U+0130,U+015E,U+015F,U+0178; }
-  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(media/fonts/onest-ru.woff2) format('woff2'); unicode-range: U+0401,U+0410-044F,U+0451; }
+  /* Diğer alfabeler: tarayıcı dosyayı yalnızca sayfada o harfler varsa indirir */
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest-ext.woff2) format('woff2'); unicode-range: U+0100-011D,U+0120-012F,U+0132-0151,U+0154-015D,U+0160-0177,U+0179-017F,U+018F,U+0218-021B,U+0259,U+1E9E; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/hanken-ext.woff2) format('woff2'); unicode-range: U+0100-011D,U+0120-012F,U+0132-0151,U+0154-015D,U+0160-017E,U+018F,U+0218-021B,U+0259,U+1E9E; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest-cyr.woff2) format('woff2'); unicode-range: U+0400-045F,U+0490-0491,U+2116; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/yunan.woff2) format('woff2'); unicode-range: U+0370-03FF; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/arap.woff2) format('woff2'); unicode-range: U+0600-06F9,U+200C-200F; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/onest-cyr.woff2) format('woff2'); unicode-range: U+0400-045F,U+0490-0491,U+2116; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/yunan.woff2) format('woff2'); unicode-range: U+0370-03FF; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/arap.woff2) format('woff2'); unicode-range: U+0600-06F9,U+200C-200F; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/onest.woff2) format('woff2'); unicode-range: U+201E; }
   /* Font gelene kadar ölçüleri eşitlenmiş sistem fontu: yüklenince satırlar kaymasın */
   @font-face { font-family: 'Onest Fallback'; font-weight: 500 800; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('Roboto Bold'), local('Liberation Sans Bold'); size-adjust: 99.1%; ascent-override: 97.9%; descent-override: 30.8%; line-gap-override: 0%; }
   @font-face { font-family: 'Hanken Fallback'; font-weight: 400 600; src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('Roboto'), local('Liberation Sans'); size-adjust: 100.4%; ascent-override: 99.6%; descent-override: 30.2%; line-gap-override: 0%; }
@@ -757,7 +766,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   h2 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.1; letter-spacing: -.03em; margin-bottom: 1rem; }
   .sub { font-size: 1.12rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
 
-  .wrap { width: min(1240px, 100% - 2.5rem); }
+  .wrap { width: min(1240px / var(--zf, 1), 100% - 2.5rem / var(--zf, 1)); }
   .pj { background: var(--bg); }
   .pj-txt { justify-content: center; }
   @media (min-width: 961px) {
@@ -950,7 +959,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
     .js .story-pin { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--cub) + var(--bos)) var(--bos); }
   }
-  @media (min-width: 1600px) { .wrap { width: min(1400px, 100% - 2.5rem); } .hero h1 { font-size: clamp(2.6rem, min(5vw, 9.4svh), 5.2rem) !important; } }
+  @media (min-width: 1600px) { .wrap { width: min(1400px / var(--zf, 1), 100% - 2.5rem / var(--zf, 1)); } .hero h1 { font-size: clamp(2.6rem, min(5vw, 9.4svh), 5.2rem) !important; } }
 
   /* Her ekran için ölçek. --zb: büyük ekranda (2K, 4K, televizyon) içerik ekranla birlikte büyür.
      --zf: bölüm bir ekrana sığmıyorsa sayfa altındaki "sığdır" betiği küçültür (dil ne olursa olsun) */
@@ -1074,6 +1083,44 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .hero-shell *, .closing *, footer * { color: #000 !important; }
     section, article, .plan { break-inside: avoid; }
   }
+  /* 20 dillik menü */
+  .lang-dropdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 21rem; max-width: calc(100vw - 2rem); max-height: min(70vh, 34rem); overflow-y: auto; overscroll-behavior: contain; padding: .4rem; border-radius: 14px; }
+  .lang-option { padding: .72rem .8rem; border-radius: 9px; min-height: 44px; }
+  .lang-option span { font-weight: 600; opacity: 1; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 319px) { .lang-dropdown { grid-template-columns: 1fr; width: 12rem; max-height: 62vh; } }
+  @media (max-width: 340px) { .site-head .wrap { gap: .3rem; } .site-head .btn.head { padding: .4rem .5rem; font-size: .8rem; } #dMore { max-width: 100%; white-space: normal; } }
+  /* Yazı sistemine göre harf aralığı ve satır yüksekliği */
+  html:lang(ar) *, html:lang(fa) *, html:lang(zh) *, html:lang(ja) * { letter-spacing: 0 !important; }
+  html:lang(ar) :is(h1, h2), html:lang(fa) :is(h1, h2) { line-height: 1.32; }
+  html:lang(zh) { --display: 'Onest', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; --body: 'Hanken Grotesk', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; }
+  html:lang(ja) { --display: 'Onest', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; --body: 'Hanken Grotesk', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; line-break: strict; }
+  html:lang(zh) :is(h1, h2), html:lang(ja) :is(h1, h2) { line-height: 1.25; font-size: min(3.4rem, max(1.7rem, 4.1vw)); word-break: auto-phrase; }
+  /* Sağdan sola diller (Arapça, Farsça) */
+  [dir="rtl"] a[href^="tel:"], [dir="rtl"] a[href^="mailto:"], [dir="rtl"] .amt, [dir="rtl"] .chrome span, [dir="rtl"] .logo { direction: ltr; unicode-bidi: isolate; }
+  [dir="rtl"] input[type="tel"], [dir="rtl"] input[type="email"], [dir="rtl"] #anUrl { direction: ltr; text-align: right; }
+  [dir="rtl"] .amt { text-align: right; }
+  [dir="rtl"] :is(.lang-option, .lask-go) { text-align: right; }
+  [dir="rtl"] .lang-dropdown { right: auto; left: 0; }
+  [dir="rtl"] .skip { left: auto; right: -999px; }
+  [dir="rtl"] .skip:focus { right: 8px; }
+  [dir="rtl"] .proof li { padding-left: 0; padding-right: 1.7rem; }
+  [dir="rtl"] .proof li::before { left: auto; right: .2rem; }
+  [dir="rtl"] .pack li { padding-left: 0; padding-right: 1.4rem; }
+  [dir="rtl"] .pack li::before { left: auto; right: 0; }
+  [dir="rtl"] .pack .pbadge { left: auto; right: 1.4rem; }
+  [dir="rtl"] .story-steps li { padding: .8rem 1.2rem .8rem 0; border-left: 0; border-right: 3px solid var(--line); }
+  [dir="rtl"] .story-steps li.on { border-right-color: var(--accent); }
+  [dir="rtl"] summary::after { right: auto; left: .2rem; }
+  [dir="rtl"] .badge { right: auto; left: .8rem; }
+  [dir="rtl"] .pkpick button { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .pj-brand span::before { margin-right: 0; margin-left: .4rem; }
+  [dir="rtl"] .picker-link { margin-right: 0; margin-left: 1.4rem; }
+  [dir="rtl"] .tbar .logo { margin-right: 0; margin-left: auto; }
+  [dir="rtl"] .topbtn { right: auto; left: max(20px, env(safe-area-inset-left, 0px)); }
+  @media (max-width: 960px) { [dir="rtl"] .topbtn { left: 14px; } }
+  @media (max-width: 250px) { [dir="rtl"] .topbtn { left: 6px; } }
+  @media (min-width: 861px) { [dir="rtl"] .packs.v2 .pack + .pack { border-left: 0; border-right: 1px solid var(--line); } }
+
 </style>
 <script>
 /* Sayfa yenilenince her zaman en baştan açılsın: tarayıcının kaydırma konumunu hatırlamasını kapat */
@@ -2109,7 +2156,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     worksEl.addEventListener('scroll', function () {
       if (hOn || !hfill) return;
       var m = worksEl.scrollWidth - worksEl.clientWidth;
-      hfill.style.width = (m > 0 ? worksEl.scrollLeft / m * 100 : 0) + '%';
+      hfill.style.width = (m > 0 ? Math.abs(worksEl.scrollLeft) / m * 100 : 0) + '%';
     }, { passive: true });
     window.addEventListener('scroll', function () { if (hOn && !hTick) { hTick = true; requestAnimationFrame(hRender); } }, { passive: true });
     window.addEventListener('resize', hLayout);
@@ -2192,7 +2239,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         show(window.eyMsg('err'), true);
         var wa = document.createElement('a');
         wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
-        wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = ' WhatsApp →';
+        wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = document.documentElement.dir === 'rtl' ? ' WhatsApp ←' : ' WhatsApp →';
         status.appendChild(wa);
       }).then(function () {
         sending = false;
@@ -2214,8 +2261,12 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   var $ = function (id) { return document.getElementById(id); };
   var LANGS = {
     tr: ['tr', 'TR', 'Türkçe'], en: ['gb', 'EN', 'English'], de: ['de', 'DE', 'Deutsch'],
-    nl: ['nl', 'NL', 'Nederlands'], es: ['es', 'ES', 'Español'], fr: ['fr', 'FR', 'Français'],
-    it: ['it', 'IT', 'Italiano'], ru: ['ru', 'RU', 'Русский']
+    nl: ['nl', 'NL', 'Nederlands'], fr: ['fr', 'FR', 'Français'], es: ['es', 'ES', 'Español'],
+    pt: ['br', 'PT', 'Português'], it: ['it', 'IT', 'Italiano'], pl: ['pl', 'PL', 'Polski'],
+    ro: ['ro', 'RO', 'Română'], sv: ['se', 'SV', 'Svenska'], el: ['gr', 'EL', 'Ελληνικά'],
+    bg: ['bg', 'BG', 'Български'], uk: ['ua', 'UK', 'Українська'], ru: ['ru', 'RU', 'Русский'],
+    az: ['az', 'AZ', 'Azərbaycanca'], ar: ['ae', 'AR', 'العربية'], fa: ['ir', 'FA', 'فارسی'],
+    zh: ['cn', 'ZH', '简体中文'], ja: ['jp', 'JA', '日本語']
   };
 
 
@@ -2237,6 +2288,18 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     nl: '<rect width="20" height="4.7" fill="#AE1C28"/><rect y="4.7" width="20" height="4.7" fill="#fff"/><rect y="9.4" width="20" height="4.6" fill="#21468B"/>',
     fr: '<rect width="6.7" height="14" fill="#0055A4"/><rect x="6.7" width="6.6" height="14" fill="#fff"/><rect x="13.3" width="6.7" height="14" fill="#EF4135"/>',
     it: '<rect width="6.7" height="14" fill="#009246"/><rect x="6.7" width="6.6" height="14" fill="#fff"/><rect x="13.3" width="6.7" height="14" fill="#CE2B37"/>',
+    br: '<rect width="20" height="14" fill="#009739"/><path d="M10 1.6L18 7l-8 5.4L2 7z" fill="#FEDD00"/><circle cx="10" cy="7" r="2.9" fill="#012169"/>',
+    pl: '<rect width="20" height="7" fill="#fff"/><rect y="7" width="20" height="7" fill="#DC143C"/>',
+    ro: '<rect width="6.7" height="14" fill="#002B7F"/><rect x="6.7" width="6.6" height="14" fill="#FCD116"/><rect x="13.3" width="6.7" height="14" fill="#CE1126"/>',
+    se: '<rect width="20" height="14" fill="#006AA7"/><path d="M7.2 0V14M0 7H20" stroke="#FECC00" stroke-width="2.8"/>',
+    gr: '<rect width="20" height="14" fill="#fff"/><path d="M0 .8H20M0 3.9H20M0 7H20M0 10.1H20M0 13.2H20" stroke="#0D5EAF" stroke-width="1.56"/><rect width="7.8" height="7.8" fill="#0D5EAF"/><path d="M3.9 0V7.8M0 3.9H7.8" stroke="#fff" stroke-width="1.56"/>',
+    bg: '<rect width="20" height="4.7" fill="#fff"/><rect y="4.7" width="20" height="4.7" fill="#00966E"/><rect y="9.4" width="20" height="4.6" fill="#D62612"/>',
+    ua: '<rect width="20" height="7" fill="#0057B7"/><rect y="7" width="20" height="7" fill="#FFD700"/>',
+    az: '<rect width="20" height="4.7" fill="#00B5E2"/><rect y="4.7" width="20" height="4.7" fill="#EF3340"/><rect y="9.4" width="20" height="4.6" fill="#509E2F"/><circle cx="9.6" cy="7" r="1.9" fill="#fff"/><circle cx="10.2" cy="7" r="1.55" fill="#EF3340"/><circle cx="11.6" cy="7" r=".7" fill="#fff"/>',
+    ae: '<rect width="20" height="4.7" fill="#00732F"/><rect y="4.7" width="20" height="4.7" fill="#fff"/><rect y="9.4" width="20" height="4.6" fill="#000"/><rect width="5.2" height="14" fill="#F00"/>',
+    ir: '<rect width="20" height="4.7" fill="#239F40"/><rect y="4.7" width="20" height="4.7" fill="#fff"/><rect y="9.4" width="20" height="4.6" fill="#DA0000"/><circle cx="10" cy="7" r="1.2" fill="#DA0000"/>',
+    cn: '<rect width="20" height="14" fill="#EE1C25"/><path d="M4 2.2l.7 2.1h2.2L5.1 5.6l.7 2.1L4 6.4 2.2 7.7l.7-2.1L1.1 4.3h2.2z" fill="#FFDE00"/><circle cx="8.6" cy="2.2" r=".6" fill="#FFDE00"/><circle cx="10" cy="3.9" r=".6" fill="#FFDE00"/><circle cx="10" cy="6" r=".6" fill="#FFDE00"/><circle cx="8.6" cy="7.7" r=".6" fill="#FFDE00"/>',
+    jp: '<rect width="20" height="14" fill="#fff"/><circle cx="10" cy="7" r="4" fill="#BC002D"/>',
     ru: '<rect width="20" height="4.7" fill="#fff"/><rect y="4.7" width="20" height="4.7" fill="#0039A6"/><rect y="9.4" width="20" height="4.6" fill="#D52B1E"/>'
   };
   function flag(code) {
@@ -2251,7 +2314,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   drop.setAttribute('role', 'menu');
   drop.innerHTML = Object.keys(LANGS).map(function (c) {
     return '<button type="button" role="menuitemradio" class="lang-option" lang="' + c + '" data-lang="' + c + '">' + flag(c) +
-      '<b>' + LANGS[c][1] + '</b><span>' + LANGS[c][2] + '</span></button>';
+      '<span>' + LANGS[c][2] + '</span></button>';
   }).join('');
   var opts = drop.querySelectorAll('.lang-option');
 
@@ -2303,7 +2366,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     var pl = $('pLink');
     var b = document.querySelector('.picker-btns [aria-pressed="true"]');
     if (!pl || !b) return;
-    var t = ((DIL[cur] || {}).open || 'Örneği aç') + ': ' + b.textContent + ' →';
+    var t = ((DIL[cur] || {}).open || 'Örneği aç') + ': ' + b.textContent + (document.documentElement.dir === 'rtl' ? ' ←' : ' →');
     if (pl.textContent !== t) pl.textContent = t;
   }
   var pl = $('pLink');
@@ -2335,6 +2398,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     var d = DIL[lang], n = d.n;
     cur = lang;
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' || lang === 'fa' ? 'rtl' : 'ltr';
     document.title = d.title;
     each('[data-i18n]', function (el) { var k = el.getAttribute('data-i18n'); if (k !== 'p_link' && n[k] !== undefined) el.innerHTML = n[k]; });
     each('[data-ar]', function (el) { var v = d.ar[+el.getAttribute('data-ar')]; if (el.className === 'skip') el.textContent = v; else el.setAttribute('aria-label', v); });

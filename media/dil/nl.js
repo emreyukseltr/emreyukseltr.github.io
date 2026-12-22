@@ -216,9 +216,53 @@
   "sss_k": "Vragen",
   "foot1": "© 2026 EY Studios TR. Alle rechten voorbehouden."
  },
- "ex": {"types":["Advocaat / kantoor","Arts / kliniek","Diëtist / advies","Tandartspraktijk","Restaurant / café","Kapper / beautysalon","Anders"],"ph":"Voorbeeld: ik wil een website om mijn nieuwe bedrijf voor te stellen."},
- "st": {"p":"voorbeeld","b":["Hallo, ik wil een website voor mijn praktijk.","Hallo! Welke diensten laten we uitkomen?","Behandelingen, openingstijden en een afspraakformulier.","Begrepen, we maken het eerste ontwerp."],"g":"Online","n":[["Nieuw bericht","Kunt u onze zaterdagopeningstijden aanpassen?"],["Bijgewerkt","De wijziging staat online."],["Bedankt","De site blijft altijd actueel."]]},
- "ar": ["Naar de inhoud","Hoofdmenu","Menu","Kies uw branche","Branchefilter","OkeyBul-project bekijken","Snel contact","Voettekstmenu","Terug naar boven"],
+ "ex": {
+  "types": [
+   "Advocaat / kantoor",
+   "Arts / kliniek",
+   "Diëtist / advies",
+   "Tandartspraktijk",
+   "Restaurant / café",
+   "Kapper / beautysalon",
+   "Anders"
+  ],
+  "ph": "Voorbeeld: ik wil een website om mijn nieuwe bedrijf voor te stellen."
+ },
+ "st": {
+  "p": "voorbeeld",
+  "b": [
+   "Hallo, ik wil een website voor mijn praktijk.",
+   "Hallo! Welke diensten laten we uitkomen?",
+   "Behandelingen, openingstijden en een afspraakformulier.",
+   "Begrepen, we maken het eerste ontwerp."
+  ],
+  "g": "Online",
+  "n": [
+   [
+    "Nieuw bericht",
+    "Kunt u onze zaterdagopeningstijden aanpassen?"
+   ],
+   [
+    "Bijgewerkt",
+    "De wijziging staat online."
+   ],
+   [
+    "Bedankt",
+    "De site blijft altijd actueel."
+   ]
+  ]
+ },
+ "ar": [
+  "Naar de inhoud",
+  "Hoofdmenu",
+  "Menu",
+  "Kies uw branche",
+  "Branchefilter",
+  "OkeyBul-project bekijken",
+  "Snel contact",
+  "Voettekstmenu",
+  "Terug naar boven"
+ ],
  "msg": {
   "req": "Vul naam en telefoon in.",
   "mail": "Vul een geldig e-mailadres in.",
@@ -228,7 +272,133 @@
   "err": "Het bericht kon niet worden verzonden. Neem contact op via WhatsApp:",
   "wa": "WhatsApp wordt geopend. Verstuur het bericht om uw aanvraag af te ronden."
  },
- "demo": [["Ken uw rechten.","Straf-, familie-, arbeids- en vastgoedrecht.","Kennismaking aanvragen"],["Een consult dat uw gezondheid als geheel ziet.","Interne geneeskunde, check-ups en afspraken.","Afspraak maken"],["Verander je eten bij de wortel.","Duurzame, persoonlijke plannen.","Kennismaking aanvragen"],["Elke glimlach, een parel.","Implantaten, smile design en aligners.","Afspraak maken"],["Houtskoolvuur, een geduldige meester.","Menu in TL, tafelplanner en reserveren.","Tafel reserveren"],["Elke lok, een handtekening.","Kleurenlab en online afspraak.","Afspraak maken"],["Scherpe lijnen, strakke stijl.","Haar, baard en VIP-verzorging.","Afspraak maken"],["Elke nagel een klein kunstwerk.","Verlenging, gellak en nail art.","Afspraak maken"],["Je auto glanst als nieuw.","Kies je auto, zie direct de prijs.","Bereken prijs"],["Elk stuk vertelt een verhaal.","Catalogus, winkelmand en bestellen via WhatsApp.","Bekijk collectie"],["Een veilige plek om gehoord te worden.","Kinderen, tieners, volwassenen en gezinnen.","Kennismaking aanvragen"],["Jouw speciale dag, precies zoals gedroomd.","Verlovingen, hennafeesten en privé-events.","Datum checken"],["Wij maken de grond klaar, u bouwt verder.","Graafwerk, sloop en machineverhuur.","Offerte aanvragen"],["Every space begins with a line.","Architecture, interiors and build.","Project meeting"],["Let it shine for a lifetime.","Design your ring, ask the gold price.","Design your ring"],["Order from your table.","QR menu; orders arrive on WhatsApp.","Open menu"],["Fresh from the oven.","Menu, basket and WhatsApp orders.","See menu"],["Taxi and airport transfer.","One-tap call, send your location.","Call now"],["Your parcel is on its way.","Tracking and doorstep pickup.","Track parcel"],["Full renovation, turnkey.","Quote by photo, pick a survey day.","Get a quote"],["The right home, the right price.","Listings, mortgage estimate and viewing requests.","See listings"],["See clearly. Look good.","Collection and lens price calculator.","Choose your frame"],["Let's make your dream cake together.","Gallery, prices and WhatsApp orders.","Order a cake"],["Say it with flowers.","Bouquet catalogue and WhatsApp orders.","Choose a bouquet"],["Selected used cars. Inspection in the open.","Stock, paint chart and trade-in.","See the stock"]],
+ "demo": [
+  [
+   "Ken uw rechten.",
+   "Straf-, familie-, arbeids- en vastgoedrecht.",
+   "Kennismaking aanvragen"
+  ],
+  [
+   "Een consult dat uw gezondheid als geheel ziet.",
+   "Interne geneeskunde, check-ups en afspraken.",
+   "Afspraak maken"
+  ],
+  [
+   "Verander je eten bij de wortel.",
+   "Duurzame, persoonlijke plannen.",
+   "Kennismaking aanvragen"
+  ],
+  [
+   "Elke glimlach, een parel.",
+   "Implantaten, smile design en aligners.",
+   "Afspraak maken"
+  ],
+  [
+   "Houtskoolvuur, een geduldige meester.",
+   "Menu in TL, tafelplanner en reserveren.",
+   "Tafel reserveren"
+  ],
+  [
+   "Elke lok, een handtekening.",
+   "Kleurenlab en online afspraak.",
+   "Afspraak maken"
+  ],
+  [
+   "Scherpe lijnen, strakke stijl.",
+   "Haar, baard en VIP-verzorging.",
+   "Afspraak maken"
+  ],
+  [
+   "Elke nagel een klein kunstwerk.",
+   "Verlenging, gellak en nail art.",
+   "Afspraak maken"
+  ],
+  [
+   "Je auto glanst als nieuw.",
+   "Kies je auto, zie direct de prijs.",
+   "Bereken prijs"
+  ],
+  [
+   "Elk stuk vertelt een verhaal.",
+   "Catalogus, winkelmand en bestellen via WhatsApp.",
+   "Bekijk collectie"
+  ],
+  [
+   "Een veilige plek om gehoord te worden.",
+   "Kinderen, tieners, volwassenen en gezinnen.",
+   "Kennismaking aanvragen"
+  ],
+  [
+   "Jouw speciale dag, precies zoals gedroomd.",
+   "Verlovingen, hennafeesten en privé-events.",
+   "Datum checken"
+  ],
+  [
+   "Wij maken de grond klaar, u bouwt verder.",
+   "Graafwerk, sloop en machineverhuur.",
+   "Offerte aanvragen"
+  ],
+  [
+   "Elke ruimte begint met een lijn.",
+   "Architectuur, interieur en uitvoering.",
+   "Projectgesprek"
+  ],
+  [
+   "Een leven lang stralen.",
+   "Ontwerp uw ring, vraag de goudprijs.",
+   "Ontwerp uw ring"
+  ],
+  [
+   "Bestel vanaf uw tafel.",
+   "QR-menu; bestellingen komen via WhatsApp.",
+   "Menu openen"
+  ],
+  [
+   "Vers uit de oven.",
+   "Menu, winkelmand en WhatsApp-bestelling.",
+   "Bekijk het menu"
+  ],
+  [
+   "Taxi en luchthaventransfer.",
+   "Bel met één tik, stuur uw locatie.",
+   "Bel nu"
+  ],
+  [
+   "Uw pakket is onderweg.",
+   "Volgen en ophalen aan de deur.",
+   "Volg pakket"
+  ],
+  [
+   "Totaalrenovatie, sleutelklaar.",
+   "Offerte via foto, kies een bezoekdag.",
+   "Get a quote"
+  ],
+  [
+   "Het juiste huis, de juiste prijs.",
+   "Aanbod, hypotheekberekening en bezichtiging.",
+   "Bekijk aanbod"
+  ],
+  [
+   "Helder zien. Goed eruitzien.",
+   "Collectie en glasprijscalculator.",
+   "Kies uw montuur"
+  ],
+  [
+   "Laten we samen uw droomtaart maken.",
+   "Galerij, prijzen en WhatsApp-bestelling.",
+   "Taart bestellen"
+  ],
+  [
+   "Zeg het met bloemen.",
+   "Boeketcatalogus en WhatsApp-bestelling.",
+   "Kies een boeket"
+  ],
+  [
+   "Geselecteerde occasions. Open keuring.",
+   "Voorraad, lakschema en inruil.",
+   "Bekijk de voorraad"
+  ]
+ ],
  "f": {
   "q1": "Wat voor bedrijf heeft u?",
   "q2": "Wat heeft u nodig?",
@@ -247,7 +417,7 @@
   "next": "Verder",
   "pick": "Kies uw type bedrijf om verder te gaan.",
   "kvErr": "Vink het privacyvakje aan om verder te gaan.",
-  "kv": "Ik geef toestemming dat mijn gegevens voor deze offerte worden verwerkt en door de formulierdienst naar servers in het buitenland worden doorgegeven, volgens de <a href=\"/kvkk\" target=\"_blank\" rel=\"noopener\">privacyverklaring</a> (in het Turks).",
+  "kv": "Ik geef toestemming dat mijn gegevens voor deze offerte worden verwerkt en door de formulierdienst naar servers in het buitenland worden doorgegeven, volgens de <a href=\"/kvkk\" target=\"_blank\" rel=\"noopener\">privacyverklaring</a>.",
   "kvl": "Privacyverklaring (KVKK)",
   "prP": "Heldere prijzen vanaf 7.500 TL, levering vanaf 3 werkdagen",
   "prL": "Nu online:",

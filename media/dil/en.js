@@ -216,9 +216,53 @@
   "sss_k": "FAQ",
   "foot1": "© 2026 EY Studios TR. All rights reserved."
  },
- "ex": {"types":["Lawyer / law firm","Doctor / clinic","Dietitian / consulting","Dental clinic","Restaurant / cafe","Hair / beauty salon","Other"],"ph":"Example: I need an introduction website for my new business."},
- "st": {"p":"preview","b":["Hi, I would like a website for my clinic.","Hi! Which services should we highlight?","Treatments, opening hours and an appointment form.","Got it, we’re preparing the first draft."],"g":"Live","n":[["New message","Could you update our Saturday opening hours?"],["Updated","The change is live."],["Thank you","The site always stays up to date."]]},
- "ar": ["Skip to content","Main menu","Menu","Choose your sector","Sector filter","View the OkeyBul project","Quick contact","Footer menu","Back to top"],
+ "ex": {
+  "types": [
+   "Lawyer / law firm",
+   "Doctor / clinic",
+   "Dietitian / consulting",
+   "Dental clinic",
+   "Restaurant / cafe",
+   "Hair / beauty salon",
+   "Other"
+  ],
+  "ph": "Example: I need an introduction website for my new business."
+ },
+ "st": {
+  "p": "preview",
+  "b": [
+   "Hi, I would like a website for my clinic.",
+   "Hi! Which services should we highlight?",
+   "Treatments, opening hours and an appointment form.",
+   "Got it, we’re preparing the first draft."
+  ],
+  "g": "Live",
+  "n": [
+   [
+    "New message",
+    "Could you update our Saturday opening hours?"
+   ],
+   [
+    "Updated",
+    "The change is live."
+   ],
+   [
+    "Thank you",
+    "The site always stays up to date."
+   ]
+  ]
+ },
+ "ar": [
+  "Skip to content",
+  "Main menu",
+  "Menu",
+  "Choose your sector",
+  "Sector filter",
+  "View the OkeyBul project",
+  "Quick contact",
+  "Footer menu",
+  "Back to top"
+ ],
  "msg": {
   "req": "Please fill in your name and phone.",
   "mail": "Please enter a valid email address.",
@@ -228,7 +272,133 @@
   "err": "The message could not be sent. Please reach us on WhatsApp:",
   "wa": "WhatsApp is opening. Send the message to complete your request."
  },
- "demo": [["Know your rights.","Criminal, family, employment and property law.","Request a first meeting"],["A consultation that sees your health as a whole.","Internal medicine, check-ups and booking.","Book a visit"],["Change your eating from the root.","Sustainable, personalised plans.","Request an intro call"],["Every smile, a pearl.","Implants, smile design and clear aligners.","Book a visit"],["Charcoal fire, a patient master.","Menu in TL, table builder and booking.","Book a table"],["Every strand, a signature.","Colour lab and online booking.","Book now"],["A good shave, a good day.","Cut, beard and hot towel; online booking.","Book a chair"],["Quiet elegance for your hands.","Colour chart and online booking.","Pick my colour"],["Make your car shine like new.","Pick your car, see the price instantly.","Get my price"],["Every piece tells a story.","Catalogue, basket and WhatsApp orders.","View collection"],["A safe space to be heard.","Children, teens, adults and families.","Request an intro call"],["Your special day, exactly as you imagined.","Engagements, henna nights and private events.","Check my date"],["We prepare the ground, you build the rest.","Excavation, demolition and plant hire.","Get a quote"],["Every space begins with a line.","Architecture, interiors and build.","Project meeting"],["Let it shine for a lifetime.","Design your ring, ask the gold price.","Design your ring"],["Order from your table.","QR menu; orders arrive on WhatsApp.","Open menu"],["Fresh from the oven.","Menu, basket and WhatsApp orders.","See menu"],["Taxi and airport transfer.","One-tap call, send your location.","Call now"],["Your parcel is on its way.","Tracking and doorstep pickup.","Track parcel"],["Full renovation, turnkey.","Quote by photo, pick a survey day.","Get a quote"],["The right home, the right price.","Listings, mortgage estimate and viewing requests.","See listings"],["See clearly. Look good.","Collection and lens price calculator.","Choose your frame"],["Let's make your dream cake together.","Gallery, prices and WhatsApp orders.","Order a cake"],["Say it with flowers.","Bouquet catalogue and WhatsApp orders.","Choose a bouquet"],["Selected used cars. Inspection in the open.","Stock, paint chart and trade-in.","See the stock"]],
+ "demo": [
+  [
+   "Know your rights.",
+   "Criminal, family, employment and property law.",
+   "Request a first meeting"
+  ],
+  [
+   "A consultation that sees your health as a whole.",
+   "Internal medicine, check-ups and booking.",
+   "Book a visit"
+  ],
+  [
+   "Change your eating from the root.",
+   "Sustainable, personalised plans.",
+   "Request an intro call"
+  ],
+  [
+   "Every smile, a pearl.",
+   "Implants, smile design and clear aligners.",
+   "Book a visit"
+  ],
+  [
+   "Charcoal fire, a patient master.",
+   "Menu in TL, table builder and booking.",
+   "Book a table"
+  ],
+  [
+   "Every strand, a signature.",
+   "Colour lab and online booking.",
+   "Book now"
+  ],
+  [
+   "A good shave, a good day.",
+   "Cut, beard and hot towel; online booking.",
+   "Book a chair"
+  ],
+  [
+   "Quiet elegance for your hands.",
+   "Colour chart and online booking.",
+   "Pick my colour"
+  ],
+  [
+   "Make your car shine like new.",
+   "Pick your car, see the price instantly.",
+   "Get my price"
+  ],
+  [
+   "Every piece tells a story.",
+   "Catalogue, basket and WhatsApp orders.",
+   "View collection"
+  ],
+  [
+   "A safe space to be heard.",
+   "Children, teens, adults and families.",
+   "Request an intro call"
+  ],
+  [
+   "Your special day, exactly as you imagined.",
+   "Engagements, henna nights and private events.",
+   "Check my date"
+  ],
+  [
+   "We prepare the ground, you build the rest.",
+   "Excavation, demolition and plant hire.",
+   "Get a quote"
+  ],
+  [
+   "Every space begins with a line.",
+   "Architecture, interiors and build.",
+   "Project meeting"
+  ],
+  [
+   "Let it shine for a lifetime.",
+   "Design your ring, ask the gold price.",
+   "Design your ring"
+  ],
+  [
+   "Order from your table.",
+   "QR menu; orders arrive on WhatsApp.",
+   "Open menu"
+  ],
+  [
+   "Fresh from the oven.",
+   "Menu, basket and WhatsApp orders.",
+   "See menu"
+  ],
+  [
+   "Taxi and airport transfer.",
+   "One-tap call, send your location.",
+   "Call now"
+  ],
+  [
+   "Your parcel is on its way.",
+   "Tracking and doorstep pickup.",
+   "Track parcel"
+  ],
+  [
+   "Full renovation, turnkey.",
+   "Quote by photo, pick a survey day.",
+   "Get a quote"
+  ],
+  [
+   "The right home, the right price.",
+   "Listings, mortgage estimate and viewing requests.",
+   "See listings"
+  ],
+  [
+   "See clearly. Look good.",
+   "Collection and lens price calculator.",
+   "Choose your frame"
+  ],
+  [
+   "Let's make your dream cake together.",
+   "Gallery, prices and WhatsApp orders.",
+   "Order a cake"
+  ],
+  [
+   "Say it with flowers.",
+   "Bouquet catalogue and WhatsApp orders.",
+   "Choose a bouquet"
+  ],
+  [
+   "Selected used cars. Inspection in the open.",
+   "Stock, paint chart and trade-in.",
+   "See the stock"
+  ]
+ ],
  "f": {
   "q1": "What kind of business do you have?",
   "q2": "What do you need?",
@@ -247,7 +417,7 @@
   "next": "Next",
   "pick": "Please choose your business type to continue.",
   "kvErr": "Please tick the privacy consent box to continue.",
-  "kv": "I consent to my details being processed for this quote and transferred to servers abroad by the form service, as described in the <a href=\"/kvkk\" target=\"_blank\" rel=\"noopener\">privacy notice</a> (in Turkish).",
+  "kv": "I consent to my details being processed for this quote and transferred to servers abroad by the form service, as described in the <a href=\"/kvkk\" target=\"_blank\" rel=\"noopener\">privacy notice</a>.",
   "kvl": "Privacy notice (KVKK)",
   "prP": "Clear prices from 7.500 TL, delivery from 3 working days",
   "prL": "Live right now:",

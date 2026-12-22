@@ -216,9 +216,53 @@
   "sss_k": "Questions",
   "foot1": "© 2026 EY Studios TR. Tous droits réservés."
  },
- "ex": {"types":["Avocat / cabinet","Médecin / clinique","Diététicien / conseil","Clinique dentaire","Restaurant / café","Coiffeur / salon de beauté","Autre"],"ph":"Exemple : je souhaite un site de présentation pour ma nouvelle entreprise."},
- "st": {"p":"aperçu","b":["Bonjour, je voudrais un site pour mon cabinet.","Bonjour ! Quels services mettons-nous en avant ?","Soins, horaires et un formulaire de rendez-vous.","C’est noté, nous préparons la première maquette."],"g":"En ligne","n":[["Nouveau message","Pouvez-vous mettre à jour nos horaires du samedi ?"],["Mis à jour","La modification est en ligne."],["Merci","Le site reste toujours à jour."]]},
- "ar": ["Aller au contenu","Menu principal","Menu","Choisissez votre secteur","Filtre par secteur","Voir le projet OkeyBul","Contact rapide","Menu de pied de page","Revenir en haut"],
+ "ex": {
+  "types": [
+   "Avocat / cabinet",
+   "Médecin / clinique",
+   "Diététicien / conseil",
+   "Clinique dentaire",
+   "Restaurant / café",
+   "Coiffeur / salon de beauté",
+   "Autre"
+  ],
+  "ph": "Exemple : je souhaite un site de présentation pour ma nouvelle entreprise."
+ },
+ "st": {
+  "p": "aperçu",
+  "b": [
+   "Bonjour, je voudrais un site pour mon cabinet.",
+   "Bonjour ! Quels services mettons-nous en avant ?",
+   "Soins, horaires et un formulaire de rendez-vous.",
+   "C’est noté, nous préparons la première maquette."
+  ],
+  "g": "En ligne",
+  "n": [
+   [
+    "Nouveau message",
+    "Pouvez-vous mettre à jour nos horaires du samedi ?"
+   ],
+   [
+    "Mis à jour",
+    "La modification est en ligne."
+   ],
+   [
+    "Merci",
+    "Le site reste toujours à jour."
+   ]
+  ]
+ },
+ "ar": [
+  "Aller au contenu",
+  "Menu principal",
+  "Menu",
+  "Choisissez votre secteur",
+  "Filtre par secteur",
+  "Voir le projet OkeyBul",
+  "Contact rapide",
+  "Menu de pied de page",
+  "Revenir en haut"
+ ],
  "msg": {
   "req": "Veuillez remplir nom et téléphone.",
   "mail": "Veuillez saisir une adresse e-mail valide.",
@@ -228,7 +272,133 @@
   "err": "Le message n’a pas pu être envoyé. Contactez-nous via WhatsApp :",
   "wa": "WhatsApp s'ouvre. Envoyez le message pour finaliser votre demande."
  },
- "demo": [["Connaissez vos droits.","Droit pénal, de la famille, du travail et immobilier.","Demander un premier rendez-vous"],["Une consultation qui voit votre santé dans son ensemble.","Médecine interne, bilans et rendez-vous.","Prendre rendez-vous"],["Changez votre alimentation à la racine.","Des plans durables et personnalisés.","Demander un premier appel"],["Chaque sourire, une perle.","Implants, design du sourire et aligneurs.","Prendre rendez-vous"],["Feu de charbon, un maître patient.","Carte en TL, composeur de table et réservation.","Réserver une table"],["Chaque mèche, une signature.","Labo couleur et réservation en ligne.","Réserver"],["Lignes nettes, style soigné.","Cheveux, barbe et soins VIP.","Réserver"],["Chaque ongle, une petite œuvre d’art.","Capsules, vernis semi-permanent et nail art.","Réserver"],["Votre voiture brille comme neuve.","Choisissez votre voiture, voyez le prix tout de suite.","Calculer mon prix"],["Chaque pièce raconte une histoire.","Catalogue, panier et commande WhatsApp.","Voir la collection"],["Un espace sûr pour être écouté.","Enfants, ados, adultes et familles.","Demander un premier rendez-vous"],["Votre grand jour, tel que vous l’avez rêvé.","Fiançailles, soirées henné et réceptions privées.","Vérifier ma date"],["Nous préparons le terrain, vous bâtissez.","Terrassement, démolition et location d’engins.","Demander un devis"],["Every space begins with a line.","Architecture, interiors and build.","Project meeting"],["Let it shine for a lifetime.","Design your ring, ask the gold price.","Design your ring"],["Order from your table.","QR menu; orders arrive on WhatsApp.","Open menu"],["Fresh from the oven.","Menu, basket and WhatsApp orders.","See menu"],["Taxi and airport transfer.","One-tap call, send your location.","Call now"],["Your parcel is on its way.","Tracking and doorstep pickup.","Track parcel"],["Full renovation, turnkey.","Quote by photo, pick a survey day.","Get a quote"],["The right home, the right price.","Listings, mortgage estimate and viewing requests.","See listings"],["See clearly. Look good.","Collection and lens price calculator.","Choose your frame"],["Let's make your dream cake together.","Gallery, prices and WhatsApp orders.","Order a cake"],["Say it with flowers.","Bouquet catalogue and WhatsApp orders.","Choose a bouquet"],["Selected used cars. Inspection in the open.","Stock, paint chart and trade-in.","See the stock"]],
+ "demo": [
+  [
+   "Connaissez vos droits.",
+   "Droit pénal, de la famille, du travail et immobilier.",
+   "Demander un premier rendez-vous"
+  ],
+  [
+   "Une consultation qui voit votre santé dans son ensemble.",
+   "Médecine interne, bilans et rendez-vous.",
+   "Prendre rendez-vous"
+  ],
+  [
+   "Changez votre alimentation à la racine.",
+   "Des plans durables et personnalisés.",
+   "Demander un premier appel"
+  ],
+  [
+   "Chaque sourire, une perle.",
+   "Implants, design du sourire et aligneurs.",
+   "Prendre rendez-vous"
+  ],
+  [
+   "Feu de charbon, un maître patient.",
+   "Carte en TL, composeur de table et réservation.",
+   "Réserver une table"
+  ],
+  [
+   "Chaque mèche, une signature.",
+   "Labo couleur et réservation en ligne.",
+   "Réserver"
+  ],
+  [
+   "Lignes nettes, style soigné.",
+   "Cheveux, barbe et soins VIP.",
+   "Réserver"
+  ],
+  [
+   "Chaque ongle, une petite œuvre d’art.",
+   "Capsules, vernis semi-permanent et nail art.",
+   "Réserver"
+  ],
+  [
+   "Votre voiture brille comme neuve.",
+   "Choisissez votre voiture, voyez le prix tout de suite.",
+   "Calculer mon prix"
+  ],
+  [
+   "Chaque pièce raconte une histoire.",
+   "Catalogue, panier et commande WhatsApp.",
+   "Voir la collection"
+  ],
+  [
+   "Un espace sûr pour être écouté.",
+   "Enfants, ados, adultes et familles.",
+   "Demander un premier rendez-vous"
+  ],
+  [
+   "Votre grand jour, tel que vous l’avez rêvé.",
+   "Fiançailles, soirées henné et réceptions privées.",
+   "Vérifier ma date"
+  ],
+  [
+   "Nous préparons le terrain, vous bâtissez.",
+   "Terrassement, démolition et location d’engins.",
+   "Demander un devis"
+  ],
+  [
+   "Chaque espace commence par une ligne.",
+   "Architecture, intérieurs et réalisation.",
+   "Rendez-vous projet"
+  ],
+  [
+   "Pour briller toute une vie.",
+   "Dessinez votre bague, demandez le prix de l’or.",
+   "Dessiner ma bague"
+  ],
+  [
+   "Commandez depuis votre table.",
+   "Menu QR ; les commandes arrivent sur WhatsApp.",
+   "Ouvrir le menu"
+  ],
+  [
+   "Tout juste sorti du four.",
+   "Menu, panier et commandes WhatsApp.",
+   "Voir le menu"
+  ],
+  [
+   "Taxi et transfert aéroport.",
+   "Appel en un geste, envoyez votre position.",
+   "Appeler"
+  ],
+  [
+   "Votre colis est en route.",
+   "Suivi et enlèvement à domicile.",
+   "Suivre un colis"
+  ],
+  [
+   "Rénovation complète, clés en main.",
+   "Devis sur photo, choisissez le jour de visite.",
+   "Get a quote"
+  ],
+  [
+   "Le bon logement, au bon prix.",
+   "Annonces, calcul de prêt et visites.",
+   "Voir les annonces"
+  ],
+  [
+   "Voir net. Bien paraître.",
+   "Collection et calcul du prix des verres.",
+   "Choisir ma monture"
+  ],
+  [
+   "Créons ensemble le gâteau de vos rêves.",
+   "Galerie, prix et commandes WhatsApp.",
+   "Commander un gâteau"
+  ],
+  [
+   "Dites-le avec des fleurs.",
+   "Catalogue de bouquets et commandes WhatsApp.",
+   "Choisir un bouquet"
+  ],
+  [
+   "Occasions sélectionnées. Expertise transparente.",
+   "Stock, schéma de peinture et reprise.",
+   "Voir le stock"
+  ]
+ ],
  "f": {
   "q1": "Quel type d’entreprise avez-vous ?",
   "q2": "De quoi avez-vous besoin ?",
@@ -247,7 +417,7 @@
   "next": "Suivant",
   "pick": "Choisissez votre type d’activité pour continuer.",
   "kvErr": "Cochez la case de confidentialité pour continuer.",
-  "kv": "J’accepte que mes données soient traitées pour ce devis et transférées vers des serveurs à l’étranger par le service de formulaire, selon la <a href=\"/kvkk\" target=\"_blank\" rel=\"noopener\">politique de confidentialité</a> (en turc).",
+  "kv": "J’accepte que mes données soient traitées pour ce devis et transférées vers des serveurs à l’étranger par le service de formulaire, selon la <a href=\"/kvkk\" target=\"_blank\" rel=\"noopener\">politique de confidentialité</a>.",
   "kvl": "Confidentialité (KVKK)",
   "prP": "Prix clairs dès 7.500 TL, livraison dès 3 jours ouvrés",
   "prL": "Déjà en ligne :",
