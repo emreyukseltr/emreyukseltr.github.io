@@ -45,7 +45,10 @@ self-contained HTML file in the repo root.
   `<!-- ey-dil -->` block in the head, translator `media/dil/ornek.js`, texts `media/dil/ornek/<page>.js` (Turkish → English; raise `?v=` after a
   change). The page script keeps working in Turkish, so WhatsApp messages stay Turkish; code that reads visible text must use
   `data-tr` first. New Turkish text in such a demo needs a line in its file.
-- **Back link on phones.** The `← EY Studios örnek çalışma` text always stays visible (owner's request, 22 Dec: never shrink it to an arrow); the `<!-- ey-geri -->` block only makes it a little smaller.
+- **Back link on phones.** The `← EY Studios örnek çalışma` text always stays visible (owner's request, 22 Dec: never shrink it to an arrow); the `<!-- ey-geri -->` block only makes it a little smaller. When something lies
+  under it on the first screen and the bottom right corner is free, the block's script moves it to the right (`html.ey-sag`).
+- **Renovation demo.** The hero of `tadilat.html` stacks a drawing and the finished photo (`media/tadilat/cizim*.webp`, `mutfak-*.webp`, same frame, so replace
+  them as a pair); the text exists twice, one copy per layer (the second is `aria-hidden`): change both.
 - **Dental demo film.** `dis-klinigi.html` (called `dis-klinigi-super.html` before 22 Dec 2026) draws ready-made frames from `media/dis/film/{d,m}/` (d 1920×1080, m 900×1500; positions in the
   `FP` list), no live 3D. To re-render: `cd araclar/dis-film; git show 8d35c68:dis-klinigi-super.html > h.html; patch h.html h.patch;
   node ren.js d|m; python3 web.py d|m` (last live-3D version of the page plus render hooks; delete `h.html` and `k_*` afterwards).
