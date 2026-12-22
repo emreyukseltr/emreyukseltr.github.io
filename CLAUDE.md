@@ -68,6 +68,8 @@ self-contained HTML file in the repo root.
   first. Headings use Onest 600 (`media/fonts/onest*.woff2`), never 700/800, max. ~4.5rem.
   No eyebrow labels above headings, no uppercase labels, no glow, ticker, grid pattern or scroll-reveal. Layout rules are in
   the "Sayfa düzeni" block at the end of the page's `<style>`. The share image is `og-image.jpg` (`og-image.png` is the old one, kept for old links).
+- **Home page showcase (owner's request, 23 Dec).** Exactly six main professions as buttons (lawyer, dentist, jeweller, restaurant, estate agent, hotel), all visible,
+  never a sideways-scrolling row; the button of the sample on show is always lit. On phones the showcase comes right after the two hero buttons, price and client lines below it.
 - **Home page samples.** 41 sample cards, the profession index and the 20 language files come from data: `araclar/ornek/yeni/ana/uygula.py`
   (read `araclar/ornek/README.md`). The name box (`eyBag()`, sessionStorage `ey-ad`) adds `?m=` to every sample link. Index links carry
   `data-sek` (label key) and `data-d` (sample address): in Turkish they open the profession page, in other languages the sample.

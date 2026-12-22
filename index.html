@@ -660,18 +660,26 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .hero { padding-block: clamp(1.6rem, 4vw, 3.2rem) clamp(2.6rem, 5vw, 4.5rem); }
   .hero .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.6rem, 3vw, 2.6rem) clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .hero h1 { grid-column: 1 / -1; margin: 0; max-width: 17ch; font-size: clamp(2.2rem, 10.4vw, 4.4rem); line-height: 1.05; letter-spacing: -.035em; }
-  .stage { min-height: 0; padding: 0 0 1.6rem; perspective: none; }
+  .stage { min-height: 0; padding: 0 0 1.6rem; perspective: none; cursor: pointer; }
   .browser { box-shadow: 0 30px 70px -20px rgba(4,8,60,.6); }
   .phone { right: 3%; bottom: -5%; width: 22%; transform: none; box-shadow: 0 20px 44px -10px rgba(4,8,60,.6); }
   .picker-link { margin-right: 1.4rem; }
-  @media (min-width: 961px) { .picker-btns button:nth-child(n+7) { display: none; } }
   @media (max-width: 960px) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     .device { max-width: 620px; margin: 0; }
-    /* Telefonda sektörler tek sıra, yana kaydırılır */
-    .picker-btns { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1.25rem; padding: 2px 1.25rem 4px; }
-    .picker-btns::-webkit-scrollbar { display: none; }
-    .picker-btns button { flex: none; min-height: 44px; }
+    /* Altı ana meslek ikişerli durur; yana kaydırma yok, seçili olan hep görünür */
+    .picker-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; max-width: 620px; }
+    .picker-btns button { min-height: 46px; padding: .5rem .6rem; line-height: 1.15; overflow-wrap: anywhere; }
+    /* Vitrin düğmelerin hemen altında; fiyat ve müşteri satırı ondan sonra */
+    .hero .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+    .hero .wrap > div:not(.right) { display: contents; }
+    .hero .right { order: 1; margin-top: 1.9rem; }
+    .hero .proof { order: 2; }
+    .hero h1 { margin-bottom: 1rem; }
+  }
+  @media (min-width: 600px) and (max-width: 960px) {
+    .picker-btns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stage { place-items: center start; }
   }
 
   .block, .story-pin { border-top: 0; padding-block: clamp(3.5rem, 6.4vw, 5.6rem); }
@@ -1032,7 +1040,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .site-head .btn.head { padding: .5rem .6rem; font-size: .82rem; white-space: nowrap; }
     .site-head #themeBtn { display: none; }
     .lang-btn { padding: 6px 9px; }
-    .dfilt, .picker-btns { margin-inline: -.8rem; padding-inline: .8rem; }
+    .dfilt { margin-inline: -.8rem; padding-inline: .8rem; }
     .contact form, .closing form { padding: 1rem .9rem; }
     .packs.v2 .pack, .packs.v2 .pack + .pack { padding: 1.1rem 1rem; }
     .pj-txt { padding: 1.1rem 1rem; }
@@ -1245,30 +1253,9 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           <button type="button" data-i="0" aria-pressed="true" data-i18n="p1">Avukat</button>
           <button type="button" data-i="3" aria-pressed="false" data-i18n="p4">Diş kliniği</button>
           <button type="button" data-i="14" aria-pressed="false" data-i18n="p15">Kuyumcu</button>
-          <button type="button" data-i="21" aria-pressed="false" data-i18n="p22">Optik</button>
-          <button type="button" data-i="25" aria-pressed="false" data-i18n="dl_guzellik">Güzellik merkezi</button>
-          <button type="button" data-i="20" aria-pressed="false" data-i18n="p21">Emlakçı</button>
-          <button type="button" data-i="5" aria-pressed="false" data-i18n="p6">Kuaför</button>
-          <button type="button" data-i="26" aria-pressed="false" data-i18n="dl_otel">Otel ve pansiyon</button>
-          <button type="button" data-i="6" aria-pressed="false" data-i18n="p7">Berber</button>
-          <button type="button" data-i="24" aria-pressed="false" data-i18n="p25">Oto galeri</button>
           <button type="button" data-i="4" aria-pressed="false" data-i18n="p5">Restoran</button>
-          <button type="button" data-i="13" aria-pressed="false" data-i18n="p14">Mimar</button>
-          <button type="button" data-i="1" aria-pressed="false" data-i18n="p2">Doktor</button>
-          <button type="button" data-i="22" aria-pressed="false" data-i18n="p23">Pastane</button>
-          <button type="button" data-i="23" aria-pressed="false" data-i18n="p24">Çiçekçi</button>
-          <button type="button" data-i="10" aria-pressed="false" data-i18n="p11">Psikolog</button>
-          <button type="button" data-i="15" aria-pressed="false" data-i18n="p16">Kafe</button>
-          <button type="button" data-i="2" aria-pressed="false" data-i18n="p3">Diyetisyen</button>
-          <button type="button" data-i="8" aria-pressed="false" data-i18n="p9">Oto bakım</button>
-          <button type="button" data-i="11" aria-pressed="false" data-i18n="p12">Davet salonu</button>
-          <button type="button" data-i="7" aria-pressed="false" data-i18n="p8">Tırnak</button>
-          <button type="button" data-i="9" aria-pressed="false" data-i18n="p10">Takı</button>
-          <button type="button" data-i="16" aria-pressed="false" data-i18n="p17">Pideci</button>
-          <button type="button" data-i="17" aria-pressed="false" data-i18n="p18">Taksi</button>
-          <button type="button" data-i="18" aria-pressed="false" data-i18n="p19">Kargo</button>
-          <button type="button" data-i="19" aria-pressed="false" data-i18n="p20">Tadilat</button>
-          <button type="button" data-i="12" aria-pressed="false" data-i18n="p13">Hafriyat</button>
+          <button type="button" data-i="20" aria-pressed="false" data-i18n="p21">Emlakçı</button>
+          <button type="button" data-i="26" aria-pressed="false" data-i18n="dl_otel">Otel ve pansiyon</button>
         </div>
         <a class="picker-link" id="pLink" href="/avukat" data-i18n="p_link">Örneği aç: Avukat →</a>
         <a class="picker-link" href="#calismalar" data-fs="more">Tüm örnekleri göster</a>
@@ -2082,7 +2069,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   }
 
   if (stage && !reduce) {
-    var tur = Array.prototype.slice.call(pBtns, 0, 6).map(function (b) { return +b.getAttribute('data-i'); }), sira = 0;  /* geniş ekranda görünen ilk 6 sektör */
+    var tur = Array.prototype.slice.call(pBtns, 0, 6).map(function (b) { return +b.getAttribute('data-i'); }), sira = 0;  /* altı ana meslek */
     var don = function () {
       if (document.hidden) return;
       sira = (sira + 1) % 6;
@@ -2093,6 +2080,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     cycleTimer = setTimeout(function () { cycleTimer = setInterval(don, 3800); }, 5000);
   }
 
+  if (stage) stage.addEventListener('click', function () { if (pLink) pLink.click(); });
   Array.prototype.forEach.call(pBtns, function (b) {
     b.addEventListener('click', function () {
       clearInterval(cycleTimer);
