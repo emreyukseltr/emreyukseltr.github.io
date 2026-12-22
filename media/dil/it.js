@@ -425,7 +425,7 @@
   "opt": "(facoltativo)",
   "arl": "Consenso esplicito",
   "vc": "Salva contatto",
-  "cpl": "Cookie policy",
+  "cpl": "Informativa sui cookie",
   "pkSel": "Pacchetto scelto",
   "pkClr": "Rimuovi",
   "bbWa": "WhatsApp",

@@ -31,8 +31,16 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 <style>
   @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest.woff2) format('woff2'); unicode-range: U+0020-007E,U+00A0-00FF,U+0131,U+0152,U+0153,U+2013-2026; }
   @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest-tr.woff2) format('woff2'); unicode-range: U+011E,U+011F,U+0130,U+015E,U+015F,U+0178; }
-  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest-ru.woff2) format('woff2'); unicode-range: U+0401,U+0410-044F,U+0451; }
-  @font-face { font-family: 'Hanken Grotesk'; font-weight: 400 600; font-display: swap; src: url(/media/fonts/hanken.woff2) format('woff2'); }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest-ext.woff2) format('woff2'); unicode-range: U+0100-011D,U+0120-012F,U+0132-0151,U+0154-015D,U+0160-0177,U+0179-017F,U+018F,U+0218-021B,U+0259,U+1E9E; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/hanken-ext.woff2) format('woff2'); unicode-range: U+0100-011D,U+0120-012F,U+0132-0151,U+0154-015D,U+0160-017E,U+018F,U+0218-021B,U+0259,U+1E9E; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest-cyr.woff2) format('woff2'); unicode-range: U+0400-045F,U+0490-0491,U+2116; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/yunan.woff2) format('woff2'); unicode-range: U+0370-03FF; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/arap.woff2) format('woff2'); unicode-range: U+0600-06F9,U+200C-200F; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/onest-cyr.woff2) format('woff2'); unicode-range: U+0400-045F,U+0490-0491,U+2116; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/yunan.woff2) format('woff2'); unicode-range: U+0370-03FF; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/arap.woff2) format('woff2'); unicode-range: U+0600-06F9,U+200C-200F; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/onest.woff2) format('woff2'); unicode-range: U+201E; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/hanken.woff2) format('woff2'); }
   :root { --bg: #F4F5F8; --surface: #FFFFFF; --ink: #0C1020; --muted: #4B546A; --line: #D5D9E3; --accent: #2B3DF5; --hero: #2B3DF5;
     --display: 'Onest', 'Segoe UI', system-ui, sans-serif; --body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color-scheme: light; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #05060B; --surface: #0C0F18; --ink: #ECEFF8; --muted: #9EA7BD; --line: #1A1F2E; --accent: #8F9BFF; --hero: #0A0F33; color-scheme: dark; } }
@@ -45,7 +53,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   header { background: var(--hero); color: #fff; }
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
   .logo { color: #fff; text-decoration: none; font: 600 1.7rem/1 var(--display); letter-spacing: -.03em; }
-  .logo span { color: #00E5FF; text-shadow: 0 0 12px rgba(0,229,255,.7); margin-left: -2px; }
+  .logo span { color: #00E5FF; margin-left: -2px; }
   .home { color: #fff; font-weight: 600; text-decoration: none; border: 1.5px solid rgba(255,255,255,.7); border-radius: 10px; padding: .45rem .9rem; white-space: nowrap; }
   .home:hover { background: #fff; color: #1B2BD0; }
   main { padding-block: 2.5rem 3.5rem; }
@@ -56,9 +64,9 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   h2:first-child { margin-top: 0; }
   p, li { overflow-wrap: anywhere; }
   p { margin: 0 0 .8rem; }
-  ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
+  ul { margin: 0 0 .8rem; padding-inline-start: 1.2rem; }
   li { margin-bottom: .35rem; }
-  .box { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; color: var(--muted); }
+  .box { border-inline-start: 3px solid var(--accent); padding: .2rem 0; padding-inline-start: 1rem; color: var(--muted); }
   .lnav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
   .lnav a { display: inline-block; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .92rem; }
   .lnav a[aria-current] { color: var(--ink); border-color: var(--accent); }
@@ -70,44 +78,55 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   .nf .go { display: flex; flex-wrap: wrap; gap: .75rem; }
   .nf .go a { display: inline-flex; align-items: center; min-height: 50px; padding: .7rem 1.4rem; border-radius: 10px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 600; text-decoration: none; }
   .nf .go a:first-child { background: var(--hero); border-color: var(--hero); color: #fff; }
+  html:lang(ar) *, html:lang(fa) *, html:lang(zh) *, html:lang(ja) * { letter-spacing: 0 !important; }
+  html:lang(ar) :is(h1, h2), html:lang(fa) :is(h1, h2), html:lang(zh) h1, html:lang(ja) h1 { line-height: 1.32; }
+  html:lang(zh) { --display: 'Onest', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; --body: 'Hanken Grotesk', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; }
+  html:lang(ja) { --display: 'Onest', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; --body: 'Hanken Grotesk', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; line-break: strict; }
+  .dil { margin-inline-start: auto; max-width: 9.5rem; min-height: 42px; padding: .4rem .5rem; border: 1.5px solid rgba(255,255,255,.7); border-radius: 10px; background: transparent; color: #fff; font: 600 1rem/1.2 var(--body); cursor: pointer; }
+  .dil option { background: #fff; color: #0C1020; }
+  .dil:focus-visible, header a:focus-visible { outline-color: #fff; }
+  .home { display: inline-flex; align-items: center; min-height: 42px; }
+  .home b { font-weight: 600; }
+  .home span { margin-inline-end: .4rem; }
+  [dir="rtl"] .home span { transform: scaleX(-1); }
+  @media (max-width: 480px) { .home b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .home span { margin: 0; } }
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/" aria-label="EY Studios TR ana sayfa">E<span>Y</span></a><a class="home" href="/">Ana sayfa</a></div></header>
+<header><div class="wrap"><a class="logo" href="/" aria-label="EY Studios TR ana sayfa">E<span>Y</span></a><a class="home" href="/"><span aria-hidden="true">←</span><b>Ana sayfa</b></a></div></header>
 <main class="wrap nf">
   <h1>Bu sayfa burada değil.</h1>
   <p>Adres yanlış yazılmış ya da sayfa taşınmış olabilir. Ana sayfadan örnek siteleri ve paketleri görebilir, aradığınızı bize yazabilirsiniz.</p>
   <div class="go"><a href="/">Ana sayfaya dön</a><a href="https://wa.me/905306284284" target="_blank" rel="noopener">WhatsApp’tan yazın</a></div>
 </main>
+<script src="/media/dil/sayfa.js?v=1"></script>
 <script>
-/* Açılış dili: 1) ziyaretçinin seçtiği, 2) tarayıcısının dili, 3) Türkçe.
-   Arama motorları dil tercihi bildirmez, varsayılanı (Türkçe) görür. Türkiye'deki İngilizce telefonlar da Türkçe açılır. */
-window.eyPick=function(){
-  var A=['tr','en','de','nl','es','fr','it','ru'],s=null;
-  try{s=localStorage.getItem('ey-lang')}catch(e){}
-  if(A.indexOf(s)>=0)return{l:s};
-  if(/googlebot|google-inspectiontool|googleother|lighthouse|headlesschrome|bingbot|yandex\w*bot|applebot|duckduckbot|baiduspider|petalbot/i.test(navigator.userAgent))return{l:'tr'};
-  var L=[].slice.call(navigator.languages||[navigator.language||'tr']).map(function(x){return String(x).slice(0,2).toLowerCase()}),n=L[0]||'tr',z='';
-  if(n==='az'||n==='ku')n='tr';
-  if(A.indexOf(n)<0)n='en';
-  try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-  if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
-  return{l:n};
-};
 (function(){
-  var l=eyPick().l,D={
-    en:['Page not found','This page isn’t here.','The address may be mistyped or the page may have moved. You can see our sample sites and packages on the home page, or write to us.','Back to home','Write on WhatsApp','Home'],
-    de:['Seite nicht gefunden','Diese Seite gibt es hier nicht.','Vielleicht ist die Adresse falsch geschrieben oder die Seite wurde verschoben. Beispiele und Pakete finden Sie auf der Startseite, oder schreiben Sie uns.','Zur Startseite','Per WhatsApp schreiben','Startseite'],
-    es:['Página no encontrada','Esta página no está aquí.','Puede que la dirección esté mal escrita o que la página se haya movido. En la portada verás ejemplos y paquetes, o escríbenos.','Volver al inicio','Escribir por WhatsApp','Inicio'],
-    nl:['Pagina niet gevonden','Deze pagina is hier niet.','Misschien is het adres verkeerd getypt of is de pagina verplaatst. Op de startpagina vind je voorbeelden en pakketten, of stuur ons een bericht.','Naar de startpagina','Stuur een WhatsApp','Startpagina'],
-    fr:['Page introuvable','Cette page n’est pas ici.','L’adresse est peut-être mal saisie ou la page a été déplacée. Retrouvez nos exemples et forfaits sur l’accueil, ou écrivez-nous.','Retour à l’accueil','Écrire sur WhatsApp','Accueil'],
-    it:['Pagina non trovata','Questa pagina non è qui.','Forse l’indirizzo è sbagliato o la pagina è stata spostata. Nella home trovi esempi e pacchetti, oppure scrivici.','Torna alla home','Scrivi su WhatsApp','Home'],
-    ru:['Страница не найдена','Этой страницы здесь нет.','Возможно, адрес введён с ошибкой или страница перенесена. Примеры и пакеты есть на главной, или напишите нам.','На главную','Написать в WhatsApp','Главная']
-  }[l];
-  if(!D)return;
-  document.documentElement.lang=l;document.title=D[0]+' | EY Studios TR';
-  document.querySelector('.nf h1').textContent=D[1];document.querySelector('.nf p').textContent=D[2];
-  var a=document.querySelectorAll('.nf .go a');a[0].textContent=D[3];a[1].textContent=D[4];document.querySelector('.home').textContent=D[5];
+  if(!window.eySayfa)return;
+  var q=function(x){return document.querySelector(x)},g=document.querySelectorAll('.nf .go a'),D={
+    en:["Page not found", "This page isn’t here.", "The address may be mistyped or the page may have moved. You can see our sample sites and packages on the home page, or write to us.", "Back to home", "Write on WhatsApp", "Home"],
+    de:["Seite nicht gefunden", "Diese Seite gibt es hier nicht.", "Vielleicht ist die Adresse falsch geschrieben oder die Seite wurde verschoben. Beispiele und Pakete finden Sie auf der Startseite, oder schreiben Sie uns.", "Zur Startseite", "Per WhatsApp schreiben", "Startseite"],
+    nl:["Pagina niet gevonden", "Deze pagina is hier niet.", "Misschien is het adres verkeerd getypt of is de pagina verplaatst. Op de startpagina vindt u voorbeelden en pakketten, of stuur ons een bericht.", "Naar de startpagina", "WhatsApp-bericht sturen", "Startpagina"],
+    fr:["Page introuvable", "Cette page n’est pas ici.", "L’adresse est peut-être mal saisie ou la page a été déplacée. Retrouvez nos exemples et forfaits sur la page d’accueil, ou écrivez-nous.", "Retour à l’accueil", "Écrire sur WhatsApp", "Accueil"],
+    es:["Página no encontrada", "Esta página no está aquí.", "Puede que la dirección esté mal escrita o que la página se haya movido. En la página de inicio verá ejemplos y paquetes; también puede escribirnos.", "Volver al inicio", "Escribir por WhatsApp", "Inicio"],
+    pt:["Página não encontrada", "Esta página não está aqui.", "O endereço pode estar incorreto ou a página pode ter mudado de lugar. Na página inicial você encontra exemplos e pacotes, ou pode escrever para nós.", "Voltar ao início", "Escrever no WhatsApp", "Início"],
+    it:["Pagina non trovata", "Questa pagina non è qui.", "Forse l’indirizzo è sbagliato o la pagina è stata spostata. Nella home trova esempi e pacchetti, oppure ci scriva.", "Torna alla home", "Scrivere su WhatsApp", "Home"],
+    pl:["Nie znaleziono strony", "Tej strony tu nie ma.", "Adres może zawierać błąd lub strona została przeniesiona. Na stronie głównej są przykłady i pakiety; można też do nas napisać.", "Wróć na stronę główną", "Napisz na WhatsApp", "Strona główna"],
+    ro:["Pagina nu a fost găsită", "Această pagină nu este aici.", "Adresa poate fi scrisă greșit sau pagina a fost mutată. Pe pagina principală găsiți exemple și pachete, sau ne puteți scrie.", "Înapoi la pagina principală", "Scrieți pe WhatsApp", "Pagina principală"],
+    sv:["Sidan hittades inte", "Sidan finns inte här.", "Adressen kan vara felskriven eller så har sidan flyttats. På startsidan hittar ni exempel och paket, eller så kan ni skriva till oss.", "Till startsidan", "Skriv på WhatsApp", "Startsida"],
+    el:["Η σελίδα δεν βρέθηκε", "Αυτή η σελίδα δεν είναι εδώ.", "Η διεύθυνση μπορεί να είναι λανθασμένη ή η σελίδα να έχει μεταφερθεί. Στην αρχική θα δείτε παραδείγματα και πακέτα ή μπορείτε να μας γράψετε.", "Επιστροφή στην αρχική", "Γράψτε μας στο WhatsApp", "Αρχική"],
+    bg:["Страницата не е намерена", "Тази страница не е тук.", "Адресът може да е сгрешен или страницата да е преместена. На началната страница ще видите примери и пакети, или можете да ни пишете.", "Към началната страница", "Пишете в WhatsApp", "Начална страница"],
+    uk:["Сторінку не знайдено", "Цієї сторінки тут немає.", "Можливо, адресу введено з помилкою або сторінку перенесено. Приклади та пакети є на головній, або напишіть нам.", "На головну", "Написати у WhatsApp", "Головна"],
+    ru:["Страница не найдена", "Этой страницы здесь нет.", "Возможно, адрес введён с ошибкой или страница перенесена. Примеры и пакеты есть на главной, или напишите нам.", "На главную", "Написать в WhatsApp", "Главная"],
+    az:["Səhifə tapılmadı", "Bu səhifə burada deyil.", "Ünvan səhv yazılmış və ya səhifə köçürülmüş ola bilər. Ana səhifədə nümunələri və paketləri görə, yaxud bizə yaza bilərsiniz.", "Ana səhifəyə qayıdın", "WhatsApp-dan yazın", "Ana səhifə"],
+    ar:["الصفحة غير موجودة", "هذه الصفحة ليست هنا.", "ربما كُتب العنوان بشكل خاطئ أو نُقلت الصفحة. يمكنكم رؤية النماذج والباقات في الصفحة الرئيسية، أو الكتابة إلينا.", "العودة إلى الصفحة الرئيسية", "راسلونا عبر واتساب", "الصفحة الرئيسية"],
+    fa:["صفحه پیدا نشد", "این صفحه اینجا نیست.", "شاید نشانی اشتباه نوشته شده یا صفحه جابه‌جا شده باشد. در صفحهٔ اصلی نمونه‌ها و بسته‌ها را می‌بینید، یا می‌توانید به ما بنویسید.", "بازگشت به صفحهٔ اصلی", "در واتساپ بنویسید", "صفحهٔ اصلی"],
+    zh:["未找到页面", "此页面不在这里。", "地址可能输入有误，或页面已移动。您可以在首页查看示例网站和套餐，也可以联系我们。", "返回首页", "通过 WhatsApp 联系", "首页"],
+    ja:["ページが見つかりません", "このページはここにはありません。", "アドレスが間違っているか、ページが移動した可能性があります。ホームでサンプルサイトとプランをご覧いただくか、お問い合わせください。", "ホームに戻る", "WhatsApp で問い合わせる", "ホーム"]
+  };
+  D.tr=['Sayfa bulunamadı',q('.nf h1').textContent,q('.nf p').textContent,g[0].textContent,g[1].textContent,q('.home b').textContent];
+  function yaz(l){var d=D[l];eySayfa.yon(l);document.title=d[0]+' | EY Studios TR';q('.nf h1').textContent=d[1];q('.nf p').textContent=d[2];g[0].textContent=d[3];g[1].textContent=d[4];q('.home b').textContent=d[5]}
+  var l=eySayfa.pick();if(l!=='tr')yaz(l);eySayfa.menu(l,yaz);
 })();
 </script>
 </body>
