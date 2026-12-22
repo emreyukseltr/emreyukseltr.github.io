@@ -213,7 +213,23 @@
   "dm_ad": "Ouvrez les exemples à votre nom",
   "dm_adp": "Nom de votre établissement",
   "dm_ok": "Les exemples s’ouvrent à ce nom.",
-  "sek_y": "Votre métier n’y est pas ? Écrivez-nous, nous partirons de l’exemple le plus proche."
+  "sek_y": "Votre métier n’y est pas ? Écrivez-nous, nous partirons de l’exemple le plus proche.",
+  "hk": "À propos",
+  "hk_b": "Nous créons le site, il vous appartient.",
+  "hk_p": "EY Studios est une équipe de sept personnes qui crée des sites web pour les entreprises. Du premier échange à la mise en ligne, nous nous occupons de tout et travaillons à distance avec des clients partout.",
+  "hk_1": "Le nom de domaine est enregistré au nom de votre entreprise, le site reste toujours le vôtre.",
+  "hk_2": "Vous recevez le prix et le périmètre par écrit avant le début du travail.",
+  "hk_3": "Nous ne promettons pas la première place sur Google, mais une base technique solide.",
+  "hk_4": "Une modification après la mise en ligne ? Il suffit de nous écrire.",
+  "hk_k": "Enregistrement du domaine",
+  "hk_s": "Titulaire",
+  "hk_a": "Nom de domaine",
+  "hk_d": "votreentreprise.com",
+  "hk_y": "Renouvellement",
+  "hk_yv": "Une fois par an, frais de domaine uniquement",
+  "hk_h": "Hébergement",
+  "hk_hv": "Aucuns frais de serveur mensuels",
+  "hk_n": "Exemple. Saisissez le nom de votre établissement pour essayer."
  },
  "ex": {
   "types": [

@@ -213,7 +213,23 @@
   "dm_ad": "Open the samples with your own name",
   "dm_adp": "Your business name",
   "dm_ok": "The samples now open with this name.",
-  "sek_y": "Not on the list? Message us and we will start from the closest sample."
+  "sek_y": "Not on the list? Message us and we will start from the closest sample.",
+  "hk": "About us",
+  "hk_b": "We build it. You own it.",
+  "hk_p": "EY Studios is a team of seven that makes websites for businesses. We handle everything from the first call to launch and work remotely with clients everywhere.",
+  "hk_1": "We register the domain in your business’s name, so the site always stays yours.",
+  "hk_2": "You get the price and scope in writing before work starts.",
+  "hk_3": "We don’t promise first place on Google; we build the foundations properly.",
+  "hk_4": "If you need a change after launch, just write to us.",
+  "hk_k": "Domain registration",
+  "hk_s": "Registered to",
+  "hk_a": "Domain",
+  "hk_d": "yourbusiness.com",
+  "hk_y": "Renewal",
+  "hk_yv": "Once a year, domain fee only",
+  "hk_h": "Hosting",
+  "hk_hv": "No monthly server fee",
+  "hk_n": "Sample record. Type your business name to try it."
  },
  "ex": {
   "types": [

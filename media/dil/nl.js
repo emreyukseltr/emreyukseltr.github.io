@@ -213,7 +213,23 @@
   "dm_ad": "Open de voorbeelden met uw eigen naam",
   "dm_adp": "Naam van uw bedrijf",
   "dm_ok": "De voorbeelden openen nu met deze naam.",
-  "sek_y": "Staat uw beroep er niet bij? Stuur ons een bericht, dan beginnen we met het voorbeeld dat er het meest op lijkt."
+  "sek_y": "Staat uw beroep er niet bij? Stuur ons een bericht, dan beginnen we met het voorbeeld dat er het meest op lijkt.",
+  "hk": "Over ons",
+  "hk_b": "Wij bouwen de site, u bent de eigenaar.",
+  "hk_p": "EY Studios is een team van zeven dat websites maakt voor bedrijven. Van het eerste gesprek tot de lancering doen wij alles, en we werken op afstand met klanten overal.",
+  "hk_1": "We registreren de domeinnaam op naam van uw bedrijf, zodat de site altijd van u blijft.",
+  "hk_2": "U krijgt prijs en omvang schriftelijk voordat we beginnen.",
+  "hk_3": "We beloven geen eerste plaats in Google, wel een goede technische basis.",
+  "hk_4": "Moet er na de lancering iets veranderen, dan is een bericht aan ons genoeg.",
+  "hk_k": "Domeinregistratie",
+  "hk_s": "Houder",
+  "hk_a": "Domeinnaam",
+  "hk_d": "uwbedrijf.com",
+  "hk_y": "Verlenging",
+  "hk_yv": "Eén keer per jaar, alleen de domeinkosten",
+  "hk_h": "Hosting",
+  "hk_hv": "Geen maandelijkse serverkosten",
+  "hk_n": "Voorbeeld. Vul de naam van uw bedrijf in om het te proberen."
  },
  "ex": {
   "types": [

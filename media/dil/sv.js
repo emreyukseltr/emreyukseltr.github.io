@@ -213,7 +213,23 @@
   "dm_ad": "Öppna exemplen med ert eget namn",
   "dm_adp": "Företagets namn",
   "dm_ok": "Exemplen öppnas nu med detta namn.",
-  "sek_y": "Finns inte ert yrke med? Skriv till oss, så börjar vi med det exempel som ligger närmast."
+  "sek_y": "Finns inte ert yrke med? Skriv till oss, så börjar vi med det exempel som ligger närmast.",
+  "hk": "Om oss",
+  "hk_b": "Vi bygger sajten, ni äger den.",
+  "hk_p": "EY Studios är ett team på sju personer som gör webbplatser för företag. Vi sköter allt från första samtalet till lansering och arbetar på distans med kunder överallt.",
+  "hk_1": "Vi registrerar domänen i ert företags namn, så sajten förblir alltid er.",
+  "hk_2": "Ni får pris och omfattning skriftligt innan arbetet börjar.",
+  "hk_3": "Vi lovar inte första plats på Google, men en teknisk grund som håller.",
+  "hk_4": "Behöver något ändras efter lanseringen räcker det att skriva till oss.",
+  "hk_k": "Domänregistrering",
+  "hk_s": "Innehavare",
+  "hk_a": "Domän",
+  "hk_d": "ertforetag.com",
+  "hk_y": "Förnyelse",
+  "hk_yv": "En gång om året, bara domänavgiften",
+  "hk_h": "Webbhotell",
+  "hk_hv": "Ingen månadsavgift för server",
+  "hk_n": "Exempel. Skriv företagets namn och prova."
  },
  "ex": {
   "types": [

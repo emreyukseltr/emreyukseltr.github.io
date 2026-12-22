@@ -213,7 +213,23 @@
   "dm_ad": "Beispiele mit Ihrem Namen öffnen",
   "dm_adp": "Name Ihres Betriebs",
   "dm_ok": "Beispiele öffnen jetzt mit diesem Namen.",
-  "sek_y": "Ihr Beruf fehlt? Schreiben Sie uns, wir beginnen mit dem ähnlichsten Beispiel."
+  "sek_y": "Ihr Beruf fehlt? Schreiben Sie uns, wir beginnen mit dem ähnlichsten Beispiel.",
+  "hk": "Über uns",
+  "hk_b": "Wir bauen die Website, sie gehört Ihnen.",
+  "hk_p": "EY Studios ist ein siebenköpfiges Team, das Websites für Unternehmen erstellt. Vom ersten Gespräch bis zum Start übernehmen wir alles und arbeiten remote mit Kunden an jedem Ort.",
+  "hk_1": "Wir registrieren die Domain auf den Namen Ihres Unternehmens, die Website bleibt immer Ihre.",
+  "hk_2": "Preis und Umfang erhalten Sie schriftlich, bevor wir beginnen.",
+  "hk_3": "Platz eins bei Google versprechen wir nicht, eine saubere technische Grundlage schon.",
+  "hk_4": "Soll nach dem Start etwas geändert werden, genügt eine Nachricht an uns.",
+  "hk_k": "Domain-Eintrag",
+  "hk_s": "Inhaber",
+  "hk_a": "Domain",
+  "hk_d": "ihrbetrieb.com",
+  "hk_y": "Verlängerung",
+  "hk_yv": "Einmal im Jahr, nur Domaingebühr",
+  "hk_h": "Hosting",
+  "hk_hv": "Keine monatliche Servergebühr",
+  "hk_n": "Beispieleintrag. Geben Sie den Namen Ihres Betriebs ein und probieren Sie es aus."
  },
  "ex": {
   "types": [

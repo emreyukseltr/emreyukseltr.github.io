@@ -213,7 +213,23 @@
   "dm_ad": "Nümunələri öz adınızla açın",
   "dm_adp": "Biznesinizin adı",
   "dm_ok": "Nümunələr artıq bu adla açılır.",
-  "sek_y": "Peşəniz siyahıda yoxdur? Bizə yazın, ən yaxın nümunədən başlayaq."
+  "sek_y": "Peşəniz siyahıda yoxdur? Bizə yazın, ən yaxın nümunədən başlayaq.",
+  "hk": "Haqqımızda",
+  "hk_b": "Biz hazırlayırıq, sayt sizin olur.",
+  "hk_p": "EY Studios bizneslər üçün veb-sayt hazırlayan yeddi nəfərlik komandadır. İlk görüşdən yayıma qədər bütün işi biz aparırıq və hər yerdən müştərilərlə məsafədən işləyirik.",
+  "hk_1": "Domeni biznesinizin adına qeydiyyatdan keçiririk, sayt həmişə sizin qalır.",
+  "hk_2": "Qiyməti və işin həcmini başlamazdan əvvəl yazılı veririk.",
+  "hk_3": "Google-da birincilik vədi vermirik, texniki əsası düzgün qururuq.",
+  "hk_4": "Yayımdan sonra dəyişiklik lazım olsa, bizə yazmağınız kifayətdir.",
+  "hk_k": "Domen qeydiyyatı",
+  "hk_s": "Sahibi",
+  "hk_a": "Domen",
+  "hk_d": "biznesiniz.com",
+  "hk_y": "Yenilənmə",
+  "hk_yv": "İldə bir dəfə, yalnız domen haqqı",
+  "hk_h": "Hostinq",
+  "hk_hv": "Aylıq server haqqı yoxdur",
+  "hk_n": "Nümunə qeyd. Biznesinizin adını yazıb yoxlaya bilərsiniz."
  },
  "ex": {
   "types": [

@@ -213,7 +213,23 @@
   "dm_ad": "Przykłady z nazwą Państwa firmy",
   "dm_adp": "Nazwa firmy",
   "dm_ok": "Przykłady otwierają się z tą nazwą.",
-  "sek_y": "Nie ma Państwa zawodu? Proszę napisać, zaczniemy od najbliższego przykładu."
+  "sek_y": "Nie ma Państwa zawodu? Proszę napisać, zaczniemy od najbliższego przykładu.",
+  "hk": "O nas",
+  "hk_b": "My tworzymy stronę, właścicielem są Państwo.",
+  "hk_p": "EY Studios to siedmioosobowy zespół, który tworzy strony internetowe dla firm. Zajmujemy się wszystkim, od pierwszej rozmowy po publikację, i pracujemy zdalnie z klientami z każdego miejsca.",
+  "hk_1": "Domenę rejestrujemy na Państwa firmę, więc strona zawsze pozostaje Państwa własnością.",
+  "hk_2": "Cenę i zakres prac otrzymują Państwo na piśmie przed rozpoczęciem.",
+  "hk_3": "Nie obiecujemy pierwszego miejsca w Google, lecz solidne podstawy techniczne.",
+  "hk_4": "Jeśli po publikacji trzeba coś zmienić, wystarczy do nas napisać.",
+  "hk_k": "Rejestracja domeny",
+  "hk_s": "Właściciel",
+  "hk_a": "Domena",
+  "hk_d": "nazwafirmy.com",
+  "hk_y": "Odnowienie",
+  "hk_yv": "Raz w roku, tylko opłata za domenę",
+  "hk_h": "Hosting",
+  "hk_hv": "Bez miesięcznej opłaty za serwer",
+  "hk_n": "Przykładowy wpis. Proszę wpisać nazwę firmy i sprawdzić."
  },
  "ex": {
   "types": [

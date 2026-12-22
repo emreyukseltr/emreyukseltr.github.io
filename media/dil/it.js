@@ -213,7 +213,23 @@
   "dm_ad": "Apra gli esempi con il suo nome",
   "dm_adp": "Nome della sua attività",
   "dm_ok": "Gli esempi si aprono con questo nome.",
-  "sek_y": "La sua professione non c’è? Ci scriva, partiremo dall’esempio più vicino."
+  "sek_y": "La sua professione non c’è? Ci scriva, partiremo dall’esempio più vicino.",
+  "hk": "Chi siamo",
+  "hk_b": "Il sito lo creiamo noi, ma è suo.",
+  "hk_p": "EY Studios è un gruppo di sette persone che crea siti web per le attività. Dal primo colloquio alla pubblicazione pensiamo a tutto noi e lavoriamo a distanza con clienti ovunque.",
+  "hk_1": "Registriamo il dominio a nome della sua attività, il sito resta sempre suo.",
+  "hk_2": "Prezzo e contenuti le arrivano per iscritto prima di iniziare.",
+  "hk_3": "Non promettiamo il primo posto su Google, ma una base tecnica fatta bene.",
+  "hk_4": "Se dopo la pubblicazione serve una modifica, basta scriverci.",
+  "hk_k": "Registrazione del dominio",
+  "hk_s": "Intestatario",
+  "hk_a": "Dominio",
+  "hk_d": "lasuaattivita.com",
+  "hk_y": "Rinnovo",
+  "hk_yv": "Una volta all’anno, solo il costo del dominio",
+  "hk_h": "Hosting",
+  "hk_hv": "Nessun canone mensile per il server",
+  "hk_n": "Esempio. Scriva il nome della sua attività per provare."
  },
  "ex": {
   "types": [

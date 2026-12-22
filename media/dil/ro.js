@@ -213,7 +213,23 @@
   "dm_ad": "Deschideți exemplele cu numele dvs.",
   "dm_adp": "Numele afacerii",
   "dm_ok": "Exemplele se deschid cu acest nume.",
-  "sek_y": "Profesia dvs. nu este în listă? Scrieți-ne și pornim de la cel mai apropiat exemplu."
+  "sek_y": "Profesia dvs. nu este în listă? Scrieți-ne și pornim de la cel mai apropiat exemplu.",
+  "hk": "Despre noi",
+  "hk_b": "Noi îl construim, site-ul este al dumneavoastră.",
+  "hk_p": "EY Studios este o echipă de șapte oameni care creează site-uri pentru afaceri. Ne ocupăm de tot, de la prima discuție până la publicare, și lucrăm la distanță cu clienți de oriunde.",
+  "hk_1": "Înregistrăm domeniul pe numele afacerii dumneavoastră, iar site-ul vă aparține mereu.",
+  "hk_2": "Primiți prețul și conținutul lucrării în scris, înainte să începem.",
+  "hk_3": "Nu promitem primul loc în Google, ci o bază tehnică făcută corect.",
+  "hk_4": "Dacă după publicare este nevoie de o modificare, ajunge să ne scrieți.",
+  "hk_k": "Înregistrarea domeniului",
+  "hk_s": "Titular",
+  "hk_a": "Domeniu",
+  "hk_d": "numeleafacerii.com",
+  "hk_y": "Reînnoire",
+  "hk_yv": "O dată pe an, doar taxa domeniului",
+  "hk_h": "Găzduire",
+  "hk_hv": "Fără abonament lunar de server",
+  "hk_n": "Exemplu. Scrieți numele afacerii și încercați."
  },
  "ex": {
   "types": [

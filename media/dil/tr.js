@@ -213,7 +213,23 @@
   "dm_ad": "Örnekleri kendi adınızla açın",
   "dm_adp": "İşletmenizin adı",
   "dm_ok": "Örnekler artık bu adla açılıyor.",
-  "sek_y": "Mesleğiniz listede yoksa yazın, size en yakın örnekle başlayalım."
+  "sek_y": "Mesleğiniz listede yoksa yazın, size en yakın örnekle başlayalım.",
+  "hk": "Hakkımızda",
+  "hk_b": "Biz hazırlarız, site sizin olur.",
+  "hk_p": "EY Studios, işletmeler için web sitesi hazırlayan yedi kişilik bir ekip. Görüşmeden yayına kadar bütün işi biz yürütür, Türkiye’nin her yerinden müşteriyle uzaktan çalışırız.",
+  "hk_1": "Alan adını işletmenizin adına kaydederiz, site her zaman sizin kalır.",
+  "hk_2": "Fiyatı ve kapsamı işe başlamadan yazılı veririz.",
+  "hk_3": "Google’da birincilik sözü vermeyiz, altyapıyı doğru kurarız.",
+  "hk_4": "Yayından sonra değişiklik gerekirse bize yazmanız yeterli.",
+  "hk_k": "Alan adı kaydı",
+  "hk_s": "Kayıt sahibi",
+  "hk_a": "Alan adı",
+  "hk_d": "isletmeniz.com.tr",
+  "hk_y": "Yenileme",
+  "hk_yv": "Yılda bir, yalnızca alan adı ücreti",
+  "hk_h": "Barındırma",
+  "hk_hv": "Aylık sunucu ücreti yok",
+  "hk_n": "Örnek kayıt. İşletmenizin adını yazıp deneyebilirsiniz."
  },
  "ex": {
   "types": [
