@@ -160,6 +160,7 @@ footer nav,.alt{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem;align-items:baselin
 #isl{width:100%;font:400 1.05rem var(--body);min-height:54px;border:1.5px solid #7C86A0;border-radius:10px;padding:0 1rem;background:var(--surface);color:var(--ink)}
 .bilgi{background:var(--surface)}.bilgi .wrap{display:grid;gap:2.4rem 4rem}.bilgi p{margin-top:.8rem;color:var(--muted);max-width:40rem}
 .mt{position:sticky;bottom:.7rem;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;padding:.6rem 1.2rem;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}.mt b{font:600 1.35rem/1 var(--display);font-variant-numeric:tabular-nums}
+.mt{transition:opacity .2s}.mt.bekle{visibility:hidden;opacity:0}
 @media (min-width:900px){.mt{display:none}.hs>.wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2.5rem,5vw,5rem)}.fis{position:sticky;top:1.4rem}.bilgi .wrap{grid-template-columns:1fr 1fr}}
 .hs [hidden]{display:none!important}
 @media print{.hero,.hs form,.bilgi,.sss,.kap,footer,.dgs,.atla{display:none!important}body{background:#fff;color:#000}.hs>.wrap{display:block}.fis{border:0;position:static}.fis::before{content:"EY Studios fiyat özeti";font:600 1.6rem var(--display)}.fis::after{content:"eystudios.com.tr   0530 628 42 84";display:block;margin-top:2rem}}
@@ -213,6 +214,10 @@ footer nav,.alt{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem;align-items:baselin
     if(navigator.share&&matchMedia('(pointer:coarse)').matches)return navigator.share({url:u}).catch(function(){});
     navigator.clipboard?navigator.clipboard.writeText(u).then(ok,function(){prompt('',u)}):prompt('',u)});
   addEventListener('pageshow',ciz);ciz();
+  /* telefondaki fiyat çubuğu açılışta kutuların üstünü örtmesin: ilk kaydırma ya da seçimle gelir */
+  var M=q('.mt');function goster(){M.classList.remove('bekle');removeEventListener('scroll',kay);f.removeEventListener('change',goster)}
+  function kay(){if(scrollY>24)goster()}
+  M.classList.add('bekle');addEventListener('scroll',kay,{passive:true});f.addEventListener('change',goster);
 })();
 </script>
 <script>(function(){var k=document.querySelector('.alt'),en=document.documentElement.hasAttribute('data-ey-en'),b=document.createElement('button');b.type='button';b.lang=en?'tr':'en';b.textContent=en?'Türkçe':'English';b.style.cssText='font:inherit;color:inherit;background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer';b.onclick=function(){try{localStorage.setItem('ey-lang',en?'tr':'en')}catch(e){}location.reload()};k.appendChild(b)})();</script>

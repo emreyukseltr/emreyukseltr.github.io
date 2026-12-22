@@ -24,4 +24,8 @@
     if(navigator.share&&matchMedia('(pointer:coarse)').matches)return navigator.share({url:u}).catch(function(){});
     navigator.clipboard?navigator.clipboard.writeText(u).then(ok,function(){prompt('',u)}):prompt('',u)});
   addEventListener('pageshow',ciz);ciz();
+  /* telefondaki fiyat çubuğu açılışta kutuların üstünü örtmesin: ilk kaydırma ya da seçimle gelir */
+  var M=q('.mt');function goster(){M.classList.remove('bekle');removeEventListener('scroll',kay);f.removeEventListener('change',goster)}
+  function kay(){if(scrollY>24)goster()}
+  M.classList.add('bekle');addEventListener('scroll',kay,{passive:true});f.addEventListener('change',goster);
 })();
