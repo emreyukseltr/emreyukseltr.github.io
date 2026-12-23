@@ -1,13 +1,14 @@
 """Klima: oda fotoğrafı + klima, ısı haritası (R gecikme, G güneş/pencere ısısı, B yüzey ayrıntısı)."""
 import numpy as np,sys,geo
 from PIL import Image,ImageFilter
-im=Image.open('/tmp/ey/fab/bg/oda.png').convert('RGB');W,H=im.size
-a=Image.open('/tmp/ey/klima/o.png').convert('RGBA');A=np.asarray(a).astype(np.float32)/255
+KL=sys.argv[1]  # çalışma klasörü
+im=Image.open(KL+'/oda.png').convert('RGB');W,H=im.size
+a=Image.open(KL+'/o.png').convert('RGBA');A=np.asarray(a).astype(np.float32)/255
 F=np.asarray(im).astype(np.float32)/255
 al=A[...,3:];K=F*(1-al)+A[...,:3]*al
 rng=np.random.default_rng(3);gr=np.asarray(Image.fromarray((rng.normal(0,1,(H,W))*40+128).clip(0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8))).astype(np.float32);gr=(gr-gr.mean())/gr.std()
-K=np.clip(K+gr[...,None]*.017*(al>.5),0,1);oda=Image.fromarray((K*255).astype(np.uint8));oda.save('oda-k.png')
-d=np.asarray(Image.open('/tmp/ey/fab/bg/oda-d.png').convert('L')).astype(np.float32)/255
+K=np.clip(K+gr[...,None]*.017*(al>.5),0,1);oda=Image.fromarray((K*255).astype(np.uint8));oda.save(KL+'/oda-k.png')
+d=np.asarray(Image.open(KL+'/oda-d.png').convert('L')).astype(np.float32)/255
 v,u=np.mgrid[0:H,0:W].astype(np.float32);R=np.stack([(u-geo.c[0])/geo.f,(v-geo.c[1])/geo.f,np.ones_like(u)],-1).astype(np.float32)
 zem=-geo.h/(R@geo.up);duv=geo.D/(R@geo.e2)
 X,Y=[],[]
@@ -43,7 +44,7 @@ gec=np.minimum(gec,.93)
 gec=np.where(cam,1.0,gec)
 def yum(x,r):return np.asarray(Image.fromarray((np.clip(x,0,1)*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32)/255
 gec,gn=yum(gec,1.6),yum(gn,2.4)
-M=np.stack([gec,gn,ay+.5],-1);Image.fromarray((np.clip(M,0,1)*255).astype(np.uint8)).save('harita.png')
+M=np.stack([gec,gn,ay+.5],-1);Image.fromarray((np.clip(M,0,1)*255).astype(np.uint8)).save(KL+'/harita.png')
 RAMP=[(16,'#0B0B3B'),(20,'#2B1B8C'),(24,'#6A1FA8'),(27.5,'#C22A78'),(31,'#F0592B'),(35,'#FDB515'),(39,'#FFF7D6')]
 def renk(T):
     t=[r[0] for r in RAMP];c=np.array([[int(r[1][i:i+2],16) for i in(1,3,5)] for r in RAMP],np.float32);return np.stack([np.interp(T,t,c[:,k]) for k in range(3)],-1)
@@ -55,4 +56,4 @@ if len(sys.argv)<2:
     g0=gor(lambda g:0*g+31.2,0);g1=gor(lambda g:31.2-9*np.clip((.45-g)/.35,0,1));g2=gor(lambda g:0*g+22.5,.6)
     s=(1000,667);o=Image.new('RGB',(2010,1344));
     for i,x in enumerate((oda,g0,g1,g2)):o.paste(x.resize(s,Image.LANCZOS),((i%2)*1010,(i//2)*677))
-    o.save('/tmp/ey/fab/g/h.jpg',quality=88)
+    o.save(KL+'/onizleme.jpg',quality=88)
