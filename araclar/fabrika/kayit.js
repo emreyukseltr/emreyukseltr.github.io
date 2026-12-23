@@ -7,6 +7,7 @@ const {chromium}=require('playwright'),{execFileSync:X}=require('child_process')
 const S={
  kuyumcu:[0,[[.04,.96,'k',0,3000]],{n:120,gercek:1,bek:5000}],
  kule:[0,[[.03,.94,'k',0,5560]],{n:132}],
+ 'dugun-fotografcisi':[0,[[.02,.3,'s','#hlk',.62,.4,.3,.4],[.36,.37,'c','#sah',.85,.72],[.56,.57,'c','#sah',.5,.55],[.66,.9,'s','#hlk',.4,.4,.62,.4]],{n:112}],
  petshop:[0,[[.05,.3,'r','#kilo',18,45],[.52,.7,'r','#kilo',45,9],[.76,.77,'t','#tur label@1']]],
  susi:[0,[[.06,.2,'d'],[.3,.45,'d'],[.54,.68,'d'],[.76,.94,'k',0,170]]],
  havuz:[0,[[.03,.3,'s','#gl',.3,.35,.7,.5,.4,.62,.7,.42],[.34,.6,'r','#iL',8,13,9],[.62,.9,'r','#iW',4,6,4]]],
@@ -71,7 +72,7 @@ const S={
 const yum=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},ara=(t,a,b)=>yum((t-a)/(b-a)),yol=(L,u)=>{const m=L.length-1,j=Math.min(m-1,Math.floor(u*m)),f=yum(u*m-j);return L[j]+(L[j+1]-L[j])*f};
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--lang=tr-TR'],env:{...process.env,LANGUAGE:'tr',LC_ALL:'tr_TR.UTF-8',LANG:'tr_TR.UTF-8'}}),L=process.argv[2].split(',');let ix=0;
 await Promise.all(Array.from({length:+process.env.PAR||3}).map(async()=>{while(ix<L.length){const ad=L[ix++],q=S[ad],o=q[2]||{},n=o.n||100,s=ad.split('?')[0],K=G+s+'/';fs.rmSync(K,{recursive:true,force:true});fs.mkdirSync(K,{recursive:true});const T0=Date.now();
- try{const c=await b.newContext({viewport:{width:390,height:845},isMobile:true,hasTouch:true,serviceWorkers:'block',locale:'tr-TR',timezoneId:'Europe/Istanbul'}),p=await c.newPage();if(!o.gercek)await p.clock.install();
+ try{const c=await b.newContext({viewport:{width:390,height:845},isMobile:true,hasTouch:true,serviceWorkers:'block',locale:'tr-TR',timezoneId:'Europe/Istanbul'}),p=await c.newPage();await p.addInitScript('window.EYTAM=2');if(!o.gercek)await p.clock.install();
  await p.goto('http://localhost:8401/'+ad,{waitUntil:'load',timeout:20000});await p.addStyleTag({content:'.demo-back,.demoback,.ey-geri{display:none!important}::-webkit-scrollbar{display:none}html{scroll-behavior:auto!important}'});await p.evaluate(()=>document.querySelectorAll('a').forEach(a=>{if(/EY Studios örnek çalışma/.test(a.textContent)&&getComputedStyle(a).position==='fixed')a.style.setProperty('display','none','important')}));
  await p.waitForTimeout(o.bek||2600);const d=await c.newCDPSession(p);let y=0;
  await p.evaluate(()=>{window.kyE=s=>{for(const w of s.split('|')){const [q,i]=w.split('@'),e=document.querySelectorAll(q)[+(i||0)];if(e)return e}throw Error('yok: '+s)}});

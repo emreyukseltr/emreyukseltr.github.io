@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Hochzeitsfotografie|Tippen Sie auf ein Gesicht und drehen Sie den Objektivring, der Hintergrund zerfließt zu Licht. Dazu die goldene Stunde Ihres Tages.
 Zoohandlung|Gewicht verschieben, und die Tagesportion prasselt in den Messbecher. Der Kalender zeigt, wann der Sack leer ist.
 Sushi-Bar mit laufendem Band|Teller antippen, und er kommt zu Ihnen. Die Tellerfarbe ist der Preis, die Bestellung geht vom Platz aus.
 Poolbau und Poolpflege|Das Wasser berühren, und es kräuselt sich. Größe, Mosaik und Nachtlicht wählen und den Bau vom Aushub an verfolgen.
@@ -66,6 +67,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Trouwfotograaf|Tik op een gezicht en draai aan de lensring, de achtergrond smelt tot licht. Met het gouden uur van uw dag.
 Dierenwinkel|Schuif het gewicht en de dagportie valt in de maatbeker. De kalender toont wanneer de zak leeg is.
 Sushibar met lopende band|Tik op een bord en het komt naar u toe. De kleur van het bord is de prijs, bestellen doet u vanaf uw plek.
 Zwembadbouw en onderhoud|Raak het water aan en het rimpelt. Kies maat, mozaïek en nachtlicht en zie hetzelfde bad vanaf de grond ontstaan.
@@ -98,6 +100,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Photographe de mariage|Touchez un visage et tournez la bague de l’objectif, l’arrière-plan fond en lumière. Avec l’heure dorée du jour choisi.
 Animalerie|Faites glisser le poids, et la ration du jour tombe dans le verre doseur. Le calendrier montre quand le sac sera vide.
 Bar à sushis sur tapis roulant|Touchez une assiette, elle vient à vous. Sa couleur donne le prix et la commande part de votre place.
 Construction et entretien de piscines|Touchez l’eau, elle ondule. Choisissez taille, mosaïque et éclairage, puis suivez le chantier depuis le terrassement.
@@ -130,6 +133,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Fotógrafo de bodas|Toque un rostro y gire el anillo del objetivo: el fondo se deshace en luz. Con la hora dorada del día elegido.
 Tienda de mascotas|Deslice el peso y la ración diaria cae en el vaso medidor. El calendario muestra cuándo se acaba el saco.
 Sushi en cinta giratoria|Toque un plato y viene hacia usted. El color del plato es el precio y el pedido sale desde su sitio.
 Construcción y cuidado de piscinas|Toque el agua y se ondula. Elija tamaño, mosaico y luz nocturna, y vea la obra desde la excavación.
@@ -162,6 +166,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Fotógrafo de casamentos|Toque num rosto e rode o anel da objetiva: o fundo desfaz-se em luz. Com a hora dourada do dia escolhido.
 Pet shop|Deslize o peso e a porção diária cai no copo medidor. O calendário mostra quando o saco acaba.
 Sushi em tapete rolante|Toque em um prato e ele vem até você. A cor do prato é o preço e o pedido sai do seu lugar.
 Construção e manutenção de piscinas|Toque na água e ela ondula. Escolha tamanho, mosaico e luz noturna e veja a obra desde a escavação.
@@ -194,6 +199,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Fotografo di matrimoni|Toccate un volto e girate la ghiera dell’obiettivo: lo sfondo si scioglie in luce. Con l’ora d’oro del giorno scelto.
 Negozio per animali|Spostate il peso e la razione del giorno cade nel misurino. Il calendario mostra quando finisce il sacco.
 Sushi sul nastro|Tocchi un piatto e arriva da lei. Il colore del piatto è il prezzo e l’ordine parte dal suo posto.
 Costruzione e cura di piscine|Tocchi l’acqua e si increspa. Scelga misura, mosaico e luci notturne, poi segua i lavori dallo scavo.
@@ -226,6 +232,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Fotograf ślubny|Proszę dotknąć twarzy i obrócić pierścień obiektywu, tło rozpłynie się w światło. Jest też złota godzina wybranego dnia.
 Sklep zoologiczny|Przesuń wagę, a dzienna porcja wsypie się do miarki. Kalendarz pokaże, kiedy worek się skończy.
 Sushi na taśmie|Dotknięty talerz sam podjeżdża. Kolor talerza to cena, a zamówienie wychodzi prosto z miejsca.
 Budowa i pielęgnacja basenów|Dotknięta woda faluje. Rozmiar, mozaika i nocne światło do wyboru, a budowę widać od wykopu.
@@ -258,6 +265,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Fotograf de nuntă|Atingeți un chip și rotiți inelul obiectivului, iar fundalul se topește în lumină. Cu ora de aur a zilei alese.
 Pet shop|Glisați greutatea, iar porția zilnică se toarnă în paharul gradat. Calendarul arată când se termină sacul.
 Sushi pe bandă|Atingeți o farfurie și vine la dumneavoastră. Culoarea ei este prețul, iar comanda pleacă de la loc.
 Construcție și întreținere piscine|Atingeți apa și face valuri. Alegeți mărimea, mozaicul și lumina de noapte și urmăriți lucrarea de la săpătură.
@@ -290,6 +298,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Bröllopsfotograf|Tryck på ett ansikte och vrid på objektivringen, så smälter bakgrunden till ljus. Med den gyllene timmen för vald dag.
 Djuraffär|Dra i vikten så rasar dagsransonen ner i måttet. Kalendern visar när säcken tar slut.
 Sushi på löpande band|Tryck på ett fat så kommer det till er. Fatets färg är priset och beställningen går från er plats.
 Poolbygge och poolskötsel|Rör vid vattnet så krusas det. Välj storlek, mosaik och nattljus och följ bygget från grävningen.
@@ -322,6 +331,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Φωτογράφος γάμου|Αγγίξτε ένα πρόσωπο και γυρίστε το δαχτυλίδι του φακού, το φόντο λιώνει σε φως. Με τη χρυσή ώρα της ημέρας σας.
 Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα πέφτει στον δοσομετρητή. Το ημερολόγιο δείχνει πότε τελειώνει το σακί.
 Σούσι σε κυλιόμενη ταινία|Αγγίξτε ένα πιάτο και έρχεται σε εσάς. Το χρώμα του είναι η τιμή και η παραγγελία φεύγει από τη θέση σας.
 Κατασκευή και φροντίδα πισίνας|Αγγίξτε το νερό και κυματίζει. Διαλέξτε μέγεθος, ψηφίδα και νυχτερινό φως και δείτε το έργο από την εκσκαφή.
@@ -354,6 +364,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Сватбен фотограф|Докоснете лице и завъртете пръстена на обектива, фонът се разтапя в светлина. Със златния час за избрания ден.
 Зоомагазин|Плъзнете теглото и дневната порция се изсипва в мерителната чаша. Календарът показва кога ще свърши чувалът.
 Суши на лента|Докоснете чиния и тя идва при вас. Цветът ѝ е цената, а поръчката тръгва от вашето място.
 Строеж и поддръжка на басейни|Докоснете водата и тя се вълнува. Изберете размер, мозайка и нощно осветление и вижте строежа от изкопа.
@@ -386,6 +397,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Весільний фотограф|Торкніться обличчя й поверніть кільце об’єктива, і тло розтане у світло. Є й золота година обраного дня.
 Зоомагазин|Посуньте вагу, і денна порція насиплеться в мірну склянку. Календар покаже, коли закінчиться мішок.
 Суші на стрічці|Торкніться тарілки, і вона приїде до вас. Колір тарілки означає ціну, замовлення йде з вашого місця.
 Будівництво й догляд за басейнами|Торкніться води, і вона захвилюється. Оберіть розмір, мозаїку й нічне світло та стежте за будівництвом від котловану.
@@ -418,6 +430,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Свадебный фотограф|Коснитесь лица и поверните кольцо объектива, и фон растает в свет. Есть и золотой час выбранного дня.
 Зоомагазин|Сдвиньте вес, и дневная порция насыплется в мерный стакан. Календарь покажет, когда закончится мешок.
 Суши на ленте|Коснитесь тарелки, и она приедет к вам. Цвет тарелки означает цену, заказ уходит с вашего места.
 Строительство и уход за бассейнами|Коснитесь воды, и пойдёт рябь. Выберите размер, мозаику и ночной свет и следите за стройкой с котлована.
@@ -450,6 +463,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Toy fotoqrafı|Üzə toxunun, obyektivin halqasını çevirin, arxa plan işığa dönsün. Seçdiyiniz günün qızıl saatı da görünür.
 Pet mağazası|Çəkini sürüşdürün, gündəlik yem ölçü qabına tökülsün. Torbanın bitəcəyi gün təqvimdə görünür.
 Lentli suşi salonu|Boşqaba toxunun, önünüzə gəlsin. Boşqabın rəngi qiymətidir, sifariş yerinizdən gedir.
 Hovuz tikintisi və baxımı|Suya toxunun, dalğalansın. Ölçü, mozaika və gecə işığını seçin, tikintini qazıntıdan izləyin.
@@ -482,6 +496,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+مصوّر أعراس|المسوا وجهًا وأديروا حلقة العدسة فتذوب الخلفية في الضوء، مع الساعة الذهبية لليوم الذي تختارونه.
 متجر حيوانات أليفة|حرّك الوزن فتنسكب حصة اليوم في كوب القياس. ويُظهر التقويم اليوم الذي ينفد فيه الكيس.
 سوشي على حزام دوار|المسوا الطبق فيأتي إليكم. لون الطبق هو سعره، والطلب يُرسل من مكانكم.
 إنشاء المسابح وصيانتها|المسوا الماء فيتموج. اختاروا المقاس والفسيفساء وإضاءة الليل، وتابعوا البناء منذ الحفر.
@@ -514,6 +529,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+عکاس عروسی|روی یک چهره بزنید و حلقهٔ لنز را بچرخانید تا پس‌زمینه در نور حل شود؛ همراه با ساعت طلایی روز انتخابی شما.
 پت‌شاپ|وزن را بکشید تا غذای روزانه در پیمانه بریزد. تقویم نشان می‌دهد کیسه چه روزی تمام می‌شود.
 سوشی روی نوار گردان|بشقاب را لمس کنید تا جلوی شما بیاید. رنگ بشقاب قیمت آن است و سفارش از جای شما می‌رود.
 ساخت و نگهداری استخر|آب را لمس کنید تا موج بردارد. اندازه، موزاییک و نور شب را برگزینید و ساخت را از گودبرداری ببینید.
@@ -546,6 +562,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+婚礼摄影师|轻点一张脸，转动镜头光圈环，背景便化成光斑。还能查看所选日期的黄金时刻。
 宠物店|滑动体重，每日的粮量就会倒进量杯。日历会显示这袋粮哪天吃完。
 回转寿司店|点一下盘子，它就会来到您面前。盘子颜色就是价格，在座位上即可下单。
 泳池建造与维护|触碰水面会泛起波纹。选择尺寸、马赛克和夜灯，从挖土开始看着它建成。
@@ -578,6 +595,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+ウェディングフォトグラファー|顔をタップしてレンズのリングを回すと、背景が光に溶けます。選んだ日のゴールデンアワーもわかります。
 ペットショップ|体重を動かすと、一日分のフードが計量カップに注がれます。袋がなくなる日はカレンダーに表示されます。
 回転寿司|皿に触れると手元に届きます。皿の色が値段で、注文は席から送れます。
 プール施工と管理|水に触れると波立ちます。大きさ、タイル、夜の照明を選び、掘削から完成まで見られます。

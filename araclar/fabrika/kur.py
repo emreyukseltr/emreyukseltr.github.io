@@ -11,7 +11,13 @@ _=IU.spec_from_file_location('ortak_kur',R+'araclar/ornek/yeni/kur.py');K=IU.mod
 def oku(p):
     t=open(B+'s/'+p+'.txt',encoding='utf-8').read();P=re.split(r'^=== (\w+)[ \t]*\n',t,flags=re.M);return dict(zip(P[1::2],[x.strip('\n') for x in P[2::2]]))
 PAR=re.compile(r'\{\{(.+?)\|\|(.*?)\}\}',re.S)
+def kilit(p):
+    """kayıtlı bir sayfanın kaynağı bu hatta değilse üstüne yazma (23 Ara: fotografci neredeyse eziliyordu). Bilerek yenileniyorsa: kur.py --yenile <sayfa>"""
+    import subprocess
+    v=subprocess.run(['git','-C',R,'ls-files',p+'.html','araclar/fabrika/s/'+p+'.txt'],capture_output=True,text=True).stdout.split()
+    if p+'.html' in v and len(v)==1 and '--yenile' not in sys.argv:sys.exit(f'DUR: {p}.html zaten var ve bu hatta yapılmamış. Başka ad seçin ya da --yenile verin.')
 def kur(p):
+    kilit(p)
     s=oku(p);b=json.loads(s['bilgi']);S={}
     e=lambda x:x.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;')
     nz=lambda x:re.sub(r'\s+',' ',x).strip()
@@ -72,4 +78,4 @@ def kur(p):
     if s.get('test'):json.loads(s['test'])
     m=R+f'media/{p}';print(f"{p}: {len(y)//1024} KB sayfa, {len(t)//1024} KB sözlük, {sum(os.path.getsize(m+'/'+f) for f in os.listdir(m))//1024 if os.path.isdir(m) else 0} KB görsel")
 if __name__=='__main__':
-    for p in sys.argv[1:]:kur(p)
+    for p in [x for x in sys.argv[1:] if x[:2]!='--']:kur(p)

@@ -14,6 +14,7 @@ Dikkat: sayfalar üretildikten sonra elle de düzeltildi. Yeniden üretmeden ön
 
 ## Yeni örnek nasıl eklenir (`araclar/fabrika`)
 
+0. Önce `ls <sayfa>.html`: aynı adda eski bir örnek varsa başka ad seçin (`kur.py` başka yoldan yapılmış sayfanın üstüne yazmaz; bilerek yenileniyorsa `--yenile`).
 1. Kaynak tek dosyadır: `s/<sayfa>.txt` (bölümler `bilgi`, `foto`, `css`, `html`, `js`, `kalip`; metinler `{{Türkçe||English}}`). `python3 araclar/fabrika/kur.py <sayfa>` sayfayı, görselleri, yazı tiplerini
    ve İngilizce dosyasını üretir. Çıkan HTML elle düzeltilmez. Büyük betikler `motor/`, görsel üreticiler `uret/` altında.
 2. `liste.py` (`YENI` + `ONDE`) ve `galeri_dil.py` (`SIRA` + 18 dilde birer satır) doldurulur.

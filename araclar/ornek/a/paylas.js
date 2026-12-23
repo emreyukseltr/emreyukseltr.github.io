@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const [,,P,S]=process.argv;require('./srv')(+P);const O='/tmp/ey/pay/h/';require('fs').mkdirSync(O,{recursive:true});
 (async()=>{const b=await chromium.launch({args:['--lang=tr-TR'],env:{...process.env,LANGUAGE:'tr',LANG:'tr_TR.UTF-8'}});const L=S.split(',');
 async function cek(w){const [s,gen,kay,bek]=w.split('~');const W=+(gen||1440),H=Math.round(W*630/1200),ad=s.split('?')[0]||'index';
- const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:2400/W,serviceWorkers:'block',locale:'tr-TR',timezoneId:'Europe/Istanbul'});const g=await c.newPage();
+ const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:2400/W,serviceWorkers:'block',locale:'tr-TR',timezoneId:'Europe/Istanbul'});const g=await c.newPage();await g.addInitScript('window.EYTAM=1');
  await g.goto(`http://localhost:${P}/${s}`,{waitUntil:'load'}).catch(e=>console.log(s,e.message));
  await g.addStyleTag({content:'.demo-back,.demoback,.ey-geri{display:none!important}html{scrollbar-width:none}::-webkit-scrollbar{display:none}'});
  await g.evaluate(()=>document.querySelectorAll('a').forEach(a=>{if(/EY Studios örnek çalışma/.test(a.textContent)&&getComputedStyle(a).position==='fixed')a.style.setProperty('display','none','important')}));
