@@ -4,6 +4,7 @@ Metinler rehber_veri.py, görünüm sayfa.css + rehber.css, araçlar rehber.js, 
 import os,re,json,hashlib,urllib.parse
 from kur import GUARD,FONT,CSS,SITE,K,KOD,e,TARIH
 from rehber_veri import R
+from kur import EV,ORL,UPB,UPJ,WAI
 B=os.path.dirname(os.path.abspath(__file__));ok=lambda n:open(B+'/'+n,encoding='utf-8').read()
 CSS=CSS+ok('rehber.css')
 PAKET=[dict(a='Tanıtım sayfası',f='7.500 TL',s='3 iş günü',n='Tek sayfa, seçtikleriniz için yeterli.',l=['Tanıtım, hizmetler ve iletişim tek sayfada','Telefona göre tasarım','Arama, WhatsApp ve harita düğmeleri','Google’da bulunmak için temel ayarlar']),
@@ -20,7 +21,7 @@ def kimlik(s):
     s=s.lower().replace('i̇','i')
     for a,c in zip('çğıöşüâ’','cgiosua-'):s=s.replace(a,c)
     return re.sub(r'[^a-z0-9]+','-',s).strip('-')
-def kabuk(u,baslik,des,h1,ld,ic,js,ad,ek='',tip='article',alt=''):
+def kabuk(u,baslik,des,h1,ld,ic,js,ad,ek='',tip='article',alt='',dm=''):
     ld=[*ld,{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':SITE+a} for i,(n,a) in enumerate([('EY Studios','/')]+([('Rehber','/rehber')] if tip=='article' else [])+[(ad,u)])]}]
     return f'''<!DOCTYPE html>
 <html lang="tr">
@@ -49,15 +50,16 @@ def kabuk(u,baslik,des,h1,ld,ic,js,ad,ek='',tip='article',alt=''):
 {CSS}</style>
 </head>
 <body data-ad="{e(ad)}">
-<a class="atla" href="#ana">İçeriğe geç</a>
-<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span> Studios</a><nav aria-label="Üst bağlantılar"><a class="gor" href="/">Ana sayfa</a><a class="gor" href="/ornekler">Örnekler</a><a class="hb" href="{e(wa('Merhaba, bilgi almak istiyorum.'))}">WhatsApp’tan yazın</a></nav></div></header>
+<a class="atla" href="#ana" data-g="ic">İçeriğe geç</a>
+<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span><i> Studios</i></a><nav aria-label="Üst bağlantılar">{EV}{"" if u=="/ornekler" else ORL}{dm}<a class="hb" href="{e(wa('Merhaba, bilgi almak istiyorum.'))}" aria-label="WhatsApp’tan yazın">{WAI}<span data-g="wa">WhatsApp’tan yazın</span></a></nav></div></header>
 <main id="ana">
 {ic}
 </main>
 <footer><div class="wrap">{alt}
-<div class="alt"><span>© 2026 EY Studios TR</span><a href="tel:+905306284284">0530 628 42 84</a><a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a><a href="/kvkk">KVKK Aydınlatma Metni</a><a href="/cerez-politikasi">Çerez Politikası</a></div></div></footer>
+<div class="alt"><span>© 2026 EY Studios TR</span><a href="tel:+905306284284">0530 628 42 84</a><a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a><a href="/kvkk" data-g="kv">KVKK Aydınlatma Metni</a><a href="/cerez-politikasi" data-g="ce">Çerez Politikası</a></div></div></footer>
+{UPB}
 <script>
-{js}</script>
+{js}{UPJ}</script>
 {ek and DILSEC}</body>
 </html>
 '''

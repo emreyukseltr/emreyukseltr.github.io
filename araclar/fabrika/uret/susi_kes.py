@@ -51,17 +51,25 @@ def duz(ad,kapa=17):
     m=(cv2.GaussianBlur(m.astype('f4'),(0,0),3.2)>.54).astype('u1');m=cv2.erode(m,np.ones((3,3)));a=(cv2.GaussianBlur(m.astype('f4'),(0,0),1.2)*255).astype('u1');x=x.copy();x[...,3]=a
     o=Image.fromarray(x,'RGBA');o=o.crop(o.getchannel('A').getbbox());o.save(C+'t-'+ad+'.png')
 # elle çizilen kenarlar (yosun duvarı ve omlet): pencere sol üst köşesi, ölçek, noktalar
-COK={'gun1':(370,350,3,0,[(128,120),(160,85),(215,60),(265,47),(330,48),(390,72),(430,105),(470,160),(490,230),(492,330),(488,400),(470,450),(430,520),(390,565),(330,596),(260,600),(190,585),(130,555),(80,510),(58,470),(25,440),(45,410),(70,370),(55,310),(72,270),(98,245),(88,215),(110,160)]),
-'gun2':(370,350,3,0,[(498,70),(530,38),(590,22),(650,20),(700,45),(760,100),(820,170),(865,240),(868,300),(845,400),(800,520),(760,590),(700,608),(620,605),(540,600),(497,580),(505,520),(500,450),(494,380),(500,300),(505,230),(490,180)]),
-'tam1':(50,470,2.647,905,[(946,87),(1110,67),(1250,60),(1395,52),(1410,64),(1540,40),(1660,23),(1713,33),(1723,90),(1733,180),(1750,290),(1738,333),(1560,350),(1395,362),(1255,369),(1100,373),(950,375),(947,250)]),
+COK={'tam1':(50,470,2.647,905,[(946,87),(1110,67),(1250,60),(1395,52),(1410,64),(1540,40),(1660,23),(1713,33),(1723,90),(1733,180),(1750,290),(1738,333),(1560,350),(1395,362),(1255,369),(1100,373),(950,375),(947,250)]),
 'tam2':(50,470,2.647,905,[(980,394),(1120,383),(1255,378),(1395,371),(1560,359),(1698,348),(1710,400),(1728,500),(1762,606),(1640,630),(1420,652),(1400,658),(1270,653),(1120,653),(997,652),(987,520)])}
 def cok(ad):
     import cv2;x0,y0,k,dx,n=COK[ad];a=ac(P[ad][0]);W,H=a.size;q=np.array([[(x0+(x-dx)/k)/732*W,(y0+y/k)/1100*H] for x,y in n]);m=np.zeros((H,W),'u1');cv2.fillPoly(m,[np.round(q*16).astype('i4')],255,cv2.LINE_AA,4)
     m=(cv2.GaussianBlur(m.astype('f4'),(0,0),4)>127).astype('f4');m=cv2.GaussianBlur(m,(0,0),1.3)*255;r=a.convert('RGBA');r.putalpha(Image.fromarray(m.astype('u1')));r.crop(r.getchannel('A').getbbox()).save(C+'t-'+ad+'.png')
+def gunkan(ad,mx,my,ax,ay,ac_):
+    # balık yumurtası gerçek fotoğraftan oval alınır, çevresine yosun duvarı eklenir (fotoğrafta duvar yan parçanın altında kalıyor)
+    import cv2;a=np.asarray(ac(P[ad][0]).convert('RGB')).astype('f4');H,W=a.shape[:2];k=W/732;r=np.random.default_rng(7);R=int((ay+14)*k);cx,cy=mx*k,my*k
+    p=cv2.getRectSubPix(a,(2*R,2*R),(cx,cy));y,x=np.mgrid[:2*R,:2*R].astype('f4')-R;t=np.radians(ac_);u=(x*np.cos(t)+y*np.sin(t))/k;v=(-x*np.sin(t)+y*np.cos(t))/k
+    d=((abs(u)/ax)**2.35+(abs(v)/ay)**2.35)**(1/2.35);g=cv2.GaussianBlur(r.normal(size=d.shape).astype('f4'),(0,0),5*k/2.4);g/=g.std();ic=np.clip((1+.012*g-d)*ax*k/2.2,0,1);w=9/ax;dis=np.clip((1+w-d)*ax*k/2.2,0,1)
+    n=cv2.GaussianBlur(r.normal(size=d.shape).astype('f4'),(0,0),1.2*k/2.4);n/=n.std();n2=cv2.GaussianBlur(r.normal(size=d.shape).astype('f4'),(0,0),6);n2/=n2.std()
+    kn=np.clip((d-1)/w,0,1);is_=(.8+.2*n2*.5+.16*n)*(1+.9*np.exp(-((kn-.55)/.22)**2)*np.clip(.5-.5*(x+y)/R,0,1.2));nori=np.stack([is_*30,is_*34,is_*25],-1)
+    gol=1-.55*np.clip(1-(1-d)*ax/7,0,1)**2;p=p*gol[...,None];c=p*ic[...,None]+nori*(1-ic[...,None]);o=np.dstack([c.clip(0,255),dis*255]).astype('u1');im=Image.fromarray(o,'RGBA');im.crop(im.getchannel('A').getbbox()).save(C+'t-'+ad+'.png')
 if __name__=='__main__':
     if sys.argv[1:2]==['duz']:
         for ad in P:
             if ad in COK:cok(ad)
+            elif ad=='gun1':gunkan(ad,459,460,56,80,-8)
+            elif ad=='gun2':gunkan(ad,592,456,50,82,6)
             elif ad not in('una1','una2'):duz(ad)
     else:
         for ad in (sys.argv[1:] or P):kes(ad)

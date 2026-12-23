@@ -11,6 +11,15 @@ PK={'R':('Randevulu site','15.000 TL','5–7 iş günü',['Çok sayfalı yapı',
 e=lambda s:html.escape(s,quote=True)
 CSS=open(os.path.dirname(os.path.abspath(__file__))+'/sayfa.css',encoding='utf-8').read()
 JS=open(os.path.dirname(os.path.abspath(__file__))+'/sayfa.js',encoding='utf-8').read()
+# ortak: ana sayfaya dönüş düğmesi, örnekler bağlantısı ve yukarı çık düğmesi (bütün iç sayfalarda)
+EV='''<a class="gor ev" href="/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5"/></svg><span data-g="an">Ana sayfa</span></a>'''
+WAI='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3"/></svg>'
+ORL='<a class="gor" href="/ornekler">Örnekler</a>'
+UPB='<button class="yuk" id="yuk" type="button" aria-label="Sayfanın başına dön"><svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23.5" pathLength="1"/><circle cx="25" cy="25" r="23.5" pathLength="1"/></svg><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>'
+UPJ="""
+/* yukarı çık: açılış bölümü geçilince görünür */
+(function(){var b=document.getElementById('yuk'),h=document.querySelector('h1');if(!b||!h)return;b.addEventListener('click',function(){scrollTo(0,0);var l=document.querySelector('header .logo');if(l)l.focus({preventScroll:true})});new IntersectionObserver(function(k){var e=k[k.length-1];b.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(h)})();
+"""
 def liste(L):return ''.join('<li>%s</li>'%e(i) for i in L)
 def sayfa(x):
     u='/'+x['slug'];dl='/'+x['demo']+('?'+x['dq'] if x.get('dq') else '');im='/media/meslek/'+x['slug'];pk=PK[x['pk']]
@@ -53,7 +62,7 @@ def sayfa(x):
 </head>
 <body data-ad="{e(x['ad'])}">
 <a class="atla" href="#ana">İçeriğe geç</a>
-<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span> Studios</a><nav aria-label="Üst bağlantılar"><a class="gor" href="/">Ana sayfa</a><a class="gor" href="/ornekler">Örnekler</a><a class="hb" href="{e(wa)}">WhatsApp’tan yazın</a></nav></div></header>
+<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span><i> Studios</i></a><nav aria-label="Üst bağlantılar">{EV}{ORL}<a class="hb" href="{e(wa)}" aria-label="WhatsApp’tan yazın">{WAI}<span>WhatsApp’tan yazın</span></a></nav></div></header>
 <main id="ana">
 <div class="hero"><div class="wrap ust">
 <div class="soz"><h1>{e(x['h1'])}</h1><p class="lede">{e(x['lede'])}</p>
@@ -73,8 +82,9 @@ def sayfa(x):
 </main>
 <footer><div class="wrap"><nav aria-label="Yakın meslekler"><p>Yakın meslekler</p>{''.join('<a href="/%s">%s</a>'%(KOD[i]['slug'],e(KOD[i]['ad'])) for i in x['il'])}<a href="/ornekler">Bütün örnekler</a></nav>
 <div class="alt"><span>© 2026 EY Studios TR</span><a href="tel:+905306284284">0530 628 42 84</a><a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a><a href="/kvkk">KVKK Aydınlatma Metni</a><a href="/cerez-politikasi">Çerez Politikası</a></div></div></footer>
+{UPB}
 <script>
-{JS}</script>
+{JS}{UPJ}</script>
 </body>
 </html>
 '''

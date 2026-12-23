@@ -58,13 +58,19 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}img{displ
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
-.atla{position:absolute;left:-999px;top:0;background:#fff;color:#0C1020;padding:.8rem 1.2rem;z-index:9}.atla:focus{left:1rem;top:1rem}
+.atla{position:absolute;inset-inline-start:1rem;top:-6rem;background:#fff;color:#0C1020;padding:.8rem 1.2rem;z-index:9}.atla:focus{top:1rem}
 .hero,.kap{background:var(--hero);color:#fff}.hero :focus-visible,.kap :focus-visible{outline-color:#fff}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem}
 header nav{display:flex;align-items:center;gap:1.4rem}
-.logo{color:#fff;text-decoration:none;font:600 1.55rem/44px var(--display);letter-spacing:-.03em;white-space:nowrap}.logo span{color:#00E5FF;margin-left:-2px}
+.logo{color:#fff;text-decoration:none;font:600 1.55rem/44px var(--display);letter-spacing:-.03em;white-space:nowrap}.logo span{color:#00E5FF;margin-left:-2px}.logo i{font-style:normal}
 .gor{color:#fff;text-decoration:none;font-weight:600;line-height:44px}.gor:hover{text-decoration:underline;text-underline-offset:4px}
-.hb{color:#fff;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:10px;padding:.55rem 1rem;white-space:nowrap}.hb:hover{background:#fff;color:#1B2BD0}
+.ev,.hb{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:1.5px solid rgba(255,255,255,.7);border-radius:99px;padding:.3rem 1.05rem;color:#fff;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap}.ev:hover,.hb:hover{background:#fff;color:#1B2BD0;text-decoration:none}.ev svg,.hb svg{flex:none}.hb svg{display:none}
+header.hero{position:relative;z-index:5}.hd{flex-wrap:nowrap}
+.yuk{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:6;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--accent);box-shadow:0 6px 20px rgba(5,8,20,.26);cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s,background-color .2s,color .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.yuk.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}.yuk svg{grid-area:1/1}.yuk .ring{width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:2.5}.yuk .ring circle{stroke:var(--line)}.yuk .ring circle+circle{stroke:currentColor;stroke-dasharray:1;stroke-dashoffset:1}
+@supports(animation-timeline:scroll()){.yuk .ring circle+circle{animation:okunan linear both;animation-timeline:scroll(root block)}@keyframes okunan{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+@media(hover:hover){.yuk:hover{background:#2B3DF5;color:#fff}.yuk:hover .ring circle{stroke:transparent}}.yuk:active{transform:scale(.94)}
+@media(max-width:960px){.yuk{right:14px;width:46px;height:46px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}@media(prefers-reduced-motion:reduce){.yuk,.yuk.on{transition:none}}@media print{.yuk{display:none!important}}[dir=rtl] .yuk{right:auto;left:20px}
 h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(2.1rem,4.3vw,3.5rem)}h2{font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.14}
 h3{font:600 1.15rem/1.35 var(--display);letter-spacing:-.01em}
@@ -115,8 +121,8 @@ footer{padding-block:1.1rem 1.2rem;color:var(--muted);font-size:.92rem}footer a{
 footer nav,.alt{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem;align-items:baseline}footer nav p{font-weight:600;color:var(--ink)}footer nav a{color:var(--ink)}
 .alt{margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line);font-size:.95rem}
 @media (max-width:960px){.ust,.yg,.pg,.sg,.kg{grid-template-columns:minmax(0,1fr)}.mak{max-width:620px}.oz dl{grid-template-columns:1fr 1fr}.son{max-width:560px}}
-@media (max-width:620px){.gor{display:none}.sat{flex-direction:column}#ad{flex:none;width:100%}.hb{padding:.5rem .8rem;font-size:.97rem}.oz dl,.iki{grid-template-columns:minmax(0,1fr)}.oz dl{gap:1.4rem}.son{grid-template-columns:minmax(0,1fr)}.son .tel{width:min(250px,72%);margin-inline:auto}.mak .tel{width:29%;border-width:4px;border-radius:18px}.kap .btn{width:100%}}
-@media (max-width:340px){.hb{font-size:.9rem;padding:.45rem .6rem}.logo{font-size:1.3rem}}
+@media (max-width:620px){.gor:not(.ev){display:none}header nav{gap:.5rem}.hd{gap:.6rem}.ev{padding-inline:.85rem}.hb{width:44px;padding:0!important;justify-content:center}.hb svg{display:block}.hb span{display:none}.sat{flex-direction:column}#ad{flex:none;width:100%}.oz dl,.iki{grid-template-columns:minmax(0,1fr)}.oz dl{gap:1.4rem}.son{grid-template-columns:minmax(0,1fr)}.son .tel{width:min(250px,72%);margin-inline:auto}.mak .tel{width:29%;border-width:4px;border-radius:18px}.kap .btn{width:100%}}
+@media (max-width:430px){.logo i{display:none}}@media (max-width:360px){.ev{font-size:.95rem;padding-inline:.7rem;gap:.35rem}header nav{gap:.4rem}}
 .rh{padding-block:clamp(1.6rem,4vw,3.4rem) clamp(2.8rem,6vw,5rem)}.rh a{color:#fff;font-weight:600;line-height:36px;text-underline-offset:4px}
 .rh h1{max-width:20ch;margin-top:.5rem}.rh .lede{max-width:44rem;font-size:1.25rem}
 .yz{padding-block:clamp(2.6rem,6vw,5.5rem)}.yz .wrap{display:grid;gap:2.4rem}.yz article{min-width:0;max-width:46rem}
@@ -164,8 +170,8 @@ footer nav,.alt{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem;align-items:baselin
 </style>
 </head>
 <body data-ad="Web sitesi yaptırırken sorulacaklar">
-<a class="atla" href="#ana">İçeriğe geç</a>
-<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span> Studios</a><nav aria-label="Üst bağlantılar"><a class="gor" href="/">Ana sayfa</a><a class="gor" href="/ornekler">Örnekler</a><a class="hb" href="https://wa.me/905306284284?text=Merhaba%2C%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a></nav></div></header>
+<a class="atla" href="#ana" data-g="ic">İçeriğe geç</a>
+<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span><i> Studios</i></a><nav aria-label="Üst bağlantılar"><a class="gor ev" href="/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5"/></svg><span data-g="an">Ana sayfa</span></a><a class="gor" href="/ornekler">Örnekler</a><a class="hb" href="https://wa.me/905306284284?text=Merhaba%2C%20bilgi%20almak%20istiyorum." aria-label="WhatsApp’tan yazın"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3"/></svg><span data-g="wa">WhatsApp’tan yazın</span></a></nav></div></header>
 <main id="ana">
 <div class="hero rh"><div class="wrap"><a href="/rehber">Rehber</a><h1>Web sitesi yaptırmadan önce sorulacak 10 soru</h1><p class="lede">İki teklifi yalnız fiyatına bakarak karşılaştırmayın. Alan adının sahibi, sonraki yılın ücreti ve teslimde size ne verileceği, ilk fiyattan daha çok fark yaratır.</p></div></div>
 <div class="yz"><div class="wrap"><nav class="ic" aria-label="Bu sayfada"><p>Bu sayfada</p><a href="#sahiplik">Sahiplik</a><a href="#para">Para</a><a href="#is">İş</a><a href="#sonrasi">Sonrası</a><a href="#teklifleri-karsilastirma-listesi">Teklifleri karşılaştırma listesi</a><a href="#uzak-durmaniz-gereken-uc-isaret">Uzak durmanız gereken üç işaret</a></nav>
@@ -186,7 +192,8 @@ footer nav,.alt{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem;align-items:baselin
 <section class="kap"><div class="wrap kg"><div><h2>Aynı soruları bize de sorun</h2><p>Onunu da yazılı yanıtlayalım. Fiyatlarımız ve kapsamları sitede açık.</p></div><div class="dgs"><a class="btn" href="https://wa.me/905306284284?text=Merhaba%2C%20bilgi%20almak%20istiyorum.%0AKonu%3A%20Web%20sitesi%20yapt%C4%B1r%C4%B1rken%20sorulacaklar">WhatsApp’tan yazın</a></div></div></section>
 </main>
 <footer><div class="wrap"><nav aria-label="İlgili sayfalar"><p>İlgili sayfalar</p><a href="/web-sitesi-fiyatlari">Web sitesi fiyatları</a><a href="/alan-adi-kimin-ustune">Alan adı kimin üstüne olmalı</a><a href="/web-sitesi-bakimi">Web sitesi bakımı</a><a href="/rehber">Bütün rehber</a></nav>
-<div class="alt"><span>© 2026 EY Studios TR</span><a href="tel:+905306284284">0530 628 42 84</a><a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a><a href="/kvkk">KVKK Aydınlatma Metni</a><a href="/cerez-politikasi">Çerez Politikası</a></div></div></footer>
+<div class="alt"><span>© 2026 EY Studios TR</span><a href="tel:+905306284284">0530 628 42 84</a><a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a><a href="/kvkk" data-g="kv">KVKK Aydınlatma Metni</a><a href="/cerez-politikasi" data-g="ce">Çerez Politikası</a></div></div></footer>
+<button class="yuk" id="yuk" type="button" aria-label="Sayfanın başına dön"><svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23.5" pathLength="1"/><circle cx="25" cy="25" r="23.5" pathLength="1"/></svg><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 <script>
 (function(){
   var D=document,q=function(s){return D.querySelector(s)},W='https://wa.me/905306284284?text=';
@@ -210,6 +217,9 @@ footer nav,.alt{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem;align-items:baselin
     function g(){wb.href=W+encodeURIComponent('Merhaba, bilgi almak istiyorum.\nKonu: '+D.body.getAttribute('data-ad')+'\n\n'+metin())}l.addEventListener('change',g);g();q('#l-kop').addEventListener('click',function(){kopya(metin(),this)})}
   var m=q('#m-kop');if(m)m.addEventListener('click',function(){kopya(q('#m-met').textContent,m)});
 })();
+
+/* yukarı çık: açılış bölümü geçilince görünür */
+(function(){var b=document.getElementById('yuk'),h=document.querySelector('h1');if(!b||!h)return;b.addEventListener('click',function(){scrollTo(0,0);var l=document.querySelector('header .logo');if(l)l.focus({preventScroll:true})});new IntersectionObserver(function(k){var e=k[k.length-1];b.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(h)})();
 </script>
 </body>
 </html>

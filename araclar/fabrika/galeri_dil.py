@@ -1,0 +1,603 @@
+"""/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
+Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
+UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
+SIRA='susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu hali-saha telefon-tamiri is-hukuku'.split()
+G={
+'en':"""Website samples for {n} trades | EY Studios
+Type your trade, see your site
+{n} working samples. Type your name and they all open with it.
+Your trade
+For example hair salon
+Your business name
+For example Smith & Co
+{n} samples
+We have no sample for this trade yet
+Write to us and we will prepare a first screen for your business.
+Write on WhatsApp
+Tell us which sample you like and we will build yours
+Colours, texts and sections change to fit your business. The price is known up front.
+See prices
+Home page""",
+'de':"""Website-Beispiele für {n} Berufe | EY Studios
+Beruf eingeben, eigene Website sehen
+{n} funktionierende Beispiele. Geben Sie Ihren Namen ein, und alle öffnen sich damit.
+Ihr Beruf
+Zum Beispiel Friseur
+Name Ihres Unternehmens
+Zum Beispiel Salon Weber
+{n} Beispiele
+Für diesen Beruf haben wir noch kein Beispiel
+Schreiben Sie uns, und wir bereiten einen ersten Entwurf für Ihr Unternehmen vor.
+Auf WhatsApp schreiben
+Nennen Sie uns Ihr Lieblingsbeispiel, wir bauen Ihre Website
+Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vorher fest.
+Preise ansehen
+Startseite
+---
+Sushi-Bar mit laufendem Band|Teller antippen, und er kommt zu Ihnen. Die Tellerfarbe ist der Preis, die Bestellung geht vom Platz aus.
+Poolbau und Poolpflege|Das Wasser berühren, und es kräuselt sich. Größe, Mosaik und Nachtlicht wählen und den Bau vom Aushub an verfolgen.
+Malerbetrieb|Eine Wand antippen, und eine echte Rolle streicht den Raum. Quadratmeter und Preis stehen sofort da.
+Solaranlagen|Die Sonne ziehen, Module aufs Dach legen und sehen, was das Haus am Tag und im Jahr erzeugt.
+Eisdiele|Kugeln auf die Waffel setzen, der Turm wackelt und schmilzt. Danach bestellen oder eine Box reservieren.
+Klimatechnik|Temperatur senken und mit der Wärmebildkamera sehen, wie die Kühle vom Gerät bis zum Bett wandert.
+Lampengeschäft|Die Lampe durch einen echten Raum bewegen und sehen, wohin das Licht fällt.
+Musikschule|Ein Klavier mit echtem Klang. Den leuchtenden Tasten folgen und das erste Stück an Freunde schicken.
+Berghütten|Nacht wählen: Mond, Planeten und 4.000 Sterne stehen genau dort über dem Haus, wo sie sein werden.
+Duschkabinen|Das beschlagene Glas freiwischen, dann Glas, Profil und Maß wählen. Der Preis erscheint sofort.
+Rollos und Vorhänge|Am Rollo ziehen, und das Wohnzimmer wird wirklich dunkel. Stoff, Farbe, Maß und Preis auf einer Seite.
+Pizzeria · QR-Speisekarte|Halb und halb. Die Pizza drehen, nach Personen teilen und direkt vom Tisch bestellen.
+Fitnessstudio|Scheiben antippen und die Hantel beladen. Aus Ihren Wiederholungen ergibt sich das Trainingsgewicht.
+Fußballplatz-Vermietung|Freie Stunde antippen, und das Flutlicht geht an. Aufstellung bauen und in die Gruppe schicken.
+Handy-Reparatur|Das gebrochene Glas abheben und ins Innere sehen. Das defekte Teil leuchtet, Dauer und Preis stehen daneben.
+Anwalt für Arbeitsrecht|Jedes Arbeitsjahr lässt in der Fabrik einen Träger aufleuchten. Abfindung, Frist, Urlaub und letzter Klagetag.""",
+'nl':"""Voorbeeldwebsites voor {n} beroepen | EY Studios
+Typ uw beroep, zie uw website
+{n} werkende voorbeelden. Typ uw naam en ze openen allemaal met uw naam.
+Uw beroep
+Bijvoorbeeld kapper
+Naam van uw bedrijf
+Bijvoorbeeld Salon De Vries
+{n} voorbeelden
+Voor dit beroep hebben we nog geen voorbeeld
+Schrijf ons en we maken een eerste scherm voor uw bedrijf.
+Schrijf via WhatsApp
+Vertel ons welk voorbeeld u mooi vindt, dan bouwen wij uw site
+Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf bekend.
+Bekijk de prijzen
+Startpagina
+---
+Sushibar met lopende band|Tik op een bord en het komt naar u toe. De kleur van het bord is de prijs, bestellen doet u vanaf uw plek.
+Zwembadbouw en onderhoud|Raak het water aan en het rimpelt. Kies maat, mozaïek en nachtlicht en zie hetzelfde bad vanaf de grond ontstaan.
+Schilder|Tik op een muur en een echte roller verft de kamer. Vierkante meters en prijs staan er meteen.
+Zonnepanelen|Sleep de zon, leg panelen op het dak en zie wat het huis per dag en per jaar opwekt.
+IJssalon|Laat bollen op het hoorntje vallen, de toren wiebelt en smelt. Bestel hem of reserveer een doos.
+Airconditioning|Zet de temperatuur lager en zie met een warmtecamera hoe de koelte naar het bed trekt.
+Lampenwinkel|Beweeg de lamp door een echte kamer en zie waar het licht valt. Trek aan het koord en alles wordt donker.
+Muziekschool|Een piano met echt geluid. Volg de verlichte toetsen en stuur uw eerste stuk naar een vriend.
+Berghuisjes|Kies uw nacht: de maan, planeten en 4.000 sterren staan boven het huis precies waar ze dan zijn.
+Douchecabines|Veeg het beslagen glas schoon en kies glas, profiel en maat. De prijs verschijnt meteen.
+Raamdecoratie|Trek aan het rolgordijn en de kamer wordt echt donker. Stof, kleur, maat en prijs op één pagina.
+Pizzeria · QR-menu|Half om half. Draai de pizza, verdeel hem over het aantal personen en bestel vanaf de tafel.
+Sportschool|Tik op de schijven en laad een echte halter. Uit uw herhalingen volgt uw trainingsgewicht.
+Voetbalveld huren|Tik op een vrij uur en de lichtmasten gaan aan. Maak de opstelling en stuur hem naar de groep.
+Telefoonreparatie|Til het gebroken glas op en kijk naar binnen. Het defecte onderdeel licht op, met tijd en prijs.
+Advocaat arbeidsrecht|Elk gewerkt jaar verlicht een balk in de fabriek. Vergoeding, opzegtermijn, verlof en laatste dag.""",
+'fr':"""Exemples de sites pour {n} métiers | EY Studios
+Tapez votre métier, voyez votre site
+{n} exemples qui fonctionnent. Tapez votre nom et ils s’ouvrent tous avec lui.
+Votre métier
+Par exemple coiffeur
+Nom de votre entreprise
+Par exemple Salon Martin
+{n} exemples
+Nous n’avons pas encore d’exemple pour ce métier
+Écrivez-nous et nous préparerons un premier écran pour votre entreprise.
+Écrire sur WhatsApp
+Dites-nous quel exemple vous plaît, nous créons le vôtre
+Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est connu d’avance.
+Voir les prix
+Accueil
+---
+Bar à sushis sur tapis roulant|Touchez une assiette, elle vient à vous. Sa couleur donne le prix et la commande part de votre place.
+Construction et entretien de piscines|Touchez l’eau, elle ondule. Choisissez taille, mosaïque et éclairage, puis suivez le chantier depuis le terrassement.
+Peintre en bâtiment|Touchez un mur et un vrai rouleau peint la pièce. La surface et le prix s’affichent aussitôt.
+Énergie solaire|Déplacez le soleil, posez des panneaux sur le toit et voyez la production du jour et de l’année.
+Glacier|Déposez les boules sur le cornet, la tour vacille et fond. Commandez-la ou réservez une boîte.
+Climatisation|Baissez la température et suivez à la caméra thermique la fraîcheur qui avance jusqu’au lit.
+Magasin de luminaires|Déplacez la lampe dans une vraie pièce et voyez où tombe la lumière. Tirez le cordon, tout s’éteint.
+École de musique|Un piano au son réel. Suivez les touches allumées et envoyez votre premier morceau à un ami.
+Chalets de montagne|Choisissez votre nuit : lune, planètes et 4 000 étoiles sont au-dessus du chalet, à leur vraie place.
+Parois de douche|Essuyez la vitre embuée, puis choisissez verre, profil et dimensions. Le prix s’affiche aussitôt.
+Stores et rideaux|Tirez le store et le salon s’assombrit vraiment. Tissu, couleur, dimensions et prix sur une page.
+Pizzeria · menu QR|Moitié-moitié. Tournez la pizza, partagez-la selon le nombre de personnes et commandez depuis la table.
+Salle de sport|Touchez les disques et chargez une vraie barre. Vos répétitions donnent votre poids d’entraînement.
+Location de terrain de foot|Touchez une heure libre, les projecteurs s’allument. Composez l’équipe et envoyez-la au groupe.
+Réparation de téléphones|Soulevez la vitre cassée et regardez dedans. La pièce en panne s’éclaire, avec délai et prix.
+Avocat en droit du travail|Chaque année travaillée éclaire une poutre de l’usine. Indemnité, préavis, congés et dernier jour pour agir.""",
+'es':"""Ejemplos de webs para {n} oficios | EY Studios
+Escriba su oficio y vea su web
+{n} ejemplos que funcionan. Escriba su nombre y todos se abrirán con él.
+Su oficio
+Por ejemplo, peluquería
+Nombre de su negocio
+Por ejemplo, Peluquería García
+{n} ejemplos
+Todavía no tenemos un ejemplo para este oficio
+Escríbanos y prepararemos una primera pantalla para su negocio.
+Escribir por WhatsApp
+Díganos qué ejemplo le gusta y haremos el suyo
+Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el principio.
+Ver precios
+Inicio
+---
+Sushi en cinta giratoria|Toque un plato y viene hacia usted. El color del plato es el precio y el pedido sale desde su sitio.
+Construcción y cuidado de piscinas|Toque el agua y se ondula. Elija tamaño, mosaico y luz nocturna, y vea la obra desde la excavación.
+Pintor|Toque una pared y un rodillo real pinta la habitación. Los metros y el precio salen al momento.
+Energía solar|Mueva el sol, coloque paneles en el tejado y vea cuánto produce la casa al día y al año.
+Heladería|Deje caer las bolas en el cucurucho: la torre se tambalea y se derrite. Pídala o reserve una caja.
+Aire acondicionado|Baje la temperatura y siga con una cámara térmica cómo el frescor llega hasta la cama.
+Tienda de lámparas|Mueva la lámpara por una sala real y vea dónde cae la luz. Tire del cordón y todo se oscurece.
+Escuela de música|Un piano con sonido real. Siga las teclas iluminadas y envíe su primera pieza a un amigo.
+Cabañas de montaña|Elija su noche: la luna, los planetas y 4.000 estrellas estarán sobre la casa en su lugar exacto.
+Mamparas de ducha|Limpie el cristal empañado y elija vidrio, perfil y medida. El precio aparece al instante.
+Estores y cortinas|Tire del estor y el salón se oscurece de verdad. Tejido, color, medida y precio en una página.
+Pizzería · menú QR|Mitad y mitad. Gire la pizza, divídala según las personas y pida desde la mesa.
+Gimnasio|Toque los discos y cargue una barra real. Sus repeticiones dan el peso de entrenamiento.
+Alquiler de campo de fútbol|Toque una hora libre y se encienden los focos. Arme la alineación y envíela al grupo.
+Reparación de móviles|Levante el cristal roto y mire dentro. La pieza averiada se ilumina, con plazo y precio.
+Abogado laboralista|Cada año trabajado ilumina una viga de la fábrica. Indemnización, preaviso, vacaciones y último día para reclamar.""",
+'pt':"""Exemplos de sites para {n} profissões | EY Studios
+Escreva a sua profissão, veja o seu site
+{n} exemplos funcionando. Escreva o seu nome e todos abrem com ele.
+A sua profissão
+Por exemplo, cabeleireiro
+Nome da sua empresa
+Por exemplo, Salão Silva
+{n} exemplos
+Ainda não temos um exemplo para esta profissão
+Escreva para nós e preparamos uma primeira tela para a sua empresa.
+Escrever no WhatsApp
+Diga qual exemplo você gostou e criamos o seu
+Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o início.
+Ver preços
+Página inicial
+---
+Sushi em tapete rolante|Toque em um prato e ele vem até você. A cor do prato é o preço e o pedido sai do seu lugar.
+Construção e manutenção de piscinas|Toque na água e ela ondula. Escolha tamanho, mosaico e luz noturna e veja a obra desde a escavação.
+Pintor|Toque em uma parede e um rolo real pinta o cômodo. A área e o preço aparecem logo.
+Energia solar|Arraste o sol, coloque painéis no telhado e veja quanto a casa produz por dia e por ano.
+Sorveteria|Deixe cair as bolas na casquinha: a torre balança e derrete. Peça-a ou reserve uma caixa.
+Ar condicionado|Baixe a temperatura e siga com uma câmara térmica o ar fresco chegando até a cama.
+Loja de iluminação|Mova a luminária por uma sala real e veja onde cai a luz. Puxe o cordão e tudo escurece.
+Escola de música|Um piano com som real. Siga as teclas acesas e envie a primeira música a um amigo.
+Chalés de montanha|Escolha a noite: a lua, os planetas e 4.000 estrelas surgem sobre a casa no lugar exato.
+Box de banheiro|Limpe o vidro embaçado e escolha vidro, perfil e medida. O preço aparece logo.
+Persianas e cortinas|Puxe a persiana e a sala escurece de verdade. Tecido, cor, medida e preço em uma só página.
+Pizzaria · menu QR|Metade e metade. Gire a pizza, divida-a pelas pessoas e peça a partir da mesa.
+Academia|Toque nas anilhas e carregue uma barra real. As suas repetições dão o peso de treino.
+Aluguel de campo de futebol|Toque em um horário livre e os refletores acendem. Monte a equipa e envie-a ao grupo.
+Conserto de celulares|Levante o vidro quebrado e veja por dentro. A peça com defeito acende, com prazo e preço.
+Advogado trabalhista|Cada ano de trabalho ilumina uma viga da fábrica. Indenização, aviso prévio, férias e último dia para agir.""",
+'it':"""Esempi di siti per {n} mestieri | EY Studios
+Scriva il suo mestiere, veda il suo sito
+{n} esempi funzionanti. Scriva il suo nome e si apriranno tutti con quello.
+Il suo mestiere
+Per esempio parrucchiere
+Nome della sua attività
+Per esempio Salone Rossi
+{n} esempi
+Per questo mestiere non abbiamo ancora un esempio
+Ci scriva e prepareremo una prima schermata per la sua attività.
+Scriva su WhatsApp
+Ci dica quale esempio le piace e costruiremo il suo
+Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin dall’inizio.
+Vedi i prezzi
+Pagina iniziale
+---
+Sushi sul nastro|Tocchi un piatto e arriva da lei. Il colore del piatto è il prezzo e l’ordine parte dal suo posto.
+Costruzione e cura di piscine|Tocchi l’acqua e si increspa. Scelga misura, mosaico e luci notturne, poi segua i lavori dallo scavo.
+Imbianchino|Tocchi una parete e un vero rullo dipinge la stanza. Metri quadri e prezzo escono subito.
+Energia solare|Sposti il sole, posi i pannelli sul tetto e veda quanto produce la casa al giorno e all’anno.
+Gelateria|Lasci cadere le palline sul cono: la torre ondeggia e si scioglie. La ordini o prenoti una vaschetta.
+Climatizzazione|Abbassi la temperatura e segua con la termocamera il fresco che arriva fino al letto.
+Negozio di lampade|Muova la lampada in una stanza vera e veda dove cade la luce. Tiri il cordino e tutto si spegne.
+Scuola di musica|Un pianoforte dal suono vero. Segua i tasti accesi e mandi il primo brano a un amico.
+Chalet di montagna|Scelga la notte: luna, pianeti e 4.000 stelle saranno sopra la casa esattamente al loro posto.
+Box doccia|Pulisca il vetro appannato e scelga vetro, profilo e misura. Il prezzo appare subito.
+Tende e tende a rullo|Tiri la tenda e il soggiorno diventa davvero buio. Tessuto, colore, misura e prezzo in una pagina.
+Pizzeria · menu QR|Metà e metà. Giri la pizza, la divida per il numero di persone e ordini dal tavolo.
+Palestra|Tocchi i dischi e carichi un vero bilanciere. Dalle ripetizioni nasce il peso di allenamento.
+Affitto campo da calcio|Tocchi un’ora libera e si accendono i fari. Componga la squadra e la mandi al gruppo.
+Riparazione telefoni|Sollevi il vetro rotto e guardi dentro. Il pezzo guasto si illumina, con tempi e prezzo.
+Avvocato del lavoro|Ogni anno di lavoro illumina una trave della fabbrica. Indennità, preavviso, ferie e ultimo giorno utile.""",
+'pl':"""Przykładowe strony dla {n} branż | EY Studios
+Wpisz branżę i zobacz swoją stronę
+Działające przykłady: {n}. Proszę wpisać nazwę firmy, a wszystkie otworzą się z nią.
+Państwa branża
+Na przykład fryzjer
+Nazwa firmy
+Na przykład Salon Kowalska
+Przykłady: {n}
+Nie mamy jeszcze przykładu dla tej branży
+Proszę do nas napisać, a przygotujemy pierwszy ekran dla Państwa firmy.
+Napisz na WhatsApp
+Proszę wskazać ulubiony przykład, a zbudujemy Państwa stronę
+Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
+Zobacz ceny
+Strona główna
+---
+Sushi na taśmie|Dotknięty talerz sam podjeżdża. Kolor talerza to cena, a zamówienie wychodzi prosto z miejsca.
+Budowa i pielęgnacja basenów|Dotknięta woda faluje. Rozmiar, mozaika i nocne światło do wyboru, a budowę widać od wykopu.
+Malarz|Dotknięcie ściany uruchamia prawdziwy wałek. Metry i cena pojawiają się od razu.
+Fotowoltaika|Przesuwane słońce, panele układane na dachu i produkcja domu na dzień i na rok.
+Lodziarnia|Gałki spadają na rożek, wieża się chwieje i topnieje. Można ją zamówić albo zarezerwować pudełko.
+Klimatyzacja|Niższa temperatura i kamera termowizyjna: widać, jak chłód dociera do łóżka.
+Sklep z lampami|Lampę przesuwa się po prawdziwym pokoju i widać, gdzie pada światło. Jedno pociągnięcie sznurka i jest ciemno.
+Szkoła muzyczna|Pianino o prawdziwym brzmieniu. Podświetlone klawisze prowadzą przez pierwszy utwór.
+Domki w górach|Po wyborze nocy księżyc, planety i 4000 gwiazd stoją nad domem dokładnie tam, gdzie będą.
+Kabiny prysznicowe|Zaparowaną szybę można przetrzeć dłonią, potem wybrać szkło, profil i wymiar. Cena od razu.
+Rolety i zasłony|Pociągnięta roleta naprawdę zaciemnia salon. Tkanina, kolor, wymiar i cena na jednej stronie.
+Pizzeria · menu QR|Pół na pół. Pizzę można obrócić, podzielić na osoby i zamówić od stolika.
+Siłownia|Dotknięte talerze ładują prawdziwą sztangę. Z liczby powtórzeń wychodzi ciężar treningowy.
+Wynajem boiska|Wolna godzina zapala reflektory. Skład układa się na zdjęciu boiska i wysyła do grupy.
+Naprawa telefonów|Podniesiona szybka odsłania wnętrze. Uszkodzona część świeci, obok czas i cena.
+Adwokat prawa pracy|Każdy przepracowany rok zapala belkę w fabryce. Odprawa, wypowiedzenie, urlop i ostatni dzień na pozew.""",
+'ro':"""Exemple de site pentru {n} meserii | EY Studios
+Scrieți meseria, vedeți site-ul
+{n} exemple funcționale. Scrieți numele și toate se deschid cu el.
+Meseria dumneavoastră
+De exemplu coafor
+Numele afacerii
+De exemplu Salon Popescu
+Exemple: {n}
+Nu avem încă un exemplu pentru această meserie
+Scrieți-ne și pregătim un prim ecran pentru afacerea dumneavoastră.
+Scrieți pe WhatsApp
+Spuneți-ne ce exemplu vă place și îl construim pe al dumneavoastră
+Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la început.
+Vedeți prețurile
+Pagina principală
+---
+Sushi pe bandă|Atingeți o farfurie și vine la dumneavoastră. Culoarea ei este prețul, iar comanda pleacă de la loc.
+Construcție și întreținere piscine|Atingeți apa și face valuri. Alegeți mărimea, mozaicul și lumina de noapte și urmăriți lucrarea de la săpătură.
+Zugrav|Atingeți un perete și un trafalet real vopsește camera. Suprafața și prețul apar imediat.
+Energie solară|Mutați soarele, puneți panouri pe acoperiș și vedeți cât produce casa pe zi și pe an.
+Gelaterie|Puneți cupele pe cornet: turnul se clatină și se topește. Comandați-l sau rezervați o cutie.
+Aer condiționat|Coborâți temperatura și urmăriți cu camera termică răcoarea care ajunge până la pat.
+Magazin de corpuri de iluminat|Mișcați lampa într-o cameră reală și vedeți unde cade lumina. Trageți de șnur și se face întuneric.
+Școală de muzică|Un pian cu sunet real. Urmați clapele aprinse și trimiteți prima piesă unui prieten.
+Cabane de munte|Alegeți noaptea: luna, planetele și 4.000 de stele apar deasupra casei exact unde vor fi.
+Cabine de duș|Ștergeți sticla aburită, apoi alegeți sticla, profilul și dimensiunea. Prețul apare imediat.
+Rolete și perdele|Trageți ruleta și livingul chiar se întunecă. Material, culoare, dimensiune și preț pe o pagină.
+Pizzerie · meniu QR|Jumătate-jumătate. Rotiți pizza, împărțiți-o la numărul de persoane și comandați de la masă.
+Sală de fitness|Atingeți discurile și încărcați o bară reală. Din repetări rezultă greutatea de antrenament.
+Închiriere teren de fotbal|Atingeți o oră liberă și se aprind reflectoarele. Faceți echipa și trimiteți-o grupului.
+Reparații telefoane|Ridicați sticla spartă și priviți înăuntru. Piesa defectă se luminează, cu durată și preț.
+Avocat dreptul muncii|Fiecare an lucrat aprinde o grindă în fabrică. Compensație, preaviz, concediu și ultima zi de depunere.""",
+'sv':"""Webbplatsexempel för {n} yrken | EY Studios
+Skriv ert yrke, se er webbplats
+{n} fungerande exempel. Skriv ert namn så öppnas alla med det.
+Ert yrke
+Till exempel frisör
+Företagets namn
+Till exempel Salong Lindberg
+{n} exempel
+Vi har inget exempel för det här yrket ännu
+Skriv till oss så förbereder vi en första vy för ert företag.
+Skriv på WhatsApp
+Berätta vilket exempel ni gillar så bygger vi ert
+Färger, texter och delar anpassas till ert företag. Priset är känt från början.
+Se priser
+Startsida
+---
+Sushi på löpande band|Tryck på ett fat så kommer det till er. Fatets färg är priset och beställningen går från er plats.
+Poolbygge och poolskötsel|Rör vid vattnet så krusas det. Välj storlek, mosaik och nattljus och följ bygget från grävningen.
+Målare|Tryck på en vägg så målar en riktig roller rummet. Yta och pris visas direkt.
+Solenergi|Dra solen, lägg paneler på taket och se vad huset ger per dag och per år.
+Glassbar|Släpp kulor på struten, tornet svajar och smälter. Beställ det eller boka en låda.
+Luftkonditionering|Sänk temperaturen och följ svalkan till sängen med en värmekamera.
+Lampbutik|Flytta lampan i ett riktigt rum och se var ljuset faller. Dra i snöret så blir allt mörkt.
+Musikskola|Ett piano med riktigt ljud. Följ de tända tangenterna och skicka första låten till en vän.
+Fjällstugor|Välj natt: månen, planeterna och 4 000 stjärnor står över huset exakt där de kommer att vara.
+Duschväggar|Torka av det immiga glaset och välj glas, profil och mått. Priset kommer direkt.
+Rullgardiner och gardiner|Dra i gardinen så blir rummet mörkt på riktigt. Tyg, färg, mått och pris på en sida.
+Pizzeria · QR-meny|Hälften var. Snurra pizzan, dela den efter antal personer och beställ från bordet.
+Gym|Tryck på vikterna och lasta en riktig stång. Era repetitioner ger träningsvikten.
+Hyra fotbollsplan|Tryck på en ledig timme så tänds strålkastarna. Sätt laget och skicka det till gruppen.
+Mobilreparation|Lyft det spruckna glaset och titta in. Den trasiga delen lyser upp, med tid och pris.
+Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvederlag, uppsägning, semester och sista dag.""",
+'el':"""Δείγματα ιστοσελίδων για {n} επαγγέλματα | EY Studios
+Γράψτε το επάγγελμά σας, δείτε τη σελίδα σας
+{n} δείγματα που λειτουργούν. Γράψτε το όνομά σας και όλα ανοίγουν με αυτό.
+Το επάγγελμά σας
+Για παράδειγμα κομμωτήριο
+Όνομα επιχείρησης
+Για παράδειγμα Κομμωτήριο Μαρία
+{n} δείγματα
+Δεν έχουμε ακόμη δείγμα για αυτό το επάγγελμα
+Γράψτε μας και θα ετοιμάσουμε μια πρώτη οθόνη για την επιχείρησή σας.
+Γράψτε μας στο WhatsApp
+Πείτε μας ποιο δείγμα σας αρέσει και θα φτιάξουμε το δικό σας
+Χρώματα, κείμενα και ενότητες προσαρμόζονται στην επιχείρησή σας. Η τιμή είναι γνωστή από την αρχή.
+Δείτε τις τιμές
+Αρχική σελίδα
+---
+Σούσι σε κυλιόμενη ταινία|Αγγίξτε ένα πιάτο και έρχεται σε εσάς. Το χρώμα του είναι η τιμή και η παραγγελία φεύγει από τη θέση σας.
+Κατασκευή και φροντίδα πισίνας|Αγγίξτε το νερό και κυματίζει. Διαλέξτε μέγεθος, ψηφίδα και νυχτερινό φως και δείτε το έργο από την εκσκαφή.
+Ελαιοχρωματιστής|Αγγίξτε έναν τοίχο και ένα αληθινό ρολό βάφει το δωμάτιο. Τα τετραγωνικά και η τιμή βγαίνουν αμέσως.
+Ηλιακή ενέργεια|Σύρετε τον ήλιο, βάλτε πάνελ στη στέγη και δείτε τι παράγει το σπίτι την ημέρα και τον χρόνο.
+Παγωτατζίδικο|Ρίξτε μπάλες στο χωνάκι, ο πύργος κουνιέται και λιώνει. Παραγγείλετέ το ή κρατήστε ένα κουτί.
+Κλιματισμός|Χαμηλώστε τη θερμοκρασία και δείτε με θερμική κάμερα τη δροσιά να φτάνει ως το κρεβάτι.
+Κατάστημα φωτιστικών|Μετακινήστε τη λάμπα σε αληθινό δωμάτιο και δείτε πού πέφτει το φως. Τραβήξτε το κορδόνι και σκοτεινιάζει.
+Μουσική σχολή|Πιάνο με αληθινό ήχο. Ακολουθήστε τα φωτισμένα πλήκτρα και στείλτε το πρώτο κομμάτι σε έναν φίλο.
+Ορεινά σπιτάκια|Διαλέξτε τη νύχτα: φεγγάρι, πλανήτες και 4.000 αστέρια πάνω από το σπίτι, ακριβώς εκεί που θα είναι.
+Καμπίνες ντους|Σκουπίστε το θολό τζάμι και διαλέξτε γυαλί, προφίλ και διάσταση. Η τιμή βγαίνει αμέσως.
+Ρόλερ και κουρτίνες|Τραβήξτε το ρόλερ και το σαλόνι σκοτεινιάζει πραγματικά. Ύφασμα, χρώμα, διάσταση και τιμή σε μία σελίδα.
+Πιτσαρία · μενού QR|Μισή μισή. Γυρίστε την πίτσα, μοιράστε την στα άτομα και παραγγείλετε από το τραπέζι.
+Γυμναστήριο|Αγγίξτε τους δίσκους και φορτώστε αληθινή μπάρα. Οι επαναλήψεις σας δίνουν το βάρος προπόνησης.
+Ενοικίαση γηπέδου|Αγγίξτε μια ελεύθερη ώρα και ανάβουν οι προβολείς. Στήστε την ομάδα και στείλτε την στην παρέα.
+Επισκευή κινητών|Σηκώστε το σπασμένο τζάμι και δείτε μέσα. Το χαλασμένο εξάρτημα φωτίζεται, με χρόνο και τιμή.
+Δικηγόρος εργατικού δικαίου|Κάθε χρόνος εργασίας φωτίζει ένα δοκάρι στο εργοστάσιο. Αποζημίωση, προειδοποίηση, άδεια και τελευταία μέρα.""",
+'bg':"""Примерни сайтове за {n} професии | EY Studios
+Напишете професията си, вижте сайта си
+{n} работещи примера. Напишете името си и всички се отварят с него.
+Вашата професия
+Например фризьор
+Име на фирмата
+Например Салон Мария
+Примери: {n}
+Все още нямаме пример за тази професия
+Пишете ни и ще подготвим първи екран за вашата фирма.
+Пишете в WhatsApp
+Кажете ни кой пример ви харесва и ще направим вашия
+Цветовете, текстовете и секциите се променят според фирмата. Цената е ясна от началото.
+Вижте цените
+Начална страница
+---
+Суши на лента|Докоснете чиния и тя идва при вас. Цветът ѝ е цената, а поръчката тръгва от вашето място.
+Строеж и поддръжка на басейни|Докоснете водата и тя се вълнува. Изберете размер, мозайка и нощно осветление и вижте строежа от изкопа.
+Бояджия|Докоснете стена и истински валяк боядисва стаята. Площта и цената излизат веднага.
+Слънчева енергия|Преместете слънцето, наредете панели на покрива и вижте колко произвежда къщата на ден и на година.
+Сладоледен салон|Пускайте топки върху фунийката, кулата се клати и се топи. Поръчайте я или запазете кутия.
+Климатици|Намалете градусите и проследете с термокамера как прохладата стига до леглото.
+Магазин за осветление|Движете лампата в истинска стая и вижте къде пада светлината. Дръпнете шнура и става тъмно.
+Музикална школа|Пиано с истински звук. Следвайте светещите клавиши и изпратете първата пиеса на приятел.
+Планински къщи|Изберете нощта: луната, планетите и 4000 звезди са над къщата точно там, където ще бъдат.
+Душ кабини|Избършете запотеното стъкло и изберете стъкло, профил и размер. Цената излиза веднага.
+Щори и завеси|Дръпнете щората и холът наистина притъмнява. Плат, цвят, размер и цена на една страница.
+Пицария · QR меню|Половин на половин. Завъртете пицата, разделете я според хората и поръчайте от масата.
+Фитнес зала|Докоснете дисковете и заредете истинска щанга. Повторенията дават тренировъчната тежест.
+Наем на футболно игрище|Докоснете свободен час и прожекторите светват. Подредете състава и го изпратете на групата.
+Ремонт на телефони|Вдигнете счупеното стъкло и вижте вътре. Повредената част светва, със срок и цена.
+Адвокат по трудово право|Всяка отработена година осветява греда във фабриката. Обезщетение, предизвестие, отпуск и последен ден.""",
+'uk':"""Приклади сайтів для {n} професій | EY Studios
+Напишіть свою професію, побачте свій сайт
+Робочих прикладів: {n}. Напишіть свою назву, і всі відкриються з нею.
+Ваша професія
+Наприклад, перукар
+Назва вашого бізнесу
+Наприклад, Салон Оксана
+Приклади: {n}
+Для цієї професії прикладу ще немає
+Напишіть нам, і ми підготуємо перший екран для вашого бізнесу.
+Написати у WhatsApp
+Скажіть, який приклад вам подобається, і ми зробимо ваш
+Кольори, тексти й розділи змінюються під ваш бізнес. Ціна відома від початку.
+Переглянути ціни
+Головна сторінка
+---
+Суші на стрічці|Торкніться тарілки, і вона приїде до вас. Колір тарілки означає ціну, замовлення йде з вашого місця.
+Будівництво й догляд за басейнами|Торкніться води, і вона захвилюється. Оберіть розмір, мозаїку й нічне світло та стежте за будівництвом від котловану.
+Маляр|Торкніться стіни, і справжній валик фарбує кімнату. Площа й ціна з’являються одразу.
+Сонячна енергія|Рухайте сонце, кладіть панелі на дах і дивіться, скільки дає будинок за день і за рік.
+Морозиво|Кидайте кульки на ріжок, вежа хитається й тане. Замовте її або зарезервуйте коробку.
+Кондиціонери|Зменште температуру й стежте тепловізором, як прохолода доходить до ліжка.
+Магазин світильників|Рухайте лампу справжньою кімнатою й дивіться, куди падає світло. Потягніть шнурок, і стане темно.
+Музична школа|Піаніно зі справжнім звуком. Ідіть за підсвіченими клавішами й надішліть першу п’єсу другові.
+Гірські будиночки|Оберіть ніч: місяць, планети й 4000 зір стоять над будинком саме там, де будуть.
+Душові кабіни|Протріть запітніле скло, оберіть скло, профіль і розмір. Ціна з’являється одразу.
+Ролети й штори|Потягніть ролету, і вітальня справді темніє. Тканина, колір, розмір і ціна на одній сторінці.
+Піцерія · QR-меню|Навпіл. Крутіть піцу, діліть на кількість людей і замовляйте зі столика.
+Спортзал|Торкайтеся дисків і навантажуйте справжню штангу. Ваші повторення дають робочу вагу.
+Оренда футбольного поля|Торкніться вільної години, і вмикаються прожектори. Складіть команду й надішліть у групу.
+Ремонт телефонів|Підніміть розбите скло й загляньте всередину. Несправна деталь світиться, поруч час і ціна.
+Адвокат із трудового права|Кожен рік роботи запалює балку на фабриці. Вихідна допомога, попередження, відпустка й останній день.""",
+'ru':"""Примеры сайтов для {n} профессий | EY Studios
+Напишите профессию, увидьте свой сайт
+Рабочих примеров: {n}. Напишите своё название, и все откроются с ним.
+Ваша профессия
+Например, парикмахер
+Название вашего бизнеса
+Например, Салон Ольга
+Примеры: {n}
+Для этой профессии примера пока нет
+Напишите нам, и мы подготовим первый экран для вашего бизнеса.
+Написать в WhatsApp
+Скажите, какой пример вам нравится, и мы сделаем ваш
+Цвета, тексты и разделы меняются под ваш бизнес. Цена известна заранее.
+Посмотреть цены
+Главная страница
+---
+Суши на ленте|Коснитесь тарелки, и она приедет к вам. Цвет тарелки означает цену, заказ уходит с вашего места.
+Строительство и уход за бассейнами|Коснитесь воды, и пойдёт рябь. Выберите размер, мозаику и ночной свет и следите за стройкой с котлована.
+Маляр|Коснитесь стены, и настоящий валик красит комнату. Площадь и цена появляются сразу.
+Солнечная энергия|Двигайте солнце, кладите панели на крышу и смотрите, сколько даёт дом за день и за год.
+Мороженое|Роняйте шарики на рожок, башня качается и тает. Закажите её или отложите коробку.
+Кондиционеры|Убавьте градусы и следите тепловизором, как прохлада доходит до кровати.
+Магазин светильников|Двигайте лампу по настоящей комнате и смотрите, куда падает свет. Потяните шнур, и станет темно.
+Музыкальная школа|Пианино с настоящим звуком. Следуйте за горящими клавишами и отправьте первую пьесу другу.
+Домики в горах|Выберите ночь: луна, планеты и 4000 звёзд стоят над домом именно там, где будут.
+Душевые кабины|Протрите запотевшее стекло, выберите стекло, профиль и размер. Цена появляется сразу.
+Рулонные шторы|Потяните штору, и гостиная правда темнеет. Ткань, цвет, размер и цена на одной странице.
+Пиццерия · QR-меню|Пополам. Крутите пиццу, делите на число гостей и заказывайте со столика.
+Спортзал|Касайтесь дисков и нагружайте настоящую штангу. Ваши повторы дают рабочий вес.
+Аренда футбольного поля|Коснитесь свободного часа, и загорятся прожекторы. Соберите состав и отправьте в группу.
+Ремонт телефонов|Поднимите разбитое стекло и загляните внутрь. Неисправная деталь светится, рядом срок и цена.
+Адвокат по трудовому праву|Каждый год работы зажигает балку на фабрике. Выходное пособие, уведомление, отпуск и последний день.""",
+'az':"""{n} peşə üçün sayt nümunələri | EY Studios
+Peşənizi yazın, saytınızı görün
+{n} işlək nümunə var. Adınızı yazın, hamısı sizin adınızla açılsın.
+Peşəniz
+Məsələn, bərbər
+Müəssisənizin adı
+Məsələn, Salon Aysel
+{n} nümunə
+Bu peşə üçün nümunəmiz hələ yoxdur
+Bizə yazın, müəssisəniz üçün ilk ekranı hazırlayaq.
+WhatsApp-dan yazın
+Bəyəndiyiniz nümunəni deyin, sizinkini quraq
+Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvvəlcədən bəllidir.
+Qiymətlərə baxın
+Ana səhifə
+---
+Lentli suşi salonu|Boşqaba toxunun, önünüzə gəlsin. Boşqabın rəngi qiymətidir, sifariş yerinizdən gedir.
+Hovuz tikintisi və baxımı|Suya toxunun, dalğalansın. Ölçü, mozaika və gecə işığını seçin, tikintini qazıntıdan izləyin.
+Rəngsaz|Divara toxunun, əsl val otağı boyasın. Kvadratmetr və qiymət dərhal çıxsın.
+Günəş enerjisi|Günəşi sürüşdürün, dama panel düzün, evin gündə və ildə nə qədər enerji verəcəyini görün.
+Dondurma salonu|Topları vaflinin üstünə salın, qüllə yırğalansın və ərisin. Sifariş edin və ya qutu ayırtın.
+Kondisioner|Dərəcəni endirin, sərinliyin çarpayıya necə çatdığını istilik kamerasında izləyin.
+İşıqlandırma mağazası|Lampanı əsl otaqda gəzdirin, işığın hara düşdüyünü görün. İpi çəkin, hər yer qaralsın.
+Musiqi məktəbi|Əsl səsli piano. Yanan dillərə basın, ilk parçanızı dostunuza göndərin.
+Dağ evləri|Gecəni seçin: ay, planetlər və 4000 ulduz evin üstündə məhz olacaqları yerdə görünsün.
+Duş kabinləri|Buğlanmış şüşəni silin, şüşə, profil və ölçü seçin. Qiymət dərhal görünsün.
+Pərdə və jalüz|Pərdəni çəkin, qonaq otağı həqiqətən qaralsın. Parça, rəng, ölçü və qiymət bir səhifədə.
+Pizza salonu · QR menyu|Yarı-yarıya. Pizzanı çevirin, adam sayına bölün və masadan sifariş verin.
+İdman zalı|Disklərə toxunun, əsl ştanqı yükləyin. Təkrar sayından məşq çəkiniz çıxsın.
+Futbol meydançası icarəsi|Boş saata toxunun, projektorlar yansın. Heyəti qurun və qrupa göndərin.
+Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə işıqlanır, yanında müddət və qiymət.
+Əmək hüququ vəkili|İşlədiyiniz hər il fabrikdə bir tiri işıqlandırır. Təzminat, xəbərdarlıq, məzuniyyət və son müraciət günü.""",
+'ar':"""نماذج مواقع لـ {n} مهنة | EY Studios
+اكتبوا مهنتكم وشاهدوا موقعكم
+{n} نموذجًا يعمل. اكتبوا اسمكم لتُفتح كلها باسمكم.
+مهنتكم
+مثلًا: صالون حلاقة
+اسم نشاطكم التجاري
+مثلًا: صالون الياسمين
+النماذج: {n}
+لا يوجد لدينا نموذج لهذه المهنة بعد
+راسلونا وسنجهز شاشة أولى مناسبة لنشاطكم.
+راسلونا عبر واتساب
+أخبرونا بالنموذج الذي أعجبكم لنبني موقعكم
+تتغير الألوان والنصوص والأقسام بحسب نشاطكم، والسعر معروف من البداية.
+الاطلاع على الأسعار
+الصفحة الرئيسية
+---
+سوشي على حزام دوار|المسوا الطبق فيأتي إليكم. لون الطبق هو سعره، والطلب يُرسل من مكانكم.
+إنشاء المسابح وصيانتها|المسوا الماء فيتموج. اختاروا المقاس والفسيفساء وإضاءة الليل، وتابعوا البناء منذ الحفر.
+دهان المنازل|المسوا الجدار فتدهن أسطوانة حقيقية الغرفة، وتظهر المساحة والسعر فورًا.
+الطاقة الشمسية|حرّكوا الشمس وضعوا الألواح على السطح لتروا إنتاج المنزل يوميًا وسنويًا.
+محل مثلجات|أسقطوا الكرات على البسكويت، يتمايل البرج ويذوب. اطلبوه أو احجزوا علبة.
+تكييف الهواء|اخفضوا الحرارة وتابعوا بالكاميرا الحرارية وصول البرودة إلى السرير.
+متجر إضاءة|حرّكوا المصباح في غرفة حقيقية لتروا أين يقع الضوء. اسحبوا الحبل فيعمّ الظلام.
+مدرسة موسيقى|بيانو بصوت حقيقي. اتبعوا المفاتيح المضيئة وأرسلوا أول مقطوعة إلى صديق.
+أكواخ جبلية|اختاروا الليلة: القمر والكواكب و4000 نجمة فوق البيت في أماكنها الحقيقية.
+كبائن الاستحمام|امسحوا الزجاج المغبّش، ثم اختاروا الزجاج والإطار والمقاس، فيظهر السعر فورًا.
+ستائر رول وستائر|اسحبوا الستارة فتُظلم الغرفة حقًا. القماش واللون والمقاس والسعر في صفحة واحدة.
+بيتزا · قائمة QR|نصف ونصف. أديروا البيتزا وقسّموها على عدد الأشخاص واطلبوا من الطاولة.
+نادٍ رياضي|المسوا الأقراص وحمّلوا بارًا حقيقيًا. من عدد التكرارات يظهر وزن التمرين.
+تأجير ملعب كرة قدم|المسوا ساعة خالية فتضيء الكشافات. رتّبوا التشكيلة وأرسلوها إلى المجموعة.
+إصلاح الهواتف|ارفعوا الزجاج المكسور وانظروا إلى الداخل. القطعة المعطلة تضيء ومعها المدة والسعر.
+محامي قانون العمل|كل سنة عمل تضيء عارضة في المصنع. التعويض والإشعار والإجازة وآخر يوم للدعوى.""",
+'fa':"""نمونه وب‌سایت برای {n} شغل | EY Studios
+شغل خود را بنویسید، سایت خود را ببینید
+{n} نمونهٔ فعال داریم. نام خود را بنویسید تا همه با نام شما باز شوند.
+شغل شما
+برای نمونه آرایشگاه
+نام کسب‌وکار شما
+برای نمونه سالن یاس
+{n} نمونه
+هنوز برای این شغل نمونه‌ای نداریم
+به ما بنویسید تا نخستین صفحه را برای کسب‌وکار شما آماده کنیم.
+در واتساپ بنویسید
+نمونهٔ دلخواهتان را بگویید تا سایت شما را بسازیم
+رنگ‌ها، متن‌ها و بخش‌ها با کسب‌وکار شما هماهنگ می‌شوند. قیمت از ابتدا روشن است.
+دیدن قیمت‌ها
+صفحهٔ اصلی
+---
+سوشی روی نوار گردان|بشقاب را لمس کنید تا جلوی شما بیاید. رنگ بشقاب قیمت آن است و سفارش از جای شما می‌رود.
+ساخت و نگهداری استخر|آب را لمس کنید تا موج بردارد. اندازه، موزاییک و نور شب را برگزینید و ساخت را از گودبرداری ببینید.
+نقاش ساختمان|دیوار را لمس کنید تا غلتک واقعی اتاق را رنگ کند. متراژ و قیمت همان لحظه می‌آید.
+انرژی خورشیدی|خورشید را بکشید، روی بام پنل بچینید و تولید روزانه و سالانهٔ خانه را ببینید.
+بستنی‌فروشی|اسکوپ‌ها را روی قیف بیندازید، برج تکان می‌خورد و آب می‌شود. سفارش دهید یا جعبه رزرو کنید.
+تهویه و کولر|دما را پایین بیاورید و با دوربین حرارتی رسیدن خنکی به تخت را ببینید.
+فروشگاه لوستر و چراغ|چراغ را در اتاقی واقعی بگردانید و ببینید نور کجا می‌افتد. بند را بکشید تا تاریک شود.
+آموزشگاه موسیقی|پیانو با صدای واقعی. کلیدهای روشن را بزنید و نخستین قطعه را برای دوستتان بفرستید.
+کلبه‌های کوهستانی|شب را برگزینید: ماه، سیاره‌ها و ۴۰۰۰ ستاره درست همان جا که خواهند بود، بالای خانه.
+کابین دوش|شیشهٔ بخارگرفته را پاک کنید، شیشه، پروفیل و اندازه را برگزینید. قیمت همان لحظه می‌آید.
+پرده و شید|پرده را بکشید تا اتاق واقعاً تاریک شود. پارچه، رنگ، اندازه و قیمت در یک صفحه.
+پیتزافروشی · منوی QR|نصف نصف. پیتزا را بچرخانید، میان نفرات تقسیم کنید و از سر میز سفارش دهید.
+باشگاه بدنسازی|صفحه‌ها را لمس کنید و هالتر واقعی را پر کنید. از تکرارها وزنهٔ تمرین شما به دست می‌آید.
+اجارهٔ زمین فوتبال|ساعت خالی را لمس کنید تا نورافکن‌ها روشن شوند. ترکیب را بچینید و به گروه بفرستید.
+تعمیر موبایل|شیشهٔ شکسته را بردارید و درون آن را ببینید. قطعهٔ خراب روشن می‌شود، با زمان و قیمت.
+وکیل حقوق کار|هر سال کار، یک تیر را در کارخانه روشن می‌کند. سنوات، اخطار، مرخصی و آخرین روز شکایت.""",
+'zh':"""{n} 个行业的网站示例 | EY Studios
+输入您的行业，看看您的网站
+共有 {n} 个可用示例。输入您的名称，所有示例都会以此名称打开。
+您的行业
+例如：美发店
+您的店名或公司名
+例如：美丽发廊
+{n} 个示例
+这个行业暂时还没有示例
+请联系我们，我们会为您的业务准备第一屏设计。
+通过 WhatsApp 联系
+告诉我们您喜欢哪个示例，我们来为您制作
+颜色、文字和栏目会按您的业务调整，价格事先说明。
+查看价格
+首页
+---
+回转寿司店|点一下盘子，它就会来到您面前。盘子颜色就是价格，在座位上即可下单。
+泳池建造与维护|触碰水面会泛起波纹。选择尺寸、马赛克和夜灯，从挖土开始看着它建成。
+油漆粉刷|点一下墙面，真实的滚筒就会刷满房间，面积和价格立即显示。
+太阳能|拖动太阳，在屋顶铺设面板，查看每天和每年的发电量。
+冰淇淋店|把冰淇淋球放上蛋筒，高塔会摇晃、融化。可直接下单或预订盒装。
+空调公司|调低温度，用热成像看凉气如何从空调走到床边。
+灯具店|在真实房间里移动灯具，看光落在哪里。拉一下灯绳，整页变暗。
+音乐学校|音色真实的钢琴。跟着亮起的琴键弹奏，把第一首曲子发给朋友。
+山间木屋|选择入住的夜晚：月亮、行星和 4000 颗星会出现在它们当晚的真实位置。
+淋浴房|擦去玻璃上的雾气，再选玻璃、型材和尺寸，价格立即显示。
+卷帘与窗帘|拉下卷帘，客厅真的会变暗。面料、颜色、尺寸和价格都在一页。
+披萨店 · 二维码菜单|一人一半。转动披萨，按人数切分，在餐桌上直接下单。
+健身房|点击杠铃片，给真实的杠铃加重。根据您的次数算出训练重量。
+足球场租赁|点击空闲时段，球场灯光亮起。排好阵容，发到群里。
+手机维修|掀开碎屏看看内部。故障部件会亮起，旁边标出时间和价格。
+劳动法律师|每工作一年，工厂里就亮起一根钢梁。补偿金、通知期、假期和最后起诉日。""",
+'ja':"""{n}業種のウェブサイト見本 | EY Studios
+業種を入力して、サイトを見る
+実際に動く見本が{n}件あります。店名を入力すると、すべてその名前で開きます。
+業種
+例：美容室
+店名・会社名
+例：サロン花
+見本 {n}件
+この業種の見本はまだありません
+ご連絡いただければ、お店に合わせた最初の画面をご用意します。
+WhatsAppで連絡する
+お好きな見本を教えてください。お客様のサイトを作ります
+色、文章、構成は業種に合わせて変えます。料金は最初に決まります。
+料金を見る
+トップページ
+---
+回転寿司|皿に触れると手元に届きます。皿の色が値段で、注文は席から送れます。
+プール施工と管理|水に触れると波立ちます。大きさ、タイル、夜の照明を選び、掘削から完成まで見られます。
+塗装業|壁に触れると本物のローラーが部屋を塗ります。面積と料金がすぐに出ます。
+太陽光発電|太陽を動かし、屋根にパネルを並べると、一日と一年の発電量がわかります。
+アイスクリーム店|コーンにアイスを重ねると、塔が揺れて溶けていきます。そのまま注文や箱の予約ができます。
+エアコン工事|温度を下げ、冷気がベッドまで届く様子をサーモカメラで見られます。
+照明店|本物の部屋でランプを動かし、光の落ち方を確かめられます。ひもを引くと暗くなります。
+音楽教室|本物の音のピアノ。光る鍵盤を追って、初めての曲を友人に送れます。
+山のコテージ|泊まる夜を選ぶと、月、惑星、4000の星がその夜の本当の位置に現れます。
+シャワーブース|曇ったガラスを拭き、ガラス、枠、寸法を選ぶと料金がすぐに出ます。
+ロールスクリーンとカーテン|引くと居間が本当に暗くなります。生地、色、寸法、料金が一ページに。
+ピザ店 · QRメニュー|半分ずつ。ピザを回し、人数で分けて、テーブルから注文できます。
+ジム|プレートに触れて本物のバーベルに重りをつけます。回数から練習の重さがわかります。
+フットサル場の貸し出し|空き時間に触れると照明がつきます。布陣を組んでグループに送れます。
+スマホ修理|割れたガラスを持ち上げて中を見ます。故障した部品が光り、時間と料金が並びます。
+労働法の弁護士|勤続一年ごとに工場の梁が一本光ります。退職金、予告、休暇、提訴の期限。"""}
+def oku():
+    """{dil: (ui sözlüğü, {sayfa: (ad, açıklama)})}"""
+    C={}
+    for l,s in G.items():
+        a,_,b=s.partition('\n---\n');u=a.strip().split('\n');k=[x.split('|',1) for x in b.strip().split('\n')] if b else [];assert len(u)==len(UI),(l,len(u));assert len(k) in (0,len(SIRA)),(l,len(k));C[l]=(dict(zip(UI,u)),{p:tuple(x) for p,x in zip(SIRA,k)})
+    return C
+if __name__=='__main__':C=oku();print(len(C),{l:len(v[1]) for l,v in C.items()})

@@ -1,4 +1,5 @@
-eyOrnek({"İçeriğe geç":"Skip to content",
+eyOrnek({"Sayfanın başına dön":"Back to top",
+"İçeriğe geç":"Skip to content",
 "EY Studios ana sayfa":"EY Studios home page",
 "Üst bağlantılar":"Top links",
 "Ana sayfa":"Home",

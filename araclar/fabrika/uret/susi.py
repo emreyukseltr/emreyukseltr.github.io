@@ -51,7 +51,11 @@ if __name__=='__main__':
         for r in ('beyaz','yesil','mavi','sari','mercan'):
             a=Image.open(TB+'y-'+r+'.png');print(r,a.getchannel('A').getbbox());a=a.crop((0,30,560,150)).resize((280,60),Image.LANCZOS);a.save(O+'y-'+r+'.webp',quality=82,method=6)
             Image.open(TB+'u-'+r+'.png').resize((120,120),Image.LANCZOS).save(O+'u-'+r+'.webp',quality=80,method=6)
-        # tezgâh: açık renk ahşap
-        w=foto.ac('c8b31907').convert('RGB').resize((1500,1000),Image.LANCZOS);x=np.asarray(w).astype('f4')/255;g=cv2.GaussianBlur(x,(0,0),90);y=x/g*np.array([.905,.795,.625]);y=y+(y-y.mean((0,1)))*.15
-        Image.fromarray(cv2.bilateralFilter((y.clip(0,1)*255).astype('u1'),7,22,3)).save(O+'tezgah.webp',quality=34,method=6)
-        im=Image.open(TB+'d-koyu.png');im.resize((210,280),Image.LANCZOS).save(O+'dilim.webp',quality=84,method=6)
+        # tezgâh: açık renk ahşap (fotoğrafın ek yeri olmayan alt yarısı, damar yumuşatılır)
+        w=foto.ac('c8b31907').convert('RGB').crop((880,846,2005,1596)).resize((1500,1000),Image.LANCZOS);x=np.asarray(w).astype('f4')/255;g=cv2.GaussianBlur(x,(0,0),70);y=x/g;q=cv2.bilateralFilter(y,9,.09,4);y=1+(q-1)*.62;y=y*np.array([.93,.835,.69])
+        Image.fromarray((y.clip(0,1)*255).astype('u1')).save(O+'tezgah.webp',quality=46,method=6)
+        # bant dilimi: dışbükey kenarda ışık çizgisi ve alttakine düşen gölge
+        a=np.asarray(Image.open(TB+'d-koyu.png').convert('RGBA')).astype('f4');al=a[...,3]/255;H,W=al.shape
+        kay=lambda m,dx,s:np.roll(cv2.GaussianBlur(m,(0,0),s) if s else m,dx,1);ic=np.clip(al-np.roll(al,-6,1),0,1);ic[:,:W//2-60]=0;ic=cv2.GaussianBlur(ic,(0,0),1.3)
+        c=a[...,:3]*.86+ic[...,None]*np.array([92,102,97]);go=np.zeros((H,W+26),'f4');go[:,:W]=al;go=np.roll(cv2.GaussianBlur(go,(0,0),7),9,1);go[:,:W//2]=0;A=np.zeros((H,W+26),'f4');A[:,:W]=al;C2=np.zeros((H,W+26,3),'f4');C2[:,:W]=c
+        T_=A+(1-A)*go*.8;C2=C2*(A/np.maximum(T_,1e-3))[...,None];Image.fromarray(np.dstack([C2.clip(0,255),T_*255]).astype('u1'),'RGBA').resize((224,281),Image.LANCZOS).save(O+'dilim.webp',quality=86,method=6)
