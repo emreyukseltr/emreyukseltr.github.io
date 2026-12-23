@@ -79,6 +79,8 @@ for l in DILLER:
     n.update(P.get(l,{}))
     if l=='tr':TR=n
     yaz(l,bas,d)
+# listenin başı: telefonda ilk 8, bilgisayarda ilk 12 kart açıkta durur
+ONDE='avukat inci kuyumcu emlak otel kuafor kiralama ocakbasi guzellik optik galeri pastane'.split()
 e=lambda t:html.escape(t,quote=False)
 def kart(k):
     h,r,g,ad,_,_=D[k]
@@ -91,7 +93,7 @@ def kart(k):
 '''
 s=open(R+'index.html',encoding='utf-8',newline='').read()
 a=s.index('<div class="dgrid short" id="dgrid">\n')+len('<div class="dgrid short" id="dgrid">\n');b=s.index('      </div>\n      <button type="button" class="btn ghost dmore"',a)
-s=s[:a]+''.join(kart(k) for k in D)+s[b:]
+s=s[:a]+''.join(kart(k) for k in ONDE+[k for k in D if k not in ONDE])+s[b:]
 s=re.sub(r'(<span data-fs="more">Tüm örnekleri göster</span>) \(\d+\)',r'\1 (41)',s)
 # meslek dizini
 def grup(g,ad):
