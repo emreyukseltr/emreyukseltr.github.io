@@ -252,7 +252,8 @@
   "hk_c4": "Bu adla təklif istəyin",
   "hk_c5": "yoxlanılır",
   "hz_6t": "Təhlükəsizlik testi (pentest)",
-  "hz_6d": "Yazılı icazənizlə saytınızı hücum edən şəxs kimi yoxlayır, tapdığımız boşluqları əhəmiyyət sırası ilə bildiririk."
+  "hz_6d": "Yazılı icazənizlə saytınızı hücum edən şəxs kimi yoxlayır, tapdığımız boşluqları əhəmiyyət sırası ilə bildiririk.",
+  "mu_g": "Təhlükəsizlik testini etdiyimiz sayt:"
  },
  "ex": {
   "types": [

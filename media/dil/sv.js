@@ -252,7 +252,8 @@
   "hk_c4": "Begär offert med det här namnet",
   "hk_c5": "kontrolleras",
   "hz_6t": "Säkerhetstest (pentest)",
-  "hz_6d": "Med ert skriftliga tillstånd testar vi sajten som en angripare skulle göra och redovisar bristerna i viktighetsordning."
+  "hz_6d": "Med ert skriftliga tillstånd testar vi sajten som en angripare skulle göra och redovisar bristerna i viktighetsordning.",
+  "mu_g": "Sajt som vi har säkerhetstestat:"
  },
  "ex": {
   "types": [

@@ -252,7 +252,8 @@
   "hk_c4": "Demander un devis avec ce nom",
   "hk_c5": "vérification",
   "hz_6t": "Test de sécurité (pentest)",
-  "hz_6d": "Avec votre accord écrit, nous testons votre site comme le ferait un attaquant et classons les failles par ordre d’importance."
+  "hz_6d": "Avec votre accord écrit, nous testons votre site comme le ferait un attaquant et classons les failles par ordre d’importance.",
+  "mu_g": "Site dont nous avons testé la sécurité :"
  },
  "ex": {
   "types": [

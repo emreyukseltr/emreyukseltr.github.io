@@ -252,7 +252,8 @@
   "hk_c4": "Bu adla teklif isteyin",
   "hk_c5": "bakılıyor",
   "hz_6t": "Siber güvenlik testi (pentest)",
-  "hz_6d": "Yazılı izninizle sitenizi bir saldırgan gibi dener, bulduğumuz açıkları önem sırasıyla raporlarız."
+  "hz_6d": "Yazılı izninizle sitenizi bir saldırgan gibi dener, bulduğumuz açıkları önem sırasıyla raporlarız.",
+  "mu_g": "Siber güvenlik testini yaptığımız site:"
  },
  "ex": {
   "types": [

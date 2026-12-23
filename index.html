@@ -66,7 +66,7 @@ window.eyPick=function(){
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='13';/* media/dil dosyaları değişince artır */
+window.eyDV='14';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -782,6 +782,8 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .mson { margin-top: 1.3rem; }
   }
 
+  .mu-g { margin: clamp(1rem, 2.6svh, 2rem) 0 0; color: var(--muted); }
+  .mu-g a { display: inline-block; padding: .3rem 0; color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
   /* Hizmetler: çizgiyle ayrılan satırlar; satırın tamamı bağlantı */
   .hz { display: grid; gap: 1.6rem; }
   .hz > * { min-width: 0; }
@@ -1308,6 +1310,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </div>
         </article>
       </div>
+      <p class="mu-g"><span data-i18n="mu_g">Siber güvenlik testini yaptığımız site:</span> <a href="https://cafecapella.com" target="_blank" rel="noopener">Cafe Capella <span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
 
