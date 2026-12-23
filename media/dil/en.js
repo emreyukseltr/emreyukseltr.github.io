@@ -250,7 +250,9 @@
   "hk_c2": "taken",
   "hk_c3": "couldn’t check right now",
   "hk_c4": "Request a quote with this name",
-  "hk_c5": "checking"
+  "hk_c5": "checking",
+  "hz_6t": "Security testing (pentest)",
+  "hz_6d": "With your written permission we test your site the way an attacker would, then report the weaknesses in order of importance."
  },
  "ex": {
   "types": [

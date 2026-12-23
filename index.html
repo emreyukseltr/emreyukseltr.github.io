@@ -66,7 +66,7 @@ window.eyPick=function(){
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='12';/* media/dil dosyaları değişince artır */
+window.eyDV='13';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -797,7 +797,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .pak-l { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
   @media (min-width: 961px) {
     .hz { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(2.4rem, 6vw, 6rem); align-items: center; }
-    .hz-l a { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: 0 2rem; align-items: baseline; padding-block: clamp(.8rem, 2.7svh, 1.7rem); }
+    .hz-l a { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: 0 2rem; align-items: baseline; padding-block: clamp(.6rem, 2.1svh, 1.5rem); }
     .hz-l h3 { font-size: 1.32rem; }
   }
 
@@ -1645,6 +1645,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         <li><a href="/sitem-googleda-cikmiyor" data-hz="5"><h3 data-i18n="hz_3t">Google’da görünürlük (SEO)</h3><p data-i18n="hz_3d">Sitenizin Google’da okunmasını engelleyen sorunları bulur, sayfaları aranan konulara göre düzenleriz.</p></a></li>
         <li><a href="/web-sitesi-bakimi" data-hz="6"><h3 data-i18n="hz_4t">Yıllık bakım</h3><p data-i18n="hz_4d">Yedek, güncelleme, hız kontrolü ve küçük değişiklikler. İsteğe bağlıdır.</p></a></li>
         <li><a href="/web-sitesi-acilmiyor" data-hz="7"><h3 data-i18n="hz_5t">Arıza giderme</h3><p data-i18n="hz_5d">Açılmayan, yavaşlayan ya da formu çalışmayan sitenin sorununu bulur, gideririz.</p></a></li>
+        <li><a href="/siber-guvenlik-testi" data-hz="8"><h3 data-i18n="hz_6t">Siber güvenlik testi (pentest)</h3><p data-i18n="hz_6d">Yazılı izninizle sitenizi bir saldırgan gibi dener, bulduğumuz açıkları önem sırasıyla raporlarız.</p></a></li>
       </ul>
     </div>
   </section>
@@ -2656,7 +2657,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   form.addEventListener('reset', function () { setTimeout(function () { picked = -1; chips(); go(1, false); setPk(-1); }, 0); });
 
   /* "Bu paketi konuşalım" → paketi forma işle, ilgili ihtiyacı işaretle */
-  var PKTR = ['Tanıtım sayfası (7.500 TL)', 'Randevulu site (15.000 TL)', 'Panelli site (20.000 TL)', 'QR menü', 'Google İşletme Profili', 'Google’da görünürlük (SEO)', 'Yıllık bakım', 'Arıza giderme'];
+  var PKTR = ['Tanıtım sayfası (7.500 TL)', 'Randevulu site (15.000 TL)', 'Panelli site (20.000 TL)', 'QR menü', 'Google İşletme Profili', 'Google’da görünürlük (SEO)', 'Yıllık bakım', 'Arıza giderme', 'Siber güvenlik testi (pentest)'];
   var PKNEED = ['Tanıtım sitesi', 'Online randevu / rezervasyon', ''];
   var pkBox = document.getElementById('pkPick'), pkName = document.getElementById('pkName'), pkAt = -1;
   function pkLabel() { var b = document.querySelectorAll('.packs .pack h3, .hz-l h3')[pkAt]; return b ? b.textContent : PKTR[pkAt]; }

@@ -250,7 +250,9 @@
   "hk_c2": "alınmış",
   "hk_c3": "şu an bakılamadı",
   "hk_c4": "Bu adla teklif isteyin",
-  "hk_c5": "bakılıyor"
+  "hk_c5": "bakılıyor",
+  "hz_6t": "Siber güvenlik testi (pentest)",
+  "hz_6d": "Yazılı izninizle sitenizi bir saldırgan gibi dener, bulduğumuz açıkları önem sırasıyla raporlarız."
  },
  "ex": {
   "types": [

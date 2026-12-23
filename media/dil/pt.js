@@ -250,7 +250,9 @@
   "hk_c2": "ocupado",
   "hk_c3": "não foi possível verificar",
   "hk_c4": "Peça orçamento com este nome",
-  "hk_c5": "a verificar"
+  "hk_c5": "a verificar",
+  "hz_6t": "Teste de segurança (pentest)",
+  "hz_6d": "Com a sua autorização por escrito, testamos o site como um invasor faria e relatamos as falhas por ordem de importância."
  },
  "ex": {
   "types": [

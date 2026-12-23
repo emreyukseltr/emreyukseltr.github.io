@@ -250,7 +250,9 @@
   "hk_c2": "vergeben",
   "hk_c3": "derzeit nicht prüfbar",
   "hk_c4": "Mit diesem Namen anfragen",
-  "hk_c5": "wird geprüft"
+  "hk_c5": "wird geprüft",
+  "hz_6t": "Sicherheitstest (Pentest)",
+  "hz_6d": "Mit Ihrer schriftlichen Erlaubnis prüfen wir Ihre Website wie ein Angreifer und berichten die Schwachstellen nach Wichtigkeit."
  },
  "ex": {
   "types": [

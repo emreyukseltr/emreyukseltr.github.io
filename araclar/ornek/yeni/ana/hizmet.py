@@ -1,6 +1,6 @@
 # Hizmetler bölümü (20 dil) + paketlerdeki fiyat hesaplama bağlantısı. (python3 hizmet.py) Tekrar çalıştırılabilir.
 import json, re
-K = ['hz', 'hz_h', 'hz_s', 'hz_w'] + ['hz_%d%s' % (i, x) for i in range(1, 6) for x in 'td'] + ['pak_l']
+K = ['hz', 'hz_h', 'hz_s', 'hz_w'] + ['hz_%d%s' % (i, x) for i in range(1, 7) for x in 'td'] + ['pak_l']
 T = {
 'tr': ['Hizmetler', 'Web sitesinin yanında yaptığımız işler.', 'Her biri tek başına da alınabilir. Fiyatı, durumunuza baktıktan sonra yazılı veririz.', 'Sorularınızı doğrudan işi yapan ekip yanıtlar.',
  'QR menü', 'Misafir masadaki karekodu okutur, menü telefonunda açılır. Fiyatları kendiniz değiştirirsiniz.',
@@ -123,6 +123,30 @@ T = {
  '年間メンテナンス', 'バックアップ、更新、速度の確認、小さな変更。任意です。',
  '不具合の修理', 'サイトが開かない、遅い、フォームが動かない。原因を見つけて直します。', 'ご希望であれば、必要な項目を選んでご自身で料金を計算できます。'],
 }
+# 6. satır: güvenlik testi. Yazılı izin olmadan yapılmaz, metinlerde bu şart hep yazar.
+G = {
+ 'tr': ('Siber güvenlik testi (pentest)', 'Yazılı izninizle sitenizi bir saldırgan gibi dener, bulduğumuz açıkları önem sırasıyla raporlarız.'),
+ 'en': ('Security testing (pentest)', 'With your written permission we test your site the way an attacker would, then report the weaknesses in order of importance.'),
+ 'de': ('Sicherheitstest (Pentest)', 'Mit Ihrer schriftlichen Erlaubnis prüfen wir Ihre Website wie ein Angreifer und berichten die Schwachstellen nach Wichtigkeit.'),
+ 'nl': ('Beveiligingstest (pentest)', 'Met uw schriftelijke toestemming testen we uw site zoals een aanvaller dat zou doen en melden we de zwakke plekken op volgorde van belang.'),
+ 'fr': ('Test de sécurité (pentest)', 'Avec votre accord écrit, nous testons votre site comme le ferait un attaquant et classons les failles par ordre d’importance.'),
+ 'it': ('Test di sicurezza (pentest)', 'Con il suo consenso scritto proviamo il sito come farebbe un aggressore e riportiamo le falle in ordine di importanza.'),
+ 'es': ('Prueba de seguridad (pentest)', 'Con su permiso por escrito probamos su sitio como lo haría un atacante y le informamos de los fallos por orden de importancia.'),
+ 'pt': ('Teste de segurança (pentest)', 'Com a sua autorização por escrito, testamos o site como um invasor faria e relatamos as falhas por ordem de importância.'),
+ 'sv': ('Säkerhetstest (pentest)', 'Med ert skriftliga tillstånd testar vi sajten som en angripare skulle göra och redovisar bristerna i viktighetsordning.'),
+ 'pl': ('Test bezpieczeństwa (pentest)', 'Za Państwa pisemną zgodą sprawdzamy stronę tak, jak zrobiłby to atakujący, i opisujemy luki według ważności.'),
+ 'ro': ('Test de securitate (pentest)', 'Cu acordul dumneavoastră scris, testăm site-ul așa cum ar face-o un atacator și raportăm vulnerabilitățile în ordinea importanței.'),
+ 'bg': ('Тест за сигурност (pentest)', 'С ваше писмено разрешение изпробваме сайта така, както би го направил нападател, и описваме слабостите по важност.'),
+ 'el': ('Έλεγχος ασφάλειας (pentest)', 'Με τη γραπτή άδειά σας δοκιμάζουμε τη σελίδα όπως θα έκανε ένας εισβολέας και καταγράφουμε τα κενά κατά σειρά σημασίας.'),
+ 'ru': ('Проверка безопасности (пентест)', 'С вашего письменного разрешения проверяем сайт так, как это сделал бы злоумышленник, и описываем уязвимости по степени важности.'),
+ 'uk': ('Перевірка безпеки (пентест)', 'З вашого письмового дозволу перевіряємо сайт так, як це зробив би зловмисник, і описуємо вразливості за важливістю.'),
+ 'az': ('Təhlükəsizlik testi (pentest)', 'Yazılı icazənizlə saytınızı hücum edən şəxs kimi yoxlayır, tapdığımız boşluqları əhəmiyyət sırası ilə bildiririk.'),
+ 'ar': ('اختبار الأمان (pentest)', 'بإذن كتابي منكم نختبر موقعكم كما يفعل المهاجم، ثم نقدّم تقريرًا بالثغرات مرتّبةً حسب الأهمية.'),
+ 'fa': ('آزمون امنیت (pentest)', 'با اجازهٔ کتبی شما، سایت را همان\u200cگونه که یک مهاجم عمل می\u200cکند می\u200cآزماییم و ضعف\u200cها را به ترتیب اهمیت گزارش می\u200cدهیم.'),
+ 'zh': ('安全测试（渗透测试）', '经您书面许可，我们以攻击者的方式测试网站，并按重要程度报告发现的漏洞。'),
+ 'ja': ('セキュリティ診断（ペネトレーションテスト）', '書面での許可をいただいたうえで、攻撃者と同じ視点でサイトを検査し、見つかった弱点を重要度順に報告します。'),
+}
+for l in T: T[l][-1:-1] = G[l]
 R = '/home/user/emreyukseltr.github.io/'
 for l, v in T.items():
     assert len(v) == len(K), (l, len(v))
@@ -132,7 +156,7 @@ for l, v in T.items():
     open(p, 'w', encoding='utf-8').write(s[:i] + json.dumps(d, ensure_ascii=False, indent=1) + ';\n')
 assert len(T) == 20
 t = dict(zip(K, T['tr']))
-Y = ['/qr-menu', '/google-isletme-profili', '/sitem-googleda-cikmiyor', '/web-sitesi-bakimi', '/web-sitesi-acilmiyor']
+Y = ['/qr-menu', '/google-isletme-profili', '/sitem-googleda-cikmiyor', '/web-sitesi-bakimi', '/web-sitesi-acilmiyor', '/siber-guvenlik-testi']
 BOLUM = '''  <section class="block alt" id="hizmetler" aria-labelledby="hz-baslik">
     <div class="wrap hz">
       <div>
@@ -141,7 +165,7 @@ BOLUM = '''  <section class="block alt" id="hizmetler" aria-labelledby="hz-basli
         <p class="hz-w" data-i18n="hz_w">%(hz_w)s</p>
       </div>
       <ul class="hz-l">
-''' % t + ''.join('        <li><a href="%s" data-hz="%d"><h3 data-i18n="hz_%dt">%s</h3><p data-i18n="hz_%dd">%s</p></a></li>\n' % (Y[i - 1], i + 2, i, t['hz_%dt' % i], i, t['hz_%dd' % i]) for i in range(1, 6)) + '''      </ul>
+''' % t + ''.join('        <li><a href="%s" data-hz="%d"><h3 data-i18n="hz_%dt">%s</h3><p data-i18n="hz_%dd">%s</p></a></li>\n' % (Y[i - 1], i + 2, i, t['hz_%dt' % i], i, t['hz_%dd' % i]) for i in range(1, 7)) + '''      </ul>
     </div>
   </section>
 
@@ -161,7 +185,7 @@ CSS = '''  /* Hizmetler: çizgiyle ayrılan satırlar; satırın tamamı bağlan
   .pak-l { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
   @media (min-width: 961px) {
     .hz { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(2.4rem, 6vw, 6rem); align-items: center; }
-    .hz-l a { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: 0 2rem; align-items: baseline; padding-block: clamp(.8rem, 2.7svh, 1.7rem); }
+    .hz-l a { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: 0 2rem; align-items: baseline; padding-block: clamp(.6rem, 2.1svh, 1.5rem); }
     .hz-l h3 { font-size: 1.32rem; }
   }
 
@@ -187,7 +211,7 @@ if ilk:
                  ('data-i18n="sss_k">Sorular</a>\n    </nav>', 'data-i18n="sss_k">Sorular</a>\n      <a class="yal-tr" href="/rehber">Rehber</a>\n    </nav>'),
                  # yabancı dilde satır forma gider ve seçilen hizmeti işler; Türkçede anlatım sayfası açılır
                  ("    if (window.eyAdYaz) eyAdYaz();\n", "    each('[data-hz]', function (a) { a.eyL = a.eyL || a.getAttribute('href'); a.setAttribute('href', lang === 'tr' ? a.eyL : '#iletisim'); });\n    each('.yal-tr', function (a) { a.hidden = lang !== 'tr'; });\n    if (window.eyAdYaz) eyAdYaz();\n"),
-                 ("var PKTR = ['Tanıtım sayfası (7.500 TL)', 'Randevulu site (15.000 TL)', 'Panelli site (20.000 TL)'];", "var PKTR = ['Tanıtım sayfası (7.500 TL)', 'Randevulu site (15.000 TL)', 'Panelli site (20.000 TL)', 'QR menü', 'Google İşletme Profili', 'Google’da görünürlük (SEO)', 'Yıllık bakım', 'Arıza giderme'];"),
+                 ("var PKTR = ['Tanıtım sayfası (7.500 TL)', 'Randevulu site (15.000 TL)', 'Panelli site (20.000 TL)'];", "var PKTR = ['Tanıtım sayfası (7.500 TL)', 'Randevulu site (15.000 TL)', 'Panelli site (20.000 TL)', 'QR menü', 'Google İşletme Profili', 'Google’da görünürlük (SEO)', 'Yıllık bakım', 'Arıza giderme', 'Siber güvenlik testi (pentest)'];"),
                  ("function pkLabel() { var b = document.querySelectorAll('.packs .pack h3')[pkAt];", "function pkLabel() { var b = document.querySelectorAll('.packs .pack h3, .hz-l h3')[pkAt];"),
                  ("    pkBox.hidden = n < 0;\n", "    pkBox.hidden = n < 0; pkBox.firstElementChild.hidden = n > 2;  /* hizmette yalnız adı yazar */\n"),
                  ("  var clr = document.getElementById('pkClr');\n", "  Array.prototype.forEach.call(document.querySelectorAll('[data-hz]'), function (a) {\n    a.addEventListener('click', function () { if (a.getAttribute('href') === '#iletisim') setPk(+a.getAttribute('data-hz')); });\n  });\n  var clr = document.getElementById('pkClr');\n"),

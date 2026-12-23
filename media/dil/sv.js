@@ -250,7 +250,9 @@
   "hk_c2": "upptagen",
   "hk_c3": "kunde inte kontrolleras nu",
   "hk_c4": "Begär offert med det här namnet",
-  "hk_c5": "kontrolleras"
+  "hk_c5": "kontrolleras",
+  "hz_6t": "Säkerhetstest (pentest)",
+  "hz_6d": "Med ert skriftliga tillstånd testar vi sajten som en angripare skulle göra och redovisar bristerna i viktighetsordning."
  },
  "ex": {
   "types": [

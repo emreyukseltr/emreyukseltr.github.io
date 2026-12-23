@@ -13,7 +13,7 @@ IS=[('1',1,'Randevu ya da rezervasyon alsın','Gün, saat ve hizmet seçilir, ta
  ('2',1,'Her hizmetin ayrı sayfası olsun','Hizmetler, hakkımızda, galeri ve iletişim ayrı sayfalarda.'),
  ('3',2,'Ürün, menü ya da ilan göstersin','Liste, fotoğraf ve fiyatlar düzenli sayfalarda.'),
  ('4',2,'İçeriği kendimiz güncelleyelim','Fiyat ve fotoğrafı telefonunuzdaki panelden değiştirirsiniz.')]
-EK=[('a','İkinci dil','Yabancı müşteriniz varsa'),('b','Google İşletme Profili','Haritada doğru adres, saat ve fotoğraflar'),('c','Google’da görünürlük (SEO)','Sayfaların aranan konulara göre düzenlenmesi'),('d','Yıllık bakım','Yedek, güncelleme ve küçük değişiklikler'),('f','Sitede kartla ödeme','Banka ya da ödeme kuruluşuyla ayrıca sözleşme gerekir')]
+EK=[('a','İkinci dil','Yabancı müşteriniz varsa'),('b','Google İşletme Profili','Haritada doğru adres, saat ve fotoğraflar'),('c','Google’da görünürlük (SEO)','Sayfaların aranan konulara göre düzenlenmesi'),('d','Yıllık bakım','Yedek, güncelleme ve küçük değişiklikler'),('g','Siber güvenlik testi','Sitenizin açıkları izninizle aranır, raporlanır'),('f','Sitede kartla ödeme','Banka ya da ödeme kuruluşuyla ayrıca sözleşme gerekir')]
 def b(s):return re.sub(r'\*(.+?)\*',r'<b>\1</b>',e(s))
 def wa(t):return 'https://wa.me/905306284284?text='+urllib.parse.quote(t)
 def kimlik(s):
@@ -92,10 +92,10 @@ def yazi(x):
     return kabuk(u,x['h1']+(' | EY Studios' if len(x['h1'])<48 else ''),x['des'],x['h1'],ld,ic,ok('rehber.js'),x['ad'],alt=nav(x['il']))
 def rehber():
     L=[(x['slug'],x['h1'],x['kisa']) for x in R]+[('web-sitesi-fiyatlari','Web sitesi fiyatları ve hesaplayıcı','İhtiyacınızı işaretleyin; paket, fiyat ve teslim süresi hemen görünsün.')]
-    ic=f'''<div class="hero rh"><div class="wrap"><h1>Web siteniz için kısa rehberler</h1><p class="lede">Google, alan adı, bakım ve arıza hakkında en çok sorulanlar. Çoğu işi bu yazılarla kendiniz çözebilirsiniz.</p></div></div>
+    ic=f'''<div class="hero rh"><div class="wrap"><h1>Web siteniz için kısa rehberler</h1><p class="lede">Google, alan adı, bakım, güvenlik ve arıza hakkında en çok sorulanlar. Çoğu işi bu yazılarla kendiniz çözebilirsiniz.</p></div></div>
 <div class="lst"><div class="wrap"><ul>{''.join(f'<li><a href="/{s}"><h2>{e(h)}</h2><p>{b(k)}</p></a></li>' for s,h,k in L)}</ul></div></div>
 <section class="kap"><div class="wrap kg"><div><h2>Sorunuz burada yoksa bize yazın</h2><p>Sorunuzu işi yapan ekip yanıtlar.</p></div><div class="dgs"><a class="btn" href="{e(wa('Merhaba, bir sorum var.'))}">WhatsApp’tan sorun</a></div></div></section>'''
-    d='Google İşletme Profili, Google’da görünmeme, alan adı, bakım ve arıza hakkında kısa, uygulanabilir rehberler.'
+    d='Google İşletme Profili, Google’da görünmeme, alan adı, bakım, güvenlik ve arıza hakkında kısa, uygulanabilir rehberler.'
     ld=[{'@context':'https://schema.org','@type':'CollectionPage','name':'Rehber','url':SITE+'/rehber','description':d}]
     return kabuk('/rehber','Web sitesi rehberi | EY Studios',d,'Web siteniz için kısa rehberler',ld,ic,'','Rehber',tip='website',alt='')
 pd=open(K+'/pide.html',encoding='utf-8').read()

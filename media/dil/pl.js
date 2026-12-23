@@ -250,7 +250,9 @@
   "hk_c2": "zajęta",
   "hk_c3": "nie udało się sprawdzić",
   "hk_c4": "Poproś o ofertę z tą nazwą",
-  "hk_c5": "sprawdzanie"
+  "hk_c5": "sprawdzanie",
+  "hz_6t": "Test bezpieczeństwa (pentest)",
+  "hz_6d": "Za Państwa pisemną zgodą sprawdzamy stronę tak, jak zrobiłby to atakujący, i opisujemy luki według ważności."
  },
  "ex": {
   "types": [

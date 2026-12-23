@@ -250,7 +250,9 @@
   "hk_c2": "déjà pris",
   "hk_c3": "vérification impossible",
   "hk_c4": "Demander un devis avec ce nom",
-  "hk_c5": "vérification"
+  "hk_c5": "vérification",
+  "hz_6t": "Test de sécurité (pentest)",
+  "hz_6d": "Avec votre accord écrit, nous testons votre site comme le ferait un attaquant et classons les failles par ordre d’importance."
  },
  "ex": {
   "types": [

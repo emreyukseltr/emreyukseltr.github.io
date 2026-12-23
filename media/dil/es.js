@@ -250,7 +250,9 @@
   "hk_c2": "ocupado",
   "hk_c3": "no se pudo comprobar",
   "hk_c4": "Pida presupuesto con este nombre",
-  "hk_c5": "comprobando"
+  "hk_c5": "comprobando",
+  "hz_6t": "Prueba de seguridad (pentest)",
+  "hz_6d": "Con su permiso por escrito probamos su sitio como lo haría un atacante y le informamos de los fallos por orden de importancia."
  },
  "ex": {
   "types": [

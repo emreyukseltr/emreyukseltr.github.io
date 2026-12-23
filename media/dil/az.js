@@ -250,7 +250,9 @@
   "hk_c2": "tutulub",
   "hk_c3": "hazırda yoxlanmadı",
   "hk_c4": "Bu adla təklif istəyin",
-  "hk_c5": "yoxlanılır"
+  "hk_c5": "yoxlanılır",
+  "hz_6t": "Təhlükəsizlik testi (pentest)",
+  "hz_6d": "Yazılı icazənizlə saytınızı hücum edən şəxs kimi yoxlayır, tapdığımız boşluqları əhəmiyyət sırası ilə bildiririk."
  },
  "ex": {
   "types": [

@@ -250,7 +250,9 @@
   "hk_c2": "ocupat",
   "hk_c3": "nu s-a putut verifica",
   "hk_c4": "Cereți ofertă cu acest nume",
-  "hk_c5": "se verifică"
+  "hk_c5": "se verifică",
+  "hz_6t": "Test de securitate (pentest)",
+  "hz_6d": "Cu acordul dumneavoastră scris, testăm site-ul așa cum ar face-o un atacator și raportăm vulnerabilitățile în ordinea importanței."
  },
  "ex": {
   "types": [

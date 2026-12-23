@@ -250,7 +250,9 @@
   "hk_c2": "occupato",
   "hk_c3": "ora non verificabile",
   "hk_c4": "Chieda un preventivo con questo nome",
-  "hk_c5": "controllo in corso"
+  "hk_c5": "controllo in corso",
+  "hz_6t": "Test di sicurezza (pentest)",
+  "hz_6d": "Con il suo consenso scritto proviamo il sito come farebbe un aggressore e riportiamo le falle in ordine di importanza."
  },
  "ex": {
   "types": [
