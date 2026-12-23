@@ -2,6 +2,8 @@ export const $ = (s, k = document) => k.querySelector(s);
 const K = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const kac = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => K[c]);
 export const para = (k) => (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: k % 100 ? 2 : 0, maximumFractionDigits: 2 }) + ' TL';
+/** Ürün fotoğrafının adresi; küçük olan listelerde kullanılır. */
+export const fotoYolu = (id, kucuk) => window.vdFoto?.(id) || '/vitrinac/foto/' + (kucuk ? 'k/' : '') + id + '.webp';
 export async function iste(yol, { y = 'GET', g, ham, tur, ek } = {}) {
   let c;
   try {

@@ -1,5 +1,5 @@
-import { $, kac, para, iste, form, kanit } from './ortak.js?v=4b03a1';
-import { karekod } from './karekod.js?v=4b03a1';
+import { $, kac, para, iste, form, kanit, fotoYolu } from './ortak.js?v=950ebd';
+import { karekod } from './karekod.js?v=950ebd';
 const kok = $('#uygulama'), DURUM = { yeni: 'Yeni', hazirlaniyor: 'Hazırlanıyor', kargoda: 'Kargoda', teslim: 'Teslim edildi', iptal: 'İptal' };
 const SONRA = { yeni: ['hazirlaniyor', 'Hazırlamaya başladım'], hazirlaniyor: ['kargoda', 'Kargoya verdim'], kargoda: ['teslim', 'Teslim edildi'] };
 const ODEME = { havale: 'Havale ya da EFT', kapida: 'Kapıda ödeme', konus: 'Kararlaştırılacak' };
@@ -139,10 +139,58 @@ function siparisler(k) {
   k.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => acik[d.open ? 'add' : 'delete'](+d.dataset.id)));
 }
 let azU = false;
+const sayac = (x, ad) => `<span class="adet" data-sec="${x.id}"><button type="button" data-stok="-1" aria-label="${kac(ad)} stoğunu azalt"${x.stok ? '' : ' disabled'}>−</button><output${x.stok < 3 ? ' class="az"' : ''}>${x.stok}</output><button type="button" data-stok="1" aria-label="${kac(ad)} stoğunu artır">+</button></span>`;
+const satir = (u, i) => { const tek = u.secenekler.length === 1; return `<li data-id="${u.id}" data-ara="${kac(duz(u.ad + ' ' + u.kategori))}">${u.fotolar[0] ? `<img src="${fotoYolu(u.fotolar[0], true)}" alt="" loading="lazy">` : `<span class="foto-yok">${kac(u.ad[0])}</span>`}<div><b>${kac(u.ad)}</b><button type="button" class="f-duz" data-fiyat="${u.id}" aria-label="${kac(u.ad)} fiyatını değiştir">${para(u.son)}</button><small>${[u.indirim != null && `indirimden önce ${para(u.onceki)}`, u.gizli && 'mağazada gizli'].filter(Boolean).join(', ')}</small></div>
+  <div class="u-stok">${tek ? `<span class="et">Stok</span>${sayac(u.secenekler[0], u.ad)}` : `<details${acikS.has(u.id) ? ' open' : ''}><summary>Stok <b>${u.secenekler.reduce((a, x) => a + x.stok, 0)}</b></summary><ul>${u.secenekler.map((x) => `<li><span>${kac(x.ad)}</span>${sayac(x, `${u.ad} ${x.ad}`)}</li>`).join('')}</ul></details>`}</div>
+  <div class="u-is">${i && !azU ? `<button class="ince" data-basa="${u.id}" aria-label="${kac(u.ad)} başa al">Başa al</button>` : ''}${u.fotolar[0] ? `<button class="ince" data-hikaye="${u.id}" aria-label="${kac(u.ad)} için paylaşım görseli">Paylaş</button>` : ''}<button class="d acik" data-duzenle="${u.id}" aria-label="${kac(u.ad)} düzenle">Düzenle</button></div></li>`; };
+const acikS = new Set();
 function urunler(k) {
   k.className = 'p-ana ic';
-  k.innerHTML = `<div class="bas"><h1>Ürünler</h1><button class="d" data-i="yeniUrun">Ürün ekle</button></div>${D.urunler.length > 8 ? '<input class="ara" type="search" id="araU" placeholder="Ürün ara" aria-label="Ürünlerde ara">' : ''}${azU ? `<div class="suz"><button data-i="azKapat" aria-pressed="true">Stoğu azalanlar</button><button data-i="azKapat" aria-pressed="false">Hepsi</button></div>` : ''}${D.urunler.length ? `<ul class="u-liste">${(azU ? azalan() : D.urunler).map((u, i) => { const t = u.secenekler.reduce((a, s) => a + s.stok, 0); return `<li data-ara="${kac(duz(u.ad + ' ' + u.kategori))}">${u.fotolar[0] ? `<img src="/vitrinac/foto/k/${u.fotolar[0]}.webp" alt="" loading="lazy">` : `<span class="foto-yok">${kac(u.ad[0])}</span>`}<div><b>${kac(u.ad)}</b><small>${u.indirim != null ? `<s>${para(u.onceki)}</s> ${para(u.indirim)}, indirimde` : para(u.fiyat)}${u.gizli ? ', mağazada gizli' : ''}</small><small${t < 3 ? ' class="az"' : ''}>${t ? `Stok ${t}` : 'Tükendi'}${t && u.secenekler.length > 1 && u.secenekler.some((s) => !s.stok) ? `, biten: ${kac(u.secenekler.filter((s) => !s.stok).map((s) => s.ad).join(', '))}` : ''}</small></div><div class="u-is">${i && !azU ? `<button class="ince" data-basa="${u.id}" aria-label="${kac(u.ad)} başa al">Başa al</button>` : ''}<button class="d acik" data-duzenle="${u.id}" aria-label="${kac(u.ad)} düzenle">Düzenle</button></div></li>`; }).join('')}</ul>` : '<p>Henüz ürün yok. Bir fotoğraf, ad ve fiyat yeter.</p>'}`;
-  $('#araU')?.addEventListener('input', (e) => { const a = duz(e.target.value).trim(); k.querySelectorAll('.u-liste li').forEach((l) => { l.hidden = !l.dataset.ara.includes(a); }); });
+  k.innerHTML = `<div class="bas"><h1>Ürünler</h1><div class="dugmeler"><label class="d acik yukle-d"><span>Fotoğraflardan ekle</span><input type="file" accept="image/*" multiple id="topluF" aria-label="Fotoğraflardan toplu ürün ekle"></label><button class="d" data-i="yeniUrun">Ürün ekle</button></div></div>${D.urunler.length > 8 ? '<input class="ara" type="search" id="araU" placeholder="Ürün ara" aria-label="Ürünlerde ara">' : ''}${azU ? `<div class="suz"><button data-i="azKapat" aria-pressed="true">Stoğu azalanlar</button><button data-i="azKapat" aria-pressed="false">Hepsi</button></div>` : ''}${D.urunler.length ? `<ul class="u-liste">${(azU ? azalan() : D.urunler).map(satir).join('')}</ul>` : '<p>Henüz ürün yok. Telefonunuzdaki fotoğrafları seçin, adını ve fiyatını yazın, hepsi birden mağazaya girsin.</p>'}`;
+  $('#araU')?.addEventListener('input', (e) => { const a = duz(e.target.value).trim(); k.querySelectorAll('.u-liste>li').forEach((l) => { l.hidden = !l.dataset.ara.includes(a); }); });
+  $('#topluF').addEventListener('change', (e) => { if (e.target.files.length) topluFormu([...e.target.files].slice(0, 20)); });
+  k.querySelectorAll('.u-stok details').forEach((e) => e.addEventListener('toggle', () => acikS[e.open ? 'add' : 'delete'](+e.closest('li').dataset.id)));
+}
+/* Stok düğmesine art arda basılınca tek istek gider. */
+const bekleyenS = new Map();
+function stokBas(b) {
+  const e = b.closest('.adet'), id = +e.dataset.sec, f = +b.dataset.stok, u = D.urunler.find((x) => x.secenekler.some((y) => y.id === id)), x = u.secenekler.find((y) => y.id === id); if (x.stok + f < 0) return;
+  x.stok += f; const yaz = () => { document.querySelectorAll(`.adet[data-sec="${id}"]`).forEach((k) => { const o = $('output', k); o.textContent = x.stok; o.classList.toggle('az', x.stok < 3); $('[data-stok="-1"]', k).disabled = !x.stok; }); const t = e.closest('details') && $('summary b', e.closest('details')); if (t) t.textContent = u.secenekler.reduce((a, y) => a + y.stok, 0); }; yaz();
+  const n = bekleyenS.get(id) || { fark: 0 }; n.fark += f; clearTimeout(n.z); bekleyenS.set(id, n);
+  n.z = setTimeout(async () => { bekleyenS.delete(id); if (!n.fark) return; try { x.stok = (await iste('/api/stok/' + id, { y: 'POST', g: { fark: n.fark } })).stok; yaz(); bildir(`${u.ad}: stok ${x.stok}.`); } catch (h) { x.stok -= n.fark; yaz(); hata(h); } }, 700);
+}
+/* Fiyata dokununca yerinde yazılır. İndirimdeki üründe indirimli fiyat değişir. */
+function fiyatDuz(b) {
+  const u = D.urunler.find((x) => x.id === +b.dataset.fiyat), i = document.createElement('input'); i.className = 'f-in'; i.inputMode = 'decimal'; i.maxLength = 12; i.value = yazKurus(u.son); i.setAttribute('aria-label', `${u.ad} fiyatı (TL)`); b.replaceWith(i); i.focus(); i.select();
+  let bitti = false; const bit = async (kaydet) => {
+    if (bitti) return; bitti = true; const y = kurus(i.value); if (!kaydet || y === u.son) return i.replaceWith(b); if (!y || y < 100) { bildir('Fiyatı 1.250 ya da 99,90 gibi yazın.', true); return i.replaceWith(b); }
+    try { await iste('/api/urun/' + u.id, { y: 'PUT', g: { ad: u.ad, aciklama: u.aciklama, kategori: u.kategori, fiyat: u.indirim == null ? y : u.fiyat, indirim: u.indirim == null ? null : y, fotolar: u.fotolar, gizli: !!u.gizli, secenekler: u.secenekler.map(({ id, ad, stok }) => ({ id, ad, stok })) } }); const s = scrollY; await yukle(); ciz(); scrollTo(0, s); bildir(`${u.ad}: ${para(y)}.`); } catch (h) { i.replaceWith(b); hata(h); }
+  };
+  i.addEventListener('blur', () => bit(true)); i.addEventListener('keydown', (e) => { if (e.key === 'Enter') bit(true); if (e.key === 'Escape') bit(false); });
+}
+/* Toplu ekleme: her fotoğraf bir ürün olur, yalnızca adı ve fiyatı yazılır. */
+function topluFormu(dosyalar) {
+  $('main', kok).classList.add('formda'); const k = $('#ic'), l = dosyalar.map((f) => ({ f, u: URL.createObjectURL(f) }));
+  k.innerHTML = `<form class="kart" novalidate><h1>${l.length} ürün ekleyin</h1><p>Her fotoğraf ayrı bir ürün olur. Açıklama, indirim ve beden gibi ayrıntıları sonra ekleyebilirsiniz.</p><div class="alan"><label for="t-kat">Hepsinin kategorisi (isteğe bağlı)</label><input id="t-kat" name="kategori" maxlength="30" list="katlar"><datalist id="katlar">${[...new Set(D.urunler.map((x) => x.kategori).filter(Boolean))].map((x) => `<option value="${kac(x)}">`).join('')}</datalist></div>
+  <ol class="toplu">${l.map((x, i) => `<li data-t="${i}"><button type="button" class="t-f" data-tduz="${i}" aria-label="${i + 1}. fotoğrafı düzelt"><img alt=""><span>Düzelt</span></button><div class="alan"><label for="ta${i}">Ürün adı</label><input id="ta${i}" name="ad${i}" required minlength="2" maxlength="80" enterkeyhint="next"></div><div class="alan"><label for="tf${i}">Fiyat (TL)</label><input id="tf${i}" name="fiyat${i}" inputmode="decimal" required maxlength="12" enterkeyhint="next"></div><div class="alan"><label for="ts${i}">Adet</label><input id="ts${i}" name="stok${i}" type="number" inputmode="numeric" min="0" max="99999" value="1" required></div><button type="button" class="ince" data-tsil="${i}">Çıkar</button></li>`).join('')}</ol>
+  <p class="hata" role="alert" hidden></p><div class="dugmeler"><button class="d buyuk">Hepsini mağazaya koy</button><button class="d acik" type="button" data-tsil="hepsi">Vazgeç</button></div></form>`;
+  k.querySelectorAll('.toplu img').forEach((i, n) => { i.src = l[n].u; }); const f = $('form', k);
+  f.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return; e.preventDefault(); const a = [...f.querySelectorAll('.toplu input:not([type=number])')], s = a[a.indexOf(e.target) + 1]; if (s) s.focus(); else $('.buyuk', f).focus(); });
+  f.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return; const n = b.dataset.tsil;
+    if (n === 'hepsi') return icerik();
+    if (n) { l[n] = null; b.closest('li').remove(); const kac_ = l.filter(Boolean).length; if (!kac_) return icerik(); $('h1', f).textContent = `${kac_} ürün ekleyin`; }
+    if (b.dataset.tduz) try { const x = l[b.dataset.tduz], y = await (await import('./fotoduzen.js?v=950ebd')).fotoDuzenle(x.f); if (y) { x.f = y; $('img', b).src = x.u = URL.createObjectURL(y); } } catch (h) { hata(h); }
+  });
+  form(f, async () => {
+    const g = l.map((x, i) => x && { x, i, ad: f['ad' + i].value.trim(), fiyat: kurus(f['fiyat' + i].value), stok: Number(f['stok' + i].value) }).filter(Boolean), kotu = g.find((y) => !y.fiyat || y.fiyat < 100);
+    if (kotu) { f['fiyat' + kotu.i].focus(); throw new Error(`“${kotu.ad}” için fiyatı 1.250 ya da 99,90 gibi yazın.`); }
+    const d = $('.buyuk', f); let n = 0;
+    try { for (const y of g.toReversed()) { d.textContent = `Ekleniyor ${++n}/${g.length}`; await iste('/api/urun', { y: 'POST', g: { ad: y.ad, aciklama: '', kategori: f.kategori.value, fiyat: y.fiyat, indirim: null, fotolar: [await fotoGonder(y.x.f)], gizli: false, secenekler: [{ ad: '', stok: y.stok }] } }); l[y.i] = null; $(`[data-t="${y.i}"]`, f).remove(); } }
+    catch (h) { d.textContent = 'Kalanları mağazaya koy'; await yukle(); throw h; }
+    await yukle(); ciz(); scrollTo(0, 0); bildir(`${g.length} ürün mağazaya girdi.`);
+  });
+  scrollTo(0, 0); $('#ta0', k)?.focus({ preventScroll: true });
 }
 
 /* Fotoğraf telefonda küçültülür: en uzun kenar 1400 px, en fazla 400 KB; liste için bir de 640 px'lik hâli gider. */
@@ -175,7 +223,7 @@ function urunFormu(u) {
   <label class="onay"><input type="checkbox" name="gizli"${y.gizli ? ' checked' : ''}><span>Mağazada gizle</span></label>
   <p class="hata" role="alert" hidden></p><div class="dugmeler"><button class="d buyuk">Kaydet</button><button class="d acik" type="button" data-e="vazgec">Vazgeç</button>${u && D.urunler[0].id !== u.id ? `<button class="d acik" type="button" data-basa="${u.id}">Listenin başına al</button>` : ''}${u ? '<button class="d kirmizi" type="button" data-e="sil">Ürünü sil</button>' : ''}</div></form>`;
   const f = $('form', k), fk = $('.fotolar', f), sk = $('.sec', f);
-  const fCiz = () => { fk.innerHTML = y.fotolar.map((x, i) => `<div><img src="/vitrinac/foto/k/${x}.webp" alt="Fotoğraf ${i + 1}"><button type="button" data-fsil="${i}">Kaldır</button></div>`).join('') + (y.fotolar.length < 6 ? '<label class="yukle"><span>Fotoğraf ekle</span><input type="file" accept="image/*" multiple aria-label="Fotoğraf ekle"></label>' : ''); };
+  const fCiz = () => { fk.innerHTML = y.fotolar.map((x, i) => `<div><button type="button" class="t-f" data-fduz="${i}" aria-label="Fotoğraf ${i + 1}, düzelt"><img src="${fotoYolu(x, true)}" alt=""><span>Düzelt</span></button><button type="button" data-fsil="${i}">Kaldır</button></div>`).join('') + (y.fotolar.length < 6 ? '<label class="yukle"><span>Fotoğraf ekle</span><input type="file" accept="image/*" multiple aria-label="Fotoğraf ekle"></label>' : ''); };
   const sOku = () => sk.querySelectorAll('[data-n]').forEach((r) => { const s = y.secenekler[r.dataset.n]; if ($('.sad', r)) s.ad = $('.sad', r).value; s.stok = $('.sst', r).value === '' ? NaN : Number($('.sst', r).value); });
   const sCiz = () => { const cok = y.secenekler.length > 1 || y.secenekler[0].ad || y.cok; sk.innerHTML = y.secenekler.map((s, i) => `<div data-n="${i}" class="${cok ? '' : 'tek'}">${cok ? `<div class="alan"><label for="sa${i}">Seçenek</label><input id="sa${i}" class="sad" maxlength="24" placeholder="S, 38, Kırmızı…" value="${kac(s.ad)}"></div>` : ''}<div class="alan"><label for="ss${i}">Adet</label><input id="ss${i}" class="sst" type="number" inputmode="numeric" min="0" max="99999" step="1" required value="${Number.isNaN(s.stok) ? '' : s.stok}"></div>${cok ? `<button type="button" class="ince" data-ssil="${i}" aria-label="Seçeneği kaldır">Kaldır</button>` : ''}</div>`).join(''); };
   fCiz(); sCiz();
@@ -186,7 +234,8 @@ function urunFormu(u) {
   });
   f.addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.fsil) { y.fotolar.splice(+b.dataset.fsil, 1); fCiz(); }
+    if (b.dataset.fduz) { const n = +b.dataset.fduz; try { const r = await (await import('./fotoduzen.js?v=950ebd')).fotoDuzenle(b.querySelector('img').src.startsWith('data:') ? b.querySelector('img').src : fotoYolu(y.fotolar[n])); if (r) { y.fotolar[n] = await fotoGonder(r); fCiz(); bildir('Fotoğraf düzeldi. Kaydetmeyi unutmayın.'); } } catch (h) { hata(h); } }
+    else if (b.dataset.fsil) { y.fotolar.splice(+b.dataset.fsil, 1); fCiz(); }
     else if (b.dataset.ssil) { sOku(); y.secenekler.splice(+b.dataset.ssil, 1); if (!y.secenekler.length) { y.secenekler = [{ ad: '', stok: 1 }]; y.cok = false; } sCiz(); }
     else if (b.dataset.e === 'sec') { sOku(); if (y.secenekler.length === 1 && !y.secenekler[0].ad && !y.cok) y.cok = true; else if (y.secenekler.length < 20) y.secenekler.push({ ad: '', stok: 1 }); sCiz(); [...sk.querySelectorAll('.sad')].at(-1).focus(); }
     else if (b.dataset.e === 'vazgec') icerik();
@@ -208,12 +257,14 @@ function magaza(k) {
   const m = D.magaza, a = (ad, et, d = '', ek = '', ip = '') => `<div class="alan"><label for="m-${ad}">${et}</label><input id="m-${ad}" name="${ad}" value="${kac(d)}" ${ek}>${ip ? `<small>${ip}</small>` : ''}</div>`, kutu = (ad, et, d) => `<label class="onay"><input type="checkbox" name="${ad}"${d ? ' checked' : ''}><span>${et}</span></label>`;
   k.className = 'p-ana ic';
   k.innerHTML = `<h1>Mağazam</h1>
-  <form class="kart" data-f="gorunum" novalidate><h2>Görünüm</h2>${a('ad', 'Mağaza adı', m.ad, 'required minlength="2" maxlength="40"')}${a('slogan', 'Kısa tanıtım', m.slogan, 'maxlength="120"', 'Mağazanın en üstünde, adınızın altında görünür.')}${a('duyuru', 'Duyuru şeridi (isteğe bağlı)', m.duyuru, 'maxlength="140"', 'Bütün sayfaların en üstünde görünür. Örneğin: Bayram boyunca kargo çıkışı yok.')}
-  <div class="alan"><label for="m-hakkinda">Mağaza hakkında (isteğe bağlı)</label><textarea id="m-hakkinda" name="hakkinda" maxlength="1200" placeholder="Ne yaptığınızı ve nasıl çalıştığınızı birkaç cümleyle anlatın.">${kac(m.hakkinda)}</textarea></div>
+  <form class="kart gorunum" data-f="gorunum" novalidate><h2>Görünüm</h2><div class="onizle"><div class="telefon"><iframe title="Mağazanızın telefondaki görünümü" src="${adres()}?onizle=${m.acilis}" tabindex="-1"></iframe></div><small>Seçtikleriniz burada hemen görünür, kaydedince mağazanıza geçer.</small></div><div class="g-alan">
+  <fieldset><legend>Açılış</legend><div class="renkler acilis-s">${[['doner', 'Döner vitrin'], ['kapak', 'Kapak fotoğrafı'], ['sade', 'Sade']].map(([r, t]) => `<label class="y"><input type="radio" name="acilis" value="${r}"${m.acilis === r ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div><small id="acilisNot"></small></fieldset>
   <fieldset><legend>Renk</legend><div class="renkler">${[['zeytin', 'Zeytin'], ['gul', 'Gül'], ['deniz', 'Deniz'], ['toprak', 'Toprak'], ['gece', 'Gece'], ['sade', 'Sade']].map(([r, t]) => `<label data-r="${r}"><input type="radio" name="renk" value="${r}"${m.renk === r ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>
   <fieldset><legend>Yazı tipi</legend><div class="renkler">${[['sade', 'Sade', ''], ['vitrin', 'Vitrin', 'vitrinf']].map(([r, t, s]) => `<label class="y"><input type="radio" name="yazi" value="${r}"${m.yazi === r ? ' checked' : ''}><span class="${s}">${t}</span></label>`).join('')}</div></fieldset>
+  ${a('ad', 'Mağaza adı', m.ad, 'required minlength="2" maxlength="40"')}${a('slogan', 'Kısa tanıtım', m.slogan, 'maxlength="120"', 'Mağazanın en üstünde, adınızın altında görünür.')}${a('duyuru', 'Duyuru şeridi (isteğe bağlı)', m.duyuru, 'maxlength="140"', 'Bütün sayfaların en üstünde görünür. Örneğin: Bayram boyunca kargo çıkışı yok.')}
+  <div class="alan"><label for="m-hakkinda">Mağaza hakkında (isteğe bağlı)</label><textarea id="m-hakkinda" name="hakkinda" maxlength="1200" placeholder="Ne yaptığınızı ve nasıl çalıştığınızı birkaç cümleyle anlatın.">${kac(m.hakkinda)}</textarea></div>
   <div class="alan"><b>Kapak fotoğrafı (isteğe bağlı)</b>${m.kapak ? `<img class="kapak-o" src="/vitrinac/foto/${m.kapak}.webp" alt="Kapak">` : ''}<label class="yukle genis"><span id="kapakYazi">${m.kapak ? 'Kapağı değiştir' : 'Kapak ekle'}</span><input type="file" accept="image/*" id="kapak" aria-label="Kapak fotoğrafı"></label>${m.kapak ? '<button class="ince" type="button" data-i="kapakSil">Kapağı kaldır</button>' : ''}</div>
-  <p class="hata" role="alert" hidden></p><button class="d">Görünümü kaydet</button></form>
+  <p class="hata" role="alert" hidden></p><button class="d">Görünümü kaydet</button></div></form>
   <form class="kart" data-f="iletisim" novalidate><h2>İletişim ve satıcı</h2><div class="yan">${a('whatsapp', 'WhatsApp numarası', m.whatsapp && '+' + m.whatsapp, 'type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="05…"')}${a('instagram', 'Instagram (isteğe bağlı)', m.instagram, 'maxlength="80" autocapitalize="none"')}${a('sehir', 'İlçe ve şehir', m.sehir, 'maxlength="40"')}</div>
   ${a('satici_ad', 'Satıcının adı ya da unvanı', m.satici_ad, 'maxlength="120"', 'Müşterileriniz “Satıcı, teslimat ve iade” sayfasında görür.')}${a('satici_adres', 'Satıcı adresi', m.satici_adres, 'maxlength="250"')}<div class="yan">${a('satici_eposta', 'Satıcı e-postası', m.satici_eposta, 'type="email" inputmode="email" maxlength="120"')}${a('satici_vergi', 'Vergi dairesi ve numarası', m.satici_vergi, 'maxlength="80"', 'Şahıs şirketiyseniz T.C. kimlik numaranızı yazmadan önce mali müşavirinize danışın.')}</div>
   <p class="hata" role="alert" hidden></p><button class="d">Bilgileri kaydet</button></form>
@@ -230,7 +281,7 @@ function magaza(k) {
   // Uzun ayarlar başlık başlık açılır; kaydedince açık olan açık kalır.
   k.querySelectorAll('.kart').forEach((e) => { const d = document.createElement('details'), s = document.createElement('summary'), h = $('h2', e), ad = h.textContent; d.className = 'kart-d'; d.open = acikK.has(ad); s.append(h); e.before(d); d.append(s, e); d.addEventListener('toggle', () => acikK[d.open ? 'add' : 'delete'](ad)); });
   const kaydet = async (g, soz) => { await iste('/api/magaza', { y: 'PUT', g }); const y = scrollY; await yukle(); ciz(); scrollTo(0, y); bildir(soz); };
-  const oku = { gorunum: (f) => ({ ad: f.ad.value, slogan: f.slogan.value, duyuru: f.duyuru.value, hakkinda: f.hakkinda.value, renk: f.renk.value, yazi: f.yazi.value }), iletisim: (f) => Object.fromEntries(['whatsapp', 'instagram', 'sehir', 'satici_ad', 'satici_adres', 'satici_eposta', 'satici_vergi'].map((x) => [x, f[x].value])), adres: (f) => ({ kisa_ad: f.kisa_ad.value }),
+  const oku = { gorunum: (f) => ({ ad: f.ad.value, slogan: f.slogan.value, duyuru: f.duyuru.value, hakkinda: f.hakkinda.value, renk: f.renk.value, yazi: f.yazi.value, acilis: f.acilis.value }), iletisim: (f) => Object.fromEntries(['whatsapp', 'instagram', 'sehir', 'satici_ad', 'satici_adres', 'satici_eposta', 'satici_vergi'].map((x) => [x, f[x].value])), adres: (f) => ({ kisa_ad: f.kisa_ad.value }),
     teslim: (f) => { const kargo = kurus(f.kargo.value || 0), kargo_limit = kurus(f.kargo_limit.value || 0); if (kargo == null || kargo_limit == null) throw new Error('Kargo tutarını 89,90 gibi yazın.'); return { gonder: f.gonder.checked, gelal: f.gelal.checked, gelal_bilgi: f.gelal_bilgi.value, kargo, kargo_limit, teslim: f.teslim.value, iade: f.iade.value }; },
     odeme: (f) => ({ havale: f.havale.checked, iban: f.iban.value, iban_ad: f.iban_ad.value, kapida: f.kapida.checked }) };
   k.querySelectorAll('[data-bagli]').forEach((e) => { const c = e.closest('form')[e.dataset.bagli], u = () => { e.hidden = !c.checked; }; c.addEventListener('change', u); u(); });
@@ -238,11 +289,15 @@ function magaza(k) {
     if (f.dataset.f !== 'sifre') return kaydet(oku[f.dataset.f](f), 'Kaydedildi.');
     const e = D.hesap.eposta; await iste('/api/sifre', { y: 'POST', g: { eski: await kanit(e, f.eski.value), kanit: await kanit(e, f.yeni.value) } }); f.reset(); bildir('Şifreniz değişti.');
   }));
-  $('#kapak').addEventListener('change', async (e) => { if (!e.target.files[0]) return; $('#kapakYazi').textContent = 'Yükleniyor…'; try { await kaydet({ kapak: await fotoGonder(e.target.files[0]) }, 'Kapak değişti.'); } catch (h) { $('#kapakYazi').textContent = 'Kapak ekle'; hata(h); } });
+  // Canlı önizleme: çerçevedeki mağaza aynı adreste olduğu için doğrudan boyanır.
+  const gf = $('.gorunum', k), cr = $('iframe', gf), not = $('#acilisNot'), notYaz = () => { const n = D.urunler.filter((u) => !u.gizli && u.fotolar[0] && u.secenekler.some((x) => x.stok)).length; not.textContent = gf.acilis.value === 'doner' && n < 4 ? `Döner vitrin en az 4 fotoğraflı ürünle açılır, şu an ${n} var.` : gf.acilis.value === 'kapak' && !m.kapak ? 'Önce aşağıdan bir kapak fotoğrafı ekleyin.' : ''; };
+  const boya = () => { const b = cr.contentDocument; if (!b?.body) return; b.documentElement.dataset.renk = gf.renk.value; b.documentElement.dataset.yazi = gf.yazi.value; const h = b.querySelector('h1'), p = b.querySelector('.a-ad p,.kapak p'), ust = b.querySelector('.m-ad'); if (h) h.textContent = gf.ad.value || ' '; if (ust) ust.textContent = gf.ad.value; if (p) p.textContent = gf.slogan.value; };
+  cr.addEventListener('load', boya); gf.addEventListener('input', (e) => { if (e.target.name === 'acilis') { cr.src = `${adres()}?onizle=${gf.acilis.value}`; notYaz(); } else boya(); }); notYaz();
+  $('#kapak').addEventListener('change', async (e) => { if (!e.target.files[0]) return; $('#kapakYazi').textContent = 'Yükleniyor…'; try { await kaydet({ kapak: await fotoGonder(e.target.files[0]), acilis: 'kapak' }, 'Kapak değişti.'); } catch (h) { $('#kapakYazi').textContent = 'Kapak ekle'; hata(h); } });
   k.onclick = async (e) => {
     const i = e.target.closest('[data-i]')?.dataset.i;
     try {
-      if (i === 'kapakSil') await kaydet({ kapak: null }, 'Kapak kaldırıldı.');
+      if (i === 'kapakSil') await kaydet({ kapak: null, acilis: 'doner' }, 'Kapak kaldırıldı.');
       if (i === 'acKapa') await kaydet({ durum: m.durum === 'kapali' ? 'acik' : 'kapali' }, m.durum === 'kapali' ? 'Mağaza açıldı.' : 'Mağaza kapatıldı.');
       if (i === 'hesapSil') { const c = await sor('Hesabınız silinsin mi?', 'Mağazanız, ürünleriniz ve siparişleriniz kalıcı olarak silinir. Onaylamak için mağaza numaranızı yazın.', 'Kalıcı olarak sil', `Mağaza numarası (${m.no})`); if (c) { await iste('/api/hesap-sil', { y: 'POST', g: { no: c.deger.trim() } }); location.href = '/vitrinac/'; } }
     } catch (h) { hata(h); }
@@ -269,6 +324,9 @@ kok.addEventListener('click', async (e) => {
     else if (v.basa) { await iste(`/api/urun/${v.basa}/basa`, { y: 'POST', g: {} }); await yukle(); ciz(); bildir('Ürün listenin başına alındı.'); }
     else if (v.odendi) { await iste('/api/siparis/' + b.closest('.siparis').dataset.id, { y: 'PUT', g: { odendi: v.odendi === '1' } }); await yukle(); ciz(); bildir(v.odendi === '1' ? 'Ödeme alındı olarak işaretlendi.' : 'Ödeme işareti kaldırıldı.'); }
     else if (v.i === 'yeniUrun') urunFormu();
+    else if (v.stok) stokBas(b);
+    else if (v.fiyat) fiyatDuz(b);
+    else if (v.hikaye) (await import('./hikaye.js?v=950ebd')).hikaye(D.urunler.find((u) => u.id === +v.hikaye), D.magaza, adres(), indir, bildir);
     else if (v.duzenle) urunFormu(D.urunler.find((u) => u.id === +v.duzenle));
     else if (v.durum || v.i === 'kisisel') {
       const id = +b.closest('.siparis').dataset.id, s = D.siparisler.find((x) => x.id === id), g = v.i ? { kisiselSil: true } : { durum: v.durum };
