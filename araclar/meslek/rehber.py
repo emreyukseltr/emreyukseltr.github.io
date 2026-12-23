@@ -50,7 +50,7 @@ def kabuk(u,baslik,des,h1,ld,ic,js,ad,ek='',tip='article',alt=''):
 </head>
 <body data-ad="{e(ad)}">
 <a class="atla" href="#ana">İçeriğe geç</a>
-<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span> Studios</a><nav aria-label="Üst bağlantılar"><a class="gor" href="/">Ana sayfa</a><a class="hb" href="{e(wa('Merhaba, bilgi almak istiyorum.'))}">WhatsApp’tan yazın</a></nav></div></header>
+<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span> Studios</a><nav aria-label="Üst bağlantılar"><a class="gor" href="/">Ana sayfa</a><a class="gor" href="/ornekler">Örnekler</a><a class="hb" href="{e(wa('Merhaba, bilgi almak istiyorum.'))}">WhatsApp’tan yazın</a></nav></div></header>
 <main id="ana">
 {ic}
 </main>

@@ -53,7 +53,7 @@ def sayfa(x):
 </head>
 <body data-ad="{e(x['ad'])}">
 <a class="atla" href="#ana">İçeriğe geç</a>
-<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span> Studios</a><nav aria-label="Üst bağlantılar"><a class="gor" href="/">Ana sayfa</a><a class="hb" href="{e(wa)}">WhatsApp’tan yazın</a></nav></div></header>
+<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span> Studios</a><nav aria-label="Üst bağlantılar"><a class="gor" href="/">Ana sayfa</a><a class="gor" href="/ornekler">Örnekler</a><a class="hb" href="{e(wa)}">WhatsApp’tan yazın</a></nav></div></header>
 <main id="ana">
 <div class="hero"><div class="wrap ust">
 <div class="soz"><h1>{e(x['h1'])}</h1><p class="lede">{e(x['lede'])}</p>
@@ -71,7 +71,7 @@ def sayfa(x):
 <section class="kap" id="basla"><div class="wrap kg"><div><h2>Elinizde olanları işaretleyin, gerisini biz tamamlayalım</h2><p>Hepsinin hazır olması gerekmez. Listeyi gönderin; eksikleri, süreyi ve net fiyatı aynı konuşmada yazalım.</p></div>
 <form id="lis"><fieldset><legend>Hazır olanlar</legend>{''.join('<label><input type="checkbox" value="%s"><span>%s</span></label>'%(e(i),e(i)) for i in x['lis'])}</fieldset><a class="btn" id="yol" href="{e(wa)}">Listeyi WhatsApp’tan gönderin</a></form></div></section>
 </main>
-<footer><div class="wrap"><nav aria-label="Yakın meslekler"><p>Yakın meslekler</p>{''.join('<a href="/%s">%s</a>'%(KOD[i]['slug'],e(KOD[i]['ad'])) for i in x['il'])}<a href="/">Bütün örnekler</a></nav>
+<footer><div class="wrap"><nav aria-label="Yakın meslekler"><p>Yakın meslekler</p>{''.join('<a href="/%s">%s</a>'%(KOD[i]['slug'],e(KOD[i]['ad'])) for i in x['il'])}<a href="/ornekler">Bütün örnekler</a></nav>
 <div class="alt"><span>© 2026 EY Studios TR</span><a href="tel:+905306284284">0530 628 42 84</a><a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a><a href="/kvkk">KVKK Aydınlatma Metni</a><a href="/cerez-politikasi">Çerez Politikası</a></div></div></footer>
 <script>
 {JS}</script>
