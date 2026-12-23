@@ -1,6 +1,6 @@
 # python3 psid.py <yol> <denetim,...> : canlı PageSpeed'de verilen denetimlerin ayrıntısı (mobil)
 import re,sys,json,urllib.request,urllib.parse
-K=re.search(r"PSI_KEY\s*=\s*'([^']+)'",open('/home/user/emreyukseltr.github.io/index.html',encoding='utf-8').read()).group(1)
+K=re.search(r"PSI_KEY\s*=\s*'([^']+)'",open('/home/user/emreyukseltr.github.io/araclar/ana/kaynak.html',encoding='utf-8').read()).group(1)
 y,ds=sys.argv[1],sys.argv[2].split(',')
 u='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?'+urllib.parse.urlencode([('url','https://eystudios.com.tr/'+y),('strategy','mobile'),('key',K)]+[('category',c) for c in('performance','accessibility')])
 r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'Referer':'https://eystudios.com.tr/'}),timeout=110))

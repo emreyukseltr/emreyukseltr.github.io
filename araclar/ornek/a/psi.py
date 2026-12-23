@@ -1,6 +1,6 @@
 # python3 psi.py yol,yol [mobile|desktop|ikisi] : canlı sitede Google PageSpeed puanları (site kodundaki, yalnız bu siteye açık anahtarla)
 import sys,json,re,urllib.request,urllib.parse,concurrent.futures as cf
-s=open('/home/user/emreyukseltr.github.io/index.html',encoding='utf-8').read()
+s=open('/home/user/emreyukseltr.github.io/araclar/ana/kaynak.html',encoding='utf-8').read()
 K=re.search(r"PSI_KEY = '([^']+)'",s).group(1)
 yol=sys.argv[1].split(',');st=sys.argv[2] if len(sys.argv)>2 else 'ikisi'
 def ol(y,t):
