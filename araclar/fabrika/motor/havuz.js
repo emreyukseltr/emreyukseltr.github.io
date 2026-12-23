@@ -49,14 +49,14 @@ vec3 zem(vec2 p,out float isl){ /* havuz çevresi */
 void main(){
  vec2 n2=(u*2.-1.-sh)*vec2(R.x/R.y,1.);vec3 rd=normalize(C*vec3(n2,f));
  float tz=-ro.y/rd.y;vec3 p=ro+rd*tz;vec3 c;vec3 am=mix(vec3(.36,.45,.58),vec3(.014,.022,.042),gece),su=mix(vec3(1.34,1.24,1.06),vec3(.02,.03,.055),gece);
- float ic=step(abs(p.x),P.x)*step(abs(p.z),P.y);
- vec2 kk=abs(p.xz)-P.xy;float od=length(max(kk,0.));float suy=step(-3.,yl)*step(taban(P.x)+.02,yl);
- if(ic<.5||P.w<.004){float is;vec3 al=zem(p.xz,is);float go=pal(p.xz-Ls.xz/Ls.y*0.);
+ vec2 kk=abs(p.xz)-P.xy;float sd=max(kk.x,kk.y),ic=P.w<.004?0.:clamp(.5-sd/max(fwidth(sd),1e-4),0.,1.);vec3 cg=vec3(0);c=vec3(0);float od=length(max(kk,0.));float suy=step(-3.,yl)*step(taban(P.x)+.02,yl);
+ if(ic<1.){float is;vec3 al=zem(p.xz,is);float go=pal(p.xz-Ls.xz/Ls.y*0.);
   /* kenar kalınlığı ve simidin yere düşmeyen gölgesi */
   c=al*(su*go*Ls.y*1.02+am);c+=al*gece*(vec3(.1,.34,.4)*suy*exp(-od*1.5)*1.3+vec3(.9,.55,.25)*.0);
   if(P.w>.004)c*=mix(1.,.72,smoothstep(.03,0.,od)*.6);
-  float ys=exp(-od*od*30.)*suy*is;c=mix(c,c*.72,ys*.55*(.4+.6*gr(p.xz*7.)));
- }else{
+  float ys=exp(-od*od*30.)*suy*is;c=mix(c,c*.72,ys*.55*(.4+.6*gr(p.xz*7.)));cg=c;
+ }
+ if(ic>0.){p.xz=clamp(p.xz,-P.xy+.002,P.xy-.002);
   /* havuzun içi */
   vec3 ir=1./rd;float tw=min((sign(rd.x)*P.x-p.x)*ir.x,(sign(rd.z)*P.y-p.z)*ir.z);
   float ty=(yl-p.y)*ir.y;bool sulu=suy>.5&&ty<tw;vec3 o=p,d=rd,sn=vec3(0,1,0);vec3 S0=p;vec2 hh=vec2(0);float fr=0.;vec3 yan=vec3(0);
@@ -88,6 +88,7 @@ void main(){
   else if(dw>.5&&!sulu)c*=mix(1.,.45,smoothstep(-.075,-.01,Q.y));
   if(yos>.02&&sulu){float kp=gr(S0.xz*2.2+T*.03)*.6+gr(S0.xz*7.)*.4;c=mix(c,vec3(.10,.15,.035)*(su*.55+am),smoothstep(1.02-yos*.42,1.12-yos*.42,kp)*.75);}
  }
+ c=mix(cg,c,ic);
  /* simit */
  if(si.w>.01){vec3 q=ro-si.xyz;float b=dot(q,rd),rr=si.w*1.4,D=b*b-dot(q,q)+rr*rr;if(D>0.){float t=-b-sqrt(D),e=-b+sqrt(D);bool v=false;for(int i=0;i<26;i++){float s=tor(ro+rd*t);if(s<.0025){v=true;break;}t+=s*.92;if(t>e)break;}
   vec3 h=ro+rd*t;if(v&&h.y>yl-.012){vec3 z=h-si.xyz;vec2 w=normalize(z.xz)*si.w;vec3 n=normalize(z-vec3(w.x,0,w.y));float a=atan(z.z,z.x)+T*.05,bn=fract(a/6.2832*4.);float px=.012;float kr=smoothstep(.0,px,bn)*smoothstep(.5+px,.5,bn);
