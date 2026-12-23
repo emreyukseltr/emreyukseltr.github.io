@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr" data-renk="gece" data-yazi="vitrin">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tek taş yüzük | İnci Işığı Takı</title>
+<meta name="description" content="Bu bir örnek üründür. Dükkân sahibi buraya ölçü, malzeme ve bakım bilgisini yazar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12141C">
+<link rel="icon" href="/vitrinac/v/simge.svg" type="image/svg+xml">
+<link rel="preload" href="/vitrinac/v/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vitrinac/v/ortak.css?v=4b03a1">
+<link rel="stylesheet" href="/vitrinac/v/magaza.css?v=4b03a1">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<style>@view-transition{navigation:auto}.vd{position:fixed;z-index:70;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;max-width:calc(100vw - 16px);padding:4px;border-radius:99px;background:#10231c;color:#fff;font-size:14px;line-height:1;box-shadow:0 8px 30px rgba(0,0,0,.28);white-space:nowrap}.vd b{padding:0 4px 0 12px;font-weight:600;color:#ffc629}.vd a{display:inline-flex;align-items:center;min-height:40px;padding:0 11px;border-radius:99px;color:#fff;text-decoration:none}.vd a[aria-current]{background:#fff;color:#10231c;font-weight:600}body{padding-bottom:72px}@media(max-width:760px){.u-bilgi .al{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}}dialog[open]~.vd,body:has(dialog[open]) .vd,.yaziciya .vd{display:none}@media(max-width:379px){.vd b{display:none}}@media print{.vd{display:none}}</style>
+<script src="/vitrinac/v/deneme.js?v=4b03a1"></script>
+</head>
+<body class="magaza " data-sayfa="magaza">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<aside class="duyuru" aria-label="Duyuru">Örnek duyuru: Bayram haftasında kargo çıkışı yok.</aside><header class="m-ust"><a class="m-ad" href="/vitrinac/magaza">İnci Işığı Takı</a><button class="sepet-ac" id="sepetAc" aria-haspopup="dialog">Sepet <b id="sepetSayi">0</b></button></header>
+<main id="icerik"><nav class="geri" aria-label="Mağazaya dön"><a href="/vitrinac/magaza">Bütün ürünler</a></nav><article class="urun" data-urun="9">
+<div class="u-foto"><div class="galeri" id="galeri"><img src="/vitrinac/foto/r03.webp" alt="Tek taş yüzük" width="1000" height="1000" fetchpriority="high"></div></div>
+<div class="u-bilgi"><h1>Tek taş yüzük</h1><p class="fiyat-s"><span class="u-fiyat">1.850 TL</span></p>
+<fieldset class="secenekler"><legend>Seçenek</legend><label><input type="radio" name="s" value="11" data-stok="2"><span>12</span></label><label><input type="radio" name="s" value="12" data-stok="2"><span>14</span></label><label><input type="radio" name="s" value="13" data-stok="0" disabled><span>16</span></label><label><input type="radio" name="s" value="14" data-stok="1"><span>18</span></label></fieldset>
+<p class="kalan" id="kalan" role="status" hidden></p>
+<p class="hata" id="uHata" role="alert" hidden></p>
+<div class="al"><button class="d buyuk" id="ekle">Sepete ekle</button></div>
+<div class="yanlar"><a href="https://wa.me/905306284284?text=Merhaba%2C%20bu%20%C3%BCr%C3%BCn%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum%3A%20Tek%20ta%C5%9F%20y%C3%BCz%C3%BCk%0Ahttps%3A%2F%2Feystudios.com.tr%2Fvitrinac%2Furun%2F9" target="_blank" rel="noopener nofollow">WhatsApp’tan sor</a><button type="button" id="paylas">Ürünü paylaş</button></div>
+<div class="u-aciklama"><p>Bu bir örnek üründür. Dükkân sahibi buraya ölçü, malzeme ve bakım bilgisini yazar.</p></div>
+<dl class="u-teslim"><div><dt>Kargo</dt><dd>1.500 TL ve üzeri siparişte kargo ücretsiz, altında 89 TL</dd></div><div><dt>Mağazadan teslim</dt><dd>Örnek Çarşı No: 1, Çeşme. Hafta içi 10.00–18.00</dd></div><div><dt>Ödeme</dt><dd>Havale, EFT ya da kapıda ödeme</dd></div><div><dt>Teslimat</dt><dd>Siparişler iki iş günü içinde hazırlanır.</dd></div><div><dt>İade</dt><dd>Teslimden sonra 14 gün içinde iade edebilirsiniz.</dd></div></dl></div></article>
+<section class="diger-u"><h2>Mağazadan diğer ürünler</h2><ul class="urunler"><li data-k="Küpe" data-f="64000" data-a="halka küpe küpe"><a href="/vitrinac/urun/11"><span class="cerceve"><img src="/vitrinac/foto/k/r01.webp" alt="" width="600" height="600" loading="lazy"></span><span class="u-ad">Halka küpe</span><span class="u-fiyat">640 TL</span></a></li><li data-k="Kolye" data-f="99000" data-a="inci kolye kolye"><a href="/vitrinac/urun/10"><span class="cerceve"><img src="/vitrinac/foto/k/r02.webp" alt="" width="600" height="600" loading="lazy"><em class="ind">%23 indirim</em></span><span class="u-ad">İnci kolye</span><span class="u-fiyat"><s><span class="gz">İndirimden önce </span>1.290 TL</s> <b><span class="gz">Şimdi </span>990 TL</b></span></a></li><li data-k="Bileklik" data-f="32000" data-a="nazar bileklik bileklik"><a href="/vitrinac/urun/8"><span class="cerceve"><img src="/vitrinac/foto/k/r04.webp" alt="" width="600" height="600" loading="lazy"></span><span class="u-ad">Nazar bileklik</span><span class="u-fiyat">320 TL</span></a></li><li data-k="Küpe" data-f="39000" data-a="yıldız küpe küpe"><a href="/vitrinac/urun/7"><span class="cerceve"><img src="/vitrinac/foto/k/r05.webp" alt="" width="600" height="600" loading="lazy"><em class="ind">%18 indirim</em></span><span class="u-ad">Yıldız küpe</span><span class="u-fiyat"><s><span class="gz">İndirimden önce </span>480 TL</s> <b><span class="gz">Şimdi </span>390 TL</b></span></a></li></ul></section></main>
+<footer class="m-alt"><div><b>İnci Işığı Takı</b><span>Çeşme, İzmir</span></div><nav><a href="https://wa.me/905306284284" rel="noopener nofollow">WhatsApp</a><a href="/vitrinac/bilgi">Satıcı, teslimat ve iade</a></nav><a class="kaynak" href="/vitrinac/">Vitrinaç ile açıldı</a></footer>
+<dialog id="sepet" aria-labelledby="sepetBaslik"></dialog>
+<script type="application/json" id="veri">{"no":8710,"ad":"İnci Işığı Takı","yol":"/vitrinac","hazir":true,"kargo":8900,"limit":150000,"teslimat":["kargo","gelal"],"odeme":["havale","kapida"],"gelal":"Örnek Çarşı No: 1, Çeşme. Hafta içi 10.00–18.00","urunler":[{"id":11,"ad":"Halka küpe","fiyat":64000,"foto":"r01","s":[{"id":17,"ad":"","stok":10}]},{"id":10,"ad":"İnci kolye","fiyat":99000,"foto":"r02","s":[{"id":15,"ad":"42 cm","stok":3},{"id":16,"ad":"45 cm","stok":6}]},{"id":9,"ad":"Tek taş yüzük","fiyat":185000,"foto":"r03","s":[{"id":11,"ad":"12","stok":2},{"id":12,"ad":"14","stok":2},{"id":13,"ad":"16","stok":0},{"id":14,"ad":"18","stok":1}]},{"id":8,"ad":"Nazar bileklik","fiyat":32000,"foto":"r04","s":[{"id":10,"ad":"","stok":18}]},{"id":7,"ad":"Yıldız küpe","fiyat":39000,"foto":"r05","s":[{"id":9,"ad":"","stok":6}]},{"id":6,"ad":"İnci küpe","fiyat":72000,"foto":"r06","s":[{"id":8,"ad":"","stok":4}]},{"id":5,"ad":"İsimli kolye","fiyat":89000,"foto":"r07","s":[{"id":6,"ad":"Gümüş","stok":7},{"id":7,"ad":"Altın kaplama","stok":9}]},{"id":4,"ad":"Kalp kolye","fiyat":54000,"foto":"r08","s":[{"id":5,"ad":"","stok":0}]},{"id":3,"ad":"Takı seti","fiyat":215000,"foto":"r09","s":[{"id":4,"ad":"","stok":2}]},{"id":2,"ad":"Ay kolye","fiyat":46000,"foto":"r10","s":[{"id":3,"ad":"","stok":7}]},{"id":1,"ad":"Kalp bileklik","fiyat":98000,"foto":"r11","s":[{"id":1,"ad":"17 cm","stok":2},{"id":2,"ad":"19 cm","stok":2}]}]}</script>
+<script type="module" src="/vitrinac/v/magaza.js?v=4b03a1"></script>
+<nav class="vd" aria-label="Örnek"><b>Örnek</b><a href="/vitrinac/">Tanıtım</a><a href="/vitrinac/magaza" aria-current="page">Mağaza</a><a href="/vitrinac/panel">Panel</a><a href="/">EY Studios</a></nav>
+</body>
+</html>

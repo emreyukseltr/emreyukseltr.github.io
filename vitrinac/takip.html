@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr" data-renk="gece" data-yazi="vitrin">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Örnek sipariş</title>
+<meta name="description" content="Örnek mağaza. Gümüş ve altın kaplama takılar, hediye kutusuyla gelir.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12141C">
+<link rel="icon" href="/vitrinac/v/simge.svg" type="image/svg+xml">
+<link rel="preload" href="/vitrinac/v/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vitrinac/v/ortak.css?v=4b03a1">
+<link rel="stylesheet" href="/vitrinac/v/magaza.css?v=4b03a1">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<style>@view-transition{navigation:auto}.vd{position:fixed;z-index:70;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;max-width:calc(100vw - 16px);padding:4px;border-radius:99px;background:#10231c;color:#fff;font-size:14px;line-height:1;box-shadow:0 8px 30px rgba(0,0,0,.28);white-space:nowrap}.vd b{padding:0 4px 0 12px;font-weight:600;color:#ffc629}.vd a{display:inline-flex;align-items:center;min-height:40px;padding:0 11px;border-radius:99px;color:#fff;text-decoration:none}.vd a[aria-current]{background:#fff;color:#10231c;font-weight:600}body{padding-bottom:72px}@media(max-width:760px){.u-bilgi .al{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}}dialog[open]~.vd,body:has(dialog[open]) .vd,.yaziciya .vd{display:none}@media(max-width:379px){.vd b{display:none}}@media print{.vd{display:none}}</style>
+<script src="/vitrinac/v/deneme.js?v=4b03a1"></script>
+</head>
+<body class="magaza " data-sayfa="takip">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<aside class="duyuru" aria-label="Duyuru">Örnek duyuru: Bayram haftasında kargo çıkışı yok.</aside><header class="m-ust"><a class="m-ad" href="/vitrinac/magaza">İnci Işığı Takı</a></header>
+<main><article class="bilgi takip" id="takip"></article></main>
+<footer class="m-alt"><div><b>İnci Işığı Takı</b><span>Çeşme, İzmir</span></div><nav><a href="https://wa.me/905306284284" rel="noopener nofollow">WhatsApp</a><a href="/vitrinac/bilgi">Satıcı, teslimat ve iade</a></nav><a class="kaynak" href="/vitrinac/">Vitrinaç ile açıldı</a></footer>
+
+
+
+<nav class="vd" aria-label="Örnek"><b>Örnek</b><a href="/vitrinac/">Tanıtım</a><a href="/vitrinac/magaza">Mağaza</a><a href="/vitrinac/panel">Panel</a><a href="/">EY Studios</a></nav>
+</body>
+</html>
