@@ -9,7 +9,7 @@ def al(u,bin=False):
 TR='U+011E-011F,U+0130-0131,U+015E-015F,U+20BA'
 def kucult(b,uni,ad):
     if os.path.exists(O+ad):return os.path.getsize(O+ad)
-    f=TTFont(io.BytesIO(b));o=subset.Options();o.flavor='woff2';o.layout_features=['*'];o.hinting=False;o.desubroutinize=True;o.notdef_outline=True;o.name_IDs=[0,1,2,3,4,5,6,13,14];o.drop_tables+=['DSIG']
+    f=TTFont(io.BytesIO(b));o=subset.Options();o.flavor='woff2';o.layout_features=['kern','mark','mkmk','ccmp','locl'] if 'playpen' in ad else ['*'];o.hinting=False;o.desubroutinize=True;o.notdef_outline=True;o.name_IDs=[0,1,2,3,4,5,6,13,14];o.drop_tables+=['DSIG']
     s=subset.Subsetter(o)
     U=set()
     for p in uni.replace('U+','').split(','):

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  /* IntersectionObserver olmayan eski tarayıcılarda her şeyi görünür say; içerik gizli kalmasın */
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  /* Yüklenemeyen görseli 1,5 ve 4 sn sonra tekrar dene (bağlantı anlık koptuysa) */
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  /* Bağlantı geri gelince hâlâ boş kalan görselleri yenile */
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  /* Service worker: sayfa açılırken bağlantı giderse tekrar dener, gerekirse kayıttaki kopyayı gösterir */
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web sitesi örnekleri, 43 meslek için çalışan siteler | EY Studios</title>
+<meta name="description" content="Avukat, doktor, kuaför, burgerci, mobilyacı… 43 meslek için çalışan web sitesi örneği. Adınızı yazın, örnek sizin adınızla açılsın.">
+<!-- ey-og: bağlantı paylaşılınca görünen başlık, açıklama ve resim -->
+<meta property="og:type" content="website"><meta property="og:site_name" content="EY Studios"><meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://eystudios.com.tr/ornekler"><meta property="og:title" content="Mesleğinizi yazın, sitenizi görün"><meta property="og:description" content="Avukat, doktor, kuaför, burgerci, mobilyacı… 43 meslek için çalışan web sitesi örneği. Adınızı yazın, örnek sizin adınızla açılsın.">
+<meta property="og:image" content="https://eystudios.com.tr/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="EY Studios"><meta name="twitter:card" content="summary_large_image">
+<!-- /ey-og -->
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://eystudios.com.tr/ornekler">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="preload" href="/media/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/onest-tr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var _t=localStorage.getItem('ey-theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"Web sitesi örnekleri","url":"https://eystudios.com.tr/ornekler","mainEntity":{"@type":"ItemList","numberOfItems":43,"itemListElement":[{"@type":"ListItem","position":1,"name":"Kuyumcu","url":"https://eystudios.com.tr/kuyumcu"},{"@type":"ListItem","position":2,"name":"Burgerci · QR menü","url":"https://eystudios.com.tr/burger"},{"@type":"ListItem","position":3,"name":"Diş kliniği · 3D","url":"https://eystudios.com.tr/dis-klinigi"},{"@type":"ListItem","position":4,"name":"Mobilyacı","url":"https://eystudios.com.tr/mobilya"},{"@type":"ListItem","position":5,"name":"Emlakçı","url":"https://eystudios.com.tr/emlak"},{"@type":"ListItem","position":6,"name":"Hukuk bürosu","url":"https://eystudios.com.tr/avukat"},{"@type":"ListItem","position":7,"name":"Otel · pansiyon","url":"https://eystudios.com.tr/otel"},{"@type":"ListItem","position":8,"name":"Kurs · etüt merkezi","url":"https://eystudios.com.tr/kurs"},{"@type":"ListItem","position":9,"name":"Kuaför · berber · tırnak","url":"https://eystudios.com.tr/kuafor"},{"@type":"ListItem","position":10,"name":"Restoran · ocakbaşı","url":"https://eystudios.com.tr/restoran-ocakbasi"},{"@type":"ListItem","position":11,"name":"Oto galeri","url":"https://eystudios.com.tr/galeri"},{"@type":"ListItem","position":12,"name":"Kafe · QR menü","url":"https://eystudios.com.tr/masa?masa=7"},{"@type":"ListItem","position":13,"name":"Optik · gözlükçü","url":"https://eystudios.com.tr/optik"},{"@type":"ListItem","position":14,"name":"Güzellik merkezi","url":"https://eystudios.com.tr/guzellik"},{"@type":"ListItem","position":15,"name":"Psikolog","url":"https://eystudios.com.tr/psikolog"},{"@type":"ListItem","position":16,"name":"Kafe · gel al","url":"https://eystudios.com.tr/kafe"},{"@type":"ListItem","position":17,"name":"Pastane","url":"https://eystudios.com.tr/pastane"},{"@type":"ListItem","position":18,"name":"Berber","url":"https://eystudios.com.tr/berber"},{"@type":"ListItem","position":19,"name":"Mimar · iç mimar","url":"https://eystudios.com.tr/mimar"},{"@type":"ListItem","position":20,"name":"Doktor · dahiliye","url":"https://eystudios.com.tr/doktor"},{"@type":"ListItem","position":21,"name":"Tekne turu","url":"https://eystudios.com.tr/tekne"},{"@type":"ListItem","position":22,"name":"Çiçekçi","url":"https://eystudios.com.tr/cicekci"},{"@type":"ListItem","position":23,"name":"Taksi · transfer","url":"https://eystudios.com.tr/taksi"},{"@type":"ListItem","position":24,"name":"Araç kiralama","url":"https://eystudios.com.tr/arac-kiralama"},{"@type":"ListItem","position":25,"name":"Veteriner","url":"https://eystudios.com.tr/veteriner"},{"@type":"ListItem","position":26,"name":"Diyetisyen","url":"https://eystudios.com.tr/diyetisyen"},{"@type":"ListItem","position":27,"name":"Oto yıkama · kaplama","url":"https://eystudios.com.tr/oto"},{"@type":"ListItem","position":28,"name":"Evden eve nakliyat","url":"https://eystudios.com.tr/nakliyat"},{"@type":"ListItem","position":29,"name":"Peyzaj · bahçe","url":"https://eystudios.com.tr/peyzaj"},{"@type":"ListItem","position":30,"name":"Yoga · pilates","url":"https://eystudios.com.tr/spor"},{"@type":"ListItem","position":31,"name":"Pide ve lahmacun","url":"https://eystudios.com.tr/pide"},{"@type":"ListItem","position":32,"name":"Temizlik şirketi","url":"https://eystudios.com.tr/temizlik"},{"@type":"ListItem","position":33,"name":"Davet salonu","url":"https://eystudios.com.tr/davet"},{"@type":"ListItem","position":34,"name":"Fotoğrafçı","url":"https://eystudios.com.tr/fotografci"},{"@type":"ListItem","position":35,"name":"Tırnak stüdyosu","url":"https://eystudios.com.tr/tirnak"},{"@type":"ListItem","position":36,"name":"Çekici · yol yardım","url":"https://eystudios.com.tr/cekici"},{"@type":"ListItem","position":37,"name":"Takı ve butik","url":"https://eystudios.com.tr/taki"},{"@type":"ListItem","position":38,"name":"Oto servis","url":"https://eystudios.com.tr/oto-servis"},{"@type":"ListItem","position":39,"name":"Yöresel ürün","url":"https://eystudios.com.tr/incir"},{"@type":"ListItem","position":40,"name":"Hafriyat · iş makinesi","url":"https://eystudios.com.tr/hafriyat"},{"@type":"ListItem","position":41,"name":"Tadilat · dekorasyon","url":"https://eystudios.com.tr/tadilat"},{"@type":"ListItem","position":42,"name":"Kargo · kurye","url":"https://eystudios.com.tr/kargo"},{"@type":"ListItem","position":43,"name":"Kartvizit · QR / NFC","url":"https://eystudios.com.tr/kartvizit"}]}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EY Studios","item":"https://eystudios.com.tr/"},{"@type":"ListItem","position":2,"name":"Örnekler","item":"https://eystudios.com.tr/ornekler"}]}]</script>
+<!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
+<style>.ey-wait body{opacity:0}</style>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/ornekler'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=d7034a';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+<style>
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest.woff2) format('woff2'); unicode-range: U+0020-007E,U+00A0-00FF,U+0131,U+0152,U+0153,U+2013-2026; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest-tr.woff2) format('woff2'); unicode-range: U+011E,U+011F,U+0130,U+015E,U+015F,U+0178; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/media/fonts/onest-ext.woff2) format('woff2'); unicode-range: U+0100-011D,U+0120-012F,U+0132-0151,U+0154-015D,U+0160-0177,U+0179-017F,U+018F,U+0218-021B,U+0259,U+1E9E; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/hanken-ext.woff2) format('woff2'); unicode-range: U+0100-011D,U+0120-012F,U+0132-0151,U+0154-015D,U+0160-017E,U+018F,U+0218-021B,U+0259,U+1E9E; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/onest.woff2) format('woff2'); unicode-range: U+201E; }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/media/fonts/hanken.woff2) format('woff2'); }
+:root{--bg:#F4F5F8;--surface:#FFF;--ink:#0C1020;--muted:#4B546A;--line:#D5D9E3;--accent:#2B3DF5;--hero:#2B3DF5;--ok:#0B7A4B;--no:#B3261E;--btn:#0C1020;--btni:#fff;--btnh:#1D2440;--display:'Onest','Segoe UI',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#05060B;--surface:#0C0F18;--ink:#ECEFF8;--muted:#9EA7BD;--line:#1A1F2E;--accent:#8F9BFF;--hero:#0A0F33;--ok:#5FD3A0;--no:#FF9A92;--btn:#fff;--cer:#2A3047;--btni:#0C1020;--btnh:#D9DEFF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#05060B;--surface:#0C0F18;--ink:#ECEFF8;--muted:#9EA7BD;--line:#1A1F2E;--accent:#8F9BFF;--hero:#0A0F33;--ok:#5FD3A0;--no:#FF9A92;--btn:#fff;--cer:#2A3047;--btni:#0C1020;--btnh:#D9DEFF;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}img{display:block;max-width:100%;height:auto}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.atla{position:absolute;left:-999px;top:0;background:#fff;color:#0C1020;padding:.8rem 1.2rem;z-index:9}.atla:focus{left:1rem;top:1rem}
+.hero,.kap{background:var(--hero);color:#fff}.hero :focus-visible,.kap :focus-visible{outline-color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem}
+header nav{display:flex;align-items:center;gap:1.4rem}
+.logo{color:#fff;text-decoration:none;font:600 1.55rem/44px var(--display);letter-spacing:-.03em;white-space:nowrap}.logo span{color:#00E5FF;margin-left:-2px}
+.gor{color:#fff;text-decoration:none;font-weight:600;line-height:44px}.gor:hover{text-decoration:underline;text-underline-offset:4px}
+.hb{color:#fff;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:10px;padding:.55rem 1rem;white-space:nowrap}.hb:hover{background:#fff;color:#1B2BD0}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.3vw,3.5rem)}h2{font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.14}
+h3{font:600 1.15rem/1.35 var(--display);letter-spacing:-.01em}
+.ust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(2rem,5vw,4rem) clamp(3.5rem,7vw,6rem)}
+.lede{font-size:1.18rem;line-height:1.55;margin-top:1.2rem;max-width:34rem;color:#E6E9FF}
+#ac{margin-top:2rem;max-width:34rem}#ac label{display:block;font-weight:600;margin-bottom:.5rem}
+.sat{display:flex;gap:.6rem}
+#ad{flex:1;min-width:0;font:400 1.05rem var(--body);min-height:52px;border:0;border-radius:10px;padding:0 1rem;background:#fff;color:#0C1020}#ad::placeholder{color:#5F687D}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.3rem;border:0;border-radius:10px;background:var(--btn);color:var(--btni);font:600 1.02rem/1.25 var(--body);text-decoration:none;text-align:center;cursor:pointer}.btn:hover{background:var(--btnh)}
+.yan{display:inline-block;margin-top:1rem;color:#fff;font-weight:600;line-height:32px;text-underline-offset:4px}
+.mak{position:relative;padding:0 8% 6% 0}
+.tar{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 26px 60px rgba(4,8,50,.35)}
+.cub{background:#E4E7F1;padding:.55rem .8rem}.cub span{display:block;background:#fff;color:#3C4459;border-radius:7px;padding:.2rem .8rem;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel{border:5px solid var(--cer,#0C1020);border-radius:26px;background:#0C1020}
+.mak .tel{position:absolute;right:0;bottom:0;width:26%;box-shadow:0 20px 44px rgba(4,8,50,.4)}
+section{padding-block:clamp(3.5rem,7vw,6.5rem)}
+.yg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.yol ol{counter-reset:a;margin-top:2.2rem;display:grid;gap:1.8rem}
+.yol li{counter-increment:a;display:grid;grid-template-columns:2.6rem minmax(0,1fr)}.yol li::before{content:counter(a);grid-row:1/3;font:600 1.6rem/1 var(--display);color:var(--accent)}
+.yol li p{color:var(--muted);margin-top:.3rem;max-width:34rem}
+.son{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:1.6rem;align-items:center}
+.son figcaption{font-weight:600;margin-bottom:.7rem}
+.bal{background:#D9FDD3;color:#0F1B14;border-radius:4px 16px 16px 16px;padding:.9rem 1.1rem;font-size:.98rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.oz,.pak{background:var(--surface)}
+.oz dl{margin-top:2.4rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 3rem}
+.oz dt{font:600 1.15rem/1.35 var(--display);letter-spacing:-.01em}.oz dd{color:var(--muted);margin-top:.3rem}
+.bas{max-width:46rem}.bas p{margin-top:1rem;color:var(--muted)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem;margin-top:2.4rem}
+.ok li,.no li{position:relative;padding:.6rem 0 .6rem 2rem;border-top:1px solid var(--line)}.iki ul{margin-top:.8rem}
+.ok li::before,.no li::before{content:"";position:absolute;left:.15rem;top:1.05rem}
+.ok li::before{width:.95rem;height:.5rem;border:solid var(--ok);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.no li::before{width:1.05rem;height:2.5px;background:var(--no);top:1.35rem;transform:rotate(45deg)}.no li::after{content:"";position:absolute;left:.15rem;top:1.35rem;width:1.05rem;height:2.5px;background:var(--no);transform:rotate(-45deg)}
+.kay{margin-top:1.8rem;font-size:.97rem;color:var(--muted)}
+.pg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.pg p{margin-top:1rem;color:var(--muted);max-width:36rem}.pg a{display:inline-block;margin-top:1.2rem;font-weight:600;line-height:32px}
+.kut{border:2px solid var(--accent);border-radius:16px;padding:clamp(1.4rem,3vw,2.2rem)}
+.kut .fiy{font:600 clamp(2.2rem,4vw,3rem)/1 var(--display);letter-spacing:-.03em;color:var(--ink);margin:0}.kut .sur{margin:.6rem 0 1.2rem}
+.sg{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:2rem 4rem}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:600 1.1rem/1.4 var(--display);letter-spacing:-.01em;padding:1.1rem 2.4rem 1.1rem 0;position:relative;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:.5rem;top:1.45rem;width:.6rem;height:.6rem;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}details[open] summary::after{transform:translateY(4px) rotate(225deg)}
+details p{padding:0 2rem 1.3rem 0;color:var(--muted)}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}.kap p{margin-top:1rem;color:#E6E9FF}
+fieldset{border:0;padding:0;margin:0 0 1.6rem;min-width:0}legend{font-weight:600;padding:0;margin-bottom:.6rem}
+fieldset label{display:flex;align-items:center;gap:.8rem;min-height:48px;border-top:1px solid rgba(255,255,255,.28);cursor:pointer}
+fieldset input{width:24px;height:24px;flex:none;margin:0;accent-color:#0C1020;color-scheme:light}
+footer{padding-block:1.1rem 1.2rem;color:var(--muted);font-size:.92rem}footer a{color:inherit;line-height:30px}@media(max-width:760px){footer nav a,.alt a{display:inline-flex;align-items:center;min-height:34px;line-height:1.3}footer nav,.alt{align-items:center;column-gap:1.1rem}}
+footer nav,.alt{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem;align-items:baseline}footer nav p{font-weight:600;color:var(--ink)}footer nav a{color:var(--ink)}
+.alt{margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line);font-size:.95rem}
+@media (max-width:960px){.ust,.yg,.pg,.sg,.kg{grid-template-columns:minmax(0,1fr)}.mak{max-width:620px}.oz dl{grid-template-columns:1fr 1fr}.son{max-width:560px}}
+@media (max-width:620px){.gor{display:none}.sat{flex-direction:column}#ad{flex:none;width:100%}.hb{padding:.5rem .8rem;font-size:.97rem}.oz dl,.iki{grid-template-columns:minmax(0,1fr)}.oz dl{gap:1.4rem}.son{grid-template-columns:minmax(0,1fr)}.son .tel{width:min(250px,72%);margin-inline:auto}.mak .tel{width:29%;border-width:4px;border-radius:18px}.kap .btn{width:100%}}
+@media (max-width:340px){.hb{font-size:.9rem;padding:.45rem .6rem}.logo{font-size:1.3rem}}
+.rh{padding-block:clamp(1.6rem,4vw,3.4rem) clamp(2.8rem,6vw,5rem)}.rh a{color:#fff;font-weight:600;line-height:36px;text-underline-offset:4px}
+.rh h1{max-width:20ch;margin-top:.5rem}.rh .lede{max-width:44rem;font-size:1.25rem}
+.yz{padding-block:clamp(2.6rem,6vw,5.5rem)}.yz .wrap{display:grid;gap:2.4rem}.yz article{min-width:0;max-width:46rem}
+.yz article>*+*{margin-top:1.1rem}.yz h2{margin-top:3.2rem!important;font-size:clamp(1.5rem,2.6vw,2rem);scroll-margin-top:1.2rem}.yz h2:first-child{margin-top:0!important}
+.yz p b,.yz li b{font-weight:650}
+.ic{align-self:start}.ic p{font-weight:600}.ic a{display:block;color:var(--muted);text-decoration:none;padding:.42rem 0;line-height:1.35}.ic a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.adm{counter-reset:a;display:grid;gap:1.5rem;margin-top:1.6rem!important}.adm li{counter-increment:a;display:grid;grid-template-columns:2.6rem minmax(0,1fr)}.adm li::before{content:counter(a);grid-row:1/3;font:600 1.5rem/1.15 var(--display);color:var(--accent)}.adm p{color:var(--muted);margin-top:.25rem}
+.mad{display:grid;gap:.7rem}.mad li{position:relative;padding-left:1.5rem}.mad li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.55rem;height:.55rem;border-radius:50%;background:var(--accent)}
+.tb{width:100%;border-collapse:collapse;margin-top:1.6rem!important;font-size:1rem}.tb th{text-align:left;font-weight:600;color:var(--muted);padding:0 1rem .7rem 0;vertical-align:bottom}.tb td{border-top:1px solid var(--line);padding:.85rem 1rem .85rem 0;vertical-align:top}.tb td:first-child{font-weight:600}
+.not{border-left:4px solid var(--accent);padding:.2rem 0 .2rem 1.1rem;color:var(--muted)}
+.kutu{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:clamp(1.2rem,3vw,1.9rem);margin-top:1.8rem!important}
+.kutu label.et{display:block;font-weight:600;margin-bottom:.5rem}.kutu .sat input{flex:1;min-width:0;width:100%;font:400 1.05rem var(--body);min-height:52px;border:1.5px solid #7C86A0;border-radius:10px;padding:0 1rem;background:var(--bg);color:var(--ink)}
+.btn{--btn:var(--ana);--btni:var(--anai);--btnh:var(--anah)}:root{--ana:#2B3DF5;--anai:#fff;--anah:#1B2BD0}.hero .btn,.kap .btn{--btn:#0C1020;--btni:#fff;--btnh:#1D2440}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero .btn,:root:not([data-theme="light"]) .kap .btn{--btn:#fff;--btni:#0C1020;--btnh:#D9DEFF}}:root[data-theme="dark"] .hero .btn,:root[data-theme="dark"] .kap .btn{--btn:#fff;--btni:#0C1020;--btnh:#D9DEFF}
+.btn.bos{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px currentColor}.btn.bos:hover{background:var(--line)}
+.snc{margin-top:1.1rem;font-weight:550;min-height:1.6em}.snc[data-d="1"]{color:var(--ok)}.snc[data-d="2"]{color:var(--no)}
+.kutu fieldset{margin:0}.kutu legend{font:600 1.15rem/1.35 var(--display)}.kutu fieldset p{color:var(--muted);margin:.2rem 0 .8rem}
+.kutu fieldset label{border-top:1px solid var(--line);min-height:52px;padding-block:.5rem}.kutu fieldset input{accent-color:var(--accent);color-scheme:inherit}
+.dgs{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.msj{white-space:pre-line;background:#D9FDD3;color:#0F1B14;border-radius:4px 16px 16px 16px;padding:1rem 1.2rem;line-height:1.5}
+.kay{padding-top:1.4rem;border-top:1px solid var(--line);margin-top:3rem!important}
+.kap .dgs{margin:0}
+.lst{padding-block:clamp(2.4rem,5vw,4.5rem)}.lst ul{max-width:58rem}.lst li{border-top:1px solid var(--line)}.lst li:last-child{border-bottom:1px solid var(--line)}
+.lst a{display:grid;gap:.3rem;padding:1.5rem 0;color:inherit;text-decoration:none}.lst h2{font-size:1.4rem}.lst p{color:var(--muted);max-width:48rem}.lst a:hover h2{color:var(--accent)}
+@media (min-width:1000px){.yz .wrap{grid-template-columns:15.5rem minmax(0,1fr);gap:clamp(3rem,7vw,7rem)}.ic{position:sticky;top:2rem}}
+@media (max-width:999px){.ic{border-bottom:1px solid var(--line);padding-bottom:1.4rem}}
+@media (max-width:620px){.tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tb,.tb tbody,.tb tr,.tb td{display:block}.tb tr{border-top:1px solid var(--line);padding:.9rem 0}.tb td{border:0;padding:.12rem 0}.tb td:not(:first-child){color:var(--muted)}.tb td[data-b]::before{content:attr(data-b) ": ";font-weight:600;color:var(--ink)}.kutu .btn{width:100%}.kutu .sat input{flex:none}}
+/* hesaplayıcı */
+.hs{padding-block:clamp(2.2rem,5vw,4.5rem)}.hs>.wrap{display:grid;gap:2rem;align-items:start}.hs form{display:grid;gap:2.4rem;min-width:0}
+.hs fieldset{margin:0}.hs legend{font:600 1.35rem/1.3 var(--display);letter-spacing:-.02em;margin-bottom:.9rem}.hs legend span{display:block;font:400 1.02rem/1.5 var(--body);letter-spacing:0;color:var(--muted);margin-top:.25rem}
+.sc{display:grid;gap:.6rem}.hs .sc label{position:relative;display:flex;gap:.9rem;align-items:flex-start;min-height:56px;padding:.95rem 1.1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.hs .sc label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.hs .sc label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}.hs .sc input{accent-color:var(--accent);color-scheme:inherit;margin-top:.1rem}.hs .sc input:focus-visible{outline:0}
+.hs .sc b{display:block;font-weight:600;line-height:1.35}.hs .sc small{display:block;font-size:.98rem;line-height:1.45;color:var(--muted)}
+.fis{background:var(--surface);border:2px solid var(--accent);border-radius:16px;padding:clamp(1.3rem,3vw,2rem)}.fis h2{font-size:1.3rem}
+.fis .fiy{font:600 clamp(2.5rem,5vw,3.4rem)/1 var(--display);letter-spacing:-.035em;margin-top:.7rem;font-variant-numeric:tabular-nums}.fis .sur{color:var(--muted);margin-top:.5rem}.fis .ned{margin-top:1rem}
+.fis ul{margin-top:1rem}.fis .ek{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}.fis .ek li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0}.fis .ek li span+span{color:var(--muted);text-align:right}
+.fis .kc{margin-top:1rem;color:var(--muted);font-size:.98rem}.fis .dgs .btn{flex:1 1 auto}
+#isl{width:100%;font:400 1.05rem var(--body);min-height:54px;border:1.5px solid #7C86A0;border-radius:10px;padding:0 1rem;background:var(--surface);color:var(--ink)}
+.bilgi{background:var(--surface)}.bilgi .wrap{display:grid;gap:2.4rem 4rem}.bilgi p{margin-top:.8rem;color:var(--muted);max-width:40rem}
+.mt{position:sticky;bottom:.7rem;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;padding:.6rem 1.2rem;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}.mt b{font:600 1.35rem/1 var(--display);font-variant-numeric:tabular-nums}
+.mt{transition:opacity .2s}.mt.bekle{visibility:hidden;opacity:0}
+@media (min-width:900px){.mt{display:none}.hs>.wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2.5rem,5vw,5rem)}.fis{position:sticky;top:1.4rem}.bilgi .wrap{grid-template-columns:1fr 1fr}}
+.hs [hidden]{display:none!important}
+@media print{.hero,.hs form,.bilgi,.sss,.kap,footer,.dgs,.atla{display:none!important}body{background:#fff;color:#000}.hs>.wrap{display:block}.fis{border:0;position:static}.fis::before{content:"EY Studios fiyat özeti";font:600 1.6rem var(--display)}.fis::after{content:"eystudios.com.tr   0530 628 42 84";display:block;margin-top:2rem}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.hero.og{padding-block:clamp(1.4rem,4vw,3.4rem) clamp(1.8rem,4vw,3rem)}
+.og h1{font-size:clamp(2.3rem,5.6vw,4.4rem);max-width:13em}
+.og .lede{max-width:38rem}
+.ara{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.7rem;margin-top:clamp(1.4rem,3vw,2.4rem);max-width:52rem}
+.ara label{display:block;font-weight:600}.ara label span{display:block;margin-bottom:.4rem}
+.ara input,.pn input{width:100%;min-height:56px;border:0;border-radius:10px;padding:0 1.05rem;background:#fff;color:#0C1020;font:400 1.1rem var(--body)}.ara input::placeholder,.pn input::placeholder{color:#5F687D}
+.suz{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem;border:0;padding:0}
+.suz button{min-height:44px;padding:.4rem 1rem;border-radius:10px;border:1.5px solid rgba(255,255,255,.55);background:none;color:#fff;font:600 1rem var(--body);cursor:pointer}.suz button:hover{border-color:#fff}
+.suz button[aria-pressed=true]{background:#fff;color:#1B2BD0;border-color:#fff}
+.gal{padding-block:clamp(1.8rem,4vw,3.2rem) clamp(3rem,6vw,5rem)}
+.gal .wrap,.og .wrap,.hd.wrap,.kap .wrap,footer .wrap{width:min(1480px,100% - 2.5rem)}
+.ara #ad{min-height:56px;font-size:1.1rem}
+.adt{font-weight:600;min-height:1.6em}
+.duv{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:clamp(1.8rem,3vw,2.8rem) clamp(1rem,2vw,2rem);margin-top:1.2rem}
+.duv a{display:block;color:inherit;text-decoration:none;border-radius:24px}
+.duv .cr{display:block;position:relative;aspect-ratio:300/650;border-radius:24px;overflow:hidden;border:5px solid var(--cer,#0C1020);background:var(--line);transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+.duv img{width:100%;height:100%;object-fit:cover}
+.duv b{display:block;margin-top:.85rem;font:600 1.12rem/1.3 var(--display);letter-spacing:-.01em}
+.duv p{margin-top:.25rem;color:var(--muted);font-size:.98rem;line-height:1.45}
+@media(hover:hover){.duv a:hover .cr{transform:translateY(-8px)}.duv a:hover b{color:var(--accent)}}
+.yok{max-width:34rem;padding:1rem 0 2rem}.yok h2{font-size:clamp(1.6rem,3vw,2.2rem)}.yok p{margin:.8rem 0 1.3rem;color:var(--muted)}
+/* canlı önizleme */
+dialog.on{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
+.on[open]{display:grid;grid-template-columns:minmax(0,1fr) 372px}
+.sah{position:relative;background:#DDE1EC;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .sah{background:#12162460}}:root[data-theme="dark"] .sah{background:#121624}
+.chz{display:flex;justify-content:center;gap:.4rem;padding:.9rem}
+.chz button{min-height:44px;padding:.3rem 1.1rem;border-radius:10px;border:0;background:none;color:var(--ink);font:600 1rem var(--body);cursor:pointer}.chz button:hover{background:rgba(120,130,160,.22)}.chz button[aria-pressed=true]{background:var(--btn);color:var(--btni)}
+.aln{position:relative;min-height:0;margin:0 72px 26px}
+.cih{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:9px solid #0C1020;border-radius:40px;overflow:hidden;background:#0C1020;transition:width .45s cubic-bezier(.3,.8,.3,1),height .45s cubic-bezier(.3,.8,.3,1),border-radius .45s;view-transition-name:cihaz}
+.cih.bil{border-radius:14px;border-width:7px}.cih.tab{border-radius:26px}
+.cih img,.cih iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}.cih img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cih iframe{background:#fff;opacity:0;transition:opacity .3s}.cih.hz iframe{opacity:1}
+.gd{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:var(--btn);cursor:pointer}.gd::before{content:"";position:absolute;inset:0;margin:auto;width:12px;height:12px;border:solid var(--btni);border-width:0 0 2.5px 2.5px;transform:translateX(2px) rotate(45deg)}.gd.sg::before{transform:translateX(-2px) rotate(-135deg)}
+.gd.so{left:10px}.gd.sg{right:10px;display:block}
+.pn{padding:1.3rem 1.6rem 1.6rem;overflow:auto;background:var(--surface);display:flex;flex-direction:column;gap:1.05rem}
+.pn .kp{align-self:flex-end;display:inline-flex;align-items:center;min-height:44px;border:0;background:none;color:var(--ink);font:600 1rem var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.pn h2{font-size:1.9rem}.pn h2+p{color:var(--muted);margin-top:.5rem}
+.pn label span{display:block;font-weight:600;margin-bottom:.4rem}.pn input{border:1.5px solid var(--line);min-height:50px;background:var(--bg);color:var(--ink)}
+.pn .btn{width:100%}.pn .btn.b{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.kr{display:grid;grid-template-columns:128px minmax(0,1fr);gap:1rem;align-items:center;margin-top:auto;padding-top:.4rem}
+.kr svg{width:128px;height:128px;background:#fff;border-radius:8px;padding:8px;box-sizing:border-box;display:block}.kr p{font-size:.98rem;line-height:1.45}
+@media(max-height:700px){.kr{grid-template-columns:104px 1fr}.kr svg{width:104px;height:104px}.pn{gap:.8rem;padding-top:.7rem}}
+@media(max-width:760px){.ara{grid-template-columns:minmax(0,1fr)}.duv{grid-template-columns:1fr 1fr;gap:1.7rem .9rem}.duv .cr,.duv a{border-radius:18px}.duv .cr{border-width:4px}.duv p{font-size:.95rem}.duv b{font-size:1.05rem}}
+@media(max-width:330px){.duv{gap:1.5rem .7rem}}
+@media(prefers-reduced-motion:reduce){.cih,.duv .cr,.cih iframe{transition:none}}
+</style>
+</head>
+<body data-ad="Örnekler">
+<a class="atla" href="#ana">İçeriğe geç</a>
+<header class="hero"><div class="wrap hd"><a class="logo" href="/" aria-label="EY Studios ana sayfa">E<span>Y</span> Studios</a><nav aria-label="Üst bağlantılar"><a class="gor" href="/">Ana sayfa</a><a class="hb" href="https://wa.me/905306284284?text=Merhaba%2C%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a></nav></div></header>
+<main id="ana">
+<div class="hero og"><div class="wrap"><h1>Mesleğinizi yazın, sitenizi görün</h1><p class="lede">43 çalışan örnek var. Adınızı yazın, hepsi sizin adınızla açılsın.</p>
+<div class="ara"><label><span>Mesleğiniz</span><input type="search" id="q" autocomplete="off" placeholder="Örneğin kuaför"></label><label><span>İşletmenizin adı</span><input type="text" id="ad" maxlength="48" autocomplete="organization" placeholder="Örneğin Yılmaz Kuaför"></label></div>
+<div class="suz" id="suz" role="group" aria-label="Mesleğe göre süz"><button type="button" data-k="" aria-pressed="true">Hepsi</button><button type="button" data-k="saglik" aria-pressed="false">Sağlık</button><button type="button" data-k="yeme" aria-pressed="false">Yeme içme</button><button type="button" data-k="guzellik" aria-pressed="false">Güzellik</button><button type="button" data-k="magaza" aria-pressed="false">Mağaza</button><button type="button" data-k="hizmet" aria-pressed="false">Hizmet</button><button type="button" data-k="ofis" aria-pressed="false">Hukuk ve ofis</button><button type="button" data-k="turizm" aria-pressed="false">Turizm</button><button type="button" data-k="yapi" aria-pressed="false">Yapı ve emlak</button></div></div></div>
+<div class="gal"><div class="wrap"><p class="adt" id="adt" aria-live="polite"><span>43</span> <span>örnek</span></p>
+<ul class="duv" id="duv">
+<li><a href="/kuyumcu" data-h="/kuyumcu" data-k="magaza" data-g="/media/vitrin/d-kuyumcu.webp?v=ba290" data-t="Kuyumcu" data-s="altın alyans yüzük pırlanta Aurum Kuyumculuk"><span class="cr"><img src="/media/ornekler/kuyumcu-m.webp?v=3b390" width="300" height="650" alt="" decoding="async"></span><b>Kuyumcu</b><p>Alyansını tasarla ve güncel altın fiyatını tek tıkla sor.</p></a></li>
+<li><a href="/burger" data-h="/burger" data-k="yeme" data-g="/media/vitrin/d-burger.webp?v=106bc" data-t="Burgerci · QR menü" data-s="hamburger fast food büfe restoran köfteci sandviç Üst Üste Burger"><span class="cr"><img src="/media/ornekler/burger-m.webp?v=f24a5" width="300" height="650" alt="" decoding="async"></span><b>Burgerci · QR menü</b><p>Malzeme araya girer, burger üst üste oturur. Masadan sipariş, hesabı bölüşme.</p></a></li>
+<li><a href="/dis-klinigi" data-h="/dis-klinigi" data-k="saglik" data-g="/media/vitrin/d-inci.webp?v=4ecb5" data-t="Diş kliniği · 3D" data-s="dişçi ortodonti implant ağız ve diş İNCİ Diş Atölyesi"><span class="cr"><img src="/media/ornekler/dis-klinigi-m.webp?v=80529" width="300" height="650" alt="" decoding="async"></span><b>Diş kliniği · 3D</b><p>Kaydırdıkça ilerleyen 3D sahne, tedavi süreci ve randevu çantası.</p></a></li>
+<li><a href="/mobilya" data-h="/mobilya" data-k="magaza" data-g="/media/vitrin/d-mobilya.webp?v=26cf9" data-t="Mobilyacı" data-s="koltuk kanepe mobilya döşeme marangoz yatak ev tekstili dekorasyon mağazası Kavak Mobilya"><span class="cr"><img src="/media/ornekler/mobilya-m.webp?v=16f21" width="300" height="650" alt="" decoding="async"></span><b>Mobilyacı</b><p>Kumaşı seçince odadaki koltuk o renge döner; kapıdan geçer mi hesaplar.</p></a></li>
+<li><a href="/emlak" data-h="/emlak" data-k="yapi" data-g="/media/vitrin/d-emlak.webp?v=5edf5" data-t="Emlakçı" data-s="gayrimenkul satılık kiralık konut ev Atlas Gayrimenkul"><span class="cr"><img src="/media/ornekler/emlak-m.webp?v=513aa" width="300" height="650" alt="" decoding="async"></span><b>Emlakçı</b><p>Filtreli ilan listesi, fotoğraf galerili ilan sayfası ve konut kredisi taksit hesaplayıcı.</p></a></li>
+<li><a href="/avukat" data-h="/avukat" data-k="ofis" data-g="/media/vitrin/d-avukat.webp?v=ec45d" data-t="Hukuk bürosu" data-s="hukuk bürosu arabulucu noter Defne &amp; Kaya Hukuk"><span class="cr"><img src="/media/ornekler/avukat-m.webp?v=d5e4d" width="300" height="650" alt="" decoding="async"></span><b>Hukuk bürosu</b><p>Çalışma alanları, ön görüşme süreci ve bilgi notları; meslek kurallarına uygun dil.</p></a></li>
+<li><a href="/otel" data-h="/otel" data-k="turizm" data-g="/media/vitrin/d-otel.webp?v=021a2" data-t="Otel · pansiyon" data-s="pansiyon apart konaklama butik otel Taş Avlu Pansiyon"><span class="cr"><img src="/media/ornekler/otel-m.webp?v=e5c67" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Otel · pansiyon</b><p>Tarih seçilince boş odaların ışığı yanar, oda isteği WhatsApp&#x27;a düşer.</p></a></li>
+<li><a href="/kurs" data-h="/kurs" data-k="hizmet" data-g="/media/vitrin/d-kurs.webp?v=a8841" data-t="Kurs · etüt merkezi" data-s="etüt dershane okul özel ders eğitim Pergel Etüt Merkezi"><span class="cr"><img src="/media/ornekler/kurs-m.webp?v=92f0a" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Kurs · etüt merkezi</b><p>Sınıfa ve boş günlere göre haftalık çalışma planı, velilere yanıtlar.</p></a></li>
+<li><a href="/kuafor" data-h="/kuafor" data-k="guzellik" data-g="/media/vitrin/d-kuafor.webp?v=0f733" data-t="Kuaför · berber · tırnak" data-s="saç salonu bayan kuaförü Maison Nova"><span class="cr"><img src="/media/ornekler/kuafor-m.webp?v=998c2" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Kuaför · berber · tırnak</b><p>Renk laboratuvarı, hizmet sepeti, uzman ve saat seçerek randevu.</p></a></li>
+<li><a href="/restoran-ocakbasi" data-h="/restoran-ocakbasi" data-k="yeme" data-g="/media/vitrin/d-ocakbasi.webp?v=b470a" data-t="Restoran · ocakbaşı" data-s="lokanta kebapçı ızgara meyhane restoran Kor Ocakbaşı"><span class="cr"><img src="/media/ornekler/restoran-ocakbasi-m.webp?v=fbd0d" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Restoran · ocakbaşı</b><p>TL fiyatlı menü, sofra hesaplayıcı ve WhatsApp rezervasyonu.</p></a></li>
+<li><a href="/galeri" data-h="/galeri" data-k="magaza" data-g="/media/vitrin/d-galeri.webp?v=4cc77" data-t="Oto galeri" data-s="araba ikinci el otomobil galerisi Kuzey Otomotiv"><span class="cr"><img src="/media/ornekler/galeri-m.webp?v=0e073" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Oto galeri</b><p>Sade, fotoğraf odaklı stok; her ilanda boya-değişen şeması ve takas formu.</p></a></li>
+<li><a href="/masa?masa=7" data-h="/masa?masa=7" data-k="yeme" data-g="/media/vitrin/d-masa.webp?v=3590b" data-t="Kafe · QR menü" data-s="kafe karekod menü çay bahçesi qr Köşe Kahve"><span class="cr"><img src="/media/ornekler/masa-m.webp?v=c4242" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Kafe · QR menü</b><p>Masa üstünde kişi kişi sipariş, içerik ve alerjen bilgisi, paylaşılan hesap.</p></a></li>
+<li><a href="/optik" data-h="/optik" data-k="magaza" data-g="/media/vitrin/d-optik.webp?v=8bed8" data-t="Optik · gözlükçü" data-s="gözlük lens gözlükçü Berrak Optik"><span class="cr"><img src="/media/ornekler/optik-m.webp?v=f698d" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Optik · gözlükçü</b><p>Numaraya göre netleşen göz tablosu, yüzde çerçeve deneme, cam fiyatı hesabı.</p></a></li>
+<li><a href="/guzellik" data-h="/guzellik" data-k="guzellik" data-g="/media/vitrin/d-guzellik.webp?v=4f0cd" data-t="Güzellik merkezi" data-s="cilt bakımı lazer epilasyon spa Mira Güzellik"><span class="cr"><img src="/media/ornekler/guzellik-m.webp?v=7cc50" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Güzellik merkezi</b><p>Yüzün üzerinde bölge seçerek bakım bulma, süre, ücret ve randevu isteği.</p></a></li>
+<li><a href="/psikolog" data-h="/psikolog" data-k="saglik" data-g="/media/vitrin/d-psikolog.webp?v=a79b0" data-t="Psikolog" data-s="terapist danışmanlık pedagog aile danışmanı Psk. Deniz Arslan"><span class="cr"><img src="/media/ornekler/psikolog-m.webp?v=5691b" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Psikolog</b><p>Dört kısa soruyla hazırlanan ön görüşme isteği, yüz yüze ya da görüntülü.</p></a></li>
+<li><a href="/kafe" data-h="/kafe" data-k="yeme" data-g="/media/vitrin/d-kafe.webp?v=f63e9" data-t="Kafe · gel al" data-s="kahve kahveci kavurma Telve Kahve"><span class="cr"><img src="/media/ornekler/kafe-m.webp?v=1108c" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Kafe · gel al</b><p>Damak tadına göre kahve bulucu ve sıraya girmeden gel al siparişi.</p></a></li>
+<li><a href="/pastane" data-h="/pastane" data-k="yeme" data-g="/media/vitrin/d-pastane.webp?v=4c7d4" data-t="Pastane" data-s="fırın pasta tatlıcı butik pasta Butik Pasta Atölyesi"><span class="cr"><img src="/media/ornekler/pastane-m.webp?v=a1c4b" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Pastane</b><p>Boyu, içi ve yazısı seçilen pasta, anında fiyat ve kesit görünümü.</p></a></li>
+<li><a href="/berber" data-h="/berber" data-k="guzellik" data-g="/media/vitrin/d-berber.webp?v=c8b2f" data-t="Berber" data-s="erkek kuaförü sakal tıraş Kara Makas"><span class="cr"><img src="/media/ornekler/berber-m.webp?v=1b933" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Berber</b><p>Hizmet seçtikçe yazılan berber fişi; usta, gün ve saatle WhatsApp randevusu.</p></a></li>
+<li><a href="/mimar" data-h="/mimar" data-k="ofis" data-g="/media/vitrin/d-mimar.webp?v=a3004" data-t="Mimar · iç mimar" data-s="iç mimar mühendis proje ofisi Nehir Mimarlık"><span class="cr"><img src="/media/ornekler/mimar-m.webp?v=8d86a" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Mimar · iç mimar</b><p>Eskizden mekâna kaydırıcı, seçili projeler ve proje görüşmesi formu.</p></a></li>
+<li><a href="/doktor" data-h="/doktor" data-k="saglik" data-g="/media/vitrin/d-doktor.webp?v=27191" data-t="Doktor · dahiliye" data-s="muayenehane klinik hekim dahiliye tıp merkezi Uzm. Dr. Selim Arslan"><span class="cr"><img src="/media/ornekler/doktor-m.webp?v=07c69" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Doktor · dahiliye</b><p>Yaşa göre check-up listesi ve gün-saat seçerek WhatsApp randevusu.</p></a></li>
+<li><a href="/tekne" data-h="/tekne" data-k="turizm" data-g="/media/vitrin/d-tekne.webp?v=cd873" data-t="Tekne turu" data-s="yat mavi yolculuk balık turu gulet Poyraz Tekne"><span class="cr"><img src="/media/ornekler/tekne-m.webp?v=8be4e" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Tekne turu</b><p>Haritada saat saat rota, ortak tur ya da özel tekne rezervasyonu.</p></a></li>
+<li><a href="/cicekci" data-h="/cicekci" data-k="magaza" data-g="/media/vitrin/d-cicekci.webp?v=b1901" data-t="Çiçekçi" data-s="buket çiçek peyzaj Çiçek Atölyesi"><span class="cr"><img src="/media/ornekler/cicekci-m.webp?v=45b5d" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Çiçekçi</b><p>Dal dal kurulan buket, kart notu ve teslim günüyle WhatsApp siparişi.</p></a></li>
+<li><a href="/taksi" data-h="/taksi" data-k="hizmet" data-g="/media/vitrin/d-taksi.webp?v=8334d" data-t="Taksi · transfer" data-s="transfer havalimanı durak Yıldız Taksi"><span class="cr"><img src="/media/ornekler/taksi-m.webp?v=f9f17" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Taksi · transfer</b><p>Yeri seçince işleyen taksimetre, yol fişi ve havalimanı karşılaması.</p></a></li>
+<li><a href="/arac-kiralama" data-h="/arac-kiralama" data-k="turizm" data-g="/media/vitrin/d-arac-kiralama.webp?v=566f8" data-t="Araç kiralama" data-s="rent a car araba kiralama Meltem Araç Kiralama"><span class="cr"><img src="/media/ornekler/arac-kiralama-m.webp?v=97e0a" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Araç kiralama</b><p>Boş araçlar, gün arttıkça inen fiyat ve WhatsApp&#x27;tan kiralama.</p></a></li>
+<li><a href="/veteriner" data-h="/veteriner" data-k="saglik" data-g="/media/vitrin/d-veteriner.webp?v=4937a" data-t="Veteriner" data-s="hayvan kliniği kedi köpek pet Patika Veteriner Kliniği"><span class="cr"><img src="/media/ornekler/veteriner-m.webp?v=f9263" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Veteriner</b><p>Doğum tarihinden çıkan aşı karnesi, randevu ve acil durum bilgisi.</p></a></li>
+<li><a href="/diyetisyen" data-h="/diyetisyen" data-k="saglik" data-g="/media/vitrin/d-diyetisyen.webp?v=b7542" data-t="Diyetisyen" data-s="beslenme uzmanı zayıflama kök Beslenme"><span class="cr"><img src="/media/ornekler/diyetisyen-m.webp?v=b3bef" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Diyetisyen</b><p>Hizmetler, çalışma süreci, beslenme notları ve ön görüşme formu.</p></a></li>
+<li><a href="/oto" data-h="/oto" data-k="hizmet" data-g="/media/vitrin/d-oto.webp?v=92adb" data-t="Oto yıkama · kaplama" data-s="araç yıkama seramik kaplama detailing Nova Detailing"><span class="cr"><img src="/media/ornekler/oto-m.webp?v=ffcc9" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Oto yıkama · kaplama</b><p>Araca göre anında fiyat, öncesi/sonrası ve saat seçimi.</p></a></li>
+<li><a href="/nakliyat" data-h="/nakliyat" data-k="hizmet" data-g="/media/vitrin/d-nakliyat.webp?v=87174" data-t="Evden eve nakliyat" data-s="evden eve taşıma asansörlü Omuz Nakliyat"><span class="cr"><img src="/media/ornekler/nakliyat-m.webp?v=7613c" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Evden eve nakliyat</b><p>Eşyalara dokundukça dolan kamyon, metreküp ve fiyat hesabı.</p></a></li>
+<li><a href="/peyzaj" data-h="/peyzaj" data-k="yapi" data-g="/media/vitrin/d-peyzaj.webp?v=c8aba" data-t="Peyzaj · bahçe" data-s="bahçe bahçıvan çim sulama Koru Peyzaj"><span class="cr"><img src="/media/ornekler/peyzaj-m.webp?v=dfcc0" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Peyzaj · bahçe</b><p>Kare kare bahçe çizimi, dört mevsim görünümü, su ve tutar hesabı.</p></a></li>
+<li><a href="/spor" data-h="/spor" data-k="saglik" data-g="/media/vitrin/d-spor.webp?v=2e98d" data-t="Yoga · pilates" data-s="yoga pilates fitness spor salonu Kavis Stüdyo"><span class="cr"><img src="/media/ornekler/spor-m.webp?v=6ea97" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Yoga · pilates</b><p>Ders programı ve salon planından minder seçerek yer ayırtma.</p></a></li>
+<li><a href="/pide" data-h="/pide" data-k="yeme" data-g="/media/vitrin/d-pide.webp?v=6a9cf" data-t="Pide ve lahmacun" data-s="lahmacun pideci paket servis Etli Ekmek Salonu"><span class="cr"><img src="/media/ornekler/pide-m.webp?v=2e148" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Pide ve lahmacun</b><p>Menü, sepet ve adresle birlikte WhatsApp siparişi.</p></a></li>
+<li><a href="/temizlik" data-h="/temizlik" data-k="hizmet" data-g="/media/vitrin/d-temizlik.webp?v=e2dbc" data-t="Temizlik şirketi" data-s="ev ofis temizliği halı yıkama Çın Temizlik"><span class="cr"><img src="/media/ornekler/temizlik-m.webp?v=6fcb8" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Temizlik şirketi</b><p>Parmakla silinen cam, evin büyüklüğüne göre süre ve fiyat hesabı.</p></a></li>
+<li><a href="/davet" data-h="/davet" data-k="hizmet" data-g="/media/vitrin/d-davet.webp?v=80dd6" data-t="Davet salonu" data-s="düğün nişan organizasyon kına salon Maison Lumière"><span class="cr"><img src="/media/ornekler/davet-m.webp?v=9c0f9" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Davet salonu</b><p>Paket, kişi sayısı ve tarihe göre anında tahmini teklif.</p></a></li>
+<li><a href="/fotografci" data-h="/fotografci" data-k="hizmet" data-g="/media/vitrin/d-fotografci.webp?v=716fb" data-t="Fotoğrafçı" data-s="düğün çekimi stüdyo video Ada Fotoğraf"><span class="cr"><img src="/media/ornekler/fotografci-m.webp?v=6294d" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Fotoğrafçı</b><p>Beğenilen kareleri kırmızı kalemle işaretleme ve o tarzda çekim planı.</p></a></li>
+<li><a href="/tirnak" data-h="/tirnak" data-k="guzellik" data-g="/media/vitrin/d-tirnak.webp?v=cbe3f" data-t="Tırnak stüdyosu" data-s="nail art protez tırnak manikür Nude Nail Atelier"><span class="cr"><img src="/media/ornekler/tirnak-m.webp?v=31d66" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Tırnak stüdyosu</b><p>Şekil, renk ve bitiş seçilen renk kartelası; seçimle birlikte randevu.</p></a></li>
+<li><a href="/cekici" data-h="/cekici" data-k="hizmet" data-g="/media/vitrin/d-cekici.webp?v=197ab" data-t="Çekici · yol yardım" data-s="yol yardım kurtarıcı Kılavuz Yol Yardım"><span class="cr"><img src="/media/ornekler/cekici-m.webp?v=ef332" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Çekici · yol yardım</b><p>Konum paylaşma, baştan belli ücret ve tahmini varış süresi.</p></a></li>
+<li><a href="/taki" data-h="/taki" data-k="magaza" data-g="/media/vitrin/d-taki.webp?v=eb840" data-t="Takı ve butik" data-s="bijuteri butik aksesuar giyim Mira Takı"><span class="cr"><img src="/media/ornekler/taki-m.webp?v=89378" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Takı ve butik</b><p>Fotoğraflı katalog, sepet ve WhatsApp’tan sipariş.</p></a></li>
+<li><a href="/oto-servis" data-h="/oto-servis" data-k="hizmet" data-g="/media/vitrin/d-oto-servis.webp?v=3eb01" data-t="Oto servis" data-s="tamirci araç bakım lastik sanayi Devir Oto Servis"><span class="cr"><img src="/media/ornekler/oto-servis-m.webp?v=01da7" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Oto servis</b><p>Yanan gösterge ışığının anlamı, bakım kilometresi ve servis randevusu.</p></a></li>
+<li><a href="/incir" data-h="/incir" data-k="magaza" data-g="/media/vitrin/d-incir.webp?v=90ab1" data-t="Yöresel ürün" data-s="yöresel gıda zeytinyağı bal kuruyemiş çiftlik Sarılop İncir"><span class="cr"><img src="/media/ornekler/incir-m.webp?v=be67b" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Yöresel ürün</b><p>Müşterinin kendi dizdiği kutu, hediye notu ve kargo siparişi.</p></a></li>
+<li><a href="/hafriyat" data-h="/hafriyat" data-k="yapi" data-g="/media/vitrin/d-hafriyat.webp?v=742af" data-t="Hafriyat · iş makinesi" data-s="kazı iş makinesi kepçe kamyon Nova Hafriyat"><span class="cr"><img src="/media/ornekler/hafriyat-m.webp?v=ee922" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Hafriyat · iş makinesi</b><p>Videolu açılış, makine parkı ve keşif talebi.</p></a></li>
+<li><a href="/tadilat" data-h="/tadilat" data-k="yapi" data-g="/media/vitrin/d-tadilat.webp?v=6d6ea" data-t="Tadilat · dekorasyon" data-s="boya inşaat dekorasyon mutfak banyo usta Kaya Yapı"><span class="cr"><img src="/media/ornekler/tadilat-m.webp?v=44bc0" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Tadilat · dekorasyon</b><p>Fotoğraflı teklif formu, keşif günü ve önce/sonra.</p></a></li>
+<li><a href="/kargo" data-h="/kargo" data-k="hizmet" data-g="/media/vitrin/d-kargo.webp?v=38208" data-t="Kargo · kurye" data-s="kurye nakliye lojistik Hızlı Kargo"><span class="cr"><img src="/media/ornekler/kargo-m.webp?v=85289" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Kargo · kurye</b><p>Gönderi takibi, fiyat sorma ve kapıdan alım talebi.</p></a></li>
+<li><a href="/kartvizit" data-h="/kartvizit" data-k="ofis" data-g="/media/vitrin/d-kartvizit.webp?v=7013e" data-t="Kartvizit · QR / NFC" data-s="nfc dijital kart rehber Dijital kartvizit"><span class="cr"><img src="/media/ornekler/kartvizit-m.webp?v=f0e8e" width="300" height="650" alt="" loading="lazy" decoding="async"></span><b>Kartvizit · QR / NFC</b><p>Tek dokunuşla açılan, rehbere eklenen dijital kartvizit.</p></a></li>
+</ul>
+<div class="yok" id="yok" hidden><h2>Bu meslek için örneğimiz henüz yok</h2><p>Yazın, sizin işinize göre bir ilk ekran hazırlayıp gösterelim.</p><a class="btn" id="yk" href="https://wa.me/905306284284">WhatsApp’tan yazın</a></div></div></div>
+<section class="kap"><div class="wrap kg"><div><h2>Beğendiğiniz örneği söyleyin, sizin için kuralım</h2><p>Renk, yazı ve bölümler işinize göre değişir. Fiyatı baştan bellidir.</p></div><div class="dgs"><a class="btn" href="https://wa.me/905306284284?text=Merhaba%2C%20%C3%B6rneklerinizi%20inceledim.%20Bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a> <a class="yan" href="/web-sitesi-fiyatlari">Fiyatlara bakın</a></div></div></section>
+<dialog class="on" id="on" aria-labelledby="oa"><div class="sah"><div class="chz" id="chz" role="group" aria-label="Ekran"><button type="button" data-v="tel" aria-pressed="true">Telefon</button><button type="button" data-v="tab" aria-pressed="false">Tablet</button><button type="button" data-v="bil" aria-pressed="false">Bilgisayar</button></div>
+<div class="aln" id="aln"><div class="cih tel" id="cih"><img id="yr" alt=""><iframe id="fr" title="Örneğin canlı görünümü"></iframe></div></div><button type="button" class="gd so" id="so" aria-label="Önceki örnek"></button><button type="button" class="gd sg" id="sg" aria-label="Sonraki örnek"></button></div>
+<div class="pn"><button type="button" class="kp" id="kp">Kapat</button><div><h2 id="oa"></h2><p id="od"></p></div><label><span>İşletmenizin adı</span><input type="text" id="ad2" maxlength="48" autocomplete="organization"></label><a class="btn" id="ow" href="https://wa.me/905306284284">Bunun gibi istiyorum</a><a class="btn b" id="ot" href="/" target="_blank" rel="noopener">Yeni sekmede açın</a><div class="kr"><div id="kq"></div><p>Telefonunuzun kamerasını tutun, örnek cebinizde açılsın.</p></div></div></dialog>
+
+</main>
+<footer><div class="wrap">
+<div class="alt"><span>© 2026 EY Studios TR</span><a href="tel:+905306284284">0530 628 42 84</a><a href="mailto:info@eystudios.com.tr">info@eystudios.com.tr</a><a href="/kvkk">KVKK Aydınlatma Metni</a><a href="/cerez-politikasi">Çerez Politikası</a></div></div></footer>
+<script>
+(function(){
+'use strict';
+var D=document,$=function(s,c){return(c||D).querySelector(s)},L=[].slice.call(D.querySelectorAll('#duv a')),K='',ad='',se=0,V='tel',acik=0,O=$('#on'),fr=$('#fr'),cih=$('#cih'),EN=D.documentElement.hasAttribute('data-ey-en');
+function duz(t){return t.toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g,function(c){return'cgiosuai'['çğıöşüâî'.indexOf(c)]})}
+var LIS=L.map(function(a){return duz(a.dataset.s+' '+a.textContent)});
+function temiz(v){return String(v||'').replace(/[<>\\{}]/g,'').replace(/\s+/g,' ').trim().slice(0,48)}
+function adres(a){var h=a.dataset.h;return ad?h+(h.indexOf('?')<0?'?':'&')+'m='+encodeURIComponent(ad):h}
+function yaz(v,ic){ad=temiz(v);try{ad?sessionStorage.setItem('ey-ad',ad):sessionStorage.removeItem('ey-ad')}catch(e){}L.forEach(function(a){a.href=adres(a)});if(ic!=1)$('#ad').value=v;if(ic!=2)$('#ad2').value=v}
+/* ---------- arama ve süzme ---------- */
+function suz(){var q=duz($('#q').value.trim()).split(/\s+/).filter(Boolean),n=0;L.forEach(function(a,i){var g=(!K||a.dataset.k==K)&&q.every(function(w){return LIS[i].indexOf(w)>=0||(EN&&duz(a.textContent).indexOf(w)>=0)});a.parentNode.hidden=!g;if(g)n++});
+ $('#adt').innerHTML=n?'<span>'+n+'</span> <span>örnek</span>':'';$('#yok').hidden=!!n;if(!n){var m=$('#q').value.trim().slice(0,60);$('#yk').href='https://wa.me/905306284284?text='+encodeURIComponent('Merhaba, '+(m||'mesleğim')+' için bir örnek site görmek istiyorum.')}}
+$('#q').addEventListener('input',suz);
+$('#suz').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;K=b.dataset.k;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x==b)});suz()});
+$('#ad').addEventListener('input',function(){yaz(this.value,1)});
+try{var s0=sessionStorage.getItem('ey-ad');if(s0)yaz(s0)}catch(e){}
+/* ---------- canlı önizleme (bilgisayar ve tablette) ---------- */
+var OL={tel:[390,844],tab:[820,1180],bil:[1440,900]},zt=0;
+function sig(){var a=$('#aln'),o=OL[V],b=V=='bil'?14:18,s=Math.min((a.clientWidth-b)/o[0],(a.clientHeight-b)/o[1],1);cih.style.width=o[0]*s+b+'px';cih.style.height=o[1]*s+b+'px';fr.style.width=o[0]+'px';fr.style.height=o[1]+'px';fr.style.transform='scale('+s+')';cih.className='cih '+V+(cih.classList.contains('hz')?' hz':'')}
+function gez(i){se=i;var a=L[i],h=adres(a);cih.classList.remove('hz');$('#yr').src=V=='bil'?a.dataset.g:$('img',a).currentSrc||$('img',a).src;$('#oa').textContent=$('b',a).textContent;$('#od').textContent=$('p',a).textContent;$('#ot').href=h;
+ var u='https://eystudios.com.tr'+h;$('#kq').innerHTML=svg(qr(u)||qr('https://eystudios.com.tr'+a.dataset.h));$('#ow').href='https://wa.me/905306284284?text='+encodeURIComponent('Merhaba, '+a.dataset.t+' örneğinizi inceledim (eystudios.com.tr'+a.dataset.h+').'+(ad?' İşletmem: '+ad+'.':'')+' Bunun gibi bir site istiyorum.');
+ try{fr.contentWindow.location.replace(h)}catch(e){fr.src=h}}
+fr.addEventListener('load',function(){try{var d=fr.contentDocument;if(!d||d.URL=='about:blank')return;var s=d.createElement('style');s.textContent='.demo-back,.demoback,.ey-geri{display:none!important}';d.head.appendChild(s);[].forEach.call(d.querySelectorAll('a[href="/"]'),function(a){if(getComputedStyle(a).position=='fixed')a.style.setProperty('display','none','important');else a.target='_top'})}catch(e){}cih.classList.add('hz')});
+function gorunen(){return L.map(function(a,i){return i}).filter(function(i){return!L[i].parentNode.hidden})}
+function git(y){var G=gorunen(),i=G.indexOf(se);gez(G[(i+y+G.length)%G.length])}
+function ac(i){var r=$('.cr',L[i]),is=function(){r.style.viewTransitionName='';O.showModal();acik=1;D.documentElement.style.overflow='hidden';sig();gez(i)};history.pushState({on:1},'');if(D.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){r.style.viewTransitionName='cihaz';var g=D.startViewTransition(is),bos=function(){};g.ready.catch(bos);g.finished.catch(bos);g.updateCallbackDone.catch(bos)}else is()}
+function kapa(){if(!acik)return;acik=0;O.close();D.documentElement.style.overflow='';try{fr.contentWindow.location.replace('about:blank')}catch(e){}cih.classList.remove('hz');L[se].focus({preventScroll:false})}
+$('#duv').addEventListener('click',function(e){var a=e.target.closest('a');if(!a||innerWidth<761||e.ctrlKey||e.metaKey||e.shiftKey||e.button||!O.showModal)return;e.preventDefault();ac(L.indexOf(a))});
+$('#kp').addEventListener('click',function(){history.back()});O.addEventListener('cancel',function(e){e.preventDefault();history.back()});addEventListener('popstate',kapa);
+$('#so').addEventListener('click',function(){git(-1)});$('#sg').addEventListener('click',function(){git(1)});
+O.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT')return;if(e.key=='ArrowLeft')git(-1);if(e.key=='ArrowRight')git(1)});
+$('#chz').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;V=b.dataset.v;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x==b)});sig()});
+$('#ad2').addEventListener('input',function(){yaz(this.value,2);clearTimeout(zt);zt=setTimeout(function(){gez(se)},700)});
+addEventListener('resize',function(){if(acik)sig()});
+/* ---------- karekod (sürüm 1-10, M düzeyi) ---------- */
+function qr(t){var d=[].slice.call(new TextEncoder().encode(t)),E=[10,16,26,18,24,16,18,22,22,26],B=[1,1,1,2,2,4,4,4,5,5],T=[26,44,70,100,134,172,196,242,292,346],v=0,c,i,j,x,y;for(;v<10;v++){c=T[v]-E[v]*B[v];if(d.length+(v>8?3:2)<=c)break}if(v>9)return null;
+ var b='0100'+(d.length+(v>8?65536:256)).toString(2).slice(1)+d.map(function(n){return(n+256).toString(2).slice(1)}).join('')+'0000';b=b.slice(0,c*8);while(b.length%8)b+='0';var W=b.match(/.{8}/g).map(function(s){return parseInt(s,2)});for(i=0;W.length<c;i++)W.push(i%2?17:236);
+ var X=[],LG=[];for(i=0,x=1;i<255;i++){X[i]=x;LG[x]=i;x=x*2^(x>127?285:0)}function mul(a,q){return a&&q?X[(LG[a]+LG[q])%255]:0}
+ var n=B[v],e=E[v],G=[1];for(i=0;i<e;i++){G.push(0);for(j=i+1;j;j--)G[j]^=mul(G[j-1],X[i])}
+ var DB=[],EB=[],p=0,k=Math.floor(c/n);for(i=0;i<n;i++){var l=k+(i>=n-c%n?1:0),bl=W.slice(p,p+l),r=bl.concat(Array(e).fill(0));p+=l;for(j=0;j<l;j++){var q=r[j];if(q)G.forEach(function(g,z){r[j+z]^=mul(g,q)})}DB.push(bl);EB.push(r.slice(l))}
+ var S=[];for(i=0;i<=k;i++)DB.forEach(function(q){if(i<q.length)S.push(q[i])});for(i=0;i<e;i++)EB.forEach(function(q){S.push(q[i])});
+ var N=21+4*v,M=[],F=[];for(i=0;i<N;i++){M.push(Array(N).fill(0));F.push(Array(N).fill(0))}function koy(x,y,s){if(x>=0&&y>=0&&x<N&&y<N){M[y][x]=s?1:0;F[y][x]=1}}
+ for(i=0;i<N;i++){koy(6,i,i%2==0);koy(i,6,i%2==0)}[[3,3],[N-4,3],[3,N-4]].forEach(function(m){for(y=-4;y<5;y++)for(x=-4;x<5;x++){var z=Math.max(Math.abs(x),Math.abs(y));koy(m[0]+x,m[1]+y,z!=2&&z!=4)}});
+ if(v){var P=[6].concat(v<6?[10+4*(v+1)]:[[22,38],[24,42],[26,46],[28,50]][v-6]);P.forEach(function(a,ai){P.forEach(function(h,hi){var u=P.length-1;if(ai==0&&hi==0||ai==0&&hi==u||ai==u&&hi==0)return;for(y=-2;y<3;y++)for(x=-2;x<3;x++)koy(a+x,h+y,Math.max(Math.abs(x),Math.abs(y))!=1)})})}
+ if(v>5){var sv=v+1,rm=sv;for(i=0;i<12;i++)rm=rm<<1^(rm>>11)*7973;var bt=sv<<12|rm;for(i=0;i<18;i++){x=N-11+i%3;y=Math.floor(i/3);koy(x,y,bt>>i&1);koy(y,x,bt>>i&1)}}
+ function bic(m){var r=m;for(i=0;i<10;i++)r=r<<1^(r>>9)*1335;var f=(m<<10|r)^21522,g=function(z){return f>>z&1};for(i=0;i<6;i++)koy(8,i,g(i));koy(8,7,g(6));koy(8,8,g(7));koy(7,8,g(8));for(i=9;i<15;i++)koy(14-i,8,g(i));for(i=0;i<8;i++)koy(N-1-i,8,g(i));for(i=8;i<15;i++)koy(8,N-15+i,g(i));koy(8,N-8,1)}
+ bic(0);i=0;for(var s=N-1;s>0;s-=2){if(s==6)s=5;for(j=0;j<N;j++)for(var w=0;w<2;w++){x=s-w;y=((s+1)&2)?j:N-1-j;if(!F[y][x]&&i<S.length*8){M[y][x]=S[i>>3]>>(7-(i&7))&1;i++}}}
+ var MS=[function(x,y){return(x+y)%2},function(x,y){return y%2},function(x){return x%3},function(x,y){return(x+y)%3},function(x,y){return(Math.floor(x/3)+Math.floor(y/2))%2},function(x,y){return x*y%2+x*y%3},function(x,y){return(x*y%2+x*y%3)%2},function(x,y){return((x+y)%2+x*y%3)%2}];
+ function cev(m){for(y=0;y<N;y++)for(x=0;x<N;x++)if(!F[y][x]&&!MS[m](x,y))M[y][x]^=1}
+ function ceza(){var t=0,o=0;for(var yn=0;yn<2;yn++)for(var a=0;a<N;a++){var r=0,s='';for(var h=0;h<N;h++){var q=yn?M[h][a]:M[a][h];s+=q;if(!yn)o+=q;r=h&&s[h-1]==q?r+1:1;if(r==5)t+=3;else if(r>5)t++}t+=40*((s.match(/(?=10111010000)|(?=00001011101)/g)||[]).length)}for(a=1;a<N;a++)for(h=1;h<N;h++)if(M[a][h]==M[a-1][h]&&M[a][h]==M[a][h-1]&&M[a][h]==M[a-1][h-1])t+=3;return t+Math.floor(Math.abs(o/N/N-.5)*20)*10}
+ var en=0,ec=1e9;for(var m=0;m<8;m++){bic(m);cev(m);var z=ceza();if(z<ec){ec=z;en=m}cev(m)}bic(en);cev(en);return M}
+function svg(M){var n=M.length,p='';M.forEach(function(r,y){r.forEach(function(c,x){if(c)p+='M'+x+' '+y+'h1v1h-1z'})});return'<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" role="img" aria-label="Karekod"><path d="'+p+'" fill="#0C1020"/></svg>'}
+window.eyQR=qr;
+})();
+</script>
+</body>
+</html>

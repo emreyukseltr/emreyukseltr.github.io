@@ -1,0 +1,270 @@
+=== bilgi
+{"ad":"Kıvrım Kule","son":" · Konut projesi, 28 kat, 84 daire","il":"Bayraklı, İzmir","aciklama":"28 katlı konut kulesi: kuleye yaklaşıp 15. kattaki dairenin içine girin, salonun hangi saatte güneş aldığını görün, boş daireyi kat kat seçin.","tema":"#0F1B33","ikon":"<rect width='64' height='64' rx='14' fill='#0F1B33'/><path d='M12 22c10-8 16 6 26 0s10-4 14-4M12 34c10-8 16 6 26 0s10-4 14-4M12 46c10-8 16 6 26 0s10-4 14-4' fill='none' stroke='#FFD09A' stroke-width='4' stroke-linecap='round'/>","yazi":["Zalando Sans Expanded:wght@400..600","Zalando Sans:wght@400..600"],"onyuk":["Zalando Sans Expanded"],"gorsel":[["film/d/000.webp","(min-aspect-ratio:1/1)"],["film/m/000.webp","(max-aspect-ratio:1/1)"]],"og":["Konut projesi için örnek web sitesi","Kuleye yaklaşan kamera, saat saat güneş planı ve kat kat daire seçimi."],"baslik_en":"Kıvrım Kule · Residential tower, 28 floors, 84 flats"}
+=== css
+:root{--gece:#0F1B33;--alaca:#24457C;--isik:#FFD09A;--gun:#E3E9F0;--ink:#14203A;--ink2:#46536E;--cizgi:#C4CEDB;--bas:'Zalando Sans Expanded','Zalando Sans',system-ui,sans-serif;--gz:#0F1B33;--gy:#fff;--en:1320px}
+body{background:var(--gun);color:var(--ink);font:400 17px/1.6 'Zalando Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:var(--bas);font-weight:500;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(1.65rem,3.3vw,2.9rem)}
+.dg{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:12px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;background:var(--ink);color:#fff;transition:background .2s,color .2s}
+.dg:hover{background:var(--alaca)}
+.dg.i{background:var(--isik);color:var(--gece)}.dg.i:hover{background:#fff}
+.dg.b{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.dg.b:hover{background:rgba(255,255,255,.14)}
+:focus-visible{outline:3px solid #F09A3E;outline-offset:3px}
+/* üst satır */
+.ust{position:absolute;z-index:6;left:0;right:0;top:0;color:#fff;transition:color .4s}
+.ust .kap{display:flex;align-items:center;gap:14px 30px;min-height:76px}
+.ust .logo{font:500 clamp(1.05rem,2vw,1.35rem)/1.2 var(--bas);letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.ust nav{display:flex;gap:26px}.ust nav a{text-decoration:none;padding:10px 0;font-weight:500}.ust nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.gunduz .ust{color:var(--ink)}
+@media(max-width:760px){.ust nav{display:none}.ust .kap{min-height:64px}.ust .dg{min-height:44px;padding:8px 16px}}
+/* film */
+#film{position:relative;height:760vh;background:var(--gece)}
+.sahne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0C1428}
+.sahne>picture img,.sahne>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sahne>canvas{opacity:0}.hz .sahne>canvas{opacity:1}
+.hz .sahne>picture{visibility:hidden}
+.golge{position:absolute;inset:0;background:linear-gradient(75deg,rgba(8,14,30,.78),rgba(8,14,30,.36) 38%,transparent 62%),linear-gradient(rgba(8,14,30,.5),transparent 22%);transition:opacity .5s}
+.gunduz .golge{opacity:0}
+.soz{position:absolute;left:0;right:0;bottom:0;color:#fff;padding-bottom:clamp(84px,13vh,130px);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .45s,transform .45s,visibility 0s .45s}
+.soz.ac{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .45s}
+.soz>.kap>div{max-width:30rem}
+.soz h1{font-size:clamp(2.05rem,4.5vw,4.1rem);max-width:11em}
+.soz h2{font-size:clamp(1.6rem,3.3vw,2.8rem)}
+.soz p{margin-top:16px;font-size:clamp(1.02rem,1.3vw,1.18rem);line-height:1.5;max-width:27rem}
+.soz .dgl{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.soz.ilk>.kap>div{max-width:44rem}
+.atla{position:absolute;z-index:5;right:clamp(14px,3vw,44px);bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:8px 16px;border-radius:99px;background:rgba(10,18,38,.72);color:#fff;font-weight:600;font-size:14.5px;transition:opacity .3s,visibility .3s}
+.atla:hover{background:#0A1226}
+.gunduz .atla{opacity:0;visibility:hidden}
+/* güneş planı */
+.plan{position:absolute;inset:0;opacity:0;visibility:hidden}
+.plan>.kap{height:100%;display:grid;grid-template-columns:minmax(0,1.72fr) minmax(330px,1fr);gap:clamp(20px,3vw,56px);align-items:center;padding-top:80px;padding-bottom:26px}
+.mk{position:relative;aspect-ratio:5/4;width:min(100%,calc((100svh - 116px)*1.25));justify-self:center}
+.mk img,.mk canvas{position:absolute;inset:0;width:100%;height:100%}
+.mk canvas{opacity:0}.mk.hz canvas{opacity:1}.mk.hz img{visibility:hidden}
+.plan .pn,.plan .mk{opacity:0;transition:opacity .35s}
+.varis .plan{opacity:1;visibility:visible}
+.varis .plan .mk,.varis .plan .pn{opacity:1}
+.pn{display:grid;gap:clamp(12px,2.1vh,20px);align-content:center}
+.pn h2{font-size:clamp(1.45rem,2.3vw,2.15rem)}
+.pn fieldset{border:0;min-width:0}.pn legend,.pn .et{font-weight:500;font-size:15px;color:var(--ink2);margin-bottom:6px;padding:0;display:block}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:3px;border-radius:12px;background:#CCD6E2}
+.sg label{position:relative;cursor:pointer}.sg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.sg span{display:grid;place-items:center;min-height:42px;border-radius:9px;font-weight:600;font-size:15.5px;text-align:center;line-height:1.15;padding:2px 4px}
+.sg input:checked+span{background:var(--ink);color:#fff}.sg input:focus-visible+span{outline:3px solid #F09A3E;outline-offset:1px}
+.st{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:center}
+.st output{font:500 2.1rem/1 var(--bas);letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:3em}
+.st button{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.st button:hover{background:var(--alaca)}
+.st button svg{width:20px;height:20px}.st button .b{display:none}.st button.oy .a{display:none}.st button.oy .b{display:block}
+.sur{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;touch-action:pan-y}
+.sur::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:var(--gr,#B9C6D6)}.sur::-moz-range-track{height:8px;border-radius:8px;background:var(--gr,#B9C6D6)}
+.sur::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#F5A623;border:4px solid #fff;box-shadow:0 2px 8px rgba(20,32,58,.35)}
+.sur::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#F5A623;border:4px solid #fff;box-shadow:0 2px 8px rgba(20,32,58,.35)}
+.od{display:grid;gap:1px}
+.od button{display:grid;grid-template-columns:7em 1fr 6.4em;gap:12px;align-items:center;min-height:34px;text-align:left;font-size:15.5px}
+.od b{font-weight:500}.od button[data-g="1"] b{font-weight:600;text-decoration:underline;text-decoration-color:#F5A623;text-decoration-thickness:3px;text-underline-offset:4px}
+.od i{position:relative;height:10px;border-radius:9px;background:#CCD6E2;overflow:hidden}.od i s{position:absolute;top:0;bottom:0;background:#F5A623}.od i u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);left:calc(var(--t)*100%)}
+.od span{text-align:right;color:var(--ink2);font-size:14.5px}
+.pn small{font-size:14px;line-height:1.45;color:var(--ink2)}
+@media(max-aspect-ratio:1/1){
+ .plan>.kap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px;padding-top:62px;padding-bottom:64px;align-items:start}
+ .mk{width:min(100%,calc(44svh*1.25))}
+ .golge{background:linear-gradient(rgba(8,14,30,.62),rgba(8,14,30,.1) 34%,transparent 50%,rgba(8,14,30,.86) 82%)}
+ .soz.ilk{bottom:auto;top:78px;padding:0}
+ .soz{padding-bottom:86px}
+ .pn{gap:9px}.pn legend,.pn .et{margin-bottom:3px;font-size:14.5px}.pn h2{font-size:clamp(1.3rem,5.6vw,2.2rem)}.sg span{min-height:40px;font-size:15px}
+}
+@media(max-aspect-ratio:1/1) and (max-width:700px){.pn small{display:none}.od button{min-height:27px;grid-template-columns:6.4em 1fr 6em;font-size:14.5px}.st output{font-size:1.7rem}.pn legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-aspect-ratio:1/1) and (max-height:720px){.od button:nth-child(n+4){display:none}.mk{width:min(100%,calc(39svh*1.25))}}
+@media(max-aspect-ratio:1/1) and (max-height:600px){.od{display:none}}
+@media(min-aspect-ratio:1/1) and (max-height:740px){.pn small{display:none}.od button{min-height:29px}.pn{gap:10px}}
+@media(min-aspect-ratio:1/1) and (max-height:560px){.od button:nth-child(n+4),.pn legend{display:none}.plan>.kap{padding-top:60px;padding-bottom:10px}}
+@media(min-aspect-ratio:1/1) and (max-height:430px){.od{display:none}.soz{padding-bottom:64px}.soz p{margin-top:8px}.soz .dgl{margin-top:12px}}
+/* filmsiz düzen: hareket istemeyenler ve betiksiz tarayıcı */
+.duz #film{height:auto}.duz .sahne{position:relative;height:auto;overflow:visible;background:var(--gun)}
+.duz .sahne>picture{display:block;position:relative;height:100svh}.duz .sahne>canvas,.duz .atla,.duz .soz:not(.ilk){display:none}
+.duz .golge{height:100svh;bottom:auto}.duz .soz.ilk{bottom:auto;top:auto;position:absolute;opacity:1;visibility:visible;transform:none;height:100svh;top:0;display:flex;align-items:flex-end;padding-bottom:110px}.duz .soz.ilk>.kap{width:100%}
+.duz .plan{position:relative;inset:auto;opacity:1;visibility:visible}.duz .plan .pn,.duz .plan .mk{opacity:1}.duz .plan>.kap{height:auto;padding-block:70px}.duz .ust{color:#fff}
+/* daire seçimi */
+.sec{background:linear-gradient(#0F1B33,#1B3462 62%,#39588C);color:#fff;padding-block:clamp(60px,9vh,110px)}
+.sec .kap{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(28px,6vw,104px);align-items:center}
+.kl{position:relative;height:min(88vh,940px);min-height:560px;display:grid;place-items:center;overflow:hidden}
+.kl>div{position:relative;height:100%;aspect-ratio:var(--o);cursor:pointer;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.kl canvas{width:100%;height:100%}
+.kl i{position:absolute;pointer-events:none;border-radius:3px}
+.kl .sc{box-shadow:0 0 0 2.5px #fff,0 0 22px 7px rgba(255,208,154,.65);transition:left .4s,top .4s}
+.kl .uz{box-shadow:0 0 0 1.5px rgba(255,255,255,.7);opacity:0}
+.sb{display:grid;gap:clamp(18px,2.6vh,28px)}
+.sb>p{max-width:33rem;color:#D5DFEE}
+.ks{display:grid;grid-template-columns:52px 1fr 52px;gap:12px;align-items:center}
+.ks button{height:52px;border-radius:12px;background:rgba(255,255,255,.14);font:500 1.5rem/1 var(--bas)}.ks button:hover{background:rgba(255,255,255,.26)}
+.sec .sg{background:rgba(255,255,255,.14)}.sec .sg input:checked+span{background:var(--isik);color:var(--gece)}
+.sec .sur{--gr:rgba(255,255,255,.3)}
+.kt{background:var(--gun);color:var(--ink);border-radius:18px;padding:clamp(20px,2.4vw,32px);display:grid;gap:18px}
+.kt h3{font-size:clamp(1.35rem,2.2vw,1.95rem);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.kt h3 em{font:600 14px/1 'Zalando Sans',sans-serif;letter-spacing:0;font-style:normal;padding:7px 12px;border-radius:99px;background:#FFD09A;color:#4A2B05}.kt.dolu h3 em{background:#C4CEDB;color:#27324A}
+.kt svg{width:100%;height:auto;overflow:visible}
+.kt dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px}.kt dt{font-size:14.5px;color:var(--ink2);line-height:1.35}.kt dd{font:500 clamp(1.05rem,1.6vw,1.3rem)/1.2 var(--bas);letter-spacing:-.02em;margin-top:2px}
+.kt .dgl{display:flex;flex-wrap:wrap;gap:10px}
+.kt .dg{flex:1 1 auto}
+@media(max-width:900px){.sec .kap{grid-template-columns:minmax(0,1fr);gap:20px}.sb{display:contents}.sb>.bs{order:-2}.kl{order:-1;height:62vw;max-height:440px;min-height:250px;align-items:start;margin-inline:calc(var(--y,clamp(18px,5vw,64px))*-1)}.kl>div{height:auto;width:88%;align-self:start}.bs p{margin-top:12px;color:#D5DFEE}}
+@media(max-width:560px){.kt dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bs p{margin-top:16px;max-width:33rem;color:#D5DFEE}
+/* teslim */
+.tes{padding-block:clamp(64px,11vh,130px)}
+.tes .bg{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9}.tes .bg img{width:100%;height:100%;object-fit:cover}
+.tes .ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,100px);margin-top:clamp(32px,5vw,64px)}
+.tes .ic>div p{margin-top:16px;color:var(--ink2);max-width:30rem}
+.tes dl>div{display:grid;grid-template-columns:8.6em 1fr;gap:4px 20px;padding:15px 0;border-top:1px solid var(--cizgi)}.tes dl>div:last-child{border-bottom:1px solid var(--cizgi)}.tes dt{font-weight:600}.tes dd{color:var(--ink2)}
+.iki{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(14px,2vw,26px)}
+.iki .bg{aspect-ratio:auto;height:clamp(300px,42vw,580px)}
+@media(max-width:820px){.tes .ic,.iki{grid-template-columns:minmax(0,1fr)}.tes dl>div{grid-template-columns:minmax(0,1fr)}.iki .bg{height:auto;aspect-ratio:4/3}}
+/* haklar */
+.hak{padding-bottom:clamp(64px,11vh,130px)}
+.hak .kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,100px)}
+.hak ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.hak li b{display:block;font:500 clamp(1.5rem,2.5vw,2.2rem)/1.1 var(--bas);letter-spacing:-.03em;margin-bottom:8px}.hak li{color:var(--ink2)}.hak li b{color:var(--ink)}
+.hak .kap>div p{margin-top:16px;color:var(--ink2);max-width:30rem}.hak a{text-underline-offset:4px}
+@media(max-width:820px){.hak .kap{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.hak ul{grid-template-columns:minmax(0,1fr);gap:22px}}
+/* iletişim */
+.ile{position:relative;color:#fff;background:var(--gece);overflow:hidden}
+.ile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ile::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,38,.9),rgba(10,18,38,.55))}
+.ile .kap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);padding-block:clamp(64px,11vh,120px);align-items:start}
+.ile p{margin-top:14px;max-width:30rem;color:#E2E9F4}.ile .bl{margin-top:26px;display:grid;gap:10px}.ile .bl p{margin:0}
+.fr{background:var(--gun);color:var(--ink);border-radius:18px;padding:clamp(20px,2.6vw,34px);display:grid;gap:14px}
+.fr label{font-weight:600;font-size:15px;display:grid;gap:6px}.fr input,.fr select{width:100%;min-height:50px;padding:10px 14px;border-radius:10px;border:1.5px solid #8794AB;background:#fff;color:var(--ink);font-weight:400;font-size:16px}
+.fr small{color:var(--ink2);line-height:1.45}.fr .ht{color:#9B1C1C;font-weight:600}
+@media(max-width:820px){.ile .kap{grid-template-columns:minmax(0,1fr)}.ile::after{background:rgba(10,18,38,.74)}}
+footer.ey-son{background:#0A1226;color:#D5DFEE}
+=== html
+<div class="ust"><div class="kap"><a class="logo" href="#ust" data-ad>Kıvrım Kule</a><nav aria-label="{{Bölümler||Sections}}"><a href="#daireler">{{Daire seçin||Choose a flat}}</a><a href="#teslim">{{Teslim||Handover}}</a><a href="#haklar">{{Haklarınız||Your rights}}</a></nav><a class="dg i" href="#iletisim">{{Randevu alın||Book a visit}}</a></div></div>
+<main id="ust">
+<section id="film" aria-label="{{Kuleden dairenin içine||From the tower into the flat}}">
+ <div class="sahne" id="sahne">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="/media/kule/film/m/000.webp" width="720" height="1280"><img src="/media/kule/film/d/000.webp" width="1600" height="900" alt="{{Alacakaranlıkta şehrin üstünde yükselen, her katı kıvrımlı balkonlu 28 katlı kule||A 28-storey tower with wavy balconies rising above the city at dusk}}" fetchpriority="high"></picture>
+  <canvas id="tuval" aria-hidden="true"></canvas>
+  <div class="golge"></div>
+  <div class="soz ilk ac"><div class="kap"><div><h1>{{Her katın balkonu ayrı kıvrılır||No two floors share the same balcony}}</h1><p>{{Bayraklı'da 28 katlı konut kulesi. Aşağı kaydırın, 15. kattaki dairenin içine girelim.||A 28-storey residential tower in Bayraklı, İzmir. Scroll down and we will step into a flat on the 15th floor.}}</p><div class="dgl"><a class="dg i" href="#daireler">{{Boş daireleri görün||See available flats}}</a></div></div></div></div>
+  <div class="soz"><div class="kap"><div><h2>{{Balkon derinliği 0,5 ile 3,5 metre arasında değişir||Balcony depth runs from 0.5 to 3.5 metres}}</h2><p>{{Derin yere masa kurarsınız, dar yerden salona ışık girer. Kıvrım her katta biraz kayar.||The deep part holds your table, the narrow part lets light into the living room. The curve shifts a little on every floor.}}</p></div></div></div>
+  <div class="soz"><div class="kap"><div><h2>{{15. kat, yerden 43 metre||15th floor, 43 metres up}}</h2><p>{{Balkonun camı tavana kadar açılır, eşik yoktur.||The balcony doors run to the ceiling, with no threshold.}}</p></div></div></div>
+  <div class="soz"><div class="kap"><div><h2>{{Salon 33 metrekare||A 33 square metre living room}}</h2><p>{{Cam kapı 4,8 metre, tavan 2,7 metre. Yemek masası, mutfak ve balkon aynı hatta.||4.8 metres of glass doors under a 2.7 metre ceiling. Dining table, kitchen and balcony in one line.}}</p></div></div></div>
+  <button class="atla" type="button" id="atla">{{Güneş planına geç||Skip to the sun plan}}</button>
+  <div class="plan" id="gunes"><div class="kap">
+   <div class="mk" id="mk"><img src="/media/kule/maket.webp" width="1500" height="1200" alt="{{Dairenin üstten görünen planı: salon, iki yatak odası, mutfak, banyo ve kıvrımlı balkon||The flat from above: living room, two bedrooms, kitchen, bathroom and the curved balcony}}" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>
+   <div class="pn"><h2>{{Güneş hangi odaya, kaçta girer?||Which room gets the sun, and when?}}</h2>
+    <fieldset><legend>{{Balkonun baktığı yön||The balcony faces}}</legend><div class="sg" id="yon"><label><input type="radio" name="yon" value="90"><span>{{Doğu||East}}</span></label><label><input type="radio" name="yon" value="180" checked><span>{{Güney||South}}</span></label><label><input type="radio" name="yon" value="270"><span>{{Batı||West}}</span></label><label><input type="radio" name="yon" value="0"><span>{{Kuzey||North}}</span></label></div></fieldset>
+    <fieldset><legend>{{Mevsim||Season}}</legend><div class="sg" id="mev"><label><input type="radio" name="mev" value="355"><span>{{Kış||Winter}}</span></label><label><input type="radio" name="mev" value="80" checked><span>{{Bahar||Spring}}</span></label><label><input type="radio" name="mev" value="172"><span>{{Yaz||Summer}}</span></label></div></fieldset>
+    <div class="st"><output id="sa">09:00</output><input class="sur" id="saat" type="range" min="330" max="1260" step="5" value="540" aria-label="{{Saat||Time}}"><button type="button" id="oyn" aria-label="{{Günü oynat||Play the day}}"><svg class="a" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="b" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button></div>
+    <div class="od" id="od"></div>
+    <small>{{Hesap İzmir'in güneş açılarıyla yapılır; komşu binaların gölgesi katılmaz.||Based on the sun angles in İzmir; shade from neighbouring buildings is not included.}}</small>
+   </div>
+  </div></div>
+ </div>
+</section>
+<section class="sec" id="daireler"><div class="kap">
+ <div class="kl" id="kl"><div><canvas id="cep" role="img" aria-label="{{Kulenin ön yüzü. Işığı yanan daireler boş.||The front of the tower. Flats with their lights on are available.}}"></canvas><i class="uz"></i><i class="sc"></i></div></div>
+ <div class="sb">
+  <div class="bs"><h2>{{Işığı yanan daireler boş||Lights on means available}}</h2><p>{{Kuleye dokunun ya da katı kaydırın. Seçtiğiniz dairenin balkon çizgisi, yüksekliği ve ufku değişir.||Tap the tower or slide through the floors. The balcony line, the height and the horizon change with every flat.}}</p></div>
+  <div class="ks"><button type="button" id="eksi" aria-label="{{Bir kat aşağı||One floor down}}">−</button><input class="sur" id="kat" type="range" min="1" max="28" value="15" aria-label="{{Kat||Floor}}"><button type="button" id="arti" aria-label="{{Bir kat yukarı||One floor up}}">+</button></div>
+  <div class="sg" id="kol" role="radiogroup" aria-label="{{Dairenin yeri||Position of the flat}}"><label><input type="radio" name="kol" value="-1"><span>{{Batı köşe||West corner}}</span></label><label><input type="radio" name="kol" value="0" checked><span>{{Orta||Middle}}</span></label><label><input type="radio" name="kol" value="1"><span>{{Doğu köşe||East corner}}</span></label></div>
+  <div class="kt" id="kt" aria-live="polite"><h3><span id="kad"></span><em id="kdr"></em></h3>
+   <svg viewBox="0 0 560 196" aria-hidden="true"><path id="bz" fill="#C4CEDB"/><path id="bc" fill="none" stroke="#7C5A3C" stroke-width="4" stroke-linejoin="round"/><path d="M0 6H40M280 6H360M526 6H560" stroke="#14203A" stroke-width="11"/><path d="M40 6H280M360 6H526" stroke="#5F7FA8" stroke-width="3"/><g id="bo" font-size="17" font-weight="600" fill="#14203A" text-anchor="middle"></g></svg>
+   <dl><div><dt>{{Balkon||Balcony}}</dt><dd id="v1"></dd></div><div><dt>{{Yerden yükseklik||Height above ground}}</dt><dd id="v2"></dd></div><div><dt>{{Ufuk uzaklığı||Distance to the horizon}}</dt><dd id="v3"></dd></div></dl>
+   <div class="dgl"><button class="dg" type="button" id="sor">{{Bu daireyi WhatsApp'tan sorun||Ask about this flat on WhatsApp}}</button></div>
+  </div>
+ </div>
+</div></section>
+<section class="tes" id="teslim"><div class="kap">
+ <div class="iki"><div class="bg"><img src="/media/kule/salon.webp" width="1600" height="1000" alt="{{Akşam salonundan balkona ve şehir ışıklarına bakış||View from the living room to the balcony and the city lights in the evening}}" loading="lazy" decoding="async"></div><div class="bg"><img src="/media/kule/yatak.webp" width="1600" height="1000" alt="{{Şehre bakan yatak odası||Bedroom overlooking the city}}" loading="lazy" decoding="async" style="object-position:38% 50%"></div></div>
+ <div class="ic"><div><h2>{{Anahtarı aldığınız gün neler hazır?||What is ready on handover day?}}</h2><p>{{Görseller teslim edilecek dairenin birebir modelidir. Mobilya ve aydınlatma eşyası satışa dahil değildir.||The images show an exact model of the flat you will receive. Furniture and lamps are not included in the sale.}}</p></div>
+ <dl><div><dt>{{Taşıyıcı sistem||Structure}}</dt><dd>{{Kazıklı radye temel, betonarme perde; hesap 2018 Türkiye Bina Deprem Yönetmeliği'ne göre||Piled raft foundation and concrete shear walls, designed to the 2018 Turkish earthquake code}}</dd></div>
+ <div><dt>{{Pencere||Windows}}</dt><dd>{{Isı yalıtımlı alüminyum sürme doğrama, üç cam||Insulated aluminium sliding frames, triple glazing}}</dd></div>
+ <div><dt>{{Zemin||Floors}}</dt><dd>{{Salon ve odalarda lamine meşe, ıslak hacimlerde porselen||Engineered oak in living areas, porcelain in wet rooms}}</dd></div>
+ <div><dt>{{Mutfak||Kitchen}}</dt><dd>{{Dolaplar, tezgâh, ocak, fırın, davlumbaz takılı||Cabinets, worktop, hob, oven and hood fitted}}</dd></div>
+ <div><dt>{{Isıtma ve soğutma||Heating and cooling}}</dt><dd>{{Yerden ısıtma, gizli tavan kliması, daire başına sayaç||Underfloor heating, concealed ceiling cooling, a meter for each flat}}</dd></div>
+ <div><dt>{{Otopark||Parking}}</dt><dd>{{Her daireye bir kapalı yer, şarj hattı çekili||One covered space per flat, wired for charging}}</dd></div></dl></div>
+</div></section>
+<section class="hak" id="haklar"><div class="kap"><div><h2>{{Projeden daire alırken haklarınız||Your rights when buying off-plan}}</h2><p>{{Kaynak: 6502 sayılı Tüketicinin Korunması Hakkında Kanun, 40-46. maddeler.||Source: Turkish Consumer Protection Law No. 6502, articles 40-46.}} <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6502&amp;MevzuatTur=1&amp;MevzuatTertip=5" target="_blank" rel="noopener">{{Kanun metni||Text of the law}}</a></p></div>
+ <ul><li><b>{{Önce ruhsat||Permit first}}</b>{{Yapı ruhsatı alınmadan ön ödemeli satış sözleşmesi yapılamaz.||No prepaid sale contract may be signed before the building permit is issued.}}</li>
+ <li><b>{{1 gün||1 day}}</b>{{Ön bilgilendirme formu sözleşmeden en az bir gün önce elinizde olur.||You receive the information form at least one day before the contract.}}</li>
+ <li><b>{{14 gün||14 days}}</b>{{Sözleşmeden sonra gerekçe göstermeden, ceza ödemeden cayabilirsiniz.||You may withdraw after signing, without giving a reason or paying a penalty.}}</li>
+ <li><b>{{48 ay||48 months}}</b>{{Teslim süresi sözleşme tarihinden başlayarak bunu geçemez.||Handover may not take longer than this from the contract date.}}</li></ul></div></section>
+<section class="ile" id="iletisim"><img src="/media/kule/balkon.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><div class="kap">
+ <div><h2>{{Örnek daireyi akşam ışığında gezin||Visit the show flat in the evening light}}</h2><p>{{Satış ofisi her gün 10.00 ile 20.00 arasında açık. Fiyat ve ödeme planı görüşmede yazılı verilir.||The sales office is open every day from 10:00 to 20:00. Prices and payment plans are given in writing at the meeting.}}</p>
+ <div class="bl"><p><a href="tel:+905306284284">0530 628 42 84</a></p><p>{{Satış ofisi:||Sales office:}} <span data-il>Bayraklı, İzmir</span></p><p>{{Yapı ruhsatı 2026/000 · Yetki belgesi 3500000 (örnek numaralar)||Building permit 2026/000 · Licence 3500000 (sample numbers)}}</p></div></div>
+ <form class="fr" id="fr" novalidate><label>{{Adınız||Your name}}<input id="fa" autocomplete="name" maxlength="60"></label><label>{{Hangi gün gelmek istersiniz?||Which day suits you?}}<select id="fg"></select></label><label>{{Saat||Time}}<select id="fs"><option>10.00</option><option>12.00</option><option>14.00</option><option>16.00</option><option selected>18.00</option><option>19.00</option></select></label><p class="ht" id="fh" role="alert" hidden>{{Adınızı yazın, randevuyu adınıza açalım.||Please enter your name so we can book the visit.}}</p><button class="dg" type="submit">{{Randevuyu WhatsApp'tan gönderin||Send the booking on WhatsApp}}</button><small id="fd"></small></form>
+</div></section>
+</main>
+{{ALT||Bu bir örnek sitedir; proje ve daireler kurgudur.||This is a sample site; the project and flats are fictional.}}
+=== js
+/*@film*/
+/*@gunes*/
+var H=D.documentElement,V=/*%maket.json%*/{},K=/*%film.json%*/{},film=$('#film'),sahne=$('#sahne'),tuval=$('#tuval'),mk=$('#mk'),plan=$('#gunes'),duz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- güneş planı ---------- */
+var ODA=['{{Salon||Living room}}','{{Yatak odası||Bedroom}}','{{Mutfak||Kitchen}}','{{Çocuk odası||Child’s room}}','{{Banyo||Bathroom}}'],A=180,N=80,S=540,oy=0,od=$('#od'),gg;
+var G=eyGunes({cv:$('canvas',mk),u:'/media/kule/maket',V:V,P:[[0,.8,5.6,0,2.5,1],[1,7.2,10.5,.12,2.5,1],[2,.9,2.9,.95,2.3,0],[3,7.7,10,.85,2.3,0],[4,4.75,5.55,1.15,2.2,0]],AL:[33,19,9,11,7],en:38.45,boy:27.17,w:11.2,h:8.8,hazir:function(){mk.classList.add('hz')},koptu:function(){mk.classList.remove('hz')}});
+function x_(v){return(v-330)/930*100}
+function gunyaz(){gg=G.gun(A,N);od.innerHTML=gg.o.map(function(q,k){return'<button type="button" data-m="'+q.m+'"><b>'+ODA[k]+'</b><i>'+q.l.map(function(l){return'<s style="left:'+x_(l[0]).toFixed(1)+'%;width:'+(x_(l[1])-x_(l[0])).toFixed(1)+'%"></s>'}).join('')+'<u></u></i><span>'+(q.d?Math.floor(q.d/60)+' sa'+(q.d%60?' '+q.d%60+' dk':''):'{{güneş almaz||no sun}}')+'</span></button>'}).join('');
+ $('#saat').style.setProperty('--gr','linear-gradient(90deg,#8FA0B8 '+x_(gg.d)+'%,#F2C28A '+x_(gg.d+40)+'%,#9FC0E6 '+x_(gg.d+130)+'%,#9FC0E6 '+x_(gg.b-130)+'%,#F0A96A '+x_(gg.b-30)+'%,#8FA0B8 '+x_(gg.b)+'%)');saatyaz()}
+function saatyaz(){var g=G.gunes(A,N,S),w=G.giren(g);$('#sa').textContent=('0'+Math.floor(S/60)).slice(-2)+':'+('0'+S%60).slice(-2);$('#saat').value=S;od.style.setProperty('--t',(S-330)/930);$$('button',od).forEach(function(b,k){b.setAttribute('data-g',w[k]>.12?1:0)});G.iste(g,w)}
+function dur(){cancelAnimationFrame(oy);oy=0;$('#oyn').classList.remove('oy')}
+function oynat(a,b,sure){dur();var t0=0;$('#oyn').classList.add('oy');(function adim(t){if(t&&!t0)t0=t;var k=t?Math.min(1,(t-t0)/sure):0;S=Math.round((a+(b-a)*k)/5)*5;saatyaz();if(k<1)oy=requestAnimationFrame(adim);else dur()})()}
+$('#saat').addEventListener('input',function(){dur();S=+this.value;saatyaz()});
+$('#oyn').addEventListener('click',function(){if(oy)return dur();var a=S>=gg.b-20||S<gg.d?gg.d:S;oynat(a,gg.b,(gg.b-a)*11)});
+$('#yon').addEventListener('change',function(e){A=+e.target.value;gunyaz()});$('#mev').addEventListener('change',function(e){N=+e.target.value;gunyaz()});
+od.addEventListener('click',function(e){var b=e.target.closest('button'),m=b&&+b.getAttribute('data-m');if(m)oynat(S,m,700)});
+gunyaz();var gk=0;function gkur(){if(!gk){gk=1;$('img',mk).loading='eager';G.kur()}}
+/* ---------- film ---------- */
+/* kaydırma payı → kare; duraklarda film yavaşlar */
+var YOL=[[0,0],[.05,0],[.24,25],[.36,33],[.5,50],[.58,55],[.7,71],[.8,76],[.955,102],[1,102]],SOZ=$$('.soz',sahne),ARA=[[-1,.09],[.22,.35],[.46,.57],[.67,.8]],kum='',vw=0,vh=0,boy=0,ust=0,ham=0,cur=0,son=0,dn=0,oyna=null,gor=1,MB=null,renk='';
+function kareye(p){for(var i=1;i<YOL.length-1&&YOL[i][0]<p;i++);var a=YOL[i-1],b=YOL[i];return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,(p-a[0])/(b[0]-a[0]||1)))}
+function olc(){vw=sahne.clientWidth;vh=sahne.clientHeight;boy=film.offsetHeight-vh;var r=mk.getBoundingClientRect(),s=sahne.getBoundingClientRect();MB=[r.left-s.left,r.top-s.top,r.width,r.height];var k=vw>vh?'d':'m';if(k!=kum&&!duz){if(kum){/* ekran döndü: tuval ayrı iş parçacığına verildiği için yenisi kurulur */var y=tuval.cloneNode();tuval.replaceWith(y);tuval=y;H.classList.remove('hz')}kum=k;var q=K[k];q.u=location.origin+'/media/kule/film/'+k+'/';oyna=eyFilm(tuval,q,function(){H.classList.add('hz')});oyna.yukle(false);if(hepsi)oyna.yukle(true)}dn=1;kaydi()}
+var hepsi=0;function tam(){if(!hepsi){hepsi=1;if(oyna)oyna.yukle(true);setTimeout(gkur,2500)}}
+function ciz(t){var dt=Math.min(.05,(t-son)/1000)||.016;son=t;var d=ham-cur,v=d*(1-Math.exp(-dt*9)),m=46*dt;cur+=Math.max(-m,Math.min(m,v));if(Math.abs(ham-cur)<.004)cur=ham;
+ var q=K[kum],k0=Math.max(vw/q.w,vh/q.h),o=q.o,k1=MB[2]/(o[0]*q.w),u=Math.max(0,Math.min(1,(cur-96)/6));u=u*u*(3-2*u);
+ var xc=q.w*(.5-o[1]),yc=q.h/2+o[2]*q.w,k=k0+(k1-k0)*u,x=(vw-q.w*k0)/2,y=(vh-q.h*k0)/2,ax=x+xc*k0,ay=y+yc*k0,bx=MB[0]+MB[2]/2,by=MB[1]+MB[3]/2;ax+=(bx-ax)*u;ay+=(by-ay)*u;
+ var dpr=Math.min(devicePixelRatio||1,Math.max(1,1/k0),1.75);oyna.at(cur,[k*dpr,(ax-xc*k)*dpr,(ay-yc*k)*dpr],Math.round(vw*dpr),Math.round(vh*dpr));
+ var gn=Math.max(0,Math.min(1,(cur-80)/17));gn=gn*gn*(3-2*gn);var r='rgb('+[12+215*gn,20+213*gn,40+200*gn].map(Math.round).join()+')';if(r!=renk)sahne.style.background=renk=r;
+ H.classList.toggle('gunduz',cur>90);var vr=cur>101.9;if(vr!=H.classList.contains('varis')){H.classList.toggle('varis',vr);if(vr)gkur();else dur()}
+ if(cur!=ham||dn){dn=0;requestAnimationFrame(ciz)}else oyn=0}
+var oyn=0,dz=0;function kaydi(){if(duz)return;var p=Math.max(0,Math.min(1,(scrollY-ust)/boy));ham=kareye(p);clearTimeout(dz);dz=setTimeout(function(){ham=Math.round(ham);if(!oyn){oyn=1;requestAnimationFrame(ciz)}},130);SOZ.forEach(function(s,i){s.classList.toggle('ac',p>=ARA[i][0]&&p<ARA[i][1])});if(!oyn){oyn=1;requestAnimationFrame(ciz)}}
+if(duz){H.classList.add('duz');gkur()}else{olc();addEventListener('scroll',function(){tam();kaydi()},{passive:true});var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(olc,120)});
+ addEventListener('touchstart',tam,{passive:true,once:true});addEventListener('load',function(){setTimeout(tam,1800);olc()});if(D.fonts&&D.fonts.ready)D.fonts.ready.then(olc);
+ $('#atla').addEventListener('click',function(){scrollTo({top:ust+boy*.985,behavior:'auto'})})}
+/* ---------- daire seçimi ---------- */
+var CL=/*%cl%*/1,W0=42,Z0=-43.7,Z1=46.5,EG=12*Math.PI/180,kat=15,kol=0,kl=$('#kl'),kt=$('#kt'),cep=$('#cep'),ck=0,im=[];
+kl.style.setProperty('--o',W0/(Z1-Z0));
+function tasma(s,k){return 2+1.22*Math.sin(2*Math.PI*s/22.4+.3*k+1.1*Math.sin(k*.21)+.72)+.34*Math.sin(2*Math.PI*s/11.2-.25*k+.6)}
+function derin(x,k){var f=Math.round(CL/22.4)*22.4/CL;return tasma((x+11.2)*f-11.2,k)}
+function dolu(f,c){var h=Math.sin(f*127.1+c*311.7+9)*43758.5453;h-=Math.floor(h);return!(f==15&&c==0)&&h<.46-f*.004}
+function kutu(f,c){var z=(f-15)*3.05,cz=(Z0+Z1)/2,y=function(q){return .5-(q-cz)*Math.cos(EG)/(Z1-Z0)};return{l:.5+(c*11.2-5.6)/W0,w:11.2/W0,t:y(z+2.74),h:2.74*Math.cos(EG)/(Z1-Z0)}}
+function koy(e,b){e.style.left=b.l*100+'%';e.style.width=b.w*100+'%';e.style.top=b.t*100+'%';e.style.height=b.h*100+'%'}
+function s1(n){return n.toFixed(1).replace('.',',')}
+var KO={'-1':'{{batı köşe||west corner}}','0':'{{orta daire||middle flat}}','1':'{{doğu köşe||east corner}}'},bz=[],bh=null,br=0;
+function egri(a){var p='M0 6',q='';a.forEach(function(d,i){var x=i*560/40,y=6+d*50;q+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);p+='L'+x.toFixed(1)+' '+y.toFixed(1)});$('#bz').setAttribute('d',p+'L560 6Z');$('#bc').setAttribute('d',q)}
+function sec(){kat=Math.max(1,Math.min(28,kat));var b=kutu(kat,kol),d=dolu(kat,kol),a=[],i,al=0,mn=9,mx=0,im_,ix;for(i=0;i<=40;i++){var v=derin(kol*11.2+i*.28,kat-15);a.push(v);al+=v*.28*(i%40?1:.5);if(v<mn){mn=v;im_=i}if(v>mx){mx=v;ix=i}}
+ koy($('.sc',kl),b);$('#kat').value=kat;$$('#kol input').forEach(function(r){r.checked=+r.value==kol});kt.classList.toggle('dolu',d);
+ $('#kad').textContent=kat+'. kat, '+KO[kol];$('#kdr').textContent=d?'{{Satıldı||Sold}}':'{{Boş||Available}}';var h=(kat-1)*3.05+.3;$('#v1').textContent=s1(al)+' m²';$('#v2').textContent=Math.round(h)+' m';$('#v3').textContent=Math.round(3.57*Math.sqrt(h+1.6))+' km';
+ $('#sor').textContent=d?'{{Aynı hattaki en yakın boş daire||Nearest available flat in this line}}':'{{Bu daireyi WhatsApp\'tan sorun||Ask about this flat on WhatsApp}}';
+ $('#bo').innerHTML=[[ix,mx],[im_,mn]].map(function(q){var x=Math.max(34,Math.min(526,q[0]*14));return'<text x="'+x+'" y="'+Math.max(38,6+q[1]*50-14)+'">'+s1(q[1])+' m</text>'}).join('');
+ cancelAnimationFrame(br);if(!bz.length||duz){bz=a;egri(a)}else{var o=bz.slice(),t0=0;(function f(t){if(t&&!t0)t0=t;var k=t?Math.min(1,(t-t0)/420):0;k=1-Math.pow(1-k,3);bz=a.map(function(v,i){return o[i]+(v-o[i])*k});egri(bz);if(k<1)br=requestAnimationFrame(f)})()}
+ /* telefonda kule seçilen kata kayar */
+ var ic=kl.firstElementChild,kh=kl.clientHeight,ih=ic.offsetHeight;ic.style.transform=ih>kh+4?'translateY('+Math.round(Math.max(kh-ih,Math.min(0,kh/2-(b.t+b.h/2)*ih)))+'px)':'';
+ fnot()}
+function cephe(){if(ck)return;ck=1;['kapali','acik'].forEach(function(n,i){var m=new Image;m.onload=function(){im[i]=m;if(im[0]&&im[1]){cep.width=im[0].naturalWidth;cep.height=im[0].naturalHeight;var c=cep.getContext('2d'),w=cep.width,h=cep.height;c.drawImage(im[0],0,0);for(var f=1;f<29;f++)for(var k=-1;k<2;k++)if(!dolu(f,k)){var b=kutu(f,k),q=[b.l*w,(b.t-.004)*h,b.w*w,(b.h+.004)*h].map(Math.round);c.drawImage(im[1],q[0],q[1],q[2],q[3],q[0],q[1],q[2],q[3])}}};m.src='/media/kule/'+n+'.webp'})}
+function nokta(e){var r=kl.firstElementChild.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,c=Math.max(-1,Math.min(1,Math.floor(((x-.5)*W0+5.6)/11.2))),f=15+Math.floor(((.5-y)*(Z1-Z0)/Math.cos(EG)+(Z0+Z1)/2)/3.05);return[Math.max(1,Math.min(28,f)),c]}
+kl.addEventListener('click',function(e){var n=nokta(e);kat=n[0];kol=n[1];sec()});
+if(matchMedia('(hover:hover)').matches){kl.addEventListener('mousemove',function(e){var n=nokta(e),u=$('.uz',kl);koy(u,kutu(n[0],n[1]));u.style.opacity=1});kl.addEventListener('mouseleave',function(){$('.uz',kl).style.opacity=0})}
+$('#kat').addEventListener('input',function(){kat=+this.value;sec()});$('#eksi').addEventListener('click',function(){kat--;sec()});$('#arti').addEventListener('click',function(){kat++;sec()});$('#kol').addEventListener('change',function(e){kol=+e.target.value;sec()});
+$('#sor').addEventListener('click',function(){if(dolu(kat,kol)){for(var i=1;i<28;i++){if(kat-i>0&&!dolu(kat-i,kol)){kat-=i;break}if(kat+i<29&&!dolu(kat+i,kol)){kat+=i;break}}return sec()}
+ yolla('Merhaba '+BIZ.ad+', '+kat+'. kat '+KO_TR[kol]+' için fiyat ve ödeme planı öğrenmek istiyorum.')});
+var KO_TR={'-1':'batı köşe daire','0':'orta daire','1':'doğu köşe daire'};
+new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){cephe();sec()}},{rootMargin:'900px 0px'}).observe(kl);addEventListener('resize',function(){sec()});
+/* ---------- randevu ---------- */
+(function(){var s=$('#fg'),t=new Date;for(var i=1;i<8;i++){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),o=D.createElement('option');o.textContent=o.value=d.getDate()+' '+AY[d.getMonth()]+' '+GUN[d.getDay()];s.appendChild(o)}})();
+function fnot(){$('#fd').textContent=dolu(kat,kol)?'':'Seçtiğiniz daire: '+kat+'. kat, '+KO[kol]}
+$('#fr').addEventListener('submit',function(e){e.preventDefault();var a=temiz($('#fa').value,60);$('#fh').hidden=!!a;if(!a)return $('#fa').focus();yolla('Merhaba '+BIZ.ad+', ben '+a+'. '+$('#fg').value+' saat '+$('#fs').value+' için satış ofisi randevusu istiyorum.'+(dolu(kat,kol)?'':' İlgilendiğim daire: '+kat+'. kat '+KO_TR[kol]+'.'))});
+sec();
+=== kalip
+[["^(\\d+) sa (\\d+) dk$","$1 h $2 min"],["^(\\d+) sa$","$1 h"],["^(\\d+)\\. kat, (.+)$","Floor $1, $2"],["^Seçtiğiniz daire: (\\d+)\\. kat, (.+)$","Your flat: floor $1, $2"],["^(\\d+),(\\d) m²$","$1.$2 m²"],["^(\\d+),(\\d) m$","$1.$2 m"]]

@@ -1,0 +1,275 @@
+=== bilgi
+{"ad":"Pergel Etüt Merkezi","son":" · Haftalık çalışma planı","il":"Nazilli, Aydın","aciklama":"Etüt merkezi: boş günlerine dokun, haftalık ders planın pergelin çizdiği çemberin içine yazılsın. Altı soruluk deneme ile eksiğini gör.","tema":"#E4E8EE","ikon":"<rect width='64' height='64' rx='14' fill='#1B3F9C'/><circle cx='32' cy='34' r='19' fill='none' stroke='#fff' stroke-width='4'/><circle cx='32' cy='34' r='3.5' fill='#fff'/>","yazi":["Lexend:wght@400..700","Playpen Sans:wght@500..700"],"onyuk":["Lexend"],"gorsel":[["film/d/000.webp","(min-aspect-ratio:1/1)"],["film/m/000.webp","(max-aspect-ratio:1/1)"]],"og":["Etüt merkezi için örnek web sitesi","Pergelin çizdiği haftalık plan, altı soruluk deneme ve veliye giden rapor."],"baslik_en":"Pergel Study Centre · Weekly study plan"}
+=== css
+:root{--mur:#1B3F9C;--koyu:#122C73;--kir:#C4161F;--yaz:#1A2338;--soluk:#4A566D;--cz:#CDD9EA;--kg:#F6F8FA;--el:'Playpen Sans',cursive;--gz:#1B3F9C;--gy:#fff;--en:1280px;--k:24px}
+body{font:400 17px/1.55 Lexend,system-ui,sans-serif;color:var(--yaz);background:var(--kg)}
+.kareli{background-color:var(--kg);background-image:linear-gradient(var(--cz) 1px,transparent 1px),linear-gradient(90deg,var(--cz) 1px,transparent 1px);background-size:var(--k) var(--k)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.08;color:var(--mur)}
+h2{font-size:clamp(1.75rem,3.5vw,2.9rem)}
+.dg{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:6px;background:var(--mur);color:#fff;font-weight:600;line-height:1.25;text-align:center;text-decoration:none;transition:background .2s}
+.dg:hover{background:var(--koyu)}
+.dg.b{background:rgba(255,255,255,.72);color:var(--mur);box-shadow:inset 0 0 0 1.5px var(--mur)}.dg.b:hover{background:#fff}
+:focus-visible{outline:3px solid var(--kir);outline-offset:3px}
+/* üst satır */
+.ust{position:absolute;z-index:6;left:0;right:0;top:0}
+.ust .kap{display:flex;align-items:center;gap:12px 30px;min-height:74px}
+.ust .logo{font-weight:700;font-size:1.2rem;line-height:1.2;letter-spacing:-.03em;text-decoration:none;color:var(--mur);margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.ust nav{display:flex;gap:28px}.ust nav a{text-decoration:none;font-weight:500;padding:12px 0}.ust nav a:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:760px){.ust nav{display:none}.ust .kap{min-height:60px}}
+/* film: pergel çemberi çizer, çember haftalık plana dönüşür */
+#film{position:relative}
+.sahne{position:sticky;top:0;overflow:clip}
+.ek{position:absolute;inset:0 0 auto;height:100vh;height:100svh;overflow:hidden;background:#D5D9DF;transition:opacity .35s}
+.ek img,.ek canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.ek canvas{opacity:0}.hz .ek canvas{opacity:1}.hz .ek img{visibility:hidden}
+.soz{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.soz.ac{opacity:1;visibility:visible}
+.soz .kap{width:100%}.soz .kap>div{max-width:min(44%,560px)}
+.soz h1{font-size:clamp(3rem,7vw,6.6rem);line-height:.98;letter-spacing:-.06em}
+.soz h2{font-size:clamp(1.8rem,3.4vw,3.1rem)}
+.soz p{margin-top:18px;font-size:1.14rem;max-width:33ch}
+.dgl{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.say{margin-top:26px!important;font:600 1.12rem/1.6 var(--el);color:var(--kir);max-width:none!important}.say b{font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+.plan{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:86px 0 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.varis .plan,.duz .plan{opacity:1;visibility:visible}
+.plan .kap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:20px clamp(28px,5vw,80px);align-items:center}
+.pn{min-width:0}.pn h2+p{margin-top:10px;color:var(--soluk)}
+.et{font-weight:600;margin:20px 0 8px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sg label{position:relative;display:block}.sg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.sg span{display:grid;place-items:center;text-align:center;min-height:46px;padding:6px 10px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1.5px #8FA3C4;font-weight:500;line-height:1.2}
+.sg input:checked+span{background:var(--mur);color:#fff;box-shadow:none}.sg input:focus-visible+span{outline:3px solid var(--kir);outline-offset:2px}
+.drs{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.drs li{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:48px;border-bottom:1px solid #C3D0E3}
+.drs b{font-weight:500;line-height:1.2;display:flex;align-items:center;gap:10px;min-width:0}.drs b i{flex:none;width:16px;height:16px;border-radius:4px}
+.adt{display:flex;align-items:center}.adt button{width:44px;height:46px;font-size:1.5rem;line-height:1;color:var(--mur)}.adt span{min-width:20px;text-align:center;font:700 1.2rem/1 var(--el)}
+.tut{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-top:18px;font:600 1.16rem/1.45 var(--el);color:var(--kir)}.tut b{font-size:1.7rem;line-height:1.2}
+.gon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}
+.gon input{min-height:52px;width:100%;border:1.5px solid #8FA3C4;border-radius:6px;background:#fff;padding:0 14px}
+.hata{grid-column:1/-1;color:#A0101A;font-weight:500}.hata:empty{display:none}
+/* çember */
+.cmb{position:relative;width:min(100%,calc(100svh - 150px),600px);aspect-ratio:1;margin-inline:auto}
+.cmb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cmb .d{fill:none;stroke-width:21;mix-blend-mode:multiply;transition:stroke-dashoffset .55s cubic-bezier(.4,.1,.3,1);cursor:pointer}
+.cmb .d.sc{stroke-width:25}
+.cmb .y{fill:#fff;opacity:0;transition:opacity .25s;cursor:pointer}.cmb .y.on{opacity:.78}
+.cmb .gn{position:absolute;width:15.5%;min-width:46px;aspect-ratio:1.1;translate:-50% -50%;border-radius:8px;font:600 1.12rem/1 var(--el);color:var(--soluk);transition:color .2s,background .2s}
+.cmb .gn[aria-pressed=true]{color:var(--mur)}.cmb .gn:hover{background:rgba(27,63,156,.1)}
+.cmb .gn[aria-pressed=false]{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--kir)}
+.cmb text{font-family:var(--el);text-anchor:middle;pointer-events:none;opacity:0;transition:opacity .3s}.cmb text.on{opacity:1;transition-delay:.35s}
+.or{position:absolute;left:50%;top:50%;translate:-50% -50%;width:23%;text-align:center;font:600 clamp(.82rem,1.15vw,1rem)/1.25 var(--el);color:var(--yaz);pointer-events:none}
+.or b{display:block;font-size:clamp(2.1rem,4vw,3.4rem);line-height:1;color:var(--kir)}
+.or.k b{font-size:1.12em;line-height:1.25;color:var(--mur)}
+/* plan listesi */
+.lst{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding-top:6px}
+.lst div{background:rgba(255,255,255,.86);border-top:3px solid var(--mur);padding:10px 12px 12px;border-radius:0 0 6px 6px;min-width:0}
+.lst h3{font:700 1.06rem/1.3 var(--el);letter-spacing:0;margin-bottom:6px}
+.lst p{display:grid;grid-template-columns:3.1em 1fr;gap:6px;font-size:.97rem;line-height:1.3;padding:4px 0}.lst p span{color:var(--soluk)}.lst p b{font-weight:500;padding:0 5px;border-radius:3px;justify-self:start}
+/* altı soruluk deneme */
+.den{background:var(--mur);color:#fff;padding:clamp(60px,8vw,104px) 0}
+.den h2{color:#fff}.den .bs p{margin-top:12px;color:#DCE5FA;max-width:52ch}
+.den .ic{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.72fr);gap:22px;margin-top:34px;align-items:stretch}
+.kgt{background:#fff;color:var(--yaz);border-radius:4px;padding:clamp(22px,3vw,40px);min-height:430px;display:flex;flex-direction:column}
+.kgt .no{font:700 1.1rem/1.3 var(--el);color:var(--kir)}
+.kgt .so{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.42;font-weight:500;margin:10px 0 24px;max-width:36em}.kgt sup{font-size:.62em;line-height:0}
+.sec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.sec button{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;min-height:60px;padding:10px 14px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #B9C6DB;line-height:1.3;transition:box-shadow .2s,background .2s}
+.sec button:hover{box-shadow:inset 0 0 0 2px var(--mur)}
+.yv{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.6px #D2577E;color:#B02E5A;font-weight:600;font-size:.9rem;line-height:1}
+.yv::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:url(/media/kurs/kalem.webp) var(--kx,0) 0/400% 100%;opacity:0;scale:.6;transition:opacity .18s,scale .28s}
+[aria-pressed=true] .yv::after,.yv.on::after{opacity:1;scale:1}
+.opt{background:#FDEEF3;color:#7E1F43;border-radius:4px;padding:22px 20px;display:flex;flex-direction:column}
+.opt h3{color:#8E2350;font-size:1.02rem;letter-spacing:-.01em;line-height:1.3;padding-bottom:12px;border-bottom:2px solid #D2577E;margin-bottom:8px}
+.opt ol{display:grid;gap:2px;flex:1}
+.opt li{display:grid;grid-template-columns:1.6em repeat(4,1fr);align-items:center;justify-items:center;min-height:48px;border-radius:6px;font-weight:600}
+.opt li.su{background:rgba(210,87,126,.16)}
+.opt li button{display:grid;place-items:center;width:44px;height:44px}
+.snc h3{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.15}
+.snc ul{margin:20px 0 24px}
+.snc li{display:grid;grid-template-columns:26px 1fr;gap:4px 12px;padding:11px 0;border-top:1px solid #D3DDED}.snc li svg{width:24px;height:24px;margin-top:1px}
+.snc li b{font-weight:600}.snc li p{grid-column:2;color:var(--soluk);font-size:.98rem}
+.snc .dgl{margin-top:auto}
+/* nasıl */
+.nas{padding:clamp(64px,9vw,120px) 0}
+.nas .bas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:end}
+.nas .bas img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 20%;border-radius:4px}
+.nas .bas p{margin-top:16px;color:var(--soluk);max-width:44ch}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);margin-top:clamp(36px,5vw,64px)}
+.uc .fo{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#CFD8E6}.uc .fo img,.uc .fo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.uc video{opacity:0;transition:opacity .5s}.uc video.on{opacity:1}
+.uc h3{font-size:1.38rem;margin-top:18px}.uc p{margin-top:8px;color:var(--soluk)}
+/* rapor */
+.rap{background:#E7ECF4;padding:clamp(60px,8vw,104px) 0}
+.rap .kap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:30px clamp(28px,5vw,76px);align-items:center}
+.rap .bs p{margin-top:12px;color:var(--soluk)}
+.krt{background:#fff;border-radius:4px;padding:clamp(16px,2.6vw,32px)}
+.krt .sg{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:360px){.krt .sg>*{font-size:.86rem;padding-inline:4px}}
+.gr{position:relative;margin-top:14px}.gr svg{width:100%;height:auto;overflow:visible}
+.gr text{font:500 15px Lexend,sans-serif;fill:#4A566D}.gr .cz{fill:none;stroke:var(--mur);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.gr .nk{position:absolute;width:12.5%;top:0;bottom:0}
+.gr .nk::after{content:'';position:absolute;left:50%;top:var(--y);width:12px;height:12px;border-radius:50%;translate:-50% -50%;background:var(--mur);box-shadow:0 0 0 3px #fff;transition:scale .2s}
+.gr .nk[aria-pressed=true]::before{content:'';position:absolute;left:50%;top:4%;bottom:13%;border-left:1.5px dashed #8FA3C4}
+.gr .nk[aria-pressed=true]::after{background:var(--kir);scale:1.5}
+.krt .oz{display:flex;flex-wrap:wrap;gap:2px 16px;font-weight:500;margin-top:8px}.krt .oz b{font-weight:700}
+.krt .nt{margin-top:8px;font:600 1.18rem/1.5 var(--el);color:var(--kir);min-height:3em;rotate:-.6deg}
+/* sorular */
+.sor{padding:clamp(60px,8vw,104px) 0}
+.sor .kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:26px clamp(28px,5vw,76px)}
+.sor dl div{padding:18px 0;border-top:1px solid #B9C6DB}.sor dt{font-weight:600;font-size:1.1rem}.sor dd{margin-top:6px;color:var(--soluk);max-width:58ch}
+footer.ey-son{background:var(--koyu);color:#D3DEFA}footer.ey-son b,footer.ey-son a{color:#fff}
+/* durağan düzen: hareket azaltma */
+.duz .sahne{position:relative}.duz .ek{position:relative;height:86svh}.duz .soz:not(.ilk){display:none}
+@media(max-width:900px){
+.plan{padding:66px 0 30px;align-items:flex-start}.plan .kap{grid-template-columns:1fr;gap:10px}.pn{order:2}.cmb{order:1;width:min(100%,430px,calc(100svh - 250px))}.lst{order:3}
+.pn h2{display:none}.pn h2+p{margin:0 0 4px;text-align:center}
+.den .ic,.nas .bas,.rap .kap,.sor .kap{grid-template-columns:minmax(0,1fr)}
+.opt{order:-1;padding:14px 16px}.opt h3{display:none}.opt ol{grid-template-columns:repeat(3,1fr);gap:4px 10px}.opt li{grid-template-columns:1.2em repeat(4,1fr);min-height:30px;font-size:.86rem;padding:0 3px}.opt li button{width:100%;height:30px;pointer-events:none}.opt .yv{width:15px;height:15px;font-size:.6rem;box-shadow:inset 0 0 0 1.2px #D2577E}.opt .yv::after{inset:-1px}
+.kgt{min-height:400px}
+}
+@media(max-aspect-ratio:1/1){
+.soz{align-items:flex-start;padding-top:74px}.soz .kap>div{max-width:none}.soz:not(.ilk){align-items:flex-end;padding:0 0 calc(82px + env(safe-area-inset-bottom,0px))}.soz:not(.ilk) p{margin-top:6px}
+.soz h1{font-size:clamp(2.4rem,11.4vw,5.4rem)}.soz h2{font-size:clamp(1.6rem,6.6vw,2.8rem)}.soz p{margin-top:10px;font-size:1.05rem;line-height:1.45}
+.soz.ilk .dgl{position:absolute;left:0;right:0;bottom:78px;margin:0;padding-inline:var(--y,clamp(18px,5vw,64px));flex-wrap:nowrap}.soz.ilk .dg{flex:1;padding-inline:10px}
+.say{margin-top:6px!important}.say b{font-size:1.4rem}
+}
+@media(max-width:620px){.uc{grid-template-columns:1fr;gap:34px}.drs{grid-template-columns:1fr}.gon{grid-template-columns:1fr}.sec{grid-template-columns:1fr}.sec button{min-height:52px}.lst{grid-template-columns:1fr 1fr}.lst p{grid-template-columns:1fr;gap:0}.gr text{font-size:24px}}
+@media(max-width:359px){.lst{grid-template-columns:1fr}.lst p{grid-template-columns:3.1em 1fr}.opt ol{grid-template-columns:repeat(2,1fr)}.soz.ilk .dgl{flex-direction:column}.adt button{width:40px}}
+@media(max-height:620px) and (min-aspect-ratio:1/1){.soz h1{font-size:clamp(2.2rem,13vh,4rem)}.soz p{margin-top:8px}.dgl{margin-top:14px}.say{margin-top:8px!important}}
+@media(max-aspect-ratio:1/1) and (max-height:640px){.soz p:not(.say){display:none}.soz .say{font-size:.92rem;margin-top:6px}.soz h1{font-size:2.3rem}.soz h2{font-size:1.42rem}.soz:not(.ilk){padding-bottom:70px}.soz.ilk .dg{font-size:.94rem;padding-inline:6px}}
+=== html
+<div class="ust"><div class="kap"><a class="logo" href="#ust" data-ad>Pergel Etüt Merkezi</a><nav aria-label="{{Sayfa||Page}}"><a href="#deneme">{{Kısa deneme||Short test}}</a><a href="#nasil">{{Nasıl çalışırız||How we work}}</a><a href="#rapor">{{Veli raporu||Parent report}}</a><a href="#sorular">{{Sorular||Questions}}</a></nav></div></div>
+<main id="ust">
+<section id="film" aria-label="{{Haftalık plan||Weekly plan}}">
+ <div class="sahne kareli" id="sahne">
+  <div class="ek" id="ek">
+   <picture><source media="(max-aspect-ratio:1/1)" srcset="/media/kurs/film/m/000.webp" width="720" height="1280"><img src="/media/kurs/film/d/000.webp" width="1600" height="900" alt="{{Kareli kâğıda kırmızı bir çember çizmeye başlayan metal pergel||A metal compass starting to draw a red circle on squared paper}}" fetchpriority="high"></picture>
+   <canvas id="tuval" aria-hidden="true"></canvas>
+   <div class="soz ilk ac"><div class="kap"><div><h1>{{Haftanı çizelim||Let's draw your week}}</h1><p>{{Boş günlerini söyle, etüt planın bu çemberin içine yazılsın.||Tell us your free days and your study plan is written inside this circle.}}</p><p class="say" id="say"></p><div class="dgl"><button class="dg" type="button" id="atla">{{Planımı çiz||Draw my plan}}</button><a class="dg b" href="#deneme">{{Kısa deneme çöz||Take a short test}}</a></div></div></div></div>
+   <div class="soz"><div class="kap"><div><h2>{{Önce iğnenin yerini buluruz||First we find the centre}}</h2><p>{{İlk gün kısa bir deneme çözersin. Hangi konuda takıldığın belli olur, plan oradan başlar.||You take a short test on day one. It shows where you get stuck, and the plan starts there.}}</p></div></div></div>
+   <div class="soz"><div class="kap"><div><h2>{{Sonra haftayı tamamlarız||Then we close the week}}</h2><p>{{Altı kişilik sınıf, açık etüt salonu, cumartesi denemesi.||Classes of six, an open study hall, a mock exam on Saturday.}}</p></div></div></div>
+  </div>
+  <div class="plan" id="plan"><div class="kap">
+   <div class="pn"><h2>{{Haftalık planın||Your weekly plan}}</h2><p>{{Çemberin çevresindeki günlere dokun: gelemediğin günün üstü çizilir.||Tap the days around the circle: the ones you cannot come are crossed out.}}</p>
+    <fieldset style="border:0;min-width:0;margin-top:18px"><legend class="et" style="margin-top:0">{{Sınıfın||Your year}}</legend><div class="sg" id="snf"></div></fieldset>
+    <p class="et">{{Haftada kaç saat?||Hours per week}}</p><ul class="drs" id="drs"></ul>
+    <p class="tut" role="status"><b id="oS"></b><span id="oN"></span></p>
+    <form class="gon" id="frm" novalidate><input type="text" id="ad" maxlength="40" placeholder="{{Öğrencinin adı||Student's name}}" aria-label="{{Öğrencinin adı||Student's name}}" autocomplete="off"><button class="dg" type="submit">{{WhatsApp'tan deneme dersi iste||Ask for a trial lesson on WhatsApp}}</button><p class="hata" id="hata" role="alert"></p></form>
+   </div>
+   <div class="cmb" id="cmb"><svg viewBox="-200 -200 400 400" aria-hidden="true"><circle r="150" fill="none" stroke="#C4161F" stroke-width="2.6"/><g id="ay"></g><g id="dl"></g><g id="yz" font-weight="600" fill="#1A2338"></g></svg><div id="gnl" role="group" aria-label="{{Boş günlerin||Your free days}}"></div><p class="or" id="or"></p></div>
+   <div class="lst" id="lst" aria-label="{{Plan listesi||Plan as a list}}"></div>
+  </div></div>
+ </div>
+</section>
+<section class="den" id="deneme"><div class="kap">
+ <div class="bs"><h2>{{Altı soruda eksiğini gör||See your gaps in six questions}}</h2><p>{{8. sınıf düzeyinde iki matematik, iki fen, iki Türkçe sorusu. Bitince yanlışların plana saat olarak eklenir.||Two maths, two science and two Turkish questions at year 8 level. Your mistakes then become extra hours in the plan.}}</p></div>
+ <div class="ic"><div class="kgt" id="kgt" aria-live="polite"></div><div class="opt"><h3>{{Cevap kâğıdı||Answer sheet}}</h3><ol id="opt"></ol></div></div>
+</div></section>
+<section class="nas" id="nasil"><div class="kap">
+ <div class="bas"><img src="/media/kurs/grup.webp" width="1600" height="727" alt="{{Kütüphanede birlikte ders çalışan beş öğrenci||Five students studying together in a library}}" loading="lazy" decoding="async"><div><h2>{{Altı kişilik sınıf, haftada bir deneme||Classes of six, one mock exam a week}}</h2><p>{{Etüt salonu hafta içi 15.00 ile 20.00 arasında açık. Ödevini burada bitirir, takıldığın yerde öğretmene sorarsın.||The study hall is open on weekdays from 15.00 to 20.00. You finish your homework here and ask a teacher when you get stuck.}}</p></div></div>
+ <div class="uc">
+  <div><div class="fo"><img src="/media/kurs/kitap.webp" width="900" height="600" alt="{{Kitapların üzerinde soru çözen iki öğrenci||Two students working through questions over their books}}" loading="lazy" decoding="async"></div><h3>{{Eksik haritası||A map of the gaps}}</h3><p>{{Denemede takıldığın konular tek sayfaya yazılır. Plan her hafta bu sayfaya göre değişir.||The topics you got stuck on go on a single page. The plan changes every week to match it.}}</p></div>
+  <div><div class="fo"><img src="/media/kurs/tahta.webp" width="900" height="600" alt="{{Tahtada geometri anlatan öğretmen ve öğrencisi||A teacher and a student working on geometry at the board}}" loading="lazy" decoding="async"></div><h3>{{Küçük sınıf||Small classes}}</h3><p>{{En çok altı öğrenci. Anlamadığını sormak için sıra beklemezsin.||Six students at most. No queue to ask what you did not understand.}}</p></div>
+  <div><div class="fo"><picture><source media="(max-width:899px)" srcset="/media/kurs/yaz-m.webp"><img src="/media/kurs/yaz.webp" width="960" height="540" alt="{{Deftere kalemle yazan el||A hand writing in a notebook}}" loading="lazy" decoding="async"></picture><video data-v="/media/kurs/yaz.mp4" data-vm="/media/kurs/yaz-m.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div><h3>{{Cumartesi denemesi||Saturday mock exam}}</h3><p>{{Süre tutulur, yanlışlar aynı gün çözülür.||It is timed, and mistakes are solved the same day.}}</p></div>
+ </div>
+</div></section>
+<section class="rap" id="rapor"><div class="kap">
+ <div class="bs"><h2>{{Her pazar akşamı veliye giden rapor||The report parents get every Sunday evening}}</h2><p>{{Sekiz haftalık net çizgisi ve öğretmenin notu WhatsApp'tan gelir. Bir haftaya dokunun, o haftanın notunu okuyun.||Eight weeks of net scores and the teacher's note arrive on WhatsApp. Tap a week to read its note.}}</p></div>
+ <div class="krt"><div class="sg" id="rd"></div><div class="gr" id="gr"></div><p class="oz" id="oz" aria-live="polite"></p><p class="nt" id="nt"></p></div>
+</div></section>
+<section class="sor kareli" id="sorular"><div class="kap"><h2>{{Velilerin sorduğu||What parents ask}}</h2><dl>
+ <div><dt>{{Deneme dersi ücretli mi?||Is the trial lesson paid?}}</dt><dd>{{Hayır. Bir ders gelir, sınıfı ve öğretmeni görürsünüz. Kaydı ondan sonra konuşuruz.||No. You come to one lesson and meet the class and the teacher. We talk about enrolment after that.}}</dd></div>
+ <div><dt>{{Derse gelemezsek ne olur?||What if we miss a lesson?}}</dt><dd>{{Aynı hafta içinde telafi dersi yazılır. Bir gün önceden haber vermeniz yeter.||A make-up lesson is set in the same week. Just tell us a day ahead.}}</dd></div>
+ <div><dt>{{Birebir ders var mı?||Are there one-to-one lessons?}}</dt><dd>{{Var. Mesajda birebir saat istediğinizi yazın, uygun öğretmeni eşleştirelim.||Yes. Say in your message that you would like one-to-one hours and we will match a teacher.}}</dd></div>
+ <div><dt>{{Servis var mı?||Is there a shuttle?}}</dt><dd>{{Hafta içi akşam etüdünden sonra merkez mahallelere servis kalkar. Durağı kayıtta birlikte seçeriz.||After the evening study hall on weekdays a shuttle runs to the central neighbourhoods. We pick the stop together when you enrol.}}</dd></div>
+</dl></div></section>
+</main>
+{{ALT||Bu bir örnek sitedir. Ücretler ve rapor örnektir.||This is a sample site. Fees and the report are examples.}}
+=== js
+/*@film*/
+var H=D.documentElement,duz=matchMedia('(prefers-reduced-motion:reduce)').matches,film=$('#film'),sahne=$('#sahne'),ek=$('#ek'),tuval=$('#tuval'),cmb=$('#cmb');
+/* 2027 sınav günleri (MEB ve ÖSYM duyuruları); geçince satır kendiliğinden kalkar */
+(function(){var b=new Date,h=[];b=Date.UTC(b.getFullYear(),b.getMonth(),b.getDate());[['{{gün sonra LGS||days to LGS}}',2027,5,13],['{{gün sonra YKS||days to YKS}}',2027,5,19]].forEach(function(s){var g=Math.round((Date.UTC(s[1],s[2],s[3])-b)/864e5);if(g>0)h.push('<b>'+g+'</b> <span>'+s[0]+'</span>')});$('#say').innerHTML=h.join(', ')||'';$('#say').hidden=!h.length})();
+/* ---------- plan ---------- */
+/* ders: ad, kısa, kalem rengi */
+var D_={mat:['{{Matematik||Maths}}','#FFDB4D'],fen:['{{Fen bilimleri||Science}}','#A9E08C'],tur:['{{Türkçe||Turkish}}','#FFB0C2'],ink:['{{İnkılap tarihi||Modern history}}','#FFBE7A'],ing:['{{İngilizce||English}}','#CDB8FF'],fiz:['{{Fizik||Physics}}','#8ED0FF'],kim:['{{Kimya||Chemistry}}','#8CE3D0'],biy:['{{Biyoloji||Biology}}','#A9E08C'],ede:['{{Edebiyat||Literature}}','#FFB0C2'],sos:['{{Tarih, coğrafya||History, geography}}','#FFBE7A']};
+var KS={fen:'{{Fen||Sciences}}',ink:'{{İnkılap||History}}',sos:'{{Sosyal||Humanities}}'},SN=[['{{5, 6, 7. sınıf||Years 5 to 7}}',{mat:2,fen:2,tur:1,ing:1}],['{{8. sınıf, LGS||Year 8, LGS}}',{mat:3,fen:2,tur:2,ink:1,ing:1}],['{{9, 10, 11. sınıf||Years 9 to 11}}',{mat:2,fiz:1,kim:1,biy:1,ede:1}],['{{12 ve mezun, YKS||Year 12 and graduates}}',{mat:4,fiz:2,kim:1,biy:1,tur:2,sos:1}]];
+var GN=['{{Pzt||Mon}}','{{Sal||Tue}}','{{Çar||Wed}}','{{Per||Thu}}','{{Cum||Fri}}','{{Cmt||Sat}}','{{Paz||Sun}}'],GU=['{{Pazartesi||Monday}}','{{Salı||Tuesday}}','{{Çarşamba||Wednesday}}','{{Perşembe||Thursday}}','{{Cuma||Friday}}','{{Cumartesi||Saturday}}','{{Pazar||Sunday}}'],HI=['16.30','17.40','18.50'],HS=['10.00','11.10','13.00','14.10'],UCR=420,snf=1,bos=[0,2,4,5],drs,P=null,sec=null;
+function cog(o){var r={};for(var k in o)r[k]=o[k];return r}
+drs=cog(SN[snf][1]);
+function planla(){var g=bos.map(function(i){return{i:i,s:i>4?HS:HI,d:[]}}),q=[],k=Object.keys(drs),en=0,ac=0,t;k.forEach(function(x){en=Math.max(en,drs[x])});
+ for(t=0;t<en;t++)k.forEach(function(x){if(drs[x]>t)q.push(x)});
+ q.forEach(function(x){var a=g.filter(function(y){return y.d.length<y.s.length&&y.d.indexOf(x)<0});if(!a.length)a=g.filter(function(y){return y.d.length<y.s.length});if(!a.length){ac++;return}a.sort(function(m,n){return m.d.length/m.s.length-n.d.length/n.s.length||m.i-n.i});a[0].d.push(x)});
+ return{g:g,ac:ac,n:q.length-ac}}
+var DL=360/7,ya=function(r,a){a=(a-90)*Math.PI/180;return(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)},yay=function(r,a,b){return'M'+ya(r,a)+'A'+r+' '+r+' 0 0 1 '+ya(r,b)};
+var YR=[136,112,88,64];
+/* gün ayraçları, boş gün zemini ve ders yayları (en dıştaki yay günün ilk dersi) */
+$('#ay').innerHTML=GN.map(function(g,i){var a=(i-.5)*DL,b=a+DL;return'<path class="y" data-g="'+i+'" d="M'+ya(149,a)+'A149 149 0 0 1 '+ya(149,b)+'L'+ya(52,b)+'A52 52 0 0 0 '+ya(52,a)+'Z"/>'}).join('')+GN.map(function(g,i){var a=(i-.5)*DL;return'<path d="M'+ya(52,a)+'L'+ya(150,a)+'" stroke="#1B3F9C" stroke-width="1.1" opacity=".55"/>'}).join('')+'<circle r="52" fill="#fff" fill-opacity=".82" stroke="#1B3F9C" stroke-width="1.1"/>';
+$('#dl').innerHTML=GN.map(function(g,i){return YR.map(function(r,j){var a=(i-.5)*DL+4.2*100/r*.8,b=(i+.5)*DL-4.2*100/r*.8;return'<path class="d" data-g="'+i+'" data-j="'+j+'" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1.01" stroke="#fff" d="'+yay(r,a,b)+'"/>'}).join('')}).join('');
+/* ders adı yayın üstüne el yazısıyla yazılır; alt yarıda yazı ters dönmesin diye yol tersine çizilir */
+$('#yz').innerHTML=GN.map(function(g,i){var c=i*DL,alt=c>100&&c<260;return YR.map(function(r,j){var a=(i-.5)*DL+2,b=(i+.5)*DL-2,q=alt?r+4.6:r-4.6;return'<path id="t'+i+j+'" fill="none" d="'+(alt?'M'+ya(q,b)+'A'+q+' '+q+' 0 0 0 '+ya(q,a):yay(q,a,b))+'"/><text font-size="'+[13.5,13.5,12.5,10][j]+'" data-g="'+i+'" data-j="'+j+'"><textPath href="#t'+i+j+'" startOffset="50%"></textPath></text>'}).join('')}).join('');
+$('#gnl').innerHTML=GN.map(function(g,i){var a=(i*DL-90)*Math.PI/180;return'<button type="button" class="gn" data-g="'+i+'" aria-label="'+GU[i]+'" style="left:'+(50+45*Math.cos(a)).toFixed(2)+'%;top:'+(50+44.6*Math.sin(a)).toFixed(2)+'%">'+g+'</button>'}).join('');
+function orta(){var o=$('#or'),y=sec&&P.g.filter(function(q){return q.i==sec[0]})[0];if(y&&y.d[sec[1]]){o.className='or k';o.innerHTML='<span>'+GU[y.i]+'</span> <span>'+y.s[sec[1]]+'</span><b>'+D_[y.d[sec[1]]][0]+'</b>'}else{sec=null;o.className='or';o.innerHTML='<b>'+P.n+'</b><span>{{saat, haftada||hours a week}}</span>'}$$('.d').forEach(function(e){e.classList.toggle('sc',!!sec&&+e.getAttribute('data-g')==sec[0]&&+e.getAttribute('data-j')==sec[1])})}
+function yaz(){P=planla();var m={};P.g.forEach(function(y){m[y.i]=y});
+ $$('.d').forEach(function(e,q){var y=m[+e.getAttribute('data-g')],x=y&&y.d[+e.getAttribute('data-j')];e.style.transitionDelay=(q%28)*9+'ms';if(x)e.setAttribute('stroke',D_[x][1]);e.style.pointerEvents=x?'':'none';e.style.strokeDashoffset=x?0:1.01});
+ $$('#yz text').forEach(function(e){var y=m[+e.getAttribute('data-g')],x=y&&y.d[+e.getAttribute('data-j')];e.classList.toggle('on',!!x);if(x)e.firstChild.textContent=KS[x]||D_[x][0]});
+ $$('.y').forEach(function(e){e.classList.toggle('on',!!m[+e.getAttribute('data-g')])});
+ $$('.gn').forEach(function(e){e.setAttribute('aria-pressed',!!m[+e.getAttribute('data-g')])});
+ $('#lst').innerHTML=P.g.filter(function(y){return y.d.length}).map(function(y){return'<div><h3>'+GU[y.i]+'</h3>'+y.d.map(function(x,j){return'<p><span>'+y.s[j]+'</span><b style="background:'+D_[x][1]+'">'+D_[x][0]+'</b></p>'}).join('')+'</div>'}).join('');
+ $('#oS').textContent='Ayda '+tl(P.n*4*UCR);$('#oN').textContent=!P.g.length?'Önce en az bir gün seç.':P.ac?P.ac+' saat yer bulamadı, bir gün daha aç.':P.n>14?'Yoğun bir hafta, bir akşamı boş bırak.':'Bütün dersler sığdı.';orta();return P}
+/* {{Bütün dersler sığdı.||All lessons fit in.}} {{Yoğun bir hafta, bir akşamı boş bırak.||A busy week. Keep one evening free.}} {{Önce en az bir gün seç.||Pick at least one day first.}} {{Önce en az bir gün ve bir ders seç.||Pick at least one day and one subject first.}} */
+$('#snf').innerHTML=SN.map(function(s,i){return'<label><input type="radio" name="snf" value="'+i+'"'+(i==snf?' checked':'')+'><span>'+s[0]+'</span></label>'}).join('');
+function liste(){$('#drs').innerHTML=Object.keys(drs).map(function(k){return'<li><b><i style="background:'+D_[k][1]+'"></i>'+D_[k][0]+'</b><div class="adt"><button type="button" data-e="'+k+'" aria-label="'+D_[k][0]+' azalt">−</button><span>'+drs[k]+'</span><button type="button" data-a="'+k+'" aria-label="'+D_[k][0]+' artır">+</button></div></li>'}).join('')}
+$('#snf').addEventListener('change',function(e){snf=+e.target.value;drs=cog(SN[snf][1]);sec=null;liste();yaz()});
+function gun(i){var j=bos.indexOf(i);if(j>-1)bos.splice(j,1);else bos.push(i);bos.sort();sec=null;yaz()}
+$('#gnl').addEventListener('click',function(e){var b=e.target.closest('button');if(b)gun(+b.getAttribute('data-g'))});
+cmb.addEventListener('click',function(e){var b=e.target;if(b.classList.contains('d')){var q=[+b.getAttribute('data-g'),+b.getAttribute('data-j')];sec=sec&&sec[0]==q[0]&&sec[1]==q[1]?null:q;orta()}else if(b.classList.contains('y')&&!b.classList.contains('on'))gun(+b.getAttribute('data-g'))});
+$('#drs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a'),k=a||b.getAttribute('data-e');drs[k]=Math.min(6,Math.max(0,drs[k]+(a?1:-1)));b.parentNode.children[1].textContent=drs[k];sec=null;yaz()});
+var TR=function(s){return s},GT=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+$('#frm').addEventListener('submit',function(e){e.preventDefault();var p=yaz();if(!p.n){$('#hata').textContent='Önce en az bir gün ve bir ders seç.';return}$('#hata').textContent='';var a=temiz($('#ad').value,40);
+ yolla('Merhaba '+BIZ.ad+', deneme dersi istiyoruz.\n'+(a?'Öğrenci: '+a+'\n':'')+'Sınıf: '+SN[snf][0]+'\nPlan:\n'+p.g.filter(function(y){return y.d.length}).map(function(y){return GT[y.i]+': '+y.d.map(function(x,i){return y.s[i]+' '+D_[x][0]}).join('; ')}).join('\n')+'\nHaftada '+p.n+' saat. Sayfadaki aylık tutar: '+tl(p.n*4*UCR)+(dn6?'\nKısa deneme: 6 soruda '+dn6.d+' doğru. '+(dn6.y.length?'Takıldığı konular: '+dn6.y.join(', '):''):''))});
+liste();yaz();
+/* ---------- film ---------- */
+var K=/*%film.json%*/{},YOL=[[0,0],[.04,0],[.3,24],[.42,30],[.62,48],[.72,54],[.93,71],[1,71]],SOZ=$$('.soz',ek),ARA=[[-1,.1],[.27,.44],[.58,.76]],kum='',vw=0,vh=0,boy=1,ust=0,ham=0,cur=0,son=0,dn=0,oyna=null,oyn=0,MB=null,hepsi=0;
+function kareye(p){for(var i=1;i<YOL.length-1&&YOL[i][0]<p;i++);var a=YOL[i-1],b=YOL[i];return Math.round(a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,(p-a[0])/(b[0]-a[0]||1))))}
+function olc(){vw=ek.clientWidth;vh=ek.clientHeight;film.style.height=sahne.offsetHeight+Math.round(vh*(vw>vh?3:2.6))+'px';boy=film.offsetHeight-sahne.offsetHeight;ust=film.offsetTop;var r=cmb.getBoundingClientRect(),s=sahne.getBoundingClientRect();MB=[r.left-s.left+r.width/2,r.top-s.top+r.height/2,r.width*.75];var kr=MB[2]/16.8;if(kr<18)kr*=2;sahne.style.setProperty('--k',kr+'px');sahne.style.backgroundPosition=(MB[0]%kr-.5)+'px '+(MB[1]%kr-.5)+'px';var k=vw>vh?'d':'m';
+ if(k!=kum){if(kum){var y=tuval.cloneNode();tuval.replaceWith(y);tuval=y;H.classList.remove('hz')}kum=k;var q=K[k];q.u=location.origin+'/media/kurs/film/'+k+'/';oyna=eyFilm(tuval,q,function(){H.classList.add('hz')});oyna.yukle(!!hepsi)}dn=1;kaydi()}
+function tam(){if(!hepsi){hepsi=1;if(oyna)oyna.yukle(true)}}
+function ciz(t){var dt=Math.min(.05,(t-son)/1000)||.016,d=ham-cur,m=52*dt;son=t;cur+=Math.max(-m,Math.min(m,d*(1-Math.exp(-dt*10))));if(Math.abs(ham-cur)<.03)cur=ham;
+ var q=K[kum],o=q.o,k0=Math.max(vw/q.w,vh/q.h),k1=MB[2]/(o[2]*q.w),u=Math.max(0,Math.min(1,(cur-56)/15));u=u*u*(3-2*u);var k=k0+(k1-k0)*u,xc=q.w*o[0],yc=q.h*o[1],ax=(vw-q.w*k0)/2+xc*k0,ay=(vh-q.h*k0)/2+yc*k0,dpr=Math.min(devicePixelRatio||1,Math.max(1,1/k0),1.75);
+ ax+=(MB[0]-ax)*u;ay+=(MB[1]-ay)*u;oyna.at(cur,[k*dpr,(ax-xc*k)*dpr,(ay-yc*k)*dpr],Math.round(vw*dpr),Math.round(vh*dpr));
+ var vr=cur>69.5;if(vr!=H.classList.contains('varis')){H.classList.toggle('varis',vr);ek.style.opacity=vr?0:1;ek.style.pointerEvents=vr?'none':''}
+ if(cur!=ham||dn){dn=0;requestAnimationFrame(ciz)}else oyn=0}
+function kaydi(){var p=Math.max(0,Math.min(1,(scrollY-ust)/boy));ham=kareye(p);SOZ.forEach(function(s,i){s.classList.toggle('ac',p>=ARA[i][0]&&p<ARA[i][1])});if(!oyn){oyn=1;requestAnimationFrame(ciz)}}
+function plana(){scrollTo({top:duz?$('#plan').getBoundingClientRect().top+scrollY:ust+boy*.97,behavior:'auto'})}
+if(duz)H.classList.add('duz');else{olc();addEventListener('scroll',function(){tam();kaydi()},{passive:true});var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(olc,120)});if(window.ResizeObserver)new ResizeObserver(function(){if(sahne.offsetHeight+Math.round(vh*(vw>vh?3:2.6))!=film.offsetHeight)olc()}).observe(sahne);addEventListener('touchstart',tam,{passive:true,once:true});addEventListener('load',function(){setTimeout(tam,1800);olc()})}
+$('#atla').addEventListener('click',plana);
+/* ---------- altı soruluk deneme ---------- */
+var SR=[
+['mat','<span>2<sup>5</sup> · 2<sup>3</sup> : 2<sup>4</sup></span> <span>{{işleminin sonucu kaçtır?||What is the result?}}</span>',['8','16','32','64'],1,'{{Üslü ifadeler||Powers}}','{{Tabanlar aynı: üsleri topla, sonra çıkar. 5 + 3 − 4 = 4, yani 16.||Same base: add the exponents, then subtract. 5 + 3 − 4 = 4, so 16.}}'],
+['mat','{{48 ve 60 santimetrelik iki çıta, hiç artmayacak biçimde eş parçalara kesilecek. Bir parça en çok kaç santimetre olur?||Two sticks, 48 and 60 centimetres long, are cut into equal pieces with nothing left over. How long can one piece be at most, in centimetres?}}',['6','8','12','24'],2,'{{Çarpanlar ve katlar||Factors and multiples}}','{{48 ile 60 sayılarının en büyük ortak böleni 12.||The greatest common divisor of 48 and 60 is 12.}}'],
+['fen','{{Bir tuğla masaya önce geniş, sonra dar yüzü üzerine konuyor. Masaya yaptığı basınç nasıl değişir?||A brick is placed on a table on its wide face, then on its narrow face. How does its pressure on the table change?}}',['{{Artar||It rises}}','{{Azalır||It falls}}','{{Değişmez||It stays the same}}','{{Sıfır olur||It becomes zero}}'],0,'{{Basınç||Pressure}}','{{Ağırlık aynı, yüzey küçüldü. Katılarda yüzey küçülünce basınç artar.||Same weight, smaller surface. For solids, a smaller surface means more pressure.}}'],
+['fen','{{Mevsimlerin oluşmasının nedeni hangisidir?||What causes the seasons?}}',['{{Dünya\'nın Güneş\'e yaklaşması||Earth moving closer to the Sun}}','{{Ay\'ın Dünya çevresinde dönmesi||The Moon orbiting Earth}}','{{Güneş\'in kendi çevresinde dönmesi||The Sun spinning on its axis}}','{{Dünya\'nın eksen eğikliği ve Güneş çevresinde dolanması||The tilt of Earth\'s axis and its orbit around the Sun}}'],3,'{{Mevsimler||Seasons}}','{{Eksen eğik olduğu için ışınlar yıl boyunca farklı açıyla gelir.||Because the axis is tilted, sunlight arrives at different angles through the year.}}'],
+['tur','{{"Koşarak gelen çocuk bize el salladı." cümlesinde kaç fiilimsi vardır?||How many verbals are there in the Turkish sentence "Koşarak gelen çocuk bize el salladı."?}}',['1','2','3','4'],1,'{{Fiilimsiler||Verbals}}','{{"Koşarak" zarf-fiil, "gelen" sıfat-fiil. "Salladı" ise çekimli fiil.||"Koşarak" is an adverbial and "gelen" an adjectival form. "Salladı" is a finite verb.}}'],
+['tur','{{Hangi cümlede yazım yanlışı vardır?||Which Turkish sentence has a spelling mistake?}}',['Sen de gelecek misin?','Herkes sınava hazırdı.','Birşey sormak istiyorum.','Hiçbiri geç kalmadı.'],2,'{{Yazım kuralları||Spelling}}','{{"Bir şey" her zaman ayrı yazılır.||"Bir şey" is always written as two words.}}']],HF='ABCD',cv=[],si=0,dn6=null,ZA=0;
+function kagit(){var k=$('#kgt'),q=SR[si];if(si>5)return sonuc();
+ k.className='kgt';k.innerHTML='<p class="no">'+(si+1)+'. soru, '+D_[q[0]][0]+'</p><p class="so">'+q[1]+'</p><div class="sec">'+q[2].map(function(s,i){return'<button type="button" data-i="'+i+'" aria-pressed="'+(cv[si]===i)+'"><span class="yv" style="--kx:'+(i*33.34)+'%">'+HF[i]+'</span><span>'+s+'</span></button>'}).join('')+'</div>';optik()}
+function optik(){$('#opt').innerHTML=SR.map(function(q,j){return'<li class="'+(j==si?'su':'')+'"><span>'+(j+1)+'</span>'+[0,1,2,3].map(function(i){return'<button type="button" data-j="'+j+'" data-i="'+i+'" aria-label="'+(j+1)+'. soru '+HF[i]+'"><span class="yv'+(cv[j]===i?' on':'')+'" style="--kx:'+((i+j)%4*33.34)+'%">'+HF[i]+'</span></button>'}).join('')+'</li>'}).join('')}
+function isaret(j,i){cv[j]=i;clearTimeout(ZA);if(j==si)$$('.sec button').forEach(function(b,k){b.setAttribute('aria-pressed',k==i)});if(si>5){si=6;return kagit()}optik();ZA=setTimeout(function(){for(var n=0;n<6&&cv[n]!==undefined;n++);si=n;kagit()},560)}
+function sonuc(){var y=[],d=0,ds={};SR.forEach(function(q,j){if(cv[j]===q[3])d++;else{y.push(q[4]);ds[q[0]]=(ds[q[0]]||0)+1}});dn6={d:d,y:y,ds:ds};optik();
+ var k=$('#kgt');k.className='kgt snc';k.innerHTML='<h3>'+(d==6?'{{Altıda altı. Eksik yok, tempoyu koruyalım.||Six out of six. No gaps, let us keep the pace.}}':'6 soruda '+d+' doğru')+'</h3><ul>'+SR.map(function(q,j){var t=cv[j]===q[3];return'<li><svg viewBox="0 0 24 24" fill="none" stroke="'+(t?'#1F7A3E':'#C4161F')+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+(t?'{{Doğru||Correct}}':'{{Yanlış||Wrong}}')+'"><path d="'+(t?'M4 13l5 5L20 6':'M6 6l12 12M18 6L6 18')+'"/></svg><b>'+q[4]+'</b>'+(t?'':'<p>'+q[5]+'</p>')+'</li>'}).join('')+'</ul><div class="dgl">'+(y.length?'<button class="dg" type="button" id="ekle">'+y.length+' saati plana ekle</button>':'<button class="dg" type="button" id="ekle">{{Plana dön||Back to the plan}}</button>')+'<button class="dg b" type="button" id="yine">{{Baştan çöz||Start again}}</button></div>'}
+$('#kgt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='yine'){cv=[];si=0;dn6=null;return kagit()}
+ if(b.id=='ekle'){var es=snf==2?{fen:'fiz',tur:'ede'}:snf==3?{fen:'fiz'}:{};for(var k in dn6.ds){var x=es[k]||k;drs[x]=Math.min(6,(drs[x]||0)+dn6.ds[k])}dn6.ds={};b.disabled=true;liste();yaz();return plana()}
+ isaret(si,+b.getAttribute('data-i'))});
+$('#opt').addEventListener('click',function(e){var b=e.target.closest('button');if(b)isaret(+b.getAttribute('data-j'),+b.getAttribute('data-i'))});
+kagit();
+/* ---------- veli raporu ---------- */
+/* ders: [doğru, yanlış] x 8 hafta (20 soru), not başlangıç haftası */
+var RP=[['{{Matematik||Maths}}',[[8,6],[9,6],[9,5],[11,5],[12,5],[12,4],[14,5],[14,4]],{0:'{{Üslü sayılarda işlem hatası çok. Pazartesi birlikte çalışacağız.||Many slips with powers. We will work on them on Monday.}}',3:'{{Üslü sayılar oturdu. Sırada kareköklü ifadeler var.||Powers are settled. Square roots come next.}}',6:'{{Soruyu yarıda bırakmıyor artık. Süreyi iyi kullanıyor.||No more half-finished questions. Time is used well.}}'}],['{{Fen bilimleri||Science}}',[[11,5],[11,4],[13,5],[13,4],[15,4],[15,3],[16,2],[17,2]],{0:'{{Basınç konusunu deneyle yeniden anlatacağız.||We will go over pressure again with an experiment.}}',2:'{{Basınç tamam. Grafik okumada acele ediyor.||Pressure is done. Rushes when reading graphs.}}',5:'{{Grafik sorularında ikinci haftadır yanlışı yok.||No mistakes on graph questions for two weeks.}}'}],['{{Türkçe||Turkish}}',[[12,6],[12,5],[13,6],[12,4],[14,6],[14,5],[15,6],[15,5]],{0:'{{Paragrafta süre yetmedi. Her gün iki paragraf ödevi verdik.||Ran out of time in reading. We set two passages a day.}}',4:'{{Paragrafı bitiriyor. Yanlışların çoğu fiilimsilerde.||Finishes the passages now. Most mistakes are with verbals.}}',7:'{{Fiilimsiler için salı günü ek etüt yazdık.||We added an extra session on verbals on Tuesday.}}'}]],rd=0,rh=7;
+$('#rd').innerHTML=RP.map(function(r,i){return'<label><input type="radio" name="rd" value="'+i+'"'+(i?'':' checked')+'><span>'+r[0]+'</span></label>'}).join('');
+function net(q){return q[0]-q[1]/3}function s1(n){return n.toFixed(1).replace('.',',')}
+function rapor(){var r=RP[rd],h=r[1],Y=function(n){return 250-(n-4)/16*230},X=function(i){return 50+i*100},g='';[5,10,15,20].forEach(function(n){g+='<path d="M0 '+Y(n)+'H800" stroke="#D9E1ED"/><text x="0" y="'+(Y(n)-6)+'">'+n+'</text>'});
+ h.forEach(function(q,i){g+='<text x="'+X(i)+'" y="282" text-anchor="middle">'+(i+1)+'</text>'});
+ $('#gr').innerHTML='<svg viewBox="0 0 800 290" role="img" aria-label="{{Haftalara göre net||Net score by week}}">'+g+'<path class="cz" d="M'+h.map(function(q,i){return X(i)+' '+Y(net(q)).toFixed(1)}).join('L')+'"/></svg>'+h.map(function(q,i){return'<button type="button" class="nk" data-i="'+i+'" style="left:'+i*12.5+'%;--y:'+(Y(net(q))/2.9).toFixed(2)+'%" aria-label="'+(i+1)+'. hafta, '+s1(net(q))+' net" aria-pressed="false"></button>'}).join('');hafta()}
+function hafta(){var r=RP[rd],q=r[1][rh],n='';for(var i=0;i<=rh;i++)if(r[2][i])n=r[2][i];$$('.nk').forEach(function(b,i){b.setAttribute('aria-pressed',i==rh)});$('#oz').innerHTML='<b>'+(rh+1)+'. hafta</b><span>'+q[0]+' doğru, '+q[1]+' yanlış</span><span>'+s1(net(q))+' net</span>';$('#nt').textContent=n}
+$('#rd').addEventListener('change',function(e){rd=+e.target.value;rapor()});$('#gr').addEventListener('click',function(e){var b=e.target.closest('button');if(b){rh=+b.getAttribute('data-i');hafta()}});rapor();
+=== kalip
+[["^Ayda (\\S+ TL)$","$1 a month"],["^(\\d+) saat yer bulamadı, bir gün daha aç\\.$","$1 hours did not fit, add another day."],["^(.+) azalt$","Fewer $1"],["^(.+) artır$","More $1"],["^(\\d+)\\. soru, Matematik$","Question $1, maths"],["^(\\d+)\\. soru, Fen bilimleri$","Question $1, science"],["^(\\d+)\\. soru, Türkçe$","Question $1, Turkish"],["^(\\d+)\\. soru ([A-D])$","Question $1, $2"],["^6 soruda (\\d) doğru$","$1 out of 6 correct"],["^(\\d) saati plana ekle$","Add $1 hours to the plan"],["^(\\d)\\. hafta$","Week $1"],["^(\\d+) doğru, (\\d+) yanlış$","$1 right, $2 wrong"],["^(\\S+) net$","$1 net"],["^(\\d)\\. hafta, (\\S+) net$","Week $1, $2 net"]]

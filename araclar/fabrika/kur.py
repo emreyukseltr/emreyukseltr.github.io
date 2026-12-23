@@ -6,7 +6,8 @@ import sys,os,json,re,hashlib,html as H_
 B=os.path.dirname(os.path.abspath(__file__))+'/';R=os.path.abspath(B+'../..')+'/'
 for q in ('/tmp/ey/yt','/tmp/ey/yeni',R+'araclar/ornek/yeni',B):sys.path.insert(0,q)
 os.environ.setdefault('EYK','')
-import kur as K, foto   # araclar/ornek/yeni/kur.py: ortak bloklar (guard, dil, geri, yazı tipi)
+import foto,importlib.util as IU
+_=IU.spec_from_file_location('ortak_kur',R+'araclar/ornek/yeni/kur.py');K=IU.module_from_spec(_);sys.modules['ortak_kur']=K;_.loader.exec_module(K)   # ortak bloklar (guard, dil, geri, yazı tipi)
 def oku(p):
     t=open(B+'s/'+p+'.txt',encoding='utf-8').read();P=re.split(r'^=== (\w+)[ \t]*\n',t,flags=re.M);return dict(zip(P[1::2],[x.strip('\n') for x in P[2::2]]))
 PAR=re.compile(r'\{\{(.+?)\|\|(.*?)\}\}',re.S)
@@ -22,6 +23,7 @@ def kur(p):
         k=H_.unescape(re.sub(r'<[^>]+>','',nz(tr)));assert S.get(k,nz(en))==nz(en) or not en,(p,k,S.get(k),en);S[k]=nz(en);return tr
     css=s['css'];html=PAR.sub(al,s['html']);js=PAR.sub(al,s.get('js',''))
     js=re.sub(r'/\*@(\w+)\*/',lambda m:open(B+'motor/'+m.group(1)+'.js',encoding='utf-8').read().strip(),js)
+    js=re.sub(r'/\*%([\w.]+)%\*/(?:\{\}|\d+)',lambda m:open(B+f's/{p}.{m.group(1)}',encoding='utf-8').read().strip(),js)   # /*%veri.json%*/{} -> s/<sayfa>.veri.json
     foto.yap(p,s.get('foto',''))
     bas=b['ad']+b['son'];ort=K.ORTAK.replace('%AD%',json.dumps(b['ad'],ensure_ascii=False)).replace('%IL%',json.dumps(b['il'],ensure_ascii=False)).replace('%SON%',json.dumps(b['son'],ensure_ascii=False))
     U=['https://fonts.googleapis.com/css2?family='+x.replace(' ','+')+'&display=swap' for x in b['yazi']]
