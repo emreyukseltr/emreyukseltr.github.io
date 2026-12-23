@@ -19,7 +19,7 @@ const S={
  kuafor:{s:'kuafor',n:120,b:100,kur:async p=>{p.y=await yeri(p,'#tonePh',.5)},kare:async(p,i,t)=>{await kay(p,p.y*ara(t,.06,.3));if(i>40&&(i-41)%13==0)await p.evaluate(k=>{const b=document.querySelectorAll('#sw button,#sw [role=radio]');if(b.length)b[k%b.length].click()},(i-41)/13+1)}},
  avukat:{s:'avukat',n:110,b:80,kare:async(p,i,t)=>{await p.mouse.move(1080+260*Math.sin(t*Math.PI*4),380+120*Math.sin(t*Math.PI*2));await kay(p,0)}},
  galeri:{s:'galeri',n:96,b:80,kare:(p,i,t)=>kay(p,500*ara(t,.2,.9))},
- kule:{s:'kule',n:132,b:90,kur:async p=>{p.h=await p.evaluate(()=>{const f=document.getElementById('film'),s=document.getElementById('sahne');return f.offsetHeight-s.offsetHeight})},kare:(p,i,t)=>kay(p,p.h*ara(t,.03,.95))}
+ kule:{s:'kule',n:168,b:90,kur:async p=>{p.h=await p.evaluate(()=>{const f=document.getElementById('film'),s=document.getElementById('sahne');return f.offsetHeight-s.offsetHeight});[p.s0,p.s1]=await p.evaluate(()=>{const e=document.querySelector('#saat');return[+e.value,+e.max*.8+ +e.min*.2]})},kare:async(p,i,t)=>{await kay(p,p.h*ara(t,.02,.74));if(t>.77)await deger(p,'#saat',Math.round(p.s0+(p.s1-p.s0)*ara(t,.77,.98)))}}
 };
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
 await Promise.all(process.argv[2].split(',').map(async ad=>{const q=S[ad],K=G+ad+'/';fs.rmSync(K,{recursive:true,force:true});fs.mkdirSync(K,{recursive:true});const c=await b.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',locale:'tr-TR',timezoneId:'Europe/Istanbul'}),p=await c.newPage();p.on('pageerror',e=>console.log(ad,e.message));

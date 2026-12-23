@@ -21,6 +21,7 @@ D={
 'optik':('/optik','optik','magaza','Berrak Optik','Optik','p22'),
 'guzellik':('/guzellik','guzellik','guzellik','Mira Güzellik','Güzellik merkezi','dl_guzellik'),
 'emlak':('/emlak','emlak','yapi','Atlas Gayrimenkul','Emlakçı','p21'),
+'kule':('/kule','kule','yapi','Kıvrım Kule','Konut projesi','dl_kule'),
 'otel':('/otel','otel','turizm','Taş Avlu Pansiyon','Otel ve pansiyon','dl_otel'),
 'kuafor':('/kuafor','kuafor','guzellik','Maison Nova','Kuaför','p6'),
 'galeri':('/galeri','galeri','magaza','Kuzey Otomotiv','Oto galeri','p25'),
@@ -64,7 +65,7 @@ D={
 }
 GRUP=[('saglik','Sağlık'),('yeme','Yeme içme'),('guzellik','Güzellik'),('magaza','Mağaza'),('hizmet','Hizmet'),('ofis','Hukuk ve ofis'),('turizm','Turizm'),('yapi','Yapı ve emlak')]
 SIRA={'saglik':'doktor cocuk inci diyetisyen psikolog veteriner spor','yeme':'ocakbasi kafe burger pastane pide masa','guzellik':'kuafor berber guzellik tirnak','magaza':'kuyumcu taki mobilya optik cicekci galeri incir',
- 'hizmet':'taksi kargo nakliyat temizlik otoservis oto cekici fotografci davet kurs','ofis':'avukat ishukuku mimar kartvizit','turizm':'otel tekne kiralama','yapi':'emlak tadilat hafriyat peyzaj'}
+ 'hizmet':'taksi kargo nakliyat temizlik otoservis oto cekici fotografci davet kurs','ofis':'avukat ishukuku mimar kartvizit','turizm':'otel tekne kiralama','yapi':'emlak kule tadilat hafriyat peyzaj'}
 assert sorted(sum((v.split() for v in SIRA.values()),[])+['tabak'])==sorted(D)  # tabak: dizinde diyetisyen zaten var
 for g,v in SIRA.items():
     for k in v.split():assert D[k][2]==g,(k,g)
@@ -89,7 +90,7 @@ for l in DILLER:
     if l=='tr':TR=n
     yaz(l,bas,d)
 # öne çıkan kartlar: telefonda ilk 8, bilgisayarda 12
-ONDE='avukat inci kuyumcu burger emlak mobilya otel kuafor kurs tabak ishukuku cocuk'.split();assert len(ONDE)==12
+ONDE='avukat inci kule kuyumcu burger emlak mobilya otel kuafor kurs tabak cocuk'.split();assert len(ONDE)==12
 e=lambda t:html.escape(t,quote=False)
 def kart(k):
     h,r,g,ad,_,_=D[k]
