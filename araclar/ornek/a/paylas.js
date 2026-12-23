@@ -1,5 +1,5 @@
 // node paylas.js <port> <is,…>   is = sayfa[?sorgu][~genişlik][~kaydır][~bekle]  → pay/h/<sayfa>.png (2400x1260)
-const {chromium}=require('playwright');const [,,P,S]=process.argv;require('./srv')(+P);const O='../pay/h/';require('fs').mkdirSync(O,{recursive:true});
+const {chromium}=require('playwright');const [,,P,S]=process.argv;require('./srv')(+P);const O='/tmp/ey/pay/h/';require('fs').mkdirSync(O,{recursive:true});
 (async()=>{const b=await chromium.launch({args:['--lang=tr-TR'],env:{...process.env,LANGUAGE:'tr',LANG:'tr_TR.UTF-8'}});const L=S.split(',');
 async function cek(w){const [s,gen,kay,bek]=w.split('~');const W=+(gen||1440),H=Math.round(W*630/1200),ad=s.split('?')[0]||'index';
  const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:2400/W,serviceWorkers:'block',locale:'tr-TR',timezoneId:'Europe/Istanbul'});const g=await c.newPage();
