@@ -258,7 +258,10 @@
   "gv_l": "Testați și site-ul dumneavoastră",
   "gv_1": "Site de cafenea cu meniu online, comenzi la pachet și rezervare de masă.",
   "gv_2": "Sistem de casă în cloud pentru restaurante, cafenele și magazine.",
-  "hk_c6": "liber"
+  "hk_c6": "liber",
+  "rf_k": "Referințe",
+  "rf_h": "Referințele noastre.",
+  "rf_s": "Afaceri cu care am lucrat, menționate cu acordul lor."
  },
  "ex": {
   "types": [

@@ -258,7 +258,10 @@
   "gv_l": "Teste também o seu site",
   "gv_1": "Site de um café com menu online, pedidos para levar e reserva de mesa.",
   "gv_2": "Sistema de caixa na nuvem para restaurantes, cafés e lojas.",
-  "hk_c6": "livre"
+  "hk_c6": "livre",
+  "rf_k": "Referências",
+  "rf_h": "As nossas referências.",
+  "rf_s": "Negócios com quem trabalhámos, aqui citados com a sua autorização."
  },
  "ex": {
   "types": [

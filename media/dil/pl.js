@@ -258,7 +258,10 @@
   "gv_l": "Sprawdźmy też Państwa stronę",
   "gv_1": "Strona kawiarni z menu online, zamówieniami na wynos i rezerwacją stolika.",
   "gv_2": "System kasowy w chmurze dla restauracji, kawiarni i sklepów.",
-  "hk_c6": "wolna"
+  "hk_c6": "wolna",
+  "rf_k": "Referencje",
+  "rf_h": "Nasze referencje.",
+  "rf_s": "Firmy, z którymi pracowaliśmy, wymienione za ich zgodą."
  },
  "ex": {
   "types": [

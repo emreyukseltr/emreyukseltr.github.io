@@ -16,4 +16,5 @@ def yap(m):
     return (f'<img class="l{t}" src="{M}{ad}-{t}-s.webp" srcset="{M}{ad}-{t}-s.webp {w[0]}w, {M}{ad}-{t}.webp {w[1]}w" sizes="(min-width:961px) {w[2]}, {w[3]}" alt="" '
             f'width="{i.width}" height="{i.height}" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,{k})">')
 s = re.sub(r'<img class="l[dm]" src="media/musteri/(\w+)-([dm])(?:-s)?\.webp"[^>]*>', yap, s)
+s = re.sub(r'(<div class="rtel"[^>]*><img [^>]*?sizes=")[^"]*', r'\1(min-width:961px) 250px, 34vw', s)  # Referanslarımız: büyük telefon
 open(p, 'w', encoding='utf-8').write(s); print(n, 'görsel')

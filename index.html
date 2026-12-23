@@ -66,7 +66,7 @@ window.eyPick=function(){
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='18';/* media/dil dosyaları değişince artır */
+window.eyDV='22';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -1183,7 +1183,24 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
 
   /* ey-guvenlik */
   .capella .lvis { background: #D9A583; } .vdk .lvis { background: #B9A987; }
-  @media (max-width: 960px) { #musteriler { padding-bottom: 0; } }
+  @media (min-width: 861px) and (max-width: 1080px) { .site-head nav ul { gap: .85rem; } .site-head nav a { font-size: .92rem; } .site-head .wrap { gap: .7rem; } }
+  @media (min-width: 861px) and (max-width: 980px) { .site-head nav ul { gap: .62rem; } .site-head nav a { font-size: .85rem; } .site-head nav .btn.head { padding-inline: .9rem; } .site-head .logo .st { display: none; } }
+  .refs { display: grid; gap: 1.2rem; }
+  .ref { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 40%; gap: 1.1rem; min-height: 19rem; padding: 1.5rem 1.3rem 0 1.4rem; border-radius: 14px; overflow: hidden; color: #fff; }
+  .r-capella { background: #4A1B0C; } .r-vdk { background: #1B1A15; }
+  .rtxt { display: flex; flex-direction: column; padding-bottom: 1.4rem; min-width: 0; }
+  .rtxt h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.55rem, 3.2vw, 2.5rem); line-height: 1.1; letter-spacing: -.025em; margin: 0 0 .6rem; color: #fff; }
+  .rtxt p { margin: 0; color: rgba(255, 255, 255, .84); overflow-wrap: break-word; }
+  .rtxt .ris { margin-top: auto; padding-top: 1.1rem; color: #fff; font-weight: 600; }
+  .rtxt a { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; margin-bottom: -.5rem; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+  .rtxt a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .rtxt a:hover { text-decoration-thickness: 2px; }
+  .rtel { position: relative; }
+  .rtel .lm { position: absolute; top: 0; inset-inline-end: 0; width: 100%; max-width: 250px; height: auto; border: 5px solid #000; border-radius: 24px; background: #000 0 0 / 100% 100% no-repeat; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 24px 50px -10px rgba(0, 0, 0, .6); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  @media (hover: hover) { .ref:hover .lm { transform: translateY(-14px); } }
+  @media (prefers-reduced-motion: reduce) { .rtel .lm { transition: none; } }
+  @media (min-width: 961px) { .refs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.4rem, 2.4vw, 2.2rem); } .ref { height: clamp(270px, calc(100svh / var(--zb, 1) - 380px), 500px); min-height: 0; padding: clamp(1.4rem, 4svh, 2.6rem) clamp(1.4rem, 2.6vw, 2.6rem) 0; } .rtxt { padding-bottom: clamp(1.2rem, 3.4svh, 2.2rem); } .rtxt p { font-size: 1.05rem; } }
+  @media (max-width: 960px) { #musteriler, #referanslar { padding-bottom: 0; } }
   @media (min-width: 961px) {
     #guvenlik .lcard { container-type: inline-size; display: flex; gap: clamp(.9rem, 2.4svh, 1.6rem); align-items: stretch; }
     #guvenlik .lvis { aspect-ratio: auto; height: clamp(230px, calc(100svh / var(--zb, 1) - 455px), 380px); height: clamp(230px, calc(100svh / var(--zb, 1) - 455px), 57cqw); padding: clamp(1.4rem, 4svh, 2.6rem) 11% 0 6%; }
@@ -1213,7 +1230,8 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       </a>
       <nav aria-label="Ana menü" data-ar="1">
         <ul>
-          <li><a href="#musteriler" data-i18n="mu_k">Referanslarımız</a></li>
+          <li><a href="#musteriler" data-i18n="mu_k">Müşterilerimiz</a></li>
+          <li><a href="#referanslar" data-i18n="rf_k">Referanslarımız</a></li>
           <li><a href="#calismalar" data-i18n="cal_k">Örnek siteler</a></li>
           <li><a href="#paketler" data-i18n="nav3">Paketler</a></li>
           <li><a href="#surec" data-i18n="nav1">Süreç</a></li>
@@ -1230,7 +1248,8 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         </ul>
       </nav>
       <div class="mnav" id="mnav">
-        <a href="#musteriler" data-i18n="mu_k">Referanslarımız</a>
+        <a href="#musteriler" data-i18n="mu_k">Müşterilerimiz</a>
+        <a href="#referanslar" data-i18n="rf_k">Referanslarımız</a>
         <a href="#calismalar" data-i18n="cal_k">Örnek siteler</a>
         <a href="#paketler" data-i18n="nav3">Paketler</a>
         <a href="#hizmetler" data-i18n="hz">Hizmetler</a>
@@ -1294,7 +1313,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 <main id="icerik">
   <section class="block" id="musteriler" aria-labelledby="musteri-baslik">
     <div class="wrap">
-      <h2 id="musteri-baslik" data-i18n="mu_h">Referanslarımız.</h2>
+      <h2 id="musteri-baslik" data-i18n="mu_h">Müşterilerimiz.</h2>
       <p class="sub" data-i18n="mu_s">Bugün müşterilerine hizmet veren işletmeler. Siteleri kendi alan adlarında açık; telefonunuzdan da gezebilirsiniz.</p>
       <div class="live">
         <article class="lcard luna">
@@ -1337,32 +1356,34 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     </div>
   </section>
 
-  <!-- ey-guvenlik: araclar/ornek/yeni/ana/guvenlik.py -->
-  <section class="block" id="guvenlik" aria-labelledby="guvenlik-baslik">
+  <!-- ey-referans: araclar/ornek/yeni/ana/guvenlik.py -->
+  <section class="block" id="referanslar" aria-labelledby="referans-baslik">
     <div class="wrap">
-      <h2 id="guvenlik-baslik" data-i18n="gv_h">Güvenlik testi referanslarımız.</h2>
-      <p class="sub"><span data-i18n="gv_s">Bu iki siteye siber güvenlik testi yaptık. Bulguları yalnız sitenin sahibiyle paylaşırız.</span> <a class="pak-l" href="/siber-guvenlik-testi" data-hz="8" data-i18n="gv_l">Sizin sitenizi de test edelim</a></p>
-      <div class="live">
-        <article class="lcard capella">
-          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/capella-d-s.webp" srcset="media/musteri/capella-d-s.webp 720w, media/musteri/capella-d.webp 1200w" sizes="(min-width:961px) 37vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJagCdMoABKZWe6saY8AD8eJSyZxrmnHneUKsGnIU1zZpUL2WO7YyYTKLL8FY066rbXJdD+uqPEDGrGjFUApiKYrBl6cPHA1fBvlKDCdFTL60AAAA=)"><img class="lm" src="media/musteri/capella-m-s.webp" srcset="media/musteri/capella-m-s.webp 300w, media/musteri/capella-m.webp 520w" sizes="(min-width:961px) 10vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoJABQAPxFysFAsJqSisAgBgCIJagCdMoRwACVEIj/HPMAA/nvcB5mB40c39BP8TUN+wq5sfiGnAU09wbBQpWgfHDzoDM6erz00Y8/riDPnzND6AAA=)"></div>
-          <div class="ltxt">
+      <h2 id="referans-baslik" data-i18n="rf_h">Referanslarımız.</h2>
+      <p class="sub" data-i18n="rf_s">Birlikte çalıştığımız, adını kendi izniyle yazdığımız işletmeler.</p>
+      <div class="refs">
+        <article class="ref r-capella">
+          <div class="rtxt">
             <h3>Cafe Capella</h3>
-            <a class="lgo" href="https://cafecapella.com" target="_blank" rel="noopener">cafecapella.com <span aria-hidden="true">↗</span></a>
             <p data-i18n="gv_1">Online menüsü, paket siparişi ve masa ayırtması olan kafe sitesi.</p>
+            <p class="ris" data-i18n="hz_6t">Siber güvenlik testi (pentest)</p>
+            <a href="https://cafecapella.com" target="_blank" rel="noopener">cafecapella.com <span aria-hidden="true">↗</span></a>
           </div>
+          <div class="rtel" aria-hidden="true"><img class="lm" src="media/musteri/capella-m-s.webp" srcset="media/musteri/capella-m-s.webp 300w, media/musteri/capella-m.webp 520w" sizes="(min-width:961px) 250px, 34vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoJABQAPxFysFAsJqSisAgBgCIJagCdMoRwACVEIj/HPMAA/nvcB5mB40c39BP8TUN+wq5sfiGnAU09wbBQpWgfHDzoDM6erz00Y8/riDPnzND6AAA=)"></div>
         </article>
-        <article class="lcard vdk">
-          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/vdk-d-s.webp" srcset="media/musteri/vdk-d-s.webp 720w, media/musteri/vdk-d.webp 1200w" sizes="(min-width:961px) 37vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJaQAAW+jLo1Tr2wNTwAD+69QLN6BLqxFGFO9H0Yp5fsYTdVtH75g0ek5k7XIz0zoKzjre4fNhqLkAAAA=)"><img class="lm" src="media/musteri/vdk-m-s.webp" srcset="media/musteri/vdk-m-s.webp 300w, media/musteri/vdk-m.webp 520w" sizes="(min-width:961px) 10vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoJABQAPxFysFAsJqSisAgBgCIJZwAAW+oaETjw+qAA/ui9kzWbiYrTlhADbhfV5IDCC2pMjZiOvKgA)"></div>
-          <div class="ltxt">
+        <article class="ref r-vdk">
+          <div class="rtxt">
             <h3>VDK Adisyon</h3>
-            <a class="lgo" href="https://vdkadisyon.com" target="_blank" rel="noopener">vdkadisyon.com <span aria-hidden="true">↗</span></a>
             <p data-i18n="gv_2">Restoran, kafe ve marketlerin kullandığı bulut adisyon ve kasa sistemi.</p>
+            <p class="ris" data-i18n="hz_6t">Siber güvenlik testi (pentest)</p>
+            <a href="https://vdkadisyon.com" target="_blank" rel="noopener">vdkadisyon.com <span aria-hidden="true">↗</span></a>
           </div>
+          <div class="rtel" aria-hidden="true"><img class="lm" src="media/musteri/vdk-m-s.webp" srcset="media/musteri/vdk-m-s.webp 300w, media/musteri/vdk-m.webp 520w" sizes="(min-width:961px) 250px, 34vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoJABQAPxFysFAsJqSisAgBgCIJZwAAW+oaETjw+qAA/ui9kzWbiYrTlhADbhfV5IDCC2pMjZiOvKgA)"></div>
         </article>
       </div>
     </div>
   </section>
-  <!-- /ey-guvenlik -->
+  <!-- /ey-referans -->
 
   <section class="block alt" id="calismalar" aria-labelledby="calisma-baslik">
     <div class="wrap">
@@ -1703,6 +1724,33 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     </div>
   </section>
 
+  <!-- ey-guvenlik: araclar/ornek/yeni/ana/guvenlik.py -->
+  <section class="block" id="guvenlik" aria-labelledby="guvenlik-baslik">
+    <div class="wrap">
+      <h2 id="guvenlik-baslik" data-i18n="gv_h">Siber güvenlik testi yaptıklarımız.</h2>
+      <p class="sub"><span data-i18n="gv_s">Bu iki siteye siber güvenlik testi yaptık. Bulguları yalnız sitenin sahibiyle paylaşırız.</span> <a class="pak-l" href="/siber-guvenlik-testi" data-hz="8" data-i18n="gv_l">Sizin sitenizi de test edelim</a></p>
+      <div class="live">
+        <article class="lcard capella">
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/capella-d-s.webp" srcset="media/musteri/capella-d-s.webp 720w, media/musteri/capella-d.webp 1200w" sizes="(min-width:961px) 37vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJagCdMoABKZWe6saY8AD8eJSyZxrmnHneUKsGnIU1zZpUL2WO7YyYTKLL8FY066rbXJdD+uqPEDGrGjFUApiKYrBl6cPHA1fBvlKDCdFTL60AAAA=)"><img class="lm" src="media/musteri/capella-m-s.webp" srcset="media/musteri/capella-m-s.webp 300w, media/musteri/capella-m.webp 520w" sizes="(min-width:961px) 10vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoJABQAPxFysFAsJqSisAgBgCIJagCdMoRwACVEIj/HPMAA/nvcB5mB40c39BP8TUN+wq5sfiGnAU09wbBQpWgfHDzoDM6erz00Y8/riDPnzND6AAA=)"></div>
+          <div class="ltxt">
+            <h3>Cafe Capella</h3>
+            <a class="lgo" href="https://cafecapella.com" target="_blank" rel="noopener">cafecapella.com <span aria-hidden="true">↗</span></a>
+            <p data-i18n="gv_1">Online menüsü, paket siparişi ve masa ayırtması olan kafe sitesi.</p>
+          </div>
+        </article>
+        <article class="lcard vdk">
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/vdk-d-s.webp" srcset="media/musteri/vdk-d-s.webp 720w, media/musteri/vdk-d.webp 1200w" sizes="(min-width:961px) 37vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJaQAAW+jLo1Tr2wNTwAD+69QLN6BLqxFGFO9H0Yp5fsYTdVtH75g0ek5k7XIz0zoKzjre4fNhqLkAAAA=)"><img class="lm" src="media/musteri/vdk-m-s.webp" srcset="media/musteri/vdk-m-s.webp 300w, media/musteri/vdk-m.webp 520w" sizes="(min-width:961px) 10vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoJABQAPxFysFAsJqSisAgBgCIJZwAAW+oaETjw+qAA/ui9kzWbiYrTlhADbhfV5IDCC2pMjZiOvKgA)"></div>
+          <div class="ltxt">
+            <h3>VDK Adisyon</h3>
+            <a class="lgo" href="https://vdkadisyon.com" target="_blank" rel="noopener">vdkadisyon.com <span aria-hidden="true">↗</span></a>
+            <p data-i18n="gv_2">Restoran, kafe ve marketlerin kullandığı bulut adisyon ve kasa sistemi.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- /ey-guvenlik -->
+
   <span id="surec" class="anchor"></span>
   <section class="story-pin" id="story" aria-labelledby="surec-baslik">
     <div class="pin">
@@ -2003,7 +2051,8 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 <div class="tbar" id="tbar">
   <nav class="wrap" aria-label="Ana menü" data-ar="1">
     <a class="logo" href="/"><span class="logo-e">E</span><span class="logo-y">Y</span><span class="st">Studios</span></a>
-    <a href="#musteriler" data-i18n="mu_k">Referanslarımız</a>
+    <a href="#musteriler" data-i18n="mu_k">Müşterilerimiz</a>
+    <a href="#referanslar" data-i18n="rf_k">Referanslarımız</a>
     <a href="#calismalar" data-i18n="cal_k">Örnek siteler</a>
     <a href="#paketler" data-i18n="nav3">Paketler</a>
     <a href="#surec" data-i18n="nav1">Süreç</a>
@@ -2038,11 +2087,11 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     if (c) io.observe(c);
     /* Üst çubuğun hemen altındaki bölümün bağlantısını işaretle */
     var link = {}; [].forEach.call(tb.querySelectorAll('a[href^="#"]:not(.btn)'), function (a) { link[a.getAttribute('href').slice(1)] = a; });
-    link.story = link.surec; link.guvenlik = link.musteriler;
+    link.story = link.surec;
     var now = new IntersectionObserver(function (es) {
       es.forEach(function (e) { var t = e.target, a = link[t.id]; if (!a) return; a.eyN = (a.eyN || 0) + e.isIntersecting - !!t.eyIn; t.eyIn = e.isIntersecting; if (a.eyN > 0) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }, { rootMargin: '-12% 0px -87% 0px' });
-    ['musteriler', 'guvenlik', 'calismalar', 'paketler', 'story', 'analiz'].forEach(function (id) { var el = document.getElementById(id); if (el) now.observe(el); });
+    ['musteriler', 'referanslar', 'calismalar', 'paketler', 'story', 'analiz'].forEach(function (id) { var el = document.getElementById(id); if (el) now.observe(el); });
   }
 })();
 </script>
@@ -2050,7 +2099,8 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   <div class="wrap">
     <a class="logo" href="/"><span class="logo-e">E</span><span class="logo-y">Y</span><span class="st">Studios</span></a>
     <nav class="fnav" aria-label="Alt menü" data-ar="7">
-      <a href="#musteriler" data-i18n="mu_k">Referanslarımız</a>
+      <a href="#musteriler" data-i18n="mu_k">Müşterilerimiz</a>
+      <a href="#referanslar" data-i18n="rf_k">Referanslarımız</a>
       <a href="#calismalar" data-i18n="cal_k">Örnek siteler</a>
       <a href="#paketler" data-i18n="nav3">Paketler</a>
       <a href="#hizmetler" data-i18n="hz">Hizmetler</a>
@@ -2914,7 +2964,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   function basla() {
     if (oldu++) return;
     O.forEach(function (o) { removeEventListener(o, basla); });
-    indir('#musteriler img'); setTimeout(function () { indir('#guvenlik img'); }, 250); setTimeout(function () { indir('#dgrid img'); }, 700);
+    indir('#musteriler img'); setTimeout(function () { indir('#referanslar img'); }, 250); setTimeout(function () { indir('#dgrid img'); indir('#guvenlik img'); }, 700);
   }
   O.forEach(function (o) { addEventListener(o, basla, { passive: true }); });
   addEventListener('load', function () { setTimeout(basla, 3000); });

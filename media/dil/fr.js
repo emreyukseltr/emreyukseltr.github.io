@@ -258,7 +258,10 @@
   "gv_l": "Faire tester votre site aussi",
   "gv_1": "Site de café avec menu en ligne, commandes à emporter et réservation de table.",
   "gv_2": "Système de caisse en ligne pour restaurants, cafés et commerces.",
-  "hk_c6": "libre"
+  "hk_c6": "libre",
+  "rf_k": "Références",
+  "rf_h": "Nos références.",
+  "rf_s": "Des entreprises avec lesquelles nous avons travaillé, citées avec leur accord."
  },
  "ex": {
   "types": [

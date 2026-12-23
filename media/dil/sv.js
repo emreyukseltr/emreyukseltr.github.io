@@ -258,7 +258,10 @@
   "gv_l": "Låt oss testa er sajt också",
   "gv_1": "Kafésajt med meny online, avhämtning och bordsbokning.",
   "gv_2": "Molnbaserat kassasystem för restauranger, kaféer och butiker.",
-  "hk_c6": "ledig"
+  "hk_c6": "ledig",
+  "rf_k": "Referenser",
+  "rf_h": "Våra referenser.",
+  "rf_s": "Företag vi har arbetat med, nämnda här med deras tillstånd."
  },
  "ex": {
   "types": [

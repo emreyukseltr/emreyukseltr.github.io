@@ -258,7 +258,10 @@
   "gv_l": "Sizin saytınızı da yoxlayaq",
   "gv_1": "Onlayn menyusu, paket sifarişi və masa rezervi olan kafe saytı.",
   "gv_2": "Restoran, kafe və marketlər üçün bulud əsaslı kassa sistemi.",
-  "hk_c6": "boşdur"
+  "hk_c6": "boşdur",
+  "rf_k": "Referanslarımız",
+  "rf_h": "Referanslarımız.",
+  "rf_s": "Birlikdə işlədiyimiz və adını öz icazəsi ilə yazdığımız müəssisələr."
  },
  "ex": {
   "types": [

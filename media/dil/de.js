@@ -258,7 +258,10 @@
   "gv_l": "Auch Ihre Website testen lassen",
   "gv_1": "Café-Website mit Online-Speisekarte, Bestellung zum Mitnehmen und Tischreservierung.",
   "gv_2": "Cloud-Kassensystem für Restaurants, Cafés und Läden.",
-  "hk_c6": "frei"
+  "hk_c6": "frei",
+  "rf_k": "Referenzen",
+  "rf_h": "Unsere Referenzen.",
+  "rf_s": "Betriebe, mit denen wir gearbeitet haben, hier mit deren Einverständnis genannt."
  },
  "ex": {
   "types": [

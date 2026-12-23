@@ -258,7 +258,10 @@
   "gv_l": "Pruebe también su sitio",
   "gv_1": "Sitio de una cafetería con menú en línea, pedidos para llevar y reserva de mesa.",
   "gv_2": "Sistema de caja en la nube para restaurantes, cafeterías y tiendas.",
-  "hk_c6": "libre"
+  "hk_c6": "libre",
+  "rf_k": "Referencias",
+  "rf_h": "Nuestras referencias.",
+  "rf_s": "Negocios con los que hemos trabajado, citados con su permiso."
  },
  "ex": {
   "types": [

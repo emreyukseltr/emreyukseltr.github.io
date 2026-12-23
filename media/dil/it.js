@@ -258,7 +258,10 @@
   "gv_l": "Faccia testare anche il suo sito",
   "gv_1": "Sito di una caffetteria con menù online, ordini da asporto e prenotazione del tavolo.",
   "gv_2": "Sistema di cassa in cloud per ristoranti, caffè e negozi.",
-  "hk_c6": "libero"
+  "hk_c6": "libero",
+  "rf_k": "Referenze",
+  "rf_h": "Le nostre referenze.",
+  "rf_s": "Attività con cui abbiamo lavorato, citate con il loro consenso."
  },
  "ex": {
   "types": [

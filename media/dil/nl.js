@@ -258,7 +258,10 @@
   "gv_l": "Laat ook uw site testen",
   "gv_1": "Cafésite met online menu, afhaalbestellingen en tafelreservering.",
   "gv_2": "Kassasysteem in de cloud voor restaurants, cafés en winkels.",
-  "hk_c6": "vrij"
+  "hk_c6": "vrij",
+  "rf_k": "Referenties",
+  "rf_h": "Onze referenties.",
+  "rf_s": "Bedrijven waarmee we hebben gewerkt, hier met hun toestemming genoemd."
  },
  "ex": {
   "types": [

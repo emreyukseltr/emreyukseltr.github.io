@@ -258,7 +258,10 @@
   "gv_l": "Have your site tested too",
   "gv_1": "A café site with an online menu, takeaway orders and table booking.",
   "gv_2": "A cloud billing and till system for restaurants, cafés and shops.",
-  "hk_c6": "available"
+  "hk_c6": "available",
+  "rf_k": "References",
+  "rf_h": "Our references.",
+  "rf_s": "Businesses we have worked with, named here with their permission."
  },
  "ex": {
   "types": [

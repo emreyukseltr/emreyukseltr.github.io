@@ -2,7 +2,7 @@
  "title": "Web Tasarım ve Web Sitesi Yaptırma | 81 İlde Uzaktan | EY Studios TR",
  "open": "Örneği aç",
  "n": {
-  "mu_k": "Referanslarımız",
+  "mu_k": "Müşterilerimiz",
   "cal_k": "Örnek siteler",
   "nav3": "Paketler",
   "nav1": "Süreç",
@@ -37,7 +37,7 @@
   "p23": "Pastane",
   "p24": "Çiçekçi",
   "p25": "Oto galeri",
-  "mu_h": "Referanslarımız.",
+  "mu_h": "Müşterilerimiz.",
   "mu_s": "Bugün müşterilerine hizmet veren işletmeler. Siteleri kendi alan adlarında açık; telefonunuzdan da gezebilirsiniz.",
   "lu_s": "El yapımı takı · Bursa",
   "lu_d": "Ürünler fotoğrafları ve fiyatlarıyla listelenir, sipariş ürün adıyla WhatsApp’a gelir. Ürünlerini işletme sahibi kendi panelinden günceller.",
@@ -253,12 +253,15 @@
   "hk_c5": "bakılıyor",
   "hz_6t": "Siber güvenlik testi (pentest)",
   "hz_6d": "Yazılı izninizle sitenizi bir saldırgan gibi dener, bulduğumuz açıkları önem sırasıyla raporlarız.",
-  "gv_h": "Güvenlik testi referanslarımız.",
+  "gv_h": "Siber güvenlik testi yaptıklarımız.",
   "gv_s": "Bu iki siteye siber güvenlik testi yaptık. Bulguları yalnız sitenin sahibiyle paylaşırız.",
   "gv_l": "Sizin sitenizi de test edelim",
   "gv_1": "Online menüsü, paket siparişi ve masa ayırtması olan kafe sitesi.",
   "gv_2": "Restoran, kafe ve marketlerin kullandığı bulut adisyon ve kasa sistemi.",
-  "hk_c6": "boşta"
+  "hk_c6": "boşta",
+  "rf_k": "Referanslarımız",
+  "rf_h": "Referanslarımız.",
+  "rf_s": "Birlikte çalıştığımız, adını kendi izniyle yazdığımız işletmeler."
  },
  "ex": {
   "types": [

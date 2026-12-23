@@ -83,7 +83,9 @@ self-contained HTML file in the repo root.
   hand; it stops if its package list differs from the home page. The calculator is optional: packages must stay directly selectable. Extras have no
   published price ("fiyatı görüşmede netleşir") until the owner gives one. English for the calculator: `media/dil/ornek/web-sitesi-fiyatlari.js`.
   Security testing (`/siber-guvenlik-testi`) is offered only with the site owner's written permission; never publish findings about a tested site.
-  Sites we tested have their own home page section `#guvenlik` (pictures and 20 languages: `araclar/ornek/yeni/ana/guvenlik.py`), never mixed with the sites we built; only with the owner's consent.
+  Names on the home page (owner's request, 23 Dec): `#musteriler` = "Müşterilerimiz" (sites we built, never rename it), right after it `#referanslar` = "Referanslarımız"
+  (Cafe Capella, VDK Adisyon), and after the services `#guvenlik` = "Siber güvenlik testi yaptıklarımız" (the same two). The last two, with their 20 languages, come from
+  `araclar/ornek/yeni/ana/guvenlik.py`. Tested sites are never shown as sites we built; only with their owner's consent.
   Client screenshots: `python3 araclar/gorsel/musteri.py` writes the small copies and the blurred first view; the script at the end of `index.html` starts
   downloading them at the visitor's first touch or after 3 s (not earlier, for PageSpeed).
 - **Sample links.** `?m=` name, `?c=` city or address, `?w=` WhatsApp number, `?ig=` Instagram. Test names with Turkish letters
