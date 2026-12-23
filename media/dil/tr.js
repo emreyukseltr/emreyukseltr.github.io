@@ -229,7 +229,7 @@
   "hk_yv": "Yılda bir, yalnızca alan adı ücreti",
   "hk_h": "Barındırma",
   "hk_hv": "Aylık sunucu ücreti yok",
-  "hk_n": "Sorgu Google’ın açık DNS servisiyle yapılır, kesin sonuç kayıt sırasında netleşir. .av.tr yalnız avukatlara, .dr.tr yalnız hekimlere verilir.",
+  "hk_n": ".com, .net ve .org sonucu kesindir, resmî kayıt kütüğünden alınır. .tr uzantılarında kesin sonuç kayıt sırasında belli olur. .av.tr yalnız avukatlara, .dr.tr yalnız hekimlere verilir.",
   "hz": "Hizmetler",
   "hz_h": "Web sitesinin yanında yaptığımız işler.",
   "hz_s": "Her biri tek başına da alınabilir. Fiyatı, durumunuza baktıktan sonra yazılı veririz.",
@@ -257,7 +257,8 @@
   "gv_s": "Bu iki siteye siber güvenlik testi yaptık. Bulguları yalnız sitenin sahibiyle paylaşırız.",
   "gv_l": "Sizin sitenizi de test edelim",
   "gv_1": "Online menüsü, paket siparişi ve masa ayırtması olan kafe sitesi.",
-  "gv_2": "Restoran, kafe ve marketlerin kullandığı bulut adisyon ve kasa sistemi."
+  "gv_2": "Restoran, kafe ve marketlerin kullandığı bulut adisyon ve kasa sistemi.",
+  "hk_c6": "boşta"
  },
  "ex": {
   "types": [

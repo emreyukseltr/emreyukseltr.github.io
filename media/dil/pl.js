@@ -229,7 +229,7 @@
   "hk_yv": "Raz w roku, tylko opłata za domenę",
   "hk_h": "Hosting",
   "hk_hv": "Bez miesięcznej opłaty za serwer",
-  "hk_n": "Sprawdzamy przez publiczną usługę DNS Google. Ostateczna odpowiedź zapada przy rejestracji.",
+  "hk_n": "Dla .com, .net i .org wynik jest ostateczny, pochodzi z oficjalnego rejestru. Dla pozostałych odpowiedź zapada przy rejestracji.",
   "hz": "Usługi",
   "hz_h": "Co robimy oprócz stron.",
   "hz_s": "Każdą usługę można zamówić osobno. Najpierw sprawdzamy sytuację, potem podajemy cenę na piśmie.",
@@ -257,7 +257,8 @@
   "gv_s": "Przeprowadziliśmy test bezpieczeństwa tych dwóch stron. Wyniki przekazujemy tylko właścicielowi.",
   "gv_l": "Sprawdźmy też Państwa stronę",
   "gv_1": "Strona kawiarni z menu online, zamówieniami na wynos i rezerwacją stolika.",
-  "gv_2": "System kasowy w chmurze dla restauracji, kawiarni i sklepów."
+  "gv_2": "System kasowy w chmurze dla restauracji, kawiarni i sklepów.",
+  "hk_c6": "wolna"
  },
  "ex": {
   "types": [

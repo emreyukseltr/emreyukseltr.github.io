@@ -229,7 +229,7 @@
   "hk_yv": "O dată pe an, doar taxa domeniului",
   "hk_h": "Găzduire",
   "hk_hv": "Fără abonament lunar de server",
-  "hk_n": "Verificarea folosește serviciul DNS public Google. Răspunsul final vine la înregistrare.",
+  "hk_n": "Pentru .com, .net și .org rezultatul este definitiv și vine din registrul oficial. Pentru celelalte, răspunsul final vine la înregistrare.",
   "hz": "Servicii",
   "hz_h": "Ce facem pe lângă site-uri.",
   "hz_s": "Fiecare serviciu se poate comanda separat. Analizăm întâi situația, apoi vă dăm prețul în scris.",
@@ -257,7 +257,8 @@
   "gv_s": "Am făcut un test de securitate pentru aceste două site-uri. Rezultatele le comunicăm doar proprietarului.",
   "gv_l": "Testați și site-ul dumneavoastră",
   "gv_1": "Site de cafenea cu meniu online, comenzi la pachet și rezervare de masă.",
-  "gv_2": "Sistem de casă în cloud pentru restaurante, cafenele și magazine."
+  "gv_2": "Sistem de casă în cloud pentru restaurante, cafenele și magazine.",
+  "hk_c6": "liber"
  },
  "ex": {
   "types": [

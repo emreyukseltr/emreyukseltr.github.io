@@ -229,7 +229,7 @@
   "hk_yv": "İldə bir dəfə, yalnız domen haqqı",
   "hk_h": "Hostinq",
   "hk_hv": "Aylıq server haqqı yoxdur",
-  "hk_n": "Yoxlama Google-un açıq DNS xidməti ilə aparılır. Dəqiq nəticə qeydiyyat zamanı bilinir.",
+  "hk_n": ".com, .net və .org üçün nəticə dəqiqdir, rəsmi reyestrdən alınır. Digərlərində dəqiq nəticə qeydiyyat zamanı bilinir.",
   "hz": "Xidmətlər",
   "hz_h": "Saytdan başqa gördüyümüz işlər.",
   "hz_s": "Hər birini ayrıca da sifariş edə bilərsiniz. Əvvəlcə vəziyyətinizə baxır, sonra qiyməti yazılı veririk.",
@@ -257,7 +257,8 @@
   "gv_s": "Bu iki saytda təhlükəsizlik testi aparmışıq. Nəticələri yalnız saytın sahibi ilə bölüşürük.",
   "gv_l": "Sizin saytınızı da yoxlayaq",
   "gv_1": "Onlayn menyusu, paket sifarişi və masa rezervi olan kafe saytı.",
-  "gv_2": "Restoran, kafe və marketlər üçün bulud əsaslı kassa sistemi."
+  "gv_2": "Restoran, kafe və marketlər üçün bulud əsaslı kassa sistemi.",
+  "hk_c6": "boşdur"
  },
  "ex": {
   "types": [

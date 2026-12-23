@@ -229,7 +229,7 @@
   "hk_yv": "Une fois par an, frais de domaine uniquement",
   "hk_h": "Hébergement",
   "hk_hv": "Aucuns frais de serveur mensuels",
-  "hk_n": "La vérification passe par le service DNS public de Google. La réponse définitive vient à l’enregistrement.",
+  "hk_n": "Pour .com, .net et .org, le résultat est définitif : il vient du registre officiel. Pour les autres, la réponse définitive vient à l’enregistrement.",
   "hz": "Services",
   "hz_h": "Ce que nous faisons en plus des sites.",
   "hz_s": "Chaque service peut être commandé seul. Nous étudions votre cas, puis vous donnons le prix par écrit.",
@@ -257,7 +257,8 @@
   "gv_s": "Nous avons testé la sécurité de ces deux sites. Les résultats ne sont communiqués qu’à leur propriétaire.",
   "gv_l": "Faire tester votre site aussi",
   "gv_1": "Site de café avec menu en ligne, commandes à emporter et réservation de table.",
-  "gv_2": "Système de caisse en ligne pour restaurants, cafés et commerces."
+  "gv_2": "Système de caisse en ligne pour restaurants, cafés et commerces.",
+  "hk_c6": "libre"
  },
  "ex": {
   "types": [

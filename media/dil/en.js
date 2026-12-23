@@ -229,7 +229,7 @@
   "hk_yv": "Once a year, domain fee only",
   "hk_h": "Hosting",
   "hk_hv": "No monthly server fee",
-  "hk_n": "The check uses Google’s public DNS service. The final answer comes at registration.",
+  "hk_n": "Results for .com, .net and .org are definitive and come from the official registry. For the others, the final answer comes at registration.",
   "hz": "Services",
   "hz_h": "What we do besides websites.",
   "hz_s": "You can order any of these on its own. We look at your case first, then give you the price in writing.",
@@ -257,7 +257,8 @@
   "gv_s": "We ran a security test on these two sites. We share the findings only with the site’s owner.",
   "gv_l": "Have your site tested too",
   "gv_1": "A café site with an online menu, takeaway orders and table booking.",
-  "gv_2": "A cloud billing and till system for restaurants, cafés and shops."
+  "gv_2": "A cloud billing and till system for restaurants, cafés and shops.",
+  "hk_c6": "available"
  },
  "ex": {
   "types": [

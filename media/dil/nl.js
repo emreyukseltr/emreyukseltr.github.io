@@ -229,7 +229,7 @@
   "hk_yv": "Eén keer per jaar, alleen de domeinkosten",
   "hk_h": "Hosting",
   "hk_hv": "Geen maandelijkse serverkosten",
-  "hk_n": "De controle loopt via de openbare DNS-dienst van Google. Zekerheid krijgt u bij de registratie.",
+  "hk_n": "Voor .com, .net en .org is het resultaat definitief: het komt uit het officiële register. Bij de andere krijgt u zekerheid bij de registratie.",
   "hz": "Diensten",
   "hz_h": "Wat we naast websites doen.",
   "hz_s": "Elke dienst is ook los te bestellen. We bekijken eerst uw situatie en geven de prijs daarna schriftelijk.",
@@ -257,7 +257,8 @@
   "gv_s": "We hebben deze twee sites aan een beveiligingstest onderworpen. De bevindingen delen we alleen met de eigenaar.",
   "gv_l": "Laat ook uw site testen",
   "gv_1": "Cafésite met online menu, afhaalbestellingen en tafelreservering.",
-  "gv_2": "Kassasysteem in de cloud voor restaurants, cafés en winkels."
+  "gv_2": "Kassasysteem in de cloud voor restaurants, cafés en winkels.",
+  "hk_c6": "vrij"
  },
  "ex": {
   "types": [

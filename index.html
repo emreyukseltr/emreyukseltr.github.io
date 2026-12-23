@@ -66,7 +66,7 @@ window.eyPick=function(){
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='17';/* media/dil dosyaları değişince artır */
+window.eyDV='18';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -844,7 +844,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .hk-a #hkN { font-weight: 600; }
   .hk-a ul { list-style: none; margin: .55rem 0 .35rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
   .hk-a li { display: grid; align-content: start; padding: .5rem .7rem .55rem; border: 1px solid #CDD3EE; border-radius: 6px; background: #FCFCFF; }
-  .hk-a li[data-s="1"] { border-color: #0B6B3A; }
+  .hk-a li[data-s="1"], .hk-a li[data-s="4"] { border-color: #0B6B3A; }
   @media (max-width: 480px) { .hk-a ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hk-a li { padding-inline: .55rem .3rem; } .hk-a .hk-r { font-size: .84rem; } }
   @media (min-width: 481px) {
     .hk-b dl > .hk-a.var { grid-template-columns: minmax(6.6rem, .42fr) minmax(0, 1fr); gap: .1rem 1rem; }
@@ -857,8 +857,8 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .hk-a li b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
   .hk-r { font: 550 .9rem/1.35 var(--body); letter-spacing: 0; color: #4B546A; }
   .hk-r i { display: none; font-style: normal; }
-  .hk-a li[data-s="0"] [data-r="0"], .hk-a li[data-s="1"] [data-r="1"], .hk-a li[data-s="2"] [data-r="2"], .hk-a li[data-s="3"] [data-r="3"] { display: inline; }
-  .hk-a li[data-s="1"] .hk-r { color: #0B6B3A; } .hk-a li[data-s="1"] .hk-r::before { content: ""; display: inline-block; width: .72em; height: .36em; margin-inline-end: .45em; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-.22em) rotate(-45deg); }
+  .hk-a li[data-s="0"] [data-r="0"], .hk-a li[data-s="1"] [data-r="1"], .hk-a li[data-s="2"] [data-r="2"], .hk-a li[data-s="3"] [data-r="3"], .hk-a li[data-s="4"] [data-r="4"] { display: inline; }
+  .hk-a li:is([data-s="1"], [data-s="4"]) .hk-r { color: #0B6B3A; } .hk-a li:is([data-s="1"], [data-s="4"]) .hk-r::before { content: ""; display: inline-block; width: .72em; height: .36em; margin-inline-end: .45em; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-.22em) rotate(-45deg); }
   .hk-a li[data-s="2"] b { color: #6A7288; text-decoration: line-through; text-decoration-thickness: 1.5px; }
   .hk-t { margin: 1.3rem 0 0; } .hk-t [hidden] { display: none; }
   .hk-t .btn { background: #2B3DF5; color: #fff; border-color: #2B3DF5; } .hk-t .btn:hover { background: #1B2BD0; border-color: #1B2BD0; }
@@ -1843,13 +1843,13 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           <div class="hk-u"><h3 id="hkK" data-i18n="hk_k">Alan adı kaydı</h3><svg class="hk-m" viewBox="-46 -46 92 92" aria-hidden="true" focusable="false"><defs><path id="hkG1" d="M43 0C43 7.3 24.9 4.6 23.5 8.6C22 12.5 37.6 22.1 32.9 27.6C28.3 33.2 16.2 19.5 12.5 21.7C8.8 23.8 14.6 41.1 7.5 42.3C0.3 43.6 -0.2 25.4 -4.3 24.6C-8.5 23.9 -15.2 40.9 -21.5 37.2C-27.8 33.6 -16.4 19.3 -19.2 16.1C-21.9 12.8 -37.9 21.5 -40.4 14.7C-42.9 7.9 -25 4.2 -25 0C-25 -4.2 -42.9 -7.9 -40.4 -14.7C-37.9 -21.5 -21.9 -12.8 -19.2 -16.1C-16.4 -19.3 -27.8 -33.6 -21.5 -37.2C-15.2 -40.9 -8.5 -23.9 -4.3 -24.6C-0.2 -25.4 0.3 -43.6 7.5 -42.3C14.6 -41.1 8.8 -23.8 12.5 -21.7C16.2 -19.5 28.3 -33.2 32.9 -27.6C37.6 -22.1 22 -12.5 23.5 -8.6C24.9 -4.6 43 -7.3 43 0z"/><path id="hkG2" d="M30 0C30 5.1 16 2.9 15 5.5C14.1 8 26.2 15.4 23 19.3C19.7 23.2 10.3 12.5 8 13.9C5.7 15.2 10.2 28.7 5.2 29.5C0.2 30.4 -0.1 16.2 -2.8 15.8C-5.4 15.3 -10.6 28.5 -15 26C-19.4 23.5 -10.5 12.4 -12.3 10.3C-14 8.2 -26.5 15 -28.2 10.3C-29.9 5.5 -16 2.7 -16 0C-16 -2.7 -29.9 -5.5 -28.2 -10.3C-26.5 -15 -14 -8.2 -12.3 -10.3C-10.5 -12.4 -19.4 -23.5 -15 -26C-10.6 -28.5 -5.4 -15.3 -2.8 -15.8C-0.1 -16.2 0.2 -30.4 5.2 -29.5C10.2 -28.7 5.7 -15.2 8 -13.9C10.3 -12.5 19.7 -23.2 23 -19.3C26.2 -15.4 14.1 -8 15 -5.5C16 -2.9 30 -5.1 30 0z"/></defs><g id="hkG" fill="none" stroke="currentColor" stroke-width=".6"><use href="#hkG1" transform="rotate(0)"/><use href="#hkG1" transform="rotate(8)"/><use href="#hkG1" transform="rotate(16)"/><use href="#hkG1" transform="rotate(24)"/><use href="#hkG1" transform="rotate(32)"/><use href="#hkG2" transform="rotate(0)"/><use href="#hkG2" transform="rotate(8)"/><use href="#hkG2" transform="rotate(16)"/><use href="#hkG2" transform="rotate(24)"/><use href="#hkG2" transform="rotate(32)"/></g><circle r="16.5" fill="currentColor"/><text y="5.4" text-anchor="middle" fill="#fff">EY</text></svg></div>
           <dl>
             <div class="hk-s"><dt><label for="hkAd" data-i18n="hk_s">Kayıt sahibi</label></dt><dd><input id="hkAd" type="text" maxlength="40" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" data-ph="dm_adp" placeholder="İşletmenizin adı"></dd></div>
-            <div class="hk-a"><dt data-i18n="hk_a">Alan adı</dt><dd><span id="hkD0" dir="ltr" data-i18n="hk_d">isletmeniz.com.tr</span><b id="hkN" dir="ltr" hidden></b><ul id="hkL" aria-live="polite" hidden><li id="hkL0"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL1"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL2"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL3"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL4"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL5"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li></ul></dd></div>
+            <div class="hk-a"><dt data-i18n="hk_a">Alan adı</dt><dd><span id="hkD0" dir="ltr" data-i18n="hk_d">isletmeniz.com.tr</span><b id="hkN" dir="ltr" hidden></b><ul id="hkL" aria-live="polite" hidden><li id="hkL0"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i><i data-r="4" data-i18n="hk_c6">boşta</i></span></li><li id="hkL1"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i><i data-r="4" data-i18n="hk_c6">boşta</i></span></li><li id="hkL2"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i><i data-r="4" data-i18n="hk_c6">boşta</i></span></li><li id="hkL3"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i><i data-r="4" data-i18n="hk_c6">boşta</i></span></li><li id="hkL4"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i><i data-r="4" data-i18n="hk_c6">boşta</i></span></li><li id="hkL5"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i><i data-r="4" data-i18n="hk_c6">boşta</i></span></li></ul></dd></div>
             <div><dt data-i18n="hk_y">Yenileme</dt><dd data-i18n="hk_yv">Yılda bir, yalnızca alan adı ücreti</dd></div>
             <div><dt data-i18n="hk_h">Barındırma</dt><dd data-i18n="hk_hv">Aylık sunucu ücreti yok</dd></div>
           </dl>
           <p class="hk-t"><button type="button" class="btn" id="hkC" data-i18n="hk_c">Alan adı boşta mı, bakın</button><a class="btn" id="hkT" href="#iletisim" data-i18n="hk_c4" hidden>Bu adla teklif isteyin</a></p>
         </div>
-        <p class="hk-n" data-i18n="hk_n">Sorgu Google’ın açık DNS servisiyle yapılır, kesin sonuç kayıt sırasında netleşir. .av.tr yalnız avukatlara, .dr.tr yalnız hekimlere verilir.</p>
+        <p class="hk-n" data-i18n="hk_n">.com, .net ve .org sonucu kesindir, resmî kayıt kütüğünden alınır. .tr uzantılarında kesin sonuç kayıt sırasında belli olur. .av.tr yalnız avukatlara, .dr.tr yalnız hekimlere verilir.</p>
       </div>
     </div>
   </section>
@@ -2552,7 +2552,8 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     eyAdYaz();
     try { ad() ? sessionStorage.setItem('ey-ad', ad()) : sessionStorage.removeItem('ey-ad'); } catch (e) {}
   }
-  /* Hakkımızda bölümündeki alan adı kaydı aynı adı kullanır; sorgu yalnızca düğmeye basınca Google Public DNS'e gider */
+  /* Hakkımızda bölümündeki alan adı kaydı aynı adı kullanır; sorgu yalnızca düğmeye basınca Google Public DNS'e gider;
+     boşta görünen .com/.net/.org ayrıca resmî kayıt kütüğüne (RDAP) sorulur: 404 = kayıtlı değil (kesin), 200 = kayıtlı. Kütük cevap vermezse DNS sonucu kalır */
   var hk = document.getElementById('hkAd'), kb = document.getElementById('hkB'), d0 = document.getElementById('hkD0'), hn = document.getElementById('hkN'), dl = document.getElementById('hkL'), dc = document.getElementById('hkC'), dt = document.getElementById('hkT'), sL = [], sNo = 0;
   var UZ = { tr: 'com.tr', de: 'de', nl: 'nl', fr: 'fr', it: 'it', es: 'es', pt: 'pt', pl: 'pl', ro: 'ro', bg: 'bg', el: 'gr', sv: 'se', ru: 'ru', uk: 'com.ua', az: 'az', ja: 'jp', zh: 'cn' };
   function kayit() {
@@ -2571,7 +2572,13 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   }
   function sor(h) {
     return fetch('https://dns.google/resolve?name=' + encodeURIComponent(h) + '&type=NS', { headers: { Accept: 'application/dns-json' } })
-      .then(function (r) { return r.json(); }).then(function (j) { return j.Status === 3 ? 1 : j.Status === 0 || j.Status === 2 ? 2 : 3; }).catch(function () { return 3; });
+      .then(function (r) { return r.json(); }).then(function (j) { return j.Status === 3 ? 1 : j.Status === 0 || j.Status === 2 ? 2 : 3; }).catch(function () { return 3; })
+      .then(function (d) { var u = KU[h.slice(h.indexOf('.') + 1)]; return d === 2 || !u ? d : kutuk(u + h, d); });
+  }
+  var KU = { com: 'https://rdap.verisign.com/com/v1/domain/', net: 'https://rdap.verisign.com/net/v1/domain/', org: 'https://rdap.publicinterestregistry.org/rdap/domain/' };
+  function kutuk(a, d) {
+    var k = window.AbortController && new AbortController(), t = setTimeout(function () { if (k) k.abort(); }, 7000);
+    return fetch(a, k ? { signal: k.signal } : {}).then(function (r) { clearTimeout(t); return r.status === 404 ? 4 : r.ok ? 2 : d; }, function () { clearTimeout(t); return d; });
   }
   if (hk) {
     hk.addEventListener('input', function () { g.value = hk.value; kayit(); clearTimeout(bek); bek = setTimeout(yaz, 250); });
@@ -2585,9 +2592,9 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         if (no !== sNo) return;
         c.forEach(function (x, i) { document.getElementById('hkL' + i).setAttribute('data-s', x); });
         if (c.every(function (x) { return x === 3; })) return;
-        var bos = c.indexOf(1), od = document.activeElement === dc;
+        var bos = c.findIndex(function (x) { return x === 1 || x === 4; }), od = document.activeElement === dc;
         if (bos >= 0) kb.classList.add('bas');
-        dt.setAttribute('data-h', l.filter(function (h, i) { return c[i] === 1; }).join(', ')); dc.hidden = true; dt.hidden = false; if (od) dt.focus({ preventScroll: true });
+        dt.setAttribute('data-h', l.filter(function (h, i) { return c[i] === 1 || c[i] === 4; }).join(', ')); dc.hidden = true; dt.hidden = false; if (od) dt.focus({ preventScroll: true });
       });
     });
     dt.addEventListener('click', function () {

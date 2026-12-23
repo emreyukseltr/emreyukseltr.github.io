@@ -229,7 +229,7 @@
   "hk_yv": "Una vez al año, solo la cuota del dominio",
   "hk_h": "Alojamiento",
   "hk_hv": "Sin cuota mensual de servidor",
-  "hk_n": "La consulta usa el servicio DNS público de Google. La confirmación definitiva llega al registrarlo.",
+  "hk_n": "En .com, .net y .org el resultado es definitivo: viene del registro oficial. En los demás, la confirmación llega al registrarlo.",
   "hz": "Servicios",
   "hz_h": "Lo que hacemos además de sitios web.",
   "hz_s": "Cada servicio se puede contratar por separado. Primero vemos su caso y luego le damos el precio por escrito.",
@@ -257,7 +257,8 @@
   "gv_s": "Hicimos una prueba de seguridad a estos dos sitios. Los resultados solo los compartimos con su propietario.",
   "gv_l": "Pruebe también su sitio",
   "gv_1": "Sitio de una cafetería con menú en línea, pedidos para llevar y reserva de mesa.",
-  "gv_2": "Sistema de caja en la nube para restaurantes, cafeterías y tiendas."
+  "gv_2": "Sistema de caja en la nube para restaurantes, cafeterías y tiendas.",
+  "hk_c6": "libre"
  },
  "ex": {
   "types": [

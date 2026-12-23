@@ -229,7 +229,7 @@
   "hk_yv": "En gång om året, bara domänavgiften",
   "hk_h": "Webbhotell",
   "hk_hv": "Ingen månadsavgift för server",
-  "hk_n": "Kontrollen görs via Googles öppna DNS-tjänst. Det slutliga beskedet kommer vid registreringen.",
+  "hk_n": "För .com, .net och .org är resultatet slutgiltigt och kommer från det officiella registret. För övriga kommer beskedet vid registreringen.",
   "hz": "Tjänster",
   "hz_h": "Det vi gör utöver webbplatser.",
   "hz_s": "Varje tjänst går att beställa för sig. Vi tittar först på ert läge och ger sedan priset skriftligt.",
@@ -257,7 +257,8 @@
   "gv_s": "Vi har säkerhetstestat de här två sajterna. Resultaten delar vi bara med ägaren.",
   "gv_l": "Låt oss testa er sajt också",
   "gv_1": "Kafésajt med meny online, avhämtning och bordsbokning.",
-  "gv_2": "Molnbaserat kassasystem för restauranger, kaféer och butiker."
+  "gv_2": "Molnbaserat kassasystem för restauranger, kaféer och butiker.",
+  "hk_c6": "ledig"
  },
  "ex": {
   "types": [

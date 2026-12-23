@@ -1,7 +1,7 @@
 /* Yasal sayfalar ve hata sayfası için ortak dil seçimi. Kurallar index.html'deki eyPick ile aynıdır. */
 (function(){
   var AD={tr:'Türkçe',en:'English',de:'Deutsch',nl:'Nederlands',fr:'Français',es:'Español',pt:'Português',it:'Italiano',pl:'Polski',ro:'Română',sv:'Svenska',el:'Ελληνικά',bg:'Български',uk:'Українська',ru:'Русский',az:'Azərbaycanca',ar:'العربية',fa:'فارسی',zh:'简体中文',ja:'日本語'};
-  var V='2',H=document.documentElement,A=Object.keys(AD);/* media/dil/yasal-*.js değişince V'yi artır */
+  var V='3',H=document.documentElement,A=Object.keys(AD);/* media/dil/yasal-*.js değişince V'yi artır */
   function pick(){
     var s=null,L,n,z='';
     try{s=localStorage.getItem('ey-lang')}catch(e){}

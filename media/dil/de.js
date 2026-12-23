@@ -229,7 +229,7 @@
   "hk_yv": "Einmal im Jahr, nur Domaingebühr",
   "hk_h": "Hosting",
   "hk_hv": "Keine monatliche Servergebühr",
-  "hk_n": "Die Abfrage läuft über den öffentlichen DNS-Dienst von Google. Endgültig klärt es sich bei der Registrierung.",
+  "hk_n": "Bei .com, .net und .org ist das Ergebnis verbindlich, es kommt aus dem offiziellen Register. Bei den übrigen klärt es sich endgültig bei der Registrierung.",
   "hz": "Leistungen",
   "hz_h": "Was wir neben Websites machen.",
   "hz_s": "Jede Leistung ist auch einzeln erhältlich. Wir sehen uns Ihren Fall an und nennen den Preis dann schriftlich.",
@@ -257,7 +257,8 @@
   "gv_s": "Diese beiden Websites haben wir einem Sicherheitstest unterzogen. Die Ergebnisse erfährt nur der Betreiber.",
   "gv_l": "Auch Ihre Website testen lassen",
   "gv_1": "Café-Website mit Online-Speisekarte, Bestellung zum Mitnehmen und Tischreservierung.",
-  "gv_2": "Cloud-Kassensystem für Restaurants, Cafés und Läden."
+  "gv_2": "Cloud-Kassensystem für Restaurants, Cafés und Läden.",
+  "hk_c6": "frei"
  },
  "ex": {
   "types": [

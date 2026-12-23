@@ -229,7 +229,7 @@
   "hk_yv": "Uma vez por ano, só a taxa do domínio",
   "hk_h": "Hospedagem",
   "hk_hv": "Sem mensalidade de servidor",
-  "hk_n": "A verificação usa o serviço DNS público da Google. A confirmação final chega no registo.",
+  "hk_n": "Em .com, .net e .org o resultado é definitivo: vem do registo oficial. Nos restantes, a confirmação chega no registo do domínio.",
   "hz": "Serviços",
   "hz_h": "O que fazemos além de sites.",
   "hz_s": "Cada serviço pode ser contratado separadamente. Primeiro analisamos o seu caso e depois enviamos o preço por escrito.",
@@ -257,7 +257,8 @@
   "gv_s": "Fizemos um teste de segurança a estes dois sites. Só partilhamos os resultados com o proprietário.",
   "gv_l": "Teste também o seu site",
   "gv_1": "Site de um café com menu online, pedidos para levar e reserva de mesa.",
-  "gv_2": "Sistema de caixa na nuvem para restaurantes, cafés e lojas."
+  "gv_2": "Sistema de caixa na nuvem para restaurantes, cafés e lojas.",
+  "hk_c6": "livre"
  },
  "ex": {
   "types": [

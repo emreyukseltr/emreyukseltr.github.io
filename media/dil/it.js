@@ -229,7 +229,7 @@
   "hk_yv": "Una volta all’anno, solo il costo del dominio",
   "hk_h": "Hosting",
   "hk_hv": "Nessun canone mensile per il server",
-  "hk_n": "Il controllo usa il servizio DNS pubblico di Google. La conferma definitiva arriva con la registrazione.",
+  "hk_n": "Per .com, .net e .org il risultato è definitivo: arriva dal registro ufficiale. Per gli altri la conferma arriva con la registrazione.",
   "hz": "Servizi",
   "hz_h": "Cosa facciamo oltre ai siti.",
   "hz_s": "Ogni servizio si può richiedere anche da solo. Prima valutiamo il suo caso, poi le diamo il prezzo per iscritto.",
@@ -257,7 +257,8 @@
   "gv_s": "Abbiamo eseguito un test di sicurezza su questi due siti. I risultati li condividiamo solo con il proprietario.",
   "gv_l": "Faccia testare anche il suo sito",
   "gv_1": "Sito di una caffetteria con menù online, ordini da asporto e prenotazione del tavolo.",
-  "gv_2": "Sistema di cassa in cloud per ristoranti, caffè e negozi."
+  "gv_2": "Sistema di cassa in cloud per ristoranti, caffè e negozi.",
+  "hk_c6": "libero"
  },
  "ex": {
   "types": [
