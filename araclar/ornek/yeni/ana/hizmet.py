@@ -190,7 +190,7 @@ CSS = '''  /* Hizmetler: çizgiyle ayrılan satırlar; satırın tamamı bağlan
   }
 
 '''
-p = R + 'index.html'; s = open(p, encoding='utf-8').read()
+p = R+'araclar/ana/kaynak.html'; s = open(p, encoding='utf-8').read()
 ilk = 'id="hizmetler"' not in s
 s = re.sub(r'  <section class="block(?: alt)?" id="hizmetler".*?</section>\n\n', '', s, flags=re.S)
 s = re.sub(r'  /\* Hizmetler: çizgiyle.*?(?=  /\* Hakkımızda: solda)', '', s, flags=re.S)

@@ -69,7 +69,7 @@ for l in T:
     if l == 'tr': continue
     p = R + f'media/dil/yasal-{l}.js'; s = open(p, encoding='utf-8').read(); s, n = ekle(s, T[l][7].replace('"', '\\"')); s, n = ekle(s, E[l][2].replace('"', '\\"')); print(l, n, end=' '); open(p, 'w', encoding='utf-8').write(s)
 # sayfa
-p = R + 'index.html'; s = open(p, encoding='utf-8').read()
+p = R+'araclar/ana/kaynak.html'; s = open(p, encoding='utf-8').read()
 t = T['tr']
 s = re.sub(r'            <div class="hk-a"><dt data-i18n="hk_a">.*?</dd></div>\n', '', s, flags=re.S)
 def satir(i): return f'<li id="hkL{i}"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">{t[6]}</i><i data-r="1" data-i18n="hk_c1">{t[2]}</i><i data-r="2" data-i18n="hk_c2">{t[3]}</i><i data-r="3" data-i18n="hk_c3">{t[4]}</i><i data-r="4" data-i18n="hk_c6">{E['tr'][1]}</i></span></li>'

@@ -91,7 +91,7 @@ def kart(k):
           <p data-i18n="dd_{k}">{e(TR['dd_'+k])}</p>
         </a>
 '''
-s=open(R+'index.html',encoding='utf-8',newline='').read()
+s=open(R+'araclar/ana/kaynak.html',encoding='utf-8',newline='').read()
 a=s.index('<div class="dgrid short" id="dgrid">\n')+len('<div class="dgrid short" id="dgrid">\n');b=s.index('      </div>\n      <button type="button" class="btn ghost dmore"',a)
 s=s[:a]+''.join(kart(k) for k in ONDE+[k for k in D if k not in ONDE])+s[b:]
 s=re.sub(r'(<span data-fs="more">Tüm örnekleri göster</span>) \(\d+\)',r'\1 (41)',s)
@@ -111,5 +111,5 @@ else:
     a=s.index('      <div class="mdiz">');b=s.index('\n      </div>\n',a)+len('\n      </div>\n')
 s=s[:a]+yeni+s[b:]
 s=re.sub(r'(data-i18n="sek_s">)[^<]*',lambda m:m.group(1)+e(TR['sek_s']),s)
-open(R+'index.html','w',encoding='utf-8',newline='').write(s)
+open(R+'araclar/ana/kaynak.html','w',encoding='utf-8',newline='').write(s)
 print('tamam',len(s))

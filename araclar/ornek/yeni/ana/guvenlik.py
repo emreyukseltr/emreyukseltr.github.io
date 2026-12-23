@@ -128,7 +128,7 @@ CSS = '''  /* ey-guvenlik */
   @media (min-width: 961px) and (max-height: 700px) { #musteriler .live { row-gap: .9rem; } #musteriler .lvis { aspect-ratio: 1.85; } #musteriler .sub { margin-bottom: .9rem; } #musteriler .ltxt p { font-size: .88rem; } }
   /* /ey-guvenlik */
 '''
-p = R + 'index.html'; s = open(p, encoding='utf-8').read()
+p = R+'araclar/ana/kaynak.html'; s = open(p, encoding='utf-8').read()
 s = re.sub(r'\n?  <!-- ey-(guvenlik|referans): .*?<!-- /ey-\1 -->\n', '', s, flags=re.S)
 s = re.sub(r'  /\* ey-guvenlik \*/.*?/\* /ey-guvenlik \*/\n', '', s, flags=re.S)
 s = re.sub(r'      <p class="mu-g">.*?</p>\n', '', s); s = re.sub(r'  \.mu-g[ a]*\{.*?\}\n', '', s); assert 'mu-g' not in s

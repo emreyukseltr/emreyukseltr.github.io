@@ -7,7 +7,7 @@ from PIL import Image
 R = '/home/user/emreyukseltr.github.io/'; M = 'media/musteri/'
 def kod(i, z, q):
     b = io.BytesIO(); i.resize(z, Image.LANCZOS).save(b, 'WEBP', quality=q, method=6); return b.getvalue()
-p = R + 'index.html'; s = open(p, encoding='utf-8').read(); n = 0
+p = R+'araclar/ana/kaynak.html'; s = open(p, encoding='utf-8').read(); n = 0
 def yap(m):
     global n; ad, t = m[1], m[2]; i = Image.open(R + M + f'{ad}-{t}.webp').convert('RGB'); d = t == 'd'; g = ad in ('capella', 'vdk'); n += 1
     open(R + M + f'{ad}-{t}-s.webp', 'wb').write(kod(i, (720, 450) if d else (300, 650), 76))

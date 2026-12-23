@@ -1,6 +1,6 @@
 # index.html içindeki kullanılmayan stil kurallarını bulur (python3 olucss.py) ve siler (python3 olucss.py sil)
 import re,sys
-p='/home/user/emreyukseltr.github.io/index.html'
+p='/home/user/emreyukseltr.github.io/araclar/ana/kaynak.html'
 s=open(p,encoding='utf-8',newline='').read()
 a=s.index('<style>\n',s.index('ld+json'))+len('<style>\n');b=s.index('</style>',a)
 css=s[a:b];dis=s[:a]+s[b:]

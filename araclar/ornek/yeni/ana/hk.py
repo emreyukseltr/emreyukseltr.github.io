@@ -265,7 +265,7 @@ BETIK = '''  /* Hakkımızda bölümündeki alan adı kaydı aynı adı kullanı
     hk.addEventListener('keydown', function (e) { if (e.key === 'Enter') hk.blur(); });
   }
 '''
-p = R + 'index.html'; s = open(p, encoding='utf-8', newline='').read()
+p = R+'araclar/ana/kaynak.html'; s = open(p, encoding='utf-8', newline='').read()
 # bölüm
 if 'id="hakkimizda"' in s:
     a = s.index('  <section class="block" id="hakkimizda"'); b = s.index('  </section>\n', a) + len('  </section>\n'); s = s[:a] + BOLUM + s[b:]

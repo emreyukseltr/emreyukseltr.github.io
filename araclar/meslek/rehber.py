@@ -130,7 +130,7 @@ def fiyat():
     js=ok('hesap.js').replace('PAKET',json.dumps(PAKET,ensure_ascii=False,separators=(',',':')),1)
     return kabuk(u,'Web sitesi fiyatları 2026 ve hesaplayıcı | EY Studios',d,'Web sitesi fiyatınızı kendiniz hesaplayın',ld,ic,js,'Web sitesi fiyatları',ek=dil,tip='website',alt=nav(['web-sitesi-yaptirirken-sorulacaklar','web-sitesi-bakimi','alan-adi-kimin-ustune']))
 if __name__=='__main__':
-    an=open(K+'/index.html',encoding='utf-8').read()
+    an=open(K+'/araclar/ana/kaynak.html',encoding='utf-8').read()
     for p in PAKET:
         for t in(p['a'],p['f'],p['s'],*p['l']):assert t.replace('’',"'") in an.replace('’',"'"),'Ana sayfada yok: '+t
     U=[x['slug'] for x in R]+['rehber','web-sitesi-fiyatlari']

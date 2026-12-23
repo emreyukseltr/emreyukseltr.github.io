@@ -33,6 +33,10 @@ self-contained HTML file in the repo root.
   reserves 58 px under the footer so it never covers the credit "Tasarım & geliştirme: EY Studios". WhatsApp number is `905306284284`. The language choice is
   stored in localStorage under `ey-lang`, and the default language is Turkish. Booking messages go
   to the business in Turkish.
+- **Home page is built (23 Dec, for speed).** Edit only `araclar/ana/kaynak.html`, then run `node araclar/ana/kur.js`; never edit `index.html`, `media/ana.css` or `media/ana.js` by hand.
+  The build puts only the first screen's styles in the page, the rest (`ana.css`, `ana.js`, language file) is fetched right after the first paint; versions come from the content. The first
+  screen's phone picture is embedded (`gom:` paths; `python3 araclar/ana/kahraman.py` renews the AVIF copies) and its English and German texts too. All home page tools below write to `kaynak.html`.
+  Rules quoted elsewhere for `index.html` (eyDV, sections, scripts) mean `kaynak.html`. Keep `index.html` under 43 KB gzip: above that phones need one more round trip.
 - **Home page language.** `eyPick()` (head of `index.html`, copied in `404.html`) opens the page in the visitor's browser
   language, with unsupported languages falling back to English. Search engine crawlers and English-language phones in
   Türkiye get Turkish. Never switch on `navigator.language` alone: Googlebot reports en-US and would index the page in English.
