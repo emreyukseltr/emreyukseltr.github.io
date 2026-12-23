@@ -5,7 +5,7 @@ R = '/home/user/emreyukseltr.github.io/'
 K = ['hk_n', 'hk_c', 'hk_c1', 'hk_c2', 'hk_c3', 'hk_c4', 'hk_c5']
 # not, düğme, boşta, alınmış, bakılamadı, teklif bağlantısı, sorgu sürüyor | yasal cümle
 T = {
-'tr': ['Sorgu Google’ın açık DNS servisiyle yapılır. Kesin sonuç kayıt sırasında netleşir.', 'Alan adı boşta mı, bakın', 'boşta görünüyor', 'alınmış', 'şu an bakılamadı', 'Bu adla teklif isteyin', 'bakılıyor', 'Hakkımızda bölümündeki alan adı sorgusu da yalnızca düğmeye bastığınızda, yazdığınız addan oluşan alan adını Google Public DNS hizmetine sorar.'],
+'tr': ['Sorgu Google’ın açık DNS servisiyle yapılır, kesin sonuç kayıt sırasında netleşir. .av.tr yalnız avukatlara, .dr.tr yalnız hekimlere verilir.', 'Alan adı boşta mı, bakın', 'boşta görünüyor', 'alınmış', 'şu an bakılamadı', 'Bu adla teklif isteyin', 'bakılıyor', 'Hakkımızda bölümündeki alan adı sorgusu da yalnızca düğmeye bastığınızda, yazdığınız addan oluşan alan adını Google Public DNS hizmetine sorar.'],
 'en': ['The check uses Google’s public DNS service. The final answer comes at registration.', 'Check if it’s available', 'looks available', 'taken', 'couldn’t check right now', 'Request a quote with this name', 'checking', 'The domain check in the About us section also queries Google Public DNS for the domain formed from the name you typed, only when you press the button.'],
 'de': ['Die Abfrage läuft über den öffentlichen DNS-Dienst von Google. Endgültig klärt es sich bei der Registrierung.', 'Prüfen, ob sie frei ist', 'scheint frei zu sein', 'vergeben', 'derzeit nicht prüfbar', 'Mit diesem Namen anfragen', 'wird geprüft', 'Auch die Domainprüfung im Abschnitt „Über uns“ fragt die aus Ihrem Namen gebildete Domain bei Google Public DNS ab, und zwar nur, wenn Sie auf die Schaltfläche klicken.'],
 'nl': ['De controle loopt via de openbare DNS-dienst van Google. Zekerheid krijgt u bij de registratie.', 'Controleer of deze vrij is', 'lijkt vrij', 'bezet', 'nu niet te controleren', 'Offerte met deze naam', 'wordt gecontroleerd', 'Ook de domeincontrole in het onderdeel Over ons vraagt het domein dat uit uw ingevoerde naam is gevormd op bij Google Public DNS, alleen wanneer u op de knop drukt.'],
@@ -49,17 +49,29 @@ p = R + 'index.html'; s = open(p, encoding='utf-8').read()
 t = T['tr']
 s = re.sub(r'            <div class="hk-a"><dt data-i18n="hk_a">.*?</dd></div>\n', '', s, flags=re.S)
 def satir(i): return f'<li id="hkL{i}"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">{t[6]}</i><i data-r="1" data-i18n="hk_c1">{t[2]}</i><i data-r="2" data-i18n="hk_c2">{t[3]}</i><i data-r="3" data-i18n="hk_c3">{t[4]}</i></span></li>'
-A = f'''            <div class="hk-a"><dt data-i18n="hk_a">Alan adı</dt><dd><span id="hkD0" dir="ltr" data-i18n="hk_d">isletmeniz.com.tr</span><ul id="hkL" aria-live="polite" hidden>{satir(0)}{satir(1)}</ul></dd></div>
+A = f'''            <div class="hk-a"><dt data-i18n="hk_a">Alan adı</dt><dd><span id="hkD0" dir="ltr" data-i18n="hk_d">isletmeniz.com.tr</span><b id="hkN" dir="ltr" hidden></b><ul id="hkL" aria-live="polite" hidden>{''.join(satir(i) for i in range(6))}</ul></dd></div>
 '''
 i = s.index('            <div><dt data-i18n="hk_y">'); s = s[:i] + A + s[i:]
 s = re.sub(r'          <p class="hk-t">.*?</p>\n', '', s, flags=re.S)
 i = s.index('        </div>\n        <p class="hk-n"'); s = s[:i] + f'          <p class="hk-t"><button type="button" class="btn" id="hkC" data-i18n="hk_c">{t[1]}</button><a class="btn" id="hkT" href="#iletisim" data-i18n="hk_c4" hidden>{t[5]}</a></p>\n' + s[i:]
 s = re.sub(r'(<p class="hk-n" data-i18n="hk_n">).*?(</p>)', lambda m: m[1] + t[0] + m[2], s)
 CSS = '''  /* Alan adı sorgusu */
-  .hk-a ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-  .hk-a li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7rem; }
+  .hk-b dl > .hk-a.var { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .hk-a #hkN { font-weight: 600; }
+  .hk-a ul { list-style: none; margin: .55rem 0 .35rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .hk-a li { display: grid; align-content: start; padding: .5rem .7rem .55rem; border: 1px solid #CDD3EE; border-radius: 6px; background: #FCFCFF; }
+  .hk-a li[data-s="1"] { border-color: #0B6B3A; }
+  @media (max-width: 480px) { .hk-a ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hk-a li { padding-inline: .55rem .3rem; } .hk-a .hk-r { font-size: .84rem; } }
+  @media (min-width: 481px) {
+    .hk-b dl > .hk-a.var { grid-template-columns: minmax(6.6rem, .42fr) minmax(0, 1fr); gap: .1rem 1rem; }
+    .hk-a.var dd { display: contents; } .hk-a.var #hkN { font: 600 1.2rem/1.35 var(--display); letter-spacing: -.01em; overflow-wrap: anywhere; } .hk-a.var ul { grid-column: 1 / -1; font: 600 1.15rem/1.3 var(--display); }
+  }
+  @media (min-width: 961px) and (max-height: 879px) {
+    .hk-b { padding: 1.7rem 1.7rem 1.5rem !important; } .hk-b dl { gap: .45rem; } .hk-m { width: 4.4rem; height: 4.4rem; } .hk-u { margin-bottom: 0; }
+    .hk-a li { padding: .32rem .6rem .38rem; } .hk-a .hk-r { font-size: .84rem; line-height: 1.25; } .hk-t { margin-top: .9rem; } .hk-n { margin-top: .7rem; font-size: .9rem; }
+  }
   .hk-a li b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
-  .hk-r { font: 550 .95rem/1.4 var(--body); letter-spacing: 0; color: #4B546A; }
+  .hk-r { font: 550 .9rem/1.35 var(--body); letter-spacing: 0; color: #4B546A; }
   .hk-r i { display: none; font-style: normal; }
   .hk-a li[data-s="0"] [data-r="0"], .hk-a li[data-s="1"] [data-r="1"], .hk-a li[data-s="2"] [data-r="2"], .hk-a li[data-s="3"] [data-r="3"] { display: inline; }
   .hk-a li[data-s="1"] .hk-r { color: #0B6B3A; } .hk-a li[data-s="1"] .hk-r::before { content: ""; display: inline-block; width: .72em; height: .36em; margin-inline-end: .45em; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-.22em) rotate(-45deg); }
@@ -76,7 +88,7 @@ s = re.sub(r"  \[dir=\"rtl\"\] \.hk-a dd \{ text-align: right; \}\n", '', s)
 s = re.sub(r'\.hk-a dd \{ font: 600 1\.2rem/1\.35 var\(--display\); letter-spacing: -\.01em; text-align: start; \}', '.hk-a dd { font: 600 1.2rem/1.35 var(--display); letter-spacing: -.01em; }', s)
 i = s.index('  /* Sohbet balonları gerçek'); s = s[:i] + CSS + s[i:]
 JS = '''  /* Hakkımızda bölümündeki alan adı kaydı aynı adı kullanır; sorgu yalnızca düğmeye basınca Google Public DNS'e gider */
-  var hk = document.getElementById('hkAd'), kb = document.getElementById('hkB'), d0 = document.getElementById('hkD0'), dl = document.getElementById('hkL'), dc = document.getElementById('hkC'), dt = document.getElementById('hkT'), sL = [], sNo = 0;
+  var hk = document.getElementById('hkAd'), kb = document.getElementById('hkB'), d0 = document.getElementById('hkD0'), hn = document.getElementById('hkN'), dl = document.getElementById('hkL'), dc = document.getElementById('hkC'), dt = document.getElementById('hkT'), sL = [], sNo = 0;
   var UZ = { tr: 'com.tr', de: 'de', nl: 'nl', fr: 'fr', it: 'it', es: 'es', pt: 'pt', pl: 'pl', ro: 'ro', bg: 'bg', el: 'gr', sv: 'se', ru: 'ru', uk: 'com.ua', az: 'az', ja: 'jp', zh: 'cn' };
   function kayit() {
     if (!hk) return;
@@ -85,11 +97,12 @@ JS = '''  /* Hakkımızda bölümündeki alan adı kaydı aynı adı kullanır; 
     s = s.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 28);
     if (hk !== document.activeElement) hk.value = a;
     kb.classList.toggle('on', !!a);
-    var u = UZ[document.documentElement.lang], y = s.length < 2 ? [] : u ? (u === 'com.tr' ? [s + '.com.tr', s + '.com'] : [s + '.com', s + '.' + u]) : [s + '.com', s + '.net'];
+    var u = UZ[document.documentElement.lang], z = u === 'com.tr' ? ['com.tr', 'com', 'net', 'org', 'av.tr', 'dr.tr'] : ['com', u || 'co', 'net', 'org', 'info', 'com.tr'];
+    var y = s.length < 2 ? [] : z.map(function (x) { return s + '.' + x; });
     if (y.join() === sL.join()) return;
     sL = y; sNo++; kb.classList.remove('bas');
-    [0, 1].forEach(function (i) { var e = document.getElementById('hkL' + i); e.removeAttribute('data-s'); e.firstChild.textContent = y[i] || ''; });
-    dl.hidden = !y.length; d0.hidden = !!y.length; dc.hidden = false; dt.hidden = true;
+    z.forEach(function (x, i) { var e = document.getElementById('hkL' + i); e.removeAttribute('data-s'); e.firstChild.textContent = '.' + x; });
+    hn.textContent = s; dl.parentNode.parentNode.classList.toggle('var', !!y.length); hn.hidden = dl.hidden = !y.length; d0.hidden = !!y.length; dc.hidden = false; dt.hidden = true;
   }
   function sor(h) {
     return fetch('https://dns.google/resolve?name=' + encodeURIComponent(h) + '&type=NS', { headers: { Accept: 'application/dns-json' } })
@@ -109,7 +122,7 @@ JS = '''  /* Hakkımızda bölümündeki alan adı kaydı aynı adı kullanır; 
         if (c.every(function (x) { return x === 3; })) return;
         var bos = c.indexOf(1), od = document.activeElement === dc;
         if (bos >= 0) kb.classList.add('bas');
-        dt.setAttribute('data-h', bos >= 0 ? l[bos] : ''); dc.hidden = true; dt.hidden = false; if (od) dt.focus({ preventScroll: true });
+        dt.setAttribute('data-h', l.filter(function (h, i) { return c[i] === 1; }).join(', ')); dc.hidden = true; dt.hidden = false; if (od) dt.focus({ preventScroll: true });
       });
     });
     dt.addEventListener('click', function () {

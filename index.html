@@ -66,7 +66,7 @@ window.eyPick=function(){
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='16';/* media/dil dosyaları değişince artır */
+window.eyDV='17';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -626,6 +626,7 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   .tarhan .lvis { background: radial-gradient(120% 90% at 25% 10%, #6B4A1E, #1E140C 72%); }
   .zeynep .lvis { background: radial-gradient(120% 90% at 70% 10%, #4A3A16, #07070A 70%); }
   .lvis .ld { width: 100%; height: auto; border-radius: 12px 12px 0 0; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45); }
+  .lvis img { background: 0 0 / 100% 100% no-repeat; }
   .lvis .lm { position: absolute; right: 6%; bottom: -18%; width: 24%; height: auto; border-radius: 18px; border: 5px solid #111; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .55); }
   .ltxt { padding: clamp(1.3rem, 3vw, 2rem); display: flex; flex-direction: column; gap: .5rem; }
   .lsec { font: 600 .78rem/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -839,10 +840,22 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   @media (prefers-reduced-motion: reduce) { .hk-m { transition: none; } }
 
   /* Alan adı sorgusu */
-  .hk-a ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-  .hk-a li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7rem; }
+  .hk-b dl > .hk-a.var { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .hk-a #hkN { font-weight: 600; }
+  .hk-a ul { list-style: none; margin: .55rem 0 .35rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .hk-a li { display: grid; align-content: start; padding: .5rem .7rem .55rem; border: 1px solid #CDD3EE; border-radius: 6px; background: #FCFCFF; }
+  .hk-a li[data-s="1"] { border-color: #0B6B3A; }
+  @media (max-width: 480px) { .hk-a ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hk-a li { padding-inline: .55rem .3rem; } .hk-a .hk-r { font-size: .84rem; } }
+  @media (min-width: 481px) {
+    .hk-b dl > .hk-a.var { grid-template-columns: minmax(6.6rem, .42fr) minmax(0, 1fr); gap: .1rem 1rem; }
+    .hk-a.var dd { display: contents; } .hk-a.var #hkN { font: 600 1.2rem/1.35 var(--display); letter-spacing: -.01em; overflow-wrap: anywhere; } .hk-a.var ul { grid-column: 1 / -1; font: 600 1.15rem/1.3 var(--display); }
+  }
+  @media (min-width: 961px) and (max-height: 879px) {
+    .hk-b { padding: 1.7rem 1.7rem 1.5rem !important; } .hk-b dl { gap: .45rem; } .hk-m { width: 4.4rem; height: 4.4rem; } .hk-u { margin-bottom: 0; }
+    .hk-a li { padding: .32rem .6rem .38rem; } .hk-a .hk-r { font-size: .84rem; line-height: 1.25; } .hk-t { margin-top: .9rem; } .hk-n { margin-top: .7rem; font-size: .9rem; }
+  }
   .hk-a li b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
-  .hk-r { font: 550 .95rem/1.4 var(--body); letter-spacing: 0; color: #4B546A; }
+  .hk-r { font: 550 .9rem/1.35 var(--body); letter-spacing: 0; color: #4B546A; }
   .hk-r i { display: none; font-style: normal; }
   .hk-a li[data-s="0"] [data-r="0"], .hk-a li[data-s="1"] [data-r="1"], .hk-a li[data-s="2"] [data-r="2"], .hk-a li[data-s="3"] [data-r="3"] { display: inline; }
   .hk-a li[data-s="1"] .hk-r { color: #0B6B3A; } .hk-a li[data-s="1"] .hk-r::before { content: ""; display: inline-block; width: .72em; height: .36em; margin-inline-end: .45em; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-.22em) rotate(-45deg); }
@@ -1174,10 +1187,12 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   @media (min-width: 961px) {
     #guvenlik .lcard { container-type: inline-size; display: flex; gap: clamp(.9rem, 2.4svh, 1.6rem); align-items: stretch; }
     #guvenlik .lvis { aspect-ratio: auto; height: clamp(230px, calc(100svh / var(--zb, 1) - 455px), 380px); height: clamp(230px, calc(100svh / var(--zb, 1) - 455px), 57cqw); padding: clamp(1.4rem, 4svh, 2.6rem) 11% 0 6%; }
+    #guvenlik .lvis .lm { bottom: auto; top: clamp(1.9rem, 7svh, 4.4rem); }
     #guvenlik .ltxt { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1.2rem; }
     #guvenlik .ltxt .lgo { order: 0; margin: 0; }
     #guvenlik .ltxt p { font-size: 1.05rem; max-width: none; text-wrap: pretty; }
   }
+  @media (min-width: 961px) and (max-height: 700px) { #musteriler .live { row-gap: .9rem; } #musteriler .lvis { aspect-ratio: 1.85; } #musteriler .sub { margin-bottom: .9rem; } #musteriler .ltxt p { font-size: .88rem; } }
   /* /ey-guvenlik */
 </style>
 <script>
@@ -1198,7 +1213,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
       </a>
       <nav aria-label="Ana menü" data-ar="1">
         <ul>
-          <li><a href="#musteriler" data-i18n="mu_k">Müşterilerimiz</a></li>
+          <li><a href="#musteriler" data-i18n="mu_k">Referanslarımız</a></li>
           <li><a href="#calismalar" data-i18n="cal_k">Örnek siteler</a></li>
           <li><a href="#paketler" data-i18n="nav3">Paketler</a></li>
           <li><a href="#surec" data-i18n="nav1">Süreç</a></li>
@@ -1215,7 +1230,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         </ul>
       </nav>
       <div class="mnav" id="mnav">
-        <a href="#musteriler" data-i18n="mu_k">Müşterilerimiz</a>
+        <a href="#musteriler" data-i18n="mu_k">Referanslarımız</a>
         <a href="#calismalar" data-i18n="cal_k">Örnek siteler</a>
         <a href="#paketler" data-i18n="nav3">Paketler</a>
         <a href="#hizmetler" data-i18n="hz">Hizmetler</a>
@@ -1279,11 +1294,11 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 <main id="icerik">
   <section class="block" id="musteriler" aria-labelledby="musteri-baslik">
     <div class="wrap">
-      <h2 id="musteri-baslik" data-i18n="mu_h">Şu an yayında.</h2>
+      <h2 id="musteri-baslik" data-i18n="mu_h">Referanslarımız.</h2>
       <p class="sub" data-i18n="mu_s">Bugün müşterilerine hizmet veren işletmeler. Siteleri kendi alan adlarında açık; telefonunuzdan da gezebilirsiniz.</p>
       <div class="live">
         <article class="lcard luna">
-          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/luna-d.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><img class="lm" src="media/musteri/luna-m.webp" alt="" width="520" height="1126" loading="lazy" decoding="async"></div>
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/luna-d-s.webp" srcset="media/musteri/luna-d-s.webp 720w, media/musteri/luna-d.webp 1200w" sizes="(min-width:961px) 23vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoUAAwAPxFysFAsJqSisAgBgCIJYgDCgCHWsNwrIFvgAP7FAf9QJKtTZuijoPlGW5lNElgHq223hHdpTk/UYD79HYr8lp70gMFECAhxAAA=)"><img class="lm" src="media/musteri/luna-m-s.webp" srcset="media/musteri/luna-m-s.webp 300w, media/musteri/luna-m.webp 520w" sizes="(min-width:961px) 6vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABQAwCdASoJABQAPxF0sVCsJqSisAgBgCIJYgAAUqFD4EY7wAD+32FetkMmMS0qYeJDD22Wil6464XE67S9aL9CDTgoNxjNj4hnkAAA)"></div>
           <div class="ltxt">
             <h3>Luna Bijuteri</h3>
             <a class="lgo" href="https://lunabijuteri.com" target="_blank" rel="noopener">lunabijuteri.com <span aria-hidden="true">↗</span></a>
@@ -1292,7 +1307,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </div>
         </article>
         <article class="lcard musti">
-          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/musti-d.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><img class="lm" src="media/musteri/musti-m.webp" alt="" width="520" height="1126" loading="lazy" decoding="async"></div>
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/musti-d-s.webp" srcset="media/musteri/musti-d-s.webp 720w, media/musteri/musti-d.webp 1200w" sizes="(min-width:961px) 23vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJZwAAW+uEaDbAAP7wvfnHPbC0AX2MIAA=)"><img class="lm" src="media/musteri/musti-m-s.webp" srcset="media/musteri/musti-m-s.webp 300w, media/musteri/musti-m.webp 520w" sizes="(min-width:961px) 6vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAgCdASoJABQAPxFysFAsJqSisAgBgCIJZwAAeyAA/u/pGHXrJuM8JR2DAAAA)"></div>
           <div class="ltxt">
             <h3>Saloon by Musti</h3>
             <a class="lgo" href="https://saloonbymusti.com" target="_blank" rel="noopener">saloonbymusti.com <span aria-hidden="true">↗</span></a>
@@ -1301,7 +1316,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </div>
         </article>
         <article class="lcard tarhan">
-          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/tarhan-d.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><img class="lm" src="media/musteri/tarhan-m.webp" alt="" width="520" height="1126" loading="lazy" decoding="async"></div>
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/tarhan-d-s.webp" srcset="media/musteri/tarhan-d-s.webp 720w, media/musteri/tarhan-d.webp 1200w" sizes="(min-width:961px) 23vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoUAAwAPxF0sFCsJqSisAgBgCIJQBOmUABY2jgA01F9YAD+5bmx3ge/1hTha2JXR3cRCKbeXkE6kDv/YDFDeO94sqJBP6cSkGKYPqAIw+DL5W1HcTIB2mPqnqKAAA==)"><img class="lm" src="media/musteri/tarhan-m-s.webp" srcset="media/musteri/tarhan-m-s.webp 300w, media/musteri/tarhan-m.webp 520w" sizes="(min-width:961px) 6vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoJABQAPxF0sFCsJqSisAgBgCIJYgCdMoADTuJ9KL+vFLJgAP2br9nfku44wa+6A1pA8SBDpZbRIGc887XAXLNYrF1YBCZNtRnrJqBB5qBKVE60AAA=)"></div>
           <div class="ltxt">
             <h3>Tarhan Gıda</h3>
             <a class="lgo" href="https://tarhangida.com" target="_blank" rel="noopener">tarhangida.com <span aria-hidden="true">↗</span></a>
@@ -1310,7 +1325,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </div>
         </article>
         <article class="lcard zeynep">
-          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/zeynep-d.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><img class="lm" src="media/musteri/zeynep-m.webp" alt="" width="520" height="1126" loading="lazy" decoding="async"></div>
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/zeynep-d-s.webp" srcset="media/musteri/zeynep-d-s.webp 720w, media/musteri/zeynep-d.webp 1200w" sizes="(min-width:961px) 23vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoUAAwAPxFysVAsJqSisAgBgCIJYwAAXKdPAtxl53BGSsAA/uwOhJ8zoIHkEgZ8DGeXtxKrWiFqDHrLxJopGNi63KFjWfE3LUaZgTUn06nMJN7IxwAAAA==)"><img class="lm" src="media/musteri/zeynep-m-s.webp" srcset="media/musteri/zeynep-m-s.webp 300w, media/musteri/zeynep-m.webp 520w" sizes="(min-width:961px) 6vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoJABQAPxF6tFAsKCUisAgBgCIJQAALcxjZ+Gf4AAD+7n7stKHXsW5lYStAUHRAp1nphQCt2Pyr/jN7Fjr8SAAA)"></div>
           <div class="ltxt">
             <h3>Av. Zeynep Alkoç</h3>
             <a class="lgo" href="https://zeynepalkoc.av.tr" target="_blank" rel="noopener">zeynepalkoc.av.tr <span aria-hidden="true">↗</span></a>
@@ -1325,11 +1340,11 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   <!-- ey-guvenlik: araclar/ornek/yeni/ana/guvenlik.py -->
   <section class="block" id="guvenlik" aria-labelledby="guvenlik-baslik">
     <div class="wrap">
-      <h2 id="guvenlik-baslik" data-i18n="gv_h">Güvenliğini test ettiklerimiz.</h2>
+      <h2 id="guvenlik-baslik" data-i18n="gv_h">Güvenlik testi referanslarımız.</h2>
       <p class="sub"><span data-i18n="gv_s">Bu iki siteye siber güvenlik testi yaptık. Bulguları yalnız sitenin sahibiyle paylaşırız.</span> <a class="pak-l" href="/siber-guvenlik-testi" data-hz="8" data-i18n="gv_l">Sizin sitenizi de test edelim</a></p>
       <div class="live">
         <article class="lcard capella">
-          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/capella-d.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><img class="lm" src="media/musteri/capella-m.webp" alt="" width="520" height="1126" loading="lazy" decoding="async"></div>
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/capella-d-s.webp" srcset="media/musteri/capella-d-s.webp 720w, media/musteri/capella-d.webp 1200w" sizes="(min-width:961px) 37vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJagCdMoABKZWe6saY8AD8eJSyZxrmnHneUKsGnIU1zZpUL2WO7YyYTKLL8FY066rbXJdD+uqPEDGrGjFUApiKYrBl6cPHA1fBvlKDCdFTL60AAAA=)"><img class="lm" src="media/musteri/capella-m-s.webp" srcset="media/musteri/capella-m-s.webp 300w, media/musteri/capella-m.webp 520w" sizes="(min-width:961px) 10vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoJABQAPxFysFAsJqSisAgBgCIJagCdMoRwACVEIj/HPMAA/nvcB5mB40c39BP8TUN+wq5sfiGnAU09wbBQpWgfHDzoDM6erz00Y8/riDPnzND6AAA=)"></div>
           <div class="ltxt">
             <h3>Cafe Capella</h3>
             <a class="lgo" href="https://cafecapella.com" target="_blank" rel="noopener">cafecapella.com <span aria-hidden="true">↗</span></a>
@@ -1337,7 +1352,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </div>
         </article>
         <article class="lcard vdk">
-          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/vdk-d.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><img class="lm" src="media/musteri/vdk-m.webp" alt="" width="520" height="1126" loading="lazy" decoding="async"></div>
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/vdk-d-s.webp" srcset="media/musteri/vdk-d-s.webp 720w, media/musteri/vdk-d.webp 1200w" sizes="(min-width:961px) 37vw, 60vw" alt="" width="1200" height="750" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJaQAAW+jLo1Tr2wNTwAD+69QLN6BLqxFGFO9H0Yp5fsYTdVtH75g0ek5k7XIz0zoKzjre4fNhqLkAAAA=)"><img class="lm" src="media/musteri/vdk-m-s.webp" srcset="media/musteri/vdk-m-s.webp 300w, media/musteri/vdk-m.webp 520w" sizes="(min-width:961px) 10vw, 20vw" alt="" width="520" height="1126" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoJABQAPxFysFAsJqSisAgBgCIJZwAAW+oaETjw+qAA/ui9kzWbiYrTlhADbhfV5IDCC2pMjZiOvKgA)"></div>
           <div class="ltxt">
             <h3>VDK Adisyon</h3>
             <a class="lgo" href="https://vdkadisyon.com" target="_blank" rel="noopener">vdkadisyon.com <span aria-hidden="true">↗</span></a>
@@ -1828,13 +1843,13 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           <div class="hk-u"><h3 id="hkK" data-i18n="hk_k">Alan adı kaydı</h3><svg class="hk-m" viewBox="-46 -46 92 92" aria-hidden="true" focusable="false"><defs><path id="hkG1" d="M43 0C43 7.3 24.9 4.6 23.5 8.6C22 12.5 37.6 22.1 32.9 27.6C28.3 33.2 16.2 19.5 12.5 21.7C8.8 23.8 14.6 41.1 7.5 42.3C0.3 43.6 -0.2 25.4 -4.3 24.6C-8.5 23.9 -15.2 40.9 -21.5 37.2C-27.8 33.6 -16.4 19.3 -19.2 16.1C-21.9 12.8 -37.9 21.5 -40.4 14.7C-42.9 7.9 -25 4.2 -25 0C-25 -4.2 -42.9 -7.9 -40.4 -14.7C-37.9 -21.5 -21.9 -12.8 -19.2 -16.1C-16.4 -19.3 -27.8 -33.6 -21.5 -37.2C-15.2 -40.9 -8.5 -23.9 -4.3 -24.6C-0.2 -25.4 0.3 -43.6 7.5 -42.3C14.6 -41.1 8.8 -23.8 12.5 -21.7C16.2 -19.5 28.3 -33.2 32.9 -27.6C37.6 -22.1 22 -12.5 23.5 -8.6C24.9 -4.6 43 -7.3 43 0z"/><path id="hkG2" d="M30 0C30 5.1 16 2.9 15 5.5C14.1 8 26.2 15.4 23 19.3C19.7 23.2 10.3 12.5 8 13.9C5.7 15.2 10.2 28.7 5.2 29.5C0.2 30.4 -0.1 16.2 -2.8 15.8C-5.4 15.3 -10.6 28.5 -15 26C-19.4 23.5 -10.5 12.4 -12.3 10.3C-14 8.2 -26.5 15 -28.2 10.3C-29.9 5.5 -16 2.7 -16 0C-16 -2.7 -29.9 -5.5 -28.2 -10.3C-26.5 -15 -14 -8.2 -12.3 -10.3C-10.5 -12.4 -19.4 -23.5 -15 -26C-10.6 -28.5 -5.4 -15.3 -2.8 -15.8C-0.1 -16.2 0.2 -30.4 5.2 -29.5C10.2 -28.7 5.7 -15.2 8 -13.9C10.3 -12.5 19.7 -23.2 23 -19.3C26.2 -15.4 14.1 -8 15 -5.5C16 -2.9 30 -5.1 30 0z"/></defs><g id="hkG" fill="none" stroke="currentColor" stroke-width=".6"><use href="#hkG1" transform="rotate(0)"/><use href="#hkG1" transform="rotate(8)"/><use href="#hkG1" transform="rotate(16)"/><use href="#hkG1" transform="rotate(24)"/><use href="#hkG1" transform="rotate(32)"/><use href="#hkG2" transform="rotate(0)"/><use href="#hkG2" transform="rotate(8)"/><use href="#hkG2" transform="rotate(16)"/><use href="#hkG2" transform="rotate(24)"/><use href="#hkG2" transform="rotate(32)"/></g><circle r="16.5" fill="currentColor"/><text y="5.4" text-anchor="middle" fill="#fff">EY</text></svg></div>
           <dl>
             <div class="hk-s"><dt><label for="hkAd" data-i18n="hk_s">Kayıt sahibi</label></dt><dd><input id="hkAd" type="text" maxlength="40" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" data-ph="dm_adp" placeholder="İşletmenizin adı"></dd></div>
-            <div class="hk-a"><dt data-i18n="hk_a">Alan adı</dt><dd><span id="hkD0" dir="ltr" data-i18n="hk_d">isletmeniz.com.tr</span><ul id="hkL" aria-live="polite" hidden><li id="hkL0"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL1"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li></ul></dd></div>
+            <div class="hk-a"><dt data-i18n="hk_a">Alan adı</dt><dd><span id="hkD0" dir="ltr" data-i18n="hk_d">isletmeniz.com.tr</span><b id="hkN" dir="ltr" hidden></b><ul id="hkL" aria-live="polite" hidden><li id="hkL0"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL1"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL2"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL3"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL4"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li><li id="hkL5"><b dir="ltr"></b> <span class="hk-r"><i data-r="0" data-i18n="hk_c5">bakılıyor</i><i data-r="1" data-i18n="hk_c1">boşta görünüyor</i><i data-r="2" data-i18n="hk_c2">alınmış</i><i data-r="3" data-i18n="hk_c3">şu an bakılamadı</i></span></li></ul></dd></div>
             <div><dt data-i18n="hk_y">Yenileme</dt><dd data-i18n="hk_yv">Yılda bir, yalnızca alan adı ücreti</dd></div>
             <div><dt data-i18n="hk_h">Barındırma</dt><dd data-i18n="hk_hv">Aylık sunucu ücreti yok</dd></div>
           </dl>
           <p class="hk-t"><button type="button" class="btn" id="hkC" data-i18n="hk_c">Alan adı boşta mı, bakın</button><a class="btn" id="hkT" href="#iletisim" data-i18n="hk_c4" hidden>Bu adla teklif isteyin</a></p>
         </div>
-        <p class="hk-n" data-i18n="hk_n">Sorgu Google’ın açık DNS servisiyle yapılır. Kesin sonuç kayıt sırasında netleşir.</p>
+        <p class="hk-n" data-i18n="hk_n">Sorgu Google’ın açık DNS servisiyle yapılır, kesin sonuç kayıt sırasında netleşir. .av.tr yalnız avukatlara, .dr.tr yalnız hekimlere verilir.</p>
       </div>
     </div>
   </section>
@@ -1988,7 +2003,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
 <div class="tbar" id="tbar">
   <nav class="wrap" aria-label="Ana menü" data-ar="1">
     <a class="logo" href="/"><span class="logo-e">E</span><span class="logo-y">Y</span><span class="st">Studios</span></a>
-    <a href="#musteriler" data-i18n="mu_k">Müşterilerimiz</a>
+    <a href="#musteriler" data-i18n="mu_k">Referanslarımız</a>
     <a href="#calismalar" data-i18n="cal_k">Örnek siteler</a>
     <a href="#paketler" data-i18n="nav3">Paketler</a>
     <a href="#surec" data-i18n="nav1">Süreç</a>
@@ -2035,7 +2050,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   <div class="wrap">
     <a class="logo" href="/"><span class="logo-e">E</span><span class="logo-y">Y</span><span class="st">Studios</span></a>
     <nav class="fnav" aria-label="Alt menü" data-ar="7">
-      <a href="#musteriler" data-i18n="mu_k">Müşterilerimiz</a>
+      <a href="#musteriler" data-i18n="mu_k">Referanslarımız</a>
       <a href="#calismalar" data-i18n="cal_k">Örnek siteler</a>
       <a href="#paketler" data-i18n="nav3">Paketler</a>
       <a href="#hizmetler" data-i18n="hz">Hizmetler</a>
@@ -2538,7 +2553,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     try { ad() ? sessionStorage.setItem('ey-ad', ad()) : sessionStorage.removeItem('ey-ad'); } catch (e) {}
   }
   /* Hakkımızda bölümündeki alan adı kaydı aynı adı kullanır; sorgu yalnızca düğmeye basınca Google Public DNS'e gider */
-  var hk = document.getElementById('hkAd'), kb = document.getElementById('hkB'), d0 = document.getElementById('hkD0'), dl = document.getElementById('hkL'), dc = document.getElementById('hkC'), dt = document.getElementById('hkT'), sL = [], sNo = 0;
+  var hk = document.getElementById('hkAd'), kb = document.getElementById('hkB'), d0 = document.getElementById('hkD0'), hn = document.getElementById('hkN'), dl = document.getElementById('hkL'), dc = document.getElementById('hkC'), dt = document.getElementById('hkT'), sL = [], sNo = 0;
   var UZ = { tr: 'com.tr', de: 'de', nl: 'nl', fr: 'fr', it: 'it', es: 'es', pt: 'pt', pl: 'pl', ro: 'ro', bg: 'bg', el: 'gr', sv: 'se', ru: 'ru', uk: 'com.ua', az: 'az', ja: 'jp', zh: 'cn' };
   function kayit() {
     if (!hk) return;
@@ -2547,11 +2562,12 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     s = s.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 28);
     if (hk !== document.activeElement) hk.value = a;
     kb.classList.toggle('on', !!a);
-    var u = UZ[document.documentElement.lang], y = s.length < 2 ? [] : u ? (u === 'com.tr' ? [s + '.com.tr', s + '.com'] : [s + '.com', s + '.' + u]) : [s + '.com', s + '.net'];
+    var u = UZ[document.documentElement.lang], z = u === 'com.tr' ? ['com.tr', 'com', 'net', 'org', 'av.tr', 'dr.tr'] : ['com', u || 'co', 'net', 'org', 'info', 'com.tr'];
+    var y = s.length < 2 ? [] : z.map(function (x) { return s + '.' + x; });
     if (y.join() === sL.join()) return;
     sL = y; sNo++; kb.classList.remove('bas');
-    [0, 1].forEach(function (i) { var e = document.getElementById('hkL' + i); e.removeAttribute('data-s'); e.firstChild.textContent = y[i] || ''; });
-    dl.hidden = !y.length; d0.hidden = !!y.length; dc.hidden = false; dt.hidden = true;
+    z.forEach(function (x, i) { var e = document.getElementById('hkL' + i); e.removeAttribute('data-s'); e.firstChild.textContent = '.' + x; });
+    hn.textContent = s; dl.parentNode.parentNode.classList.toggle('var', !!y.length); hn.hidden = dl.hidden = !y.length; d0.hidden = !!y.length; dc.hidden = false; dt.hidden = true;
   }
   function sor(h) {
     return fetch('https://dns.google/resolve?name=' + encodeURIComponent(h) + '&type=NS', { headers: { Accept: 'application/dns-json' } })
@@ -2571,7 +2587,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
         if (c.every(function (x) { return x === 3; })) return;
         var bos = c.indexOf(1), od = document.activeElement === dc;
         if (bos >= 0) kb.classList.add('bas');
-        dt.setAttribute('data-h', bos >= 0 ? l[bos] : ''); dc.hidden = true; dt.hidden = false; if (od) dt.focus({ preventScroll: true });
+        dt.setAttribute('data-h', l.filter(function (h, i) { return c[i] === 1; }).join(', ')); dc.hidden = true; dt.hidden = false; if (od) dt.focus({ preventScroll: true });
       });
     });
     dt.addEventListener('click', function () {
@@ -2880,6 +2896,21 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   if ('MutationObserver' in window) new MutationObserver(soon).observe(root, { attributes: true, attributeFilter: ['lang'] });
   again();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+})();
+</script>
+<script>
+/* Aşağıdaki fotoğraflar geç gelmesin: ziyaretçi sayfaya dokunduğu ya da 3 sn beklediği anda, ekrana gelmelerini beklemeden inmeye başlar */
+(function () {
+  var c = navigator.connection, oldu = 0, O = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+  if (c && c.saveData) return;
+  function indir(q) { [].forEach.call(document.querySelectorAll(q), function (i) { if (i.loading === 'lazy' && i.parentNode.offsetParent) i.loading = 'eager'; }); }
+  function basla() {
+    if (oldu++) return;
+    O.forEach(function (o) { removeEventListener(o, basla); });
+    indir('#musteriler img'); setTimeout(function () { indir('#guvenlik img'); }, 250); setTimeout(function () { indir('#dgrid img'); }, 700);
+  }
+  O.forEach(function (o) { addEventListener(o, basla, { passive: true }); });
+  addEventListener('load', function () { setTimeout(basla, 3000); });
 })();
 </script>
 </body>

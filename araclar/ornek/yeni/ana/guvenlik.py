@@ -6,7 +6,7 @@ R = '/home/user/emreyukseltr.github.io/'
 K = ['gv_h', 'gv_s', 'gv_l', 'gv_1', 'gv_2']  # başlık, açıklama, bağlantı, kart metinleri
 S = [('capella', 'Cafe Capella', 'cafecapella.com'), ('vdk', 'VDK Adisyon', 'vdkadisyon.com')]
 T = {
-'tr': ['Güvenliğini test ettiklerimiz.', 'Bu iki siteye siber güvenlik testi yaptık. Bulguları yalnız sitenin sahibiyle paylaşırız.', 'Sizin sitenizi de test edelim', 'Online menüsü, paket siparişi ve masa ayırtması olan kafe sitesi.', 'Restoran, kafe ve marketlerin kullandığı bulut adisyon ve kasa sistemi.'],
+'tr': ['Güvenlik testi referanslarımız.', 'Bu iki siteye siber güvenlik testi yaptık. Bulguları yalnız sitenin sahibiyle paylaşırız.', 'Sizin sitenizi de test edelim', 'Online menüsü, paket siparişi ve masa ayırtması olan kafe sitesi.', 'Restoran, kafe ve marketlerin kullandığı bulut adisyon ve kasa sistemi.'],
 'en': ['Security-tested by us.', 'We ran a security test on these two sites. We share the findings only with the site’s owner.', 'Have your site tested too', 'A café site with an online menu, takeaway orders and table booking.', 'A cloud billing and till system for restaurants, cafés and shops.'],
 'de': ['Von uns auf Sicherheit getestet.', 'Diese beiden Websites haben wir einem Sicherheitstest unterzogen. Die Ergebnisse erfährt nur der Betreiber.', 'Auch Ihre Website testen lassen', 'Café-Website mit Online-Speisekarte, Bestellung zum Mitnehmen und Tischreservierung.', 'Cloud-Kassensystem für Restaurants, Cafés und Läden.'],
 'nl': ['Door ons op beveiliging getest.', 'We hebben deze twee sites aan een beveiligingstest onderworpen. De bevindingen delen we alleen met de eigenaar.', 'Laat ook uw site testen', 'Cafésite met online menu, afhaalbestellingen en tafelreservering.', 'Kassasysteem in de cloud voor restaurants, cafés en winkels.'],
@@ -55,10 +55,12 @@ CSS = '''  /* ey-guvenlik */
   @media (min-width: 961px) {
     #guvenlik .lcard { container-type: inline-size; display: flex; gap: clamp(.9rem, 2.4svh, 1.6rem); align-items: stretch; }
     #guvenlik .lvis { aspect-ratio: auto; height: clamp(230px, calc(100svh / var(--zb, 1) - 455px), 380px); height: clamp(230px, calc(100svh / var(--zb, 1) - 455px), 57cqw); padding: clamp(1.4rem, 4svh, 2.6rem) 11% 0 6%; }
+    #guvenlik .lvis .lm { bottom: auto; top: clamp(1.9rem, 7svh, 4.4rem); }
     #guvenlik .ltxt { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1.2rem; }
     #guvenlik .ltxt .lgo { order: 0; margin: 0; }
     #guvenlik .ltxt p { font-size: 1.05rem; max-width: none; text-wrap: pretty; }
   }
+  @media (min-width: 961px) and (max-height: 700px) { #musteriler .live { row-gap: .9rem; } #musteriler .lvis { aspect-ratio: 1.85; } #musteriler .sub { margin-bottom: .9rem; } #musteriler .ltxt p { font-size: .88rem; } }
   /* /ey-guvenlik */
 '''
 p = R + 'index.html'; s = open(p, encoding='utf-8').read()
@@ -74,3 +76,4 @@ for l, m in T.items():
     d = json.loads(s[i:].rstrip().rstrip(';')); [d['n'].pop(x, 0) for x in ('mu_g', 'mu_v')]; d['n'].update(dict(zip(K, m)))
     open(p, 'w', encoding='utf-8').write(s[:i] + json.dumps(d, ensure_ascii=False, indent=1) + ';\n')
 print('tamam, eyDV', v + 1)
+import subprocess, sys; subprocess.run([sys.executable, R + 'araclar/gorsel/musteri.py'], check=True)

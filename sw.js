@@ -6,7 +6,7 @@
    Acil kapatma: bu dosyanın tamamını şu satırla değiştirip yayınlamak yeterli:
    self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>self.registration.unregister())));
 */
-var VER = 'ey-v4';
+var VER = 'ey-v5';
 var PAGES = VER + '-pages', ASSETS = VER + '-assets';
 var FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
@@ -71,11 +71,11 @@ self.addEventListener('fetch', function (e) {
         return res;
       });
       /* Yazı tipleri değişmez: kayıttan ver. Kendi dosyalarımız: önce ağ (güncel kalsın),
-         ağ hata verir ya da 4 sn'de cevap gelmezse kayıttaki kopya. */
+         ağ hata verir ya da 4 sn'de (görselde 0,25 sn'de) cevap gelmezse kayıttaki kopya. */
       if (hit && font) { e.waitUntil(net.catch(function () {})); return hit; }
       if (!hit) return net;
       e.waitUntil(net.catch(function () {}));
-      return Promise.race([net.then(function (res) { return res.ok ? res : hit; }, function () { return hit; }), wait(4000).then(function () { return hit; })]);
+      return Promise.race([net.then(function (res) { return res.ok ? res : hit; }, function () { return hit; }), wait(/\.(webp|jpe?g|png|svg|avif)$/i.test(url.pathname) ? 250 : 4000).then(function () { return hit; })]);
     });
   }));
 });
