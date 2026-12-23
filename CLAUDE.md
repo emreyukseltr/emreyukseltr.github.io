@@ -79,6 +79,12 @@ self-contained HTML file in the repo root.
   or under the mouse). Cards, profession index and the 20 language files come from `araclar/ornek/yeni/ana/uygula.py` (texts `kart1-4.py`; read `araclar/ornek/README.md`); run it again after adding a sample, it also updates the number on the button.
   All samples live in `/ornekler` (`araclar/fabrika/liste.py` + `ornekler.py`; opens filtered with `?k=saglik` or `?q=berber`); the sector chips and "Tüm örnekleri göster" on the home page lead there. The name box (`eyBag()`, sessionStorage `ey-ad`) adds `?m=` to every sample link. Index links carry
   `data-sek` (label key) and `data-d` (sample address): in Turkish they open the profession page, in other languages the sample.
+- **Samples page (`/ornekler`, owner's requests, 23 Dec).** A tap on a card opens the sample directly: never put a preview window (phone/tablet/desktop) in between. It has the home button, the 20-language menu
+  (texts `araclar/fabrika/galeri_dil.py` → `media/dil/galeri/<lang>.js`) and the up button; home and up button come from `araclar/meslek/kur.py` (`EV`, `UPB`, `UPJ`), also for profession and guide pages.
+  Cards play a 4-second recording of real use (`media/ornekler/<page>.mp4`, `araclar/fabrika/kayit.js`), at most three at a time, once each, loaded only on screen. Record again when a sample's first screen changes.
+- **New samples are built, not hand-written.** `araclar/fabrika/s/<page>.txt` + `python3 araclar/fabrika/kur.py <page>`; steps in `araclar/ornek/README.md`. Never edit the HTML of these pages.
+  Pages with a render as first picture need it renewed after a change (`kule` film, `dondurma` poster, `havuz` `ilk-d`/`ilk-m`). `/vitrinac/` is generated too (from the shop system in the private repo): never edit it here.
+- **Hidden samples.** A sample missing from `liste.py` was taken down on purpose: do not bring one back from git history without the owner's word.
 - **Profession pages.** 18 Turkish pages (`/avukat-web-sitesi`, `/qr-menu` …) are generated, never edited by hand: texts in
   `araclar/meslek/veri.py`, layout in `kur.py`, `sayfa.css`, `sayfa.js`; run `python3 araclar/meslek/kur.py` (also writes the sitemap). Pictures: `cek.js`,
   then `resim.py`. They are indexed, so each needs its own real content. Rules stated there keep their source link and careful wording. Prices must match the home page.

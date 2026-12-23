@@ -5,9 +5,20 @@ Yalnız geliştirme içindir, siteye çıkmaz (`_config.yml` dışarıda bırak�
     ln -s "$PWD/araclar/ornek" /tmp/ey
 
 - `yeni/<sayfa>/` ve `yeni/kur.py <sayfa>`: 2026 sonunda eklenen örneklerin parçaları ve tek dosyaya birleştirici.
-- `yeni/ana/uygula.py`: ana sayfadaki 41 kart, meslek dizini ve 20 dil dosyası (veri: `D`, `kart1-3.py`). `hk.py`: Hakkımızda bölümü.
+- `yeni/ana/uygula.py`: ana sayfadaki 12 kart (`ONDE`), meslek dizini ve 20 dil dosyası (veri: `D`, `kart1-4.py`). `hk.py`: Hakkımızda bölümü.
 - `yeni/og.py`, `yeni/kartlar.py`: paylaşım resmi, kart ve giriş görüntüleri (önce `a/paylas.js`, `a/kart.js`, `a/hero_m.js`).
 - `bl/`: Blender (bpy) çizimleri: masa, pastane, gözlük.
 - `a/`: denemeler. `node bolum.js <port> <en> <boy> [diller]`, `axe.js`, `tas.js`, `kirp.js` (kesilen İ noktası), `psi.py <yol,…> ikisi` (canlı PageSpeed).
 
 Dikkat: sayfalar üretildikten sonra elle de düzeltildi. Yeniden üretmeden önce çıkan dosyayı `git diff` ile karşılaştırın.
+
+## Yeni örnek nasıl eklenir (`araclar/fabrika`)
+
+1. Kaynak tek dosyadır: `s/<sayfa>.txt` (bölümler `bilgi`, `foto`, `css`, `html`, `js`, `kalip`; metinler `{{Türkçe||English}}`). `python3 araclar/fabrika/kur.py <sayfa>` sayfayı, görselleri, yazı tiplerini
+   ve İngilizce dosyasını üretir. Çıkan HTML elle düzeltilmez. Büyük betikler `motor/`, görsel üreticiler `uret/` altında.
+2. `liste.py` (`YENI` + `ONDE`) ve `galeri_dil.py` (`SIRA` + 18 dilde birer satır) doldurulur.
+3. Paylaşım ve galeri resimleri: `araclar/ornek/a/paylas.js`, `cek.js "<sayfa>~<bekleme>" dm`. Kart kaydı: `kayit.js <sayfa>` (`S` içindeki tarif: dokunma, sürükleme, kaydırma; 390×845 ekranda 4 sn, 300×650 mp4).
+4. `ornekler.py`, sonra `python3 araclar/ornek/yeni/ana/uygula.py && node araclar/ana/kur.js` (düğmedeki sayı).
+5. Yazı tipi seçerken Türkçe harfleri `gb.py` ile denetleyin (Golos Text'te ğ bozuk).
+
+Yılda bir bakılacaklar: `is-hukuku` kıdem tavanı (`TAVAN`, Ocak ve Temmuz), `kurs` sınav tarihleri, `avukat` dini bayramları.
