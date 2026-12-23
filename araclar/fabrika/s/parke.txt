@@ -1,0 +1,108 @@
+=== bilgi
+{"ad":"Kertik Parke","son":" · Dokunun, döşensin","il":"Düzce","aciklama":"Salonun zeminine dokunun, parke dokunduğunuz yerden tahta tahta döşensin. Odanızın ölçüsünü girin, paket sayısı çıksın.","tema":"#E6E8EE","ikon":"<rect width='64' height='64' rx='14' fill='#E6E8EE'/><path d='M8 14h30v11H8zM42 14h14v11H42zM8 28h14v11H8zM26 28h30v11H26zM8 42h34v11H8zM46 42h10v11H46z' fill='#7A5426'/>","yazi":["Podkova:wght@500;600","Signika:wght@400;600"],"onyuk":["Podkova"],"gorsel":[["oda.webp",""]],"og":["Parke mağazası için örnek site","Zemine dokunun, parke dokunduğunuz yerden tahta tahta döşensin."],"baslik_en":"Kertik Flooring · Tap and it is laid"}
+=== css
+:root{--duv:#E6E8EE;--duv2:#F6F7FA;--mur:#22252D;--ah:#7A5426;--gz:#22252D;--gy:#fff;--en:1560px;--ust:62px}
+html{scroll-padding-top:calc(var(--ust) + 8px)}
+body{background:var(--duv);color:var(--mur);font:400 18px/1.5 Signika,system-ui,sans-serif}
+h1,h2,h3,.dv{font-family:Podkova,Signika,serif;font-weight:600;line-height:1.04;letter-spacing:-.018em}
+h1{font-size:clamp(2.6rem,5.1vw,5.4rem);line-height:.96}h2{font-size:clamp(2.1rem,4.2vw,4rem)}h3{font-size:clamp(1.35rem,2vw,1.8rem)}
+:focus-visible{outline:3px solid var(--mur);outline-offset:3px}
+.dg{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;background:var(--ah);color:#fff;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;border-radius:3px;transition:background .5s}@media(hover:hover){.dg:hover{background:var(--mur)}}
+header{position:sticky;top:0;z-index:30;background:var(--duv);height:var(--ust)}
+header .kap{display:flex;align-items:center;gap:6px clamp(12px,2.4vw,34px);height:100%}
+header b{font-family:Podkova,Signika,serif;font-weight:600;font-size:clamp(1.25rem,5.4vw,1.6rem);line-height:1.35;margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}header a:not(.dg):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}header .dg{min-height:44px;padding:8px 18px;white-space:nowrap}
+/* ---- oda ---- */
+.oda{display:grid;grid-template-columns:minmax(300px,31%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:calc(100svh - var(--ust));min-height:560px;max-height:1100px}
+.yz{padding:clamp(12px,3.4svh,46px) clamp(18px,2.4vw,40px) 16px clamp(18px,5vw,64px);display:flex;flex-direction:column;gap:clamp(12px,2.4svh,24px);min-width:0;padding-left:max(clamp(18px,5vw,64px),calc((100vw - var(--en))/2 + 64px))}
+.sah{position:relative;overflow:hidden;background:#c9cbd1;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.sah img,.sah canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 100%;-webkit-user-drag:none}.sah canvas{opacity:0}.sah canvas.a{opacity:1}
+.nok{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(34,37,45,.55),inset 0 0 0 2px rgba(34,37,45,.35);pointer-events:none;opacity:0}.nok.v{animation:nok .7s ease-out}.nok.c{opacity:1;animation:cag 1.8s ease-in-out infinite}
+@keyframes nok{from{opacity:1;scale:.3}to{opacity:0;scale:1.7}}@keyframes cag{50%{scale:.72}}
+.sec{display:flex;flex-wrap:wrap;gap:4px;border:0}.sec legend{font-weight:600;margin-bottom:6px;padding:0}
+.sec label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:8px 15px;font-weight:600;cursor:pointer;background:var(--duv2);border-radius:3px}.sec input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.sec label:has(:checked){background:var(--ah);color:#fff;transition:background .5s}.sec label:has(:focus-visible){outline:3px solid var(--mur);outline-offset:2px}
+.urn{margin-top:auto}.urn strong{display:block;font:600 clamp(1.7rem,2.5vw,2.6rem)/1.1 Podkova,Signika,serif}.urn span{display:block}
+.tah{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding-top:3px;background:var(--mur);border:0;min-width:0}.tah legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tah label{position:relative;display:flex;align-items:flex-start;height:clamp(84px,13.5svh,124px);padding:12px 14px 0;color:#fff;font-weight:600;line-height:1.15;cursor:pointer;background:var(--mur) 0 0/auto 640%;overflow:hidden;transition:height .3s}
+.tah label::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,16,12,.8),transparent 74%)}.tah label span{position:relative}.tah input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+.tah label:has(:checked)::after{content:"";position:absolute;inset:0;border:5px solid #fff}.tah label:has(:focus-visible)::after{content:"";position:absolute;inset:0;border:5px dashed #fff}
+/* ---- hesap ---- */
+.hes{padding-block:clamp(56px,9vh,112px)}.hes .kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,88px);align-items:start}
+.pln{display:grid;place-items:center;min-height:clamp(320px,60vh,620px);background:var(--duv2);padding:clamp(34px,4vw,56px);border-radius:3px;min-width:0}
+.pln div{position:relative}.pln canvas{display:block;width:100%;height:100%}.pln b{position:absolute;font-weight:600;white-space:nowrap;line-height:1}.pln .e{left:50%;bottom:calc(100% + 9px);translate:-50% 0}.pln .y{right:calc(100% + 11px);top:50%;writing-mode:vertical-rl;rotate:180deg;translate:0 -50%}
+.gr{display:grid;gap:18px;margin-top:clamp(18px,3vh,32px)}.gr label{display:flex;justify-content:space-between;gap:14px;font-weight:600}.gr output{font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:46px;background:none;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;background:var(--duv2);border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--mur)}input[type=range]::-moz-range-track{height:14px;background:var(--duv2);border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--mur)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:42px;margin-top:-14px;border-radius:3px;background:var(--ah);border:0}input[type=range]::-moz-range-thumb{width:26px;height:42px;border-radius:3px;background:var(--ah);border:0}
+.snc{margin-top:22px;border-top:3px solid var(--mur);padding-top:18px}.snc .dv{font-size:clamp(2rem,3.6vw,3.3rem)}.snc p+p{margin-top:8px}.snc+.dg{margin-top:22px}
+/* ---- numune ---- */
+.num{background:var(--duv2);padding-block:clamp(56px,9vh,112px)}.num .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(28px,5vw,88px);align-items:end}.num .ba p{max-width:52ch}
+.nms{border:0;display:grid;gap:7px;margin-top:clamp(24px,4vh,44px);min-width:0}.nms legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nms label{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:clamp(70px,10vh,96px);padding:10px clamp(16px,3vw,40px);background:0 0/cover;color:#fff;cursor:pointer;border-radius:3px;transition:margin .45s cubic-bezier(.3,.9,.3,1)}.nms label::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,12,.76),rgba(20,16,12,.3) 45%,rgba(20,16,12,.72));border-radius:3px}.nms label>*{position:relative}.nms b{font:600 clamp(1.4rem,2.6vw,2.2rem)/1.1 Podkova,Signika,serif}.nms i{font-style:normal;font-weight:600;text-align:right;line-height:1.2}
+.nms input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}.nms label:has(:checked){margin-inline:clamp(18px,7vw,110px) calc(-1*clamp(0px,3vw,46px));box-shadow:0 0 0 4px var(--mur)}.nms label:has(:focus-visible){outline:3px solid var(--mur);outline-offset:6px}
+.num .al{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:26px}.num{overflow:clip}
+/* ---- sınıf ---- */
+.snf{padding-block:clamp(56px,9vh,112px)}.snf table{width:100%;border-collapse:collapse;margin-top:clamp(20px,3.4vh,40px)}.snf th,.snf td{text-align:left;padding:18px 18px 18px 0;border-bottom:1.5px solid rgba(34,37,45,.28);vertical-align:top}.snf thead th{font-weight:600;border-bottom:3px solid var(--mur);padding-block:8px}.snf tbody th{font:600 clamp(1.3rem,2vw,1.8rem)/1.15 Podkova,Signika,serif}.snf .kp{margin-top:18px;max-width:70ch;text-wrap:pretty}
+footer.ey-son{background:var(--mur);color:#fff}
+.yalin .sah{cursor:default}.yalin .bas p{display:none}.yalin .nok,.yalin .pln{display:none}.yalin .hes .kap{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){
+ .oda{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0}.yz{display:contents}.yz>*{margin-inline:clamp(18px,5vw,64px)}.bas{order:0;padding:4px 0 12px}.bas p{margin-top:6px!important;line-height:1.38}.sah{order:1;height:clamp(250px,calc(100svh - 462px),620px)}.urn{order:2;margin-top:0;padding-block:8px}.urn strong{font-size:1.5rem}.tah{order:3;grid-template-columns:repeat(4,minmax(0,1fr))}.tah label{height:62px;padding:8px 9px 0;font-size:1rem}.tah label:last-of-type{grid-column:span 1}
+ .oda .sec{order:4;margin-top:16px}
+ .tah label.es{order:9;grid-column:span 2}.hes .kap,.num .ba{grid-template-columns:minmax(0,1fr)}.hes .kap{gap:0}.hes .kap>div:last-child{display:contents}.hes .kap>div>*{order:3}.hes .kap h2{order:0!important}.pln{min-height:0;order:1;margin-top:20px;padding:36px}.hes .gr{order:2!important}.hes .dg{justify-self:start;margin-top:22px}
+ .snf table,.snf tbody,.snf tr,.snf td,.snf th{display:block}.snf thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.snf tr{padding-block:16px;border-bottom:1.5px solid rgba(34,37,45,.28)}.snf tbody th,.snf td{border:0;padding:2px 0}}
+@media(max-width:620px){header a.gz-m{display:none}.num .al .dg,.hes .snc+.dg{width:100%;justify-self:stretch}}
+@media(max-width:350px){header .dg{padding-inline:12px;font-size:1rem}.sec label{padding-inline:11px}.tah label{font-size:.94rem;padding-inline:7px}}
+=== html
+<header><div class="kap"><b class="logo" data-ad>Kertik Parke</b><a class="gz-m" href="#hesap">{{Kaç paket?||How many packs?}}</a><a class="gz-m" href="#sinif">{{Hangi odaya?||Which room?}}</a><a class="dg" href="#numune">{{Numune isteyin||Get samples}}</a></div></header>
+<main>
+<section class="oda" id="ust" aria-labelledby="h">
+<div class="yz"><div class="bas"><h1 id="h">{{Dokunun, döşensin||Tap and it is laid}}</h1><p style="margin-top:14px">{{Zemine dokunun, sıradaki parke dokunduğunuz yerden döşensin.||Tap the floor and the next wood is laid from where you touched.}}</p></div>
+<p class="urn" role="status"><strong id="uA"></strong><span id="uF"></span></p>
+<fieldset class="sec" id="ds"><legend>{{Döşeme deseni||Laying pattern}}</legend><label><input type="radio" name="d" value="0"><span>{{Düz||Straight}}</span></label><label><input type="radio" name="d" value="1" checked><span>{{Balıksırtı||Herringbone}}</span></label><label><input type="radio" name="d" value="2"><span>{{Macar||Chevron}}</span></label></fieldset></div>
+<div class="sah" id="sah"><img src="/media/parke/oda.webp" width="1920" height="1080" alt="{{Beyaz koltuk, beyaz komodin ve gri seramik zeminli bir salon||A living room with a white sofa, a white sideboard and a grey tiled floor}}" fetchpriority="high"><canvas id="tv" aria-hidden="true"></canvas><span class="nok" id="nk" aria-hidden="true"></span></div>
+<fieldset class="tah" id="th"><legend>{{Ahşap||Wood}}</legend></fieldset>
+</section>
+<section class="hes" id="hesap" aria-labelledby="hh"><div class="kap"><div class="pln"><div id="pk"><canvas id="pt" role="img" aria-label="{{Odanızın üstten görünüşü||Your room seen from above}}"></canvas><b class="e" id="pe"></b><b class="y" id="py"></b></div></div>
+<div><h2 id="hh">{{Odanıza kaç paket gider?||How many packs does your room take?}}</h2><div class="gr"><div><label for="en"><span>{{En||Width}}</span><output id="eo" for="en"></output></label><input type="range" id="en" min="20" max="80" value="38"></div><div><label for="by"><span>{{Boy||Length}}</span><output id="bo" for="by"></output></label><input type="range" id="by" min="20" max="100" value="52"></div></div>
+<div class="snc" role="status"><p class="dv" id="r1"></p><p id="r2"></p><p id="r3"></p></div><button class="dg" id="sp" type="button">{{Bu hesabı gönder||Send this estimate}}</button></div></div></section>
+<section class="num" id="numune" aria-labelledby="nh"><div class="kap"><div class="ba"><h2 id="nh">{{Önce evinizin ışığında görün||See it in your own light first}}</h2><p>{{Üç rengi seçin, avuç içi değil gerçek boy tahtayı kapınıza bırakalım. Pencerenin önüne koyun, bir sabah bir de akşam bakın.||Pick three colours and we drop full-size planks at your door, not palm-sized chips. Put them by the window and look once in the morning and once at night.}}</p></div>
+<fieldset class="nms" id="nm"><legend>{{Numune renkleri, en çok üç||Sample colours, up to three}}</legend></fieldset><div class="al"><button class="dg" id="ng" type="button">{{Numuneleri iste||Request the samples}}</button><p id="nd" role="status"></p></div></div></section>
+<section class="snf" id="sinif" aria-labelledby="sh"><div class="kap"><h2 id="sh">{{Hangi odaya hangi sınıf?||Which class for which room?}}</h2><table><thead><tr><th scope="col">{{Oda||Room}}</th><th scope="col">{{Sınıf||Class}}</th><th scope="col">{{Kalınlık||Thickness}}</th><th scope="col">{{Neden||Why}}</th></tr></thead><tbody>
+<tr><th scope="row">{{Yatak odası||Bedroom}}</th><td>{{31. sınıf||Class 31}}</td><td>8 mm</td><td>{{Az basılır, terlikle gezilir. Fazlasına para vermeyin.||Light use, mostly slippers. No need to pay for more.}}</td></tr>
+<tr><th scope="row">{{Salon ve antre||Living room and hall}}</th><td>{{32. sınıf||Class 32}}</td><td>8-10 mm</td><td>{{Ayakkabı, sandalye ayağı ve oyuncak burada çizer.||Shoes, chair legs and toys scratch here.}}</td></tr>
+<tr><th scope="row">{{Dükkân ve ofis||Shop and office}}</th><td>{{33. sınıf||Class 33}}</td><td>10-12 mm</td><td>{{Gün boyu basılır, tekerlekli sandalye döner.||Walked on all day, office chairs roll over it.}}</td></tr></tbody></table>
+<p class="kp">{{Yerden ısıtma varsa söyleyin. Kalın parke ısıyı geç verir, size ince olanı ve uygun şilteyi veririz.||Tell us if you have underfloor heating. Thick planks pass heat slowly, so we give you a thinner one with the right underlay.}}</p></div></section>
+</main>
+{{ALT||Fiyatlar ve ürünler örnektir.||Prices and products are examples.}}
+=== js
+/*@parke*/
+window.EYP=function(){return O};var W=[['mese','{{Doğal meşe||Natural oak}}',690,'#7A5426'],['ceviz','{{Ceviz||Walnut}}',840,'#5A3A26'],['kum','{{Kum meşe||Sand oak}}',690,'#675A4A'],['merbau','{{Merbau||Merbau}}',980,'#8A3F1B'],['akca','{{Akçaağaç||Maple}}',720,'#7C5E22'],['fume','{{Füme çam||Smoked pine}}',760,'#40362F']];
+var DS=[{t:0,L:128,W:19,a:90,ad:'düz',f:7,i:180},{t:1,L:60,W:12,a:45,ad:'balıksırtı',f:12,i:320},{t:2,L:66,W:12,a:0,ad:'Macar',f:14,i:360}],HI=[0.933074,0.80166,-0.983449,0.404088,-1,0.752649,-9.40795e-05,0.00460912,-0.00113407];
+var ai=0,di=1,O=null,PL=null,sah=$('#sah'),nk=$('#nk'),son=[60,60],eski=0,dok=0,PK=2.2;
+function bg(k){return'/media/parke/'+k+'.webp'}
+$('#th').insertAdjacentHTML('beforeend',W.map(function(w,i){return'<label data-b="'+w[0]+'"><input type="radio" name="w" value="'+i+'"'+(i?'':' checked')+'><span>'+w[1]+'</span></label>'}).join('')+'<label class="es" style="background:#8b8e95"><input type="radio" name="w" value="-1"><span>{{Eski zemin||Old floor}}</span></label>');
+$('#nm').insertAdjacentHTML('beforeend',W.map(function(w,i){return'<label data-b="'+w[0]+'"><input type="checkbox" value="'+i+'"><b>'+w[1]+'</b><i>'+tl(w[2])+' / m²</i></label>'}).join(''));
+function yaz(){var w=W[ai];$('#uA').textContent=eski?'{{Gri seramik||Grey tile}}':w[1];$('#uF').textContent=eski?'{{Bugünkü zemin. Karşılaştırmak için.||The floor as it is today, to compare.}}':tl(w[2])+' / m², '+DS[di].ad+' döşeme';D.documentElement.style.setProperty('--ah',w[3])}
+function hesap(){var e=+$('#en').value/10,b=+$('#by').value/10,m=e*b,d=DS[di],g=m*(1+d.f/100),p=Math.ceil(g/PK-1e-9),f=p*PK*W[ai][2],n=function(x,k){return x.toFixed(k==null?1:k).replace('.',',')};$('#eo').textContent=$('#pe').textContent=n(e)+' m';$('#bo').textContent=$('#py').textContent=n(b)+' m';
+ $('#r1').textContent=p+' paket, '+tl(Math.round(f/10)*10);$('#r2').textContent=n(m)+' m² oda, '+W[ai][1]+', '+d.ad+' döşeme. Kesim payı %'+d.f+'.';$('#r3').textContent='İşçilik '+tl(Math.round(m*d.i/10)*10)+', süpürgelik '+n(2*(e+b))+' metre.';
+ var k=$('#pk'),q=k.parentNode,G=q.clientWidth-parseFloat(getComputedStyle(q).paddingLeft)*2,Y=innerWidth<901?Math.min(innerHeight*.38,460):Math.min(innerHeight*.62,560),o=Math.min(G/e,Y/b);k.style.width=Math.round(e*o)+'px';k.style.height=Math.round(b*o)+'px';if(PL)PL.olcu(e*100,b*100);hesap.s={e:n(e),b:n(b),m:n(m),p:p,f:tl(Math.round(f/10)*10)}}
+function dose(m,hemen){son=m||son;if(O)O.dose(eski?null:W[ai][0],DS[di],son,hemen);if(PL)PL.dose(W[ai][0],DS[di],[+$('#en').value*5,0],hemen);yaz();hesap()}
+function sec(i){eski=i<0;if(i>=0)ai=i;$('#th input[value="'+i+'"]').checked=true}
+$('#th').addEventListener('change',function(e){dok=1;nk.className='nok';sec(+e.target.value);dose()});
+$('#ds').addEventListener('change',function(e){dok=1;di=+e.target.value;if(eski)sec(ai);dose()});
+sah.addEventListener('click',function(e){if(!O)return;var b=sah.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,m=O.yer(x/b.width,y/b.height);if(!m)return;dok=1;nk.style.translate=x+'px '+y+'px';nk.className='nok';void nk.offsetWidth;nk.className='nok v';sec(eski?ai:(ai+1)%W.length);dose(m)});
+['en','by'].forEach(function(k){$('#'+k).addEventListener('input',hesap)});
+function cagir(){if(dok||!O)return;nk.style.translate=sah.clientWidth*.52+'px '+sah.clientHeight*.86+'px';nk.className='nok c'}
+yaz();hesap();
+function bas(){try{O=parke({tuval:$('#tv'),oda:bg('oda'),zemin:bg('zemin'),kok:'/media/parke/',Hi:HI,ox:.56,oy:1,dur:/[?&]dur\b/.test(location.search)&&.5,w:innerWidth<901?1100:1600,hazir:function(){$('#tv').className='a';setTimeout(function(){if(!dok)O.dose(W[ai][0],DS[di],O.yer(.62,.84)||[120,60]);setTimeout(function(){cagir();O.hazirla(W.map(function(w){return w[0]}))},3400)},500)}})}catch(z){O=null}
+ $$('[data-b]').forEach(function(l){l.style.backgroundImage='url('+bg(l.dataset.b)+')'});if(!O)return D.body.classList.add('yalin');
+ new IntersectionObserver(function(e,g){if(!e[0].isIntersecting)return;g.disconnect();PL=parke({tuval:$('#pt'),kok:'/media/parke/',w:900,sure:2.4});if(PL){PL.dose(W[ai][0],DS[di],[190,0]);hesap()}},{rootMargin:'0px 0px -25% 0px'}).observe($('#pk'))}
+var fo=$('#sah img');(fo.complete&&fo.naturalWidth)?setTimeout(bas,60):fo.addEventListener('load',function(){setTimeout(bas,60)},{once:true});
+addEventListener('resize',function(){if(O)O.oranla();hesap()});
+$('#sp').addEventListener('click',function(){var s=hesap.s;yolla('Merhaba, odam '+s.e+' x '+s.b+' metre ('+s.m+' m²). '+W[ai][1]+', '+DS[di].ad+' döşeme istiyorum. Siteniz '+s.p+' paket, '+s.f+' hesapladı. Ölçüye ne zaman gelebilirsiniz?')});
+/* numune */
+function nmy(){var L=$$('#nm input:checked');$('#nd').textContent=L.length?L.length+' renk seçtiniz.':'{{Henüz renk seçmediniz.||No colour picked yet.}}';$$('#nm input').forEach(function(i){i.disabled=L.length>2&&!i.checked;i.parentNode.style.opacity=i.disabled?.45:1});return L}
+$('#nm').addEventListener('change',nmy);nmy();
+$('#ng').addEventListener('click',function(){var L=nmy().map(function(i){return W[+i.value][1]});if(!L.length){$('#nm input').focus();return}yolla('Merhaba, şu renklerin numunesini görmek istiyorum: '+L.join(', ')+'.')});
+=== kalip
+[["^(.+ TL) / m², düz döşeme$","$1 / m², laid straight"],["^(.+ TL) / m², balıksırtı döşeme$","$1 / m², laid in herringbone"],["^(.+ TL) / m², Macar döşeme$","$1 / m², laid in chevron"],["^(\\d+) paket, (.+ TL)$","$1 packs, $2"],["^İşçilik (.+ TL), süpürgelik (.+) metre\\.$","Labour $1, skirting $2 metres."],["^(\\d+) renk seçtiniz\\.$","Colours picked: $1."],["^(.+) m² oda, Doğal meşe, düz döşeme\\. Kesim payı %(\\d+)\\.$","$1 m² room, natural oak, straight. Cutting allowance $2%."],["^(.+) m² oda, (.+), düz döşeme\\. Kesim payı %(\\d+)\\.$","$1 m² room, laid straight. Cutting allowance $3%."],["^(.+) m² oda, (.+), balıksırtı döşeme\\. Kesim payı %(\\d+)\\.$","$1 m² room, laid in herringbone. Cutting allowance $3%."],["^(.+) m² oda, (.+), Macar döşeme\\. Kesim payı %(\\d+)\\.$","$1 m² room, laid in chevron. Cutting allowance $3%."]]
