@@ -48,7 +48,7 @@ h2{font-size:clamp(1.75rem,3.5vw,2.9rem)}
 .gon input{min-height:52px;width:100%;border:1.5px solid #8FA3C4;border-radius:6px;background:#fff;padding:0 14px}
 .hata{grid-column:1/-1;color:#A0101A;font-weight:500}.hata:empty{display:none}
 /* çember */
-.cmb{position:relative;width:min(100%,calc(100svh - 150px),600px);aspect-ratio:1;margin-inline:auto}
+.cmb{position:relative;width:min(100%,max(290px,calc(100svh - 150px)),600px);aspect-ratio:1;margin-inline:auto}
 .cmb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cmb .d{fill:none;stroke-width:21;mix-blend-mode:multiply;transition:stroke-dashoffset .55s cubic-bezier(.4,.1,.3,1);cursor:pointer}
 .cmb .d.sc{stroke-width:25}
@@ -119,7 +119,7 @@ footer.ey-son{background:var(--koyu);color:#D3DEFA}footer.ey-son b,footer.ey-son
 /* durağan düzen: hareket azaltma */
 .duz .sahne{position:relative}.duz .ek{position:relative;height:86svh}.duz .soz:not(.ilk){display:none}
 @media(max-width:900px){
-.plan{padding:66px 0 30px;align-items:flex-start}.plan .kap{grid-template-columns:1fr;gap:10px}.pn{order:2}.cmb{order:1;width:min(100%,430px,calc(100svh - 250px))}.lst{order:3}
+.plan{padding:66px 0 30px;align-items:flex-start}.plan .kap{grid-template-columns:1fr;gap:10px}.pn{order:2}.cmb{order:1;width:min(100%,430px,max(290px,calc(100svh - 250px)))}.lst{order:3}
 .pn h2{display:none}.pn h2+p{margin:0 0 4px;text-align:center}
 .den .ic,.nas .bas,.rap .kap,.sor .kap{grid-template-columns:minmax(0,1fr)}
 .opt{order:-1;padding:14px 16px}.opt h3{display:none}.opt ol{grid-template-columns:repeat(3,1fr);gap:4px 10px}.opt li{grid-template-columns:1.2em repeat(4,1fr);min-height:30px;font-size:.86rem;padding:0 3px}.opt li button{width:100%;height:30px;pointer-events:none}.opt .yv{width:15px;height:15px;font-size:.6rem;box-shadow:inset 0 0 0 1.2px #D2577E}.opt .yv::after{inset:-1px}
@@ -129,12 +129,15 @@ footer.ey-son{background:var(--koyu);color:#D3DEFA}footer.ey-son b,footer.ey-son
 .soz{align-items:flex-start;padding-top:74px}.soz .kap>div{max-width:none}.soz:not(.ilk){align-items:flex-end;padding:0 0 calc(82px + env(safe-area-inset-bottom,0px))}.soz:not(.ilk) p{margin-top:6px}
 .soz h1{font-size:clamp(2.4rem,11.4vw,5.4rem)}.soz h2{font-size:clamp(1.6rem,6.6vw,2.8rem)}.soz p{margin-top:10px;font-size:1.05rem;line-height:1.45}
 .soz.ilk .dgl{position:absolute;left:0;right:0;bottom:78px;margin:0;padding-inline:var(--y,clamp(18px,5vw,64px));flex-wrap:nowrap}.soz.ilk .dg{flex:1;padding-inline:10px}
-.say{margin-top:6px!important}.say b{font-size:1.4rem}
+.say{margin-top:6px!important;font-size:min(1.12rem,4.1vw)}.say b{font-size:min(1.4rem,5vw)}
 }
 @media(max-width:620px){.uc{grid-template-columns:1fr;gap:34px}.drs{grid-template-columns:1fr}.gon{grid-template-columns:1fr}.sec{grid-template-columns:1fr}.sec button{min-height:52px}.lst{grid-template-columns:1fr 1fr}.lst p{grid-template-columns:1fr;gap:0}.gr text{font-size:24px}}
-@media(max-width:359px){.lst{grid-template-columns:1fr}.lst p{grid-template-columns:3.1em 1fr}.opt ol{grid-template-columns:repeat(2,1fr)}.soz.ilk .dgl{flex-direction:column}.adt button{width:40px}}
+@media(max-width:359px){.lst{grid-template-columns:1fr}.lst p{grid-template-columns:3.1em 1fr}.opt ol{grid-template-columns:repeat(2,1fr)}.soz.ilk .dg{font-size:.92rem;padding-inline:6px}.soz.ilk .say{font-size:.94rem;text-wrap:balance}.adt button{width:40px}}
+@media(min-width:1900px){:root{--en:1560px;font-size:18px}body{font-size:19.5px}.cmb{width:min(100%,calc(100svh - 190px),760px)}}
 @media(max-height:620px) and (min-aspect-ratio:1/1){.soz h1{font-size:clamp(2.2rem,13vh,4rem)}.soz p{margin-top:8px}.dgl{margin-top:14px}.say{margin-top:8px!important}}
-@media(max-aspect-ratio:1/1) and (max-height:640px){.soz p:not(.say){display:none}.soz .say{font-size:.92rem;margin-top:6px}.soz h1{font-size:2.3rem}.soz h2{font-size:1.42rem}.soz:not(.ilk){padding-bottom:70px}.soz.ilk .dg{font-size:.94rem;padding-inline:6px}}
+@media(max-aspect-ratio:1/1) and (max-height:780px){.soz.ilk{padding-top:60px}.soz.ilk p{margin-top:6px}.soz.ilk .say{margin-top:3px!important}}
+@media(max-aspect-ratio:1/1) and (max-height:640px){.soz p:not(.say){display:none}.soz .say{margin-top:6px}.soz h1{font-size:2.3rem}.soz h2{font-size:1.42rem}.soz:not(.ilk){padding-bottom:70px}.soz.ilk .dg{font-size:.94rem;padding-inline:6px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){.ust nav{display:none}.soz.ilk{align-items:flex-start;padding-top:58px}.soz h1{font-size:2.35rem}.soz p{font-size:1rem;line-height:1.4}.soz .kap>div{max-width:min(50%,420px)}.say{font-size:.95rem}.say b{font-size:1.25rem}.dgl{flex-wrap:nowrap}.soz .dg{padding-inline:14px;font-size:.95rem;min-height:48px}}
 === html
 <div class="ust"><div class="kap"><a class="logo" href="#ust" data-ad>Pergel Etüt Merkezi</a><nav aria-label="{{Sayfa||Page}}"><a href="#deneme">{{Kısa deneme||Short test}}</a><a href="#nasil">{{Nasıl çalışırız||How we work}}</a><a href="#rapor">{{Veli raporu||Parent report}}</a><a href="#sorular">{{Sorular||Questions}}</a></nav></div></div>
 <main id="ust">
