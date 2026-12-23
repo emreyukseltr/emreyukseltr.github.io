@@ -253,8 +253,11 @@
   "hk_c5": "comprobando",
   "hz_6t": "Prueba de seguridad (pentest)",
   "hz_6d": "Con su permiso por escrito probamos su sitio como lo haría un atacante y le informamos de los fallos por orden de importancia.",
-  "mu_g": "Sitios cuya seguridad hemos probado:",
-  "mu_v": "y"
+  "gv_h": "Seguridad probada por nosotros.",
+  "gv_s": "Hicimos una prueba de seguridad a estos dos sitios. Los resultados solo los compartimos con su propietario.",
+  "gv_l": "Pruebe también su sitio",
+  "gv_1": "Sitio de una cafetería con menú en línea, pedidos para llevar y reserva de mesa.",
+  "gv_2": "Sistema de caja en la nube para restaurantes, cafeterías y tiendas."
  },
  "ex": {
   "types": [

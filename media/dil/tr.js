@@ -253,8 +253,11 @@
   "hk_c5": "bakılıyor",
   "hz_6t": "Siber güvenlik testi (pentest)",
   "hz_6d": "Yazılı izninizle sitenizi bir saldırgan gibi dener, bulduğumuz açıkları önem sırasıyla raporlarız.",
-  "mu_g": "Siber güvenlik testini yaptığımız siteler:",
-  "mu_v": "ve"
+  "gv_h": "Güvenliğini test ettiklerimiz.",
+  "gv_s": "Bu iki siteye siber güvenlik testi yaptık. Bulguları yalnız sitenin sahibiyle paylaşırız.",
+  "gv_l": "Sizin sitenizi de test edelim",
+  "gv_1": "Online menüsü, paket siparişi ve masa ayırtması olan kafe sitesi.",
+  "gv_2": "Restoran, kafe ve marketlerin kullandığı bulut adisyon ve kasa sistemi."
  },
  "ex": {
   "types": [

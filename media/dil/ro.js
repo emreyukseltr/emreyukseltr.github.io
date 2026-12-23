@@ -253,8 +253,11 @@
   "hk_c5": "se verifică",
   "hz_6t": "Test de securitate (pentest)",
   "hz_6d": "Cu acordul dumneavoastră scris, testăm site-ul așa cum ar face-o un atacator și raportăm vulnerabilitățile în ordinea importanței.",
-  "mu_g": "Site-uri cărora le-am testat securitatea:",
-  "mu_v": "și"
+  "gv_h": "Securitate testată de noi.",
+  "gv_s": "Am făcut un test de securitate pentru aceste două site-uri. Rezultatele le comunicăm doar proprietarului.",
+  "gv_l": "Testați și site-ul dumneavoastră",
+  "gv_1": "Site de cafenea cu meniu online, comenzi la pachet și rezervare de masă.",
+  "gv_2": "Sistem de casă în cloud pentru restaurante, cafenele și magazine."
  },
  "ex": {
   "types": [

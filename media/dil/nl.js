@@ -253,8 +253,11 @@
   "hk_c5": "wordt gecontroleerd",
   "hz_6t": "Beveiligingstest (pentest)",
   "hz_6d": "Met uw schriftelijke toestemming testen we uw site zoals een aanvaller dat zou doen en melden we de zwakke plekken op volgorde van belang.",
-  "mu_g": "Sites die we op beveiliging hebben getest:",
-  "mu_v": "en"
+  "gv_h": "Door ons op beveiliging getest.",
+  "gv_s": "We hebben deze twee sites aan een beveiligingstest onderworpen. De bevindingen delen we alleen met de eigenaar.",
+  "gv_l": "Laat ook uw site testen",
+  "gv_1": "Cafésite met online menu, afhaalbestellingen en tafelreservering.",
+  "gv_2": "Kassasysteem in de cloud voor restaurants, cafés en winkels."
  },
  "ex": {
   "types": [

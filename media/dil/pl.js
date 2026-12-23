@@ -253,8 +253,11 @@
   "hk_c5": "sprawdzanie",
   "hz_6t": "Test bezpieczeństwa (pentest)",
   "hz_6d": "Za Państwa pisemną zgodą sprawdzamy stronę tak, jak zrobiłby to atakujący, i opisujemy luki według ważności.",
-  "mu_g": "Strony, których bezpieczeństwo sprawdziliśmy:",
-  "mu_v": "i"
+  "gv_h": "Bezpieczeństwo sprawdzone przez nas.",
+  "gv_s": "Przeprowadziliśmy test bezpieczeństwa tych dwóch stron. Wyniki przekazujemy tylko właścicielowi.",
+  "gv_l": "Sprawdźmy też Państwa stronę",
+  "gv_1": "Strona kawiarni z menu online, zamówieniami na wynos i rezerwacją stolika.",
+  "gv_2": "System kasowy w chmurze dla restauracji, kawiarni i sklepów."
  },
  "ex": {
   "types": [

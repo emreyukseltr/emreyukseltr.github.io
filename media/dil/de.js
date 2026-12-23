@@ -253,8 +253,11 @@
   "hk_c5": "wird geprüft",
   "hz_6t": "Sicherheitstest (Pentest)",
   "hz_6d": "Mit Ihrer schriftlichen Erlaubnis prüfen wir Ihre Website wie ein Angreifer und berichten die Schwachstellen nach Wichtigkeit.",
-  "mu_g": "Von uns auf Sicherheit getestete Websites:",
-  "mu_v": "und"
+  "gv_h": "Von uns auf Sicherheit getestet.",
+  "gv_s": "Diese beiden Websites haben wir einem Sicherheitstest unterzogen. Die Ergebnisse erfährt nur der Betreiber.",
+  "gv_l": "Auch Ihre Website testen lassen",
+  "gv_1": "Café-Website mit Online-Speisekarte, Bestellung zum Mitnehmen und Tischreservierung.",
+  "gv_2": "Cloud-Kassensystem für Restaurants, Cafés und Läden."
  },
  "ex": {
   "types": [

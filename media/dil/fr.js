@@ -253,8 +253,11 @@
   "hk_c5": "vérification",
   "hz_6t": "Test de sécurité (pentest)",
   "hz_6d": "Avec votre accord écrit, nous testons votre site comme le ferait un attaquant et classons les failles par ordre d’importance.",
-  "mu_g": "Sites dont nous avons testé la sécurité :",
-  "mu_v": "et"
+  "gv_h": "Sécurité testée par nos soins.",
+  "gv_s": "Nous avons testé la sécurité de ces deux sites. Les résultats ne sont communiqués qu’à leur propriétaire.",
+  "gv_l": "Faire tester votre site aussi",
+  "gv_1": "Site de café avec menu en ligne, commandes à emporter et réservation de table.",
+  "gv_2": "Système de caisse en ligne pour restaurants, cafés et commerces."
  },
  "ex": {
   "types": [

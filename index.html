@@ -66,7 +66,7 @@ window.eyPick=function(){
   if(n==='en'&&(L.indexOf('tr')>=0||/Istanbul|Turkey/.test(z)))return{l:'tr',ask:'en'};
   return{l:n};
 };
-window.eyDV='15';/* media/dil dosyaları değişince artır */
+window.eyDV='16';/* media/dil dosyaları değişince artır */
 window.eyStart=eyPick();
 /* Yabancı dilde açılırken Türkçe metin bir an görünmesin; çeviri gelmezse 2,5 sn sonra yine açılır */
 if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.src='/media/dil/'+eyStart.l+'.js?v='+eyDV;document.head.appendChild(_d);document.documentElement.classList.add('ey-wait');setTimeout(function(){document.documentElement.classList.remove('ey-wait')},2500)}
@@ -782,8 +782,6 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
     .mson { margin-top: 1.3rem; }
   }
 
-  .mu-g { margin: clamp(1rem, 2.6svh, 2rem) 0 0; color: var(--muted); }
-  .mu-g a { display: inline-block; padding: .3rem 0; color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
   /* Hizmetler: çizgiyle ayrılan satırlar; satırın tamamı bağlantı */
   .hz { display: grid; gap: 1.6rem; }
   .hz > * { min-width: 0; }
@@ -1170,6 +1168,17 @@ if(eyStart.l!=='tr'){var _d=document.createElement('script');_d.async=true;_d.sr
   @media (max-width: 250px) { [dir="rtl"] .topbtn { left: 6px; } }
   @media (min-width: 861px) { [dir="rtl"] .packs.v2 .pack + .pack { border-left: 0; border-right: 1px solid var(--line); } }
 
+  /* ey-guvenlik */
+  .capella .lvis { background: #D9A583; } .vdk .lvis { background: #B9A987; }
+  @media (max-width: 960px) { #musteriler { padding-bottom: 0; } }
+  @media (min-width: 961px) {
+    #guvenlik .lcard { container-type: inline-size; display: flex; gap: clamp(.9rem, 2.4svh, 1.6rem); align-items: stretch; }
+    #guvenlik .lvis { aspect-ratio: auto; height: clamp(230px, calc(100svh / var(--zb, 1) - 455px), 380px); height: clamp(230px, calc(100svh / var(--zb, 1) - 455px), 57cqw); padding: clamp(1.4rem, 4svh, 2.6rem) 11% 0 6%; }
+    #guvenlik .ltxt { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1.2rem; }
+    #guvenlik .ltxt .lgo { order: 0; margin: 0; }
+    #guvenlik .ltxt p { font-size: 1.05rem; max-width: none; text-wrap: pretty; }
+  }
+  /* /ey-guvenlik */
 </style>
 <script>
 /* Sayfa yenilenince her zaman en baştan açılsın: tarayıcının kaydırma konumunu hatırlamasını kapat */
@@ -1310,9 +1319,35 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
           </div>
         </article>
       </div>
-      <p class="mu-g"><span data-i18n="mu_g">Siber güvenlik testini yaptığımız siteler:</span> <a href="https://cafecapella.com" target="_blank" rel="noopener">Cafe Capella <span aria-hidden="true">↗</span></a> <span data-i18n="mu_v">ve</span> <a href="https://vdkadisyon.com" target="_blank" rel="noopener">VDK Adisyon <span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
+
+  <!-- ey-guvenlik: araclar/ornek/yeni/ana/guvenlik.py -->
+  <section class="block" id="guvenlik" aria-labelledby="guvenlik-baslik">
+    <div class="wrap">
+      <h2 id="guvenlik-baslik" data-i18n="gv_h">Güvenliğini test ettiklerimiz.</h2>
+      <p class="sub"><span data-i18n="gv_s">Bu iki siteye siber güvenlik testi yaptık. Bulguları yalnız sitenin sahibiyle paylaşırız.</span> <a class="pak-l" href="/siber-guvenlik-testi" data-hz="8" data-i18n="gv_l">Sizin sitenizi de test edelim</a></p>
+      <div class="live">
+        <article class="lcard capella">
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/capella-d.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><img class="lm" src="media/musteri/capella-m.webp" alt="" width="520" height="1126" loading="lazy" decoding="async"></div>
+          <div class="ltxt">
+            <h3>Cafe Capella</h3>
+            <a class="lgo" href="https://cafecapella.com" target="_blank" rel="noopener">cafecapella.com <span aria-hidden="true">↗</span></a>
+            <p data-i18n="gv_1">Online menüsü, paket siparişi ve masa ayırtması olan kafe sitesi.</p>
+          </div>
+        </article>
+        <article class="lcard vdk">
+          <div class="lvis" aria-hidden="true"><img class="ld" src="media/musteri/vdk-d.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><img class="lm" src="media/musteri/vdk-m.webp" alt="" width="520" height="1126" loading="lazy" decoding="async"></div>
+          <div class="ltxt">
+            <h3>VDK Adisyon</h3>
+            <a class="lgo" href="https://vdkadisyon.com" target="_blank" rel="noopener">vdkadisyon.com <span aria-hidden="true">↗</span></a>
+            <p data-i18n="gv_2">Restoran, kafe ve marketlerin kullandığı bulut adisyon ve kasa sistemi.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- /ey-guvenlik -->
 
   <section class="block alt" id="calismalar" aria-labelledby="calisma-baslik">
     <div class="wrap">
@@ -1988,11 +2023,11 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     if (c) io.observe(c);
     /* Üst çubuğun hemen altındaki bölümün bağlantısını işaretle */
     var link = {}; [].forEach.call(tb.querySelectorAll('a[href^="#"]:not(.btn)'), function (a) { link[a.getAttribute('href').slice(1)] = a; });
-    link.story = link.surec;
+    link.story = link.surec; link.guvenlik = link.musteriler;
     var now = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { var a = link[e.target.id]; if (a) { if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } });
+      es.forEach(function (e) { var t = e.target, a = link[t.id]; if (!a) return; a.eyN = (a.eyN || 0) + e.isIntersecting - !!t.eyIn; t.eyIn = e.isIntersecting; if (a.eyN > 0) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }, { rootMargin: '-12% 0px -87% 0px' });
-    ['musteriler', 'calismalar', 'paketler', 'story', 'analiz'].forEach(function (id) { var el = document.getElementById(id); if (el) now.observe(el); });
+    ['musteriler', 'guvenlik', 'calismalar', 'paketler', 'story', 'analiz'].forEach(function (id) { var el = document.getElementById(id); if (el) now.observe(el); });
   }
 })();
 </script>

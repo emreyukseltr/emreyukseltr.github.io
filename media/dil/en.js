@@ -253,8 +253,11 @@
   "hk_c5": "checking",
   "hz_6t": "Security testing (pentest)",
   "hz_6d": "With your written permission we test your site the way an attacker would, then report the weaknesses in order of importance.",
-  "mu_g": "Sites we have security-tested:",
-  "mu_v": "and"
+  "gv_h": "Security-tested by us.",
+  "gv_s": "We ran a security test on these two sites. We share the findings only with the site’s owner.",
+  "gv_l": "Have your site tested too",
+  "gv_1": "A café site with an online menu, takeaway orders and table booking.",
+  "gv_2": "A cloud billing and till system for restaurants, cafés and shops."
  },
  "ex": {
   "types": [

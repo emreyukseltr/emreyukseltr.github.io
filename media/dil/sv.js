@@ -253,8 +253,11 @@
   "hk_c5": "kontrolleras",
   "hz_6t": "Säkerhetstest (pentest)",
   "hz_6d": "Med ert skriftliga tillstånd testar vi sajten som en angripare skulle göra och redovisar bristerna i viktighetsordning.",
-  "mu_g": "Sajter som vi har säkerhetstestat:",
-  "mu_v": "och"
+  "gv_h": "Säkerhetstestade av oss.",
+  "gv_s": "Vi har säkerhetstestat de här två sajterna. Resultaten delar vi bara med ägaren.",
+  "gv_l": "Låt oss testa er sajt också",
+  "gv_1": "Kafésajt med meny online, avhämtning och bordsbokning.",
+  "gv_2": "Molnbaserat kassasystem för restauranger, kaféer och butiker."
  },
  "ex": {
   "types": [

@@ -253,8 +253,11 @@
   "hk_c5": "yoxlanılır",
   "hz_6t": "Təhlükəsizlik testi (pentest)",
   "hz_6d": "Yazılı icazənizlə saytınızı hücum edən şəxs kimi yoxlayır, tapdığımız boşluqları əhəmiyyət sırası ilə bildiririk.",
-  "mu_g": "Təhlükəsizlik testini etdiyimiz saytlar:",
-  "mu_v": "və"
+  "gv_h": "Təhlükəsizliyini yoxladıqlarımız.",
+  "gv_s": "Bu iki saytda təhlükəsizlik testi aparmışıq. Nəticələri yalnız saytın sahibi ilə bölüşürük.",
+  "gv_l": "Sizin saytınızı da yoxlayaq",
+  "gv_1": "Onlayn menyusu, paket sifarişi və masa rezervi olan kafe saytı.",
+  "gv_2": "Restoran, kafe və marketlər üçün bulud əsaslı kassa sistemi."
  },
  "ex": {
   "types": [

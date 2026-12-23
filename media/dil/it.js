@@ -253,8 +253,11 @@
   "hk_c5": "controllo in corso",
   "hz_6t": "Test di sicurezza (pentest)",
   "hz_6d": "Con il suo consenso scritto proviamo il sito come farebbe un aggressore e riportiamo le falle in ordine di importanza.",
-  "mu_g": "Siti di cui abbiamo testato la sicurezza:",
-  "mu_v": "e"
+  "gv_h": "Sicurezza testata da noi.",
+  "gv_s": "Abbiamo eseguito un test di sicurezza su questi due siti. I risultati li condividiamo solo con il proprietario.",
+  "gv_l": "Faccia testare anche il suo sito",
+  "gv_1": "Sito di una caffetteria con menù online, ordini da asporto e prenotazione del tavolo.",
+  "gv_2": "Sistema di cassa in cloud per ristoranti, caffè e negozi."
  },
  "ex": {
   "types": [

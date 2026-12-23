@@ -82,6 +82,7 @@ self-contained HTML file in the repo root.
   hand; it stops if its package list differs from the home page. The calculator is optional: packages must stay directly selectable. Extras have no
   published price ("fiyatı görüşmede netleşir") until the owner gives one. English for the calculator: `media/dil/ornek/web-sitesi-fiyatlari.js`.
   Security testing (`/siber-guvenlik-testi`) is offered only with the site owner's written permission; never publish findings about a tested site.
+  Sites we tested have their own home page section `#guvenlik` (pictures and 20 languages: `araclar/ornek/yeni/ana/guvenlik.py`), never mixed with the sites we built; only with the owner's consent.
 - **Sample links.** `?m=` name, `?c=` city or address, `?w=` WhatsApp number, `?ig=` Instagram. Test names with Turkish letters
   (`İnci Işığı Çiğ`): a logo with `overflow:hidden` needs block padding, otherwise the dot of İ and the tail of ş/ç are cut off.
   Every sample has a share picture (`<!-- ey-og -->`, `media/paylas/<page>.jpg`); renew it when the page's look changes.
