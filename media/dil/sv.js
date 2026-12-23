@@ -253,7 +253,8 @@
   "hk_c5": "kontrolleras",
   "hz_6t": "Säkerhetstest (pentest)",
   "hz_6d": "Med ert skriftliga tillstånd testar vi sajten som en angripare skulle göra och redovisar bristerna i viktighetsordning.",
-  "mu_g": "Sajt som vi har säkerhetstestat:"
+  "mu_g": "Sajter som vi har säkerhetstestat:",
+  "mu_v": "och"
  },
  "ex": {
   "types": [

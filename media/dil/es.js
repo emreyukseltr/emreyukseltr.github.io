@@ -253,7 +253,8 @@
   "hk_c5": "comprobando",
   "hz_6t": "Prueba de seguridad (pentest)",
   "hz_6d": "Con su permiso por escrito probamos su sitio como lo haría un atacante y le informamos de los fallos por orden de importancia.",
-  "mu_g": "Sitio cuya seguridad hemos probado:"
+  "mu_g": "Sitios cuya seguridad hemos probado:",
+  "mu_v": "y"
  },
  "ex": {
   "types": [

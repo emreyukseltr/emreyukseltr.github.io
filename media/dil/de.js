@@ -253,7 +253,8 @@
   "hk_c5": "wird geprüft",
   "hz_6t": "Sicherheitstest (Pentest)",
   "hz_6d": "Mit Ihrer schriftlichen Erlaubnis prüfen wir Ihre Website wie ein Angreifer und berichten die Schwachstellen nach Wichtigkeit.",
-  "mu_g": "Von uns auf Sicherheit getestet:"
+  "mu_g": "Von uns auf Sicherheit getestete Websites:",
+  "mu_v": "und"
  },
  "ex": {
   "types": [

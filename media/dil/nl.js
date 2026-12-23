@@ -253,7 +253,8 @@
   "hk_c5": "wordt gecontroleerd",
   "hz_6t": "Beveiligingstest (pentest)",
   "hz_6d": "Met uw schriftelijke toestemming testen we uw site zoals een aanvaller dat zou doen en melden we de zwakke plekken op volgorde van belang.",
-  "mu_g": "Door ons op beveiliging getest:"
+  "mu_g": "Sites die we op beveiliging hebben getest:",
+  "mu_v": "en"
  },
  "ex": {
   "types": [

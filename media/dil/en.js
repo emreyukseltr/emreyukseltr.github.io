@@ -253,7 +253,8 @@
   "hk_c5": "checking",
   "hz_6t": "Security testing (pentest)",
   "hz_6d": "With your written permission we test your site the way an attacker would, then report the weaknesses in order of importance.",
-  "mu_g": "Site we have security-tested:"
+  "mu_g": "Sites we have security-tested:",
+  "mu_v": "and"
  },
  "ex": {
   "types": [

@@ -253,7 +253,8 @@
   "hk_c5": "yoxlanılır",
   "hz_6t": "Təhlükəsizlik testi (pentest)",
   "hz_6d": "Yazılı icazənizlə saytınızı hücum edən şəxs kimi yoxlayır, tapdığımız boşluqları əhəmiyyət sırası ilə bildiririk.",
-  "mu_g": "Təhlükəsizlik testini etdiyimiz sayt:"
+  "mu_g": "Təhlükəsizlik testini etdiyimiz saytlar:",
+  "mu_v": "və"
  },
  "ex": {
   "types": [

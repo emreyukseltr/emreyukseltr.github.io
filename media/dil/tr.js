@@ -253,7 +253,8 @@
   "hk_c5": "bakılıyor",
   "hz_6t": "Siber güvenlik testi (pentest)",
   "hz_6d": "Yazılı izninizle sitenizi bir saldırgan gibi dener, bulduğumuz açıkları önem sırasıyla raporlarız.",
-  "mu_g": "Siber güvenlik testini yaptığımız site:"
+  "mu_g": "Siber güvenlik testini yaptığımız siteler:",
+  "mu_v": "ve"
  },
  "ex": {
   "types": [

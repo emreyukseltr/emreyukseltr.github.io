@@ -253,7 +253,8 @@
   "hk_c5": "sprawdzanie",
   "hz_6t": "Test bezpieczeństwa (pentest)",
   "hz_6d": "Za Państwa pisemną zgodą sprawdzamy stronę tak, jak zrobiłby to atakujący, i opisujemy luki według ważności.",
-  "mu_g": "Strona, której bezpieczeństwo sprawdziliśmy:"
+  "mu_g": "Strony, których bezpieczeństwo sprawdziliśmy:",
+  "mu_v": "i"
  },
  "ex": {
   "types": [
