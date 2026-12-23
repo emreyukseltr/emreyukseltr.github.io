@@ -6,7 +6,7 @@
    Acil kapatma: bu dosyanın tamamını şu satırla değiştirip yayınlamak yeterli:
    self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>self.registration.unregister())));
 */
-var VER = 'ey-v5';
+var VER = 'ey-v6';
 var PAGES = VER + '-pages', ASSETS = VER + '-assets';
 var FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
@@ -58,7 +58,7 @@ self.addEventListener('fetch', function (e) {
   }
 
   /* Videolar ve parça parça istenen dosyalar: dokunma */
-  if (req.headers.get('range') || /\.(mp4|webm|mov)$/i.test(url.pathname) || url.pathname.indexOf('/media/dis/film/') === 0) return; /* film kareleri kaydı doldurmasın */
+  if (req.headers.get('range') || /\.(mp4|webm|mov)$/i.test(url.pathname) || /^\/media\/[a-z-]+\/film\//.test(url.pathname)) return; /* film kareleri kaydı doldurmasın */
 
   /* Kendi görsellerimiz, yazı tiplerimiz, betiklerimiz + Google yazı tipleri */
   var font = FONT_HOSTS.indexOf(url.hostname) >= 0;
