@@ -1,12 +1,16 @@
-# Ana sayfa: 41 örnek kartı, meslek dizini ve 20 dil dosyası. Tekrar çalıştırılabilir.
+# Ana sayfa: öne çıkan 12 örnek kartı (hepsinin media/vitrin/v-<resim>.mp4 kaydı var, araclar/gorsel/canli.js çeker), meslek dizini ve 20 dil dosyası. Tekrar çalıştırılabilir.
+# Bütün örnekler /ornekler sayfasındadır (araclar/fabrika/liste.py + ornekler.py); ana sayfadaki sayı oradan gelir.
 import json,re,sys,html
-sys.path.insert(0,'/tmp/ey/yeni/ana')
+import os,hashlib
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kart1 import K1
 from kart2 import K2
 from kart3 import K3
+from kart4 import K4
+YENI4='burger mobilya kule tabak ishukuku cocuk'.split()  # kart4 satır sırası
 K={**K1,**K2}
 R='/home/user/emreyukseltr.github.io/'
-V='16'  # resim sürümü
+surum=lambda f:hashlib.md5(open(R+f,'rb').read()).hexdigest()[:4]  # resim sürümü içerikten
 DILLER='tr en de nl fr it es pt sv pl ro bg el ru uk az ar fa zh ja'.split()
 YENI='guzellik otel veteriner fotografci kafe kurs otoservis cekici peyzaj nakliyat tekne spor temizlik incir kiralama'.split()
 # anahtar: (adres, resim, grup, kart başlığı, dizindeki Türkçe ad, dizin için dil anahtarı)
@@ -51,13 +55,17 @@ D={
 'hafriyat':('/hafriyat','hafriyat','yapi','Nova Hafriyat','Hafriyat','p13'),
 'tadilat':('/tadilat','tadilat','yapi','Kaya Yapı','Tadilat','p20'),
 'kargo':('/kargo','kargo','hizmet','Hızlı Kargo','Kargo','p19'),
-'kartvizit':('/kartvizit','kartvizit','ofis','Dijital kartvizit','Dijital kartvizit','dl_kartvizit')
+'kartvizit':('/kartvizit','kartvizit','ofis','Dijital kartvizit','Dijital kartvizit','dl_kartvizit'),
+'burger':('/burger','burger','yeme','Üst Üste Burger','Burgerci','dl_burger'),
+'mobilya':('/mobilya','mobilya','magaza','Kavak Mobilya','Mobilyacı','dl_mobilya'),
+'tabak':('/tabak','tabak','saglik','Dyt. Elif Soykan','Diyetisyen','dl_tabak'),
+'ishukuku':('/is-hukuku','is-hukuku','ofis','Toprak Hukuk Bürosu','İş hukuku avukatı','dl_ishukuku'),
+'cocuk':('/cocuk-doktoru','cocuk-doktoru','saglik','Dr. Ece Yalın','Çocuk doktoru','dl_cocuk')
 }
-assert len(D)==41
 GRUP=[('saglik','Sağlık'),('yeme','Yeme içme'),('guzellik','Güzellik'),('magaza','Mağaza'),('hizmet','Hizmet'),('ofis','Hukuk ve ofis'),('turizm','Turizm'),('yapi','Yapı ve emlak')]
-SIRA={'saglik':'doktor inci diyetisyen psikolog veteriner spor','yeme':'ocakbasi kafe pastane pide masa','guzellik':'kuafor berber guzellik tirnak','magaza':'kuyumcu taki optik cicekci galeri incir',
- 'hizmet':'taksi kargo nakliyat temizlik otoservis oto cekici fotografci davet kurs','ofis':'avukat mimar kartvizit','turizm':'otel tekne kiralama','yapi':'emlak tadilat hafriyat peyzaj'}
-assert sorted(sum((v.split() for v in SIRA.values()),[]))==sorted(D)
+SIRA={'saglik':'doktor cocuk inci diyetisyen psikolog veteriner spor','yeme':'ocakbasi kafe burger pastane pide masa','guzellik':'kuafor berber guzellik tirnak','magaza':'kuyumcu taki mobilya optik cicekci galeri incir',
+ 'hizmet':'taksi kargo nakliyat temizlik otoservis oto cekici fotografci davet kurs','ofis':'avukat ishukuku mimar kartvizit','turizm':'otel tekne kiralama','yapi':'emlak tadilat hafriyat peyzaj'}
+assert sorted(sum((v.split() for v in SIRA.values()),[])+['tabak'])==sorted(D)  # tabak: dizinde diyetisyen zaten var
 for g,v in SIRA.items():
     for k in v.split():assert D[k][2]==g,(k,g)
 # hero seçicisindeki meslek adları: ikiye ayrılan ya da belirsiz kalanlar düzeltilir
@@ -76,25 +84,27 @@ for l in DILLER:
         a,b=L[i].split('|');n['dl_'+k]=a.strip();n['dd_'+k]=b.strip()
     n['dd_psikolog'],n['dd_cicekci'],n['dd_pastane']=(x.strip() for x in L[15:18])
     for k in ('df_turizm','dd_taksi','dd_optik','dm_ad','dm_adp','dm_ok','sek_s','sek_y','dd_masa'):n[k]=k3[k]
+    for i,k in enumerate(YENI4):n['dl_'+k],n['dd_'+k]=(x.strip() for x in K4[l].split('\n')[i].split('|'))
     n.update(P.get(l,{}))
     if l=='tr':TR=n
     yaz(l,bas,d)
-# listenin başı: telefonda ilk 8, bilgisayarda ilk 12 kart açıkta durur
-ONDE='avukat inci kuyumcu emlak otel kuafor kiralama ocakbasi guzellik optik galeri pastane'.split()
+# öne çıkan kartlar: telefonda ilk 8, bilgisayarda 12
+ONDE='avukat inci kuyumcu burger emlak mobilya otel kuafor kurs tabak ishukuku cocuk'.split();assert len(ONDE)==12
 e=lambda t:html.escape(t,quote=False)
 def kart(k):
     h,r,g,ad,_,_=D[k]
-    return f'''        <a class="dcard" href="{h}" data-g="{g}">
-          <div class="dshot"><img src="media/vitrin/d-{r}.webp?v={V}" srcset="media/vitrin/d-{r}-s.webp?v={V} 520w, media/vitrin/d-{r}.webp?v={V} 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="{html.escape(ad)} örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
+    return f'''        <a class="dcard" href="{h}" data-v="{r}">
+          <div class="dshot"><img src="media/vitrin/d-{r}.webp?v={surum(f"media/vitrin/d-{r}.webp")}" srcset="media/vitrin/d-{r}-s.webp?v={surum(f"media/vitrin/d-{r}-s.webp")} 520w, media/vitrin/d-{r}.webp?v={surum(f"media/vitrin/d-{r}.webp")} 960w" sizes="(min-width: 1180px) 275px, (min-width: 760px) 31vw, 46vw" alt="{html.escape(ad)} örnek sitesinin ekran görüntüsü" width="960" height="600" loading="lazy" decoding="async"></div>
           <span class="dlab" data-i18n="dl_{k}">{e(TR['dl_'+k])}</span>
           <h3>{e(ad)}</h3>
           <p data-i18n="dd_{k}">{e(TR['dd_'+k])}</p>
         </a>
 '''
 s=open(R+'araclar/ana/kaynak.html',encoding='utf-8',newline='').read()
-a=s.index('<div class="dgrid short" id="dgrid">\n')+len('<div class="dgrid short" id="dgrid">\n');b=s.index('      </div>\n      <button type="button" class="btn ghost dmore"',a)
-s=s[:a]+''.join(kart(k) for k in ONDE+[k for k in D if k not in ONDE])+s[b:]
-s=re.sub(r'(<span data-fs="more">Tüm örnekleri göster</span>) \(\d+\)',r'\1 (41)',s)
+a=s.index('<div class="dgrid short" id="dgrid">\n')+len('<div class="dgrid short" id="dgrid">\n');b=s.index('      </div>\n      <a class="btn ghost dmore"',a)
+s=s[:a]+''.join(kart(k) for k in ONDE)+s[b:]
+sys.path.insert(0,R+'araclar/fabrika');import liste
+s=re.sub(r'(<span data-fs="more">Tüm örnekleri göster</span>) \(\d+\)',lambda m:m[1]+f' ({len(liste.oku())})',s)
 # meslek dizini
 def grup(g,ad):
     li=''.join(f'<li><a href="{D[k][0]}" data-sek="{D[k][5]}">{e(D[k][4])}</a></li>' for k in SIRA[g].split())

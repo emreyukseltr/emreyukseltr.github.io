@@ -294,6 +294,8 @@ $('#q').addEventListener('input',suz);
 $('#suz').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;K=b.dataset.k;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x==b)});suz()});
 $('#ad').addEventListener('input',function(){yaz(this.value,1)});
 try{var s0=sessionStorage.getItem('ey-ad');if(s0)yaz(s0)}catch(e){}
+/* /ornekler?k=saglik ya da ?q=berber ile doğrudan süzülmüş açılır */
+try{var u0=new URLSearchParams(location.search),k0=$('#suz [data-k="'+(u0.get('k')||'').replace(/\W/g,'')+'"]');if(u0.get('q'))$('#q').value=u0.get('q').slice(0,60);if(k0)k0.click();else if(u0.get('q'))suz()}catch(e){}
 /* ---------- canlı önizleme (bilgisayar ve tablette) ---------- */
 var OL={tel:[390,844],tab:[820,1180],bil:[1440,900]},zt=0;
 function sig(){var a=$('#aln'),o=OL[V],b=V=='bil'?14:18,s=Math.min((a.clientWidth-b)/o[0],(a.clientHeight-b)/o[1],1);cih.style.width=o[0]*s+b+'px';cih.style.height=o[1]*s+b+'px';fr.style.width=o[0]+'px';fr.style.height=o[1]+'px';fr.style.transform='scale('+s+')';cih.className='cih '+V+(cih.classList.contains('hz')?' hz':'')}

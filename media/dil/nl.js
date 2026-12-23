@@ -261,7 +261,19 @@
   "hk_c6": "vrij",
   "rf_k": "Referenties",
   "rf_h": "Onze referenties.",
-  "rf_s": "Bedrijven waarmee we hebben gewerkt, hier met hun toestemming genoemd."
+  "rf_s": "Bedrijven waarmee we hebben gewerkt, hier met hun toestemming genoemd.",
+  "dl_burger": "Burgerrestaurant · QR-menu",
+  "dd_burger": "Een burger laag voor laag opbouwen; de bestelling komt via WhatsApp binnen.",
+  "dl_mobilya": "Meubelzaak",
+  "dd_mobilya": "Kies de stof, draai de bank en bekijk hem in een foto van uw eigen kamer.",
+  "dl_kule": "Woningproject",
+  "dd_kule": "Vlieg naar de toren en door het raam naar binnen; kies een woning op verdieping en ligging.",
+  "dl_tabak": "Diëtist",
+  "dd_tabak": "Verdeel het bord met uw vinger; energie, eiwit en boodschappenlijst veranderen mee.",
+  "dl_ishukuku": "Advocaat arbeidsrecht",
+  "dd_ishukuku": "Bereken ontslagvergoeding, opzegtermijn en verlof; de uiterste datum komt in uw agenda.",
+  "dl_cocuk": "Kinderarts",
+  "dd_cocuk": "Trek de gouden ballon naar de lengte van uw kind en bekijk de groeicurve."
  },
  "ex": {
   "types": [
@@ -308,7 +320,8 @@
   "OkeyBul-project bekijken",
   "Snel contact",
   "Voettekstmenu",
-  "Terug naar boven"
+  "Terug naar boven",
+  "Donker thema"
  ],
  "msg": {
   "req": "Vul naam en telefoon in.",

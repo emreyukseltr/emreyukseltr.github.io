@@ -66,6 +66,7 @@ self-contained HTML file in the repo root.
   moving through the film (short rest at each stop), otherwise the page looks frozen; test with continuous wheel events for 15 s. Do not add letter-spacing, blur or per-word opacity transitions back.
 - **Home page sections.** In every language each section fills one screen on common sizes, with the content centred; layouts exist from watch to 4K.
   Check a change at 360×740, 390×844, 1366×768 and 1920×1080 in the longest languages (de, el, ru).
+- **Home page scripts wait for the whole page.** `ana.js` is only downloaded early and runs after `DOMContentLoaded`: on a slow line the first paint comes before the end of the HTML. Test: `node araclar/ana/yavas.js`.
 - **Home page speed.** PageSpeed is 100 on phone and desktop; keep it: no layout reads (`scrollY`, `getBoundingClientRect`, `offset*`)
   while the page loads, and hero shots need their small phone versions (`media/hero/d-N-s.webp` 680 px, `m-N-s.webp` 240 px).
 - **Home page design.** Flat cobalt opening and closing (`.hero-shell`, `.closing`), two quiet tones in between, real clients
@@ -74,8 +75,9 @@ self-contained HTML file in the repo root.
   the "Sayfa düzeni" block at the end of the page's `<style>`. The share image is `og-image.jpg` (`og-image.png` is the old one, kept for old links).
 - **Home page showcase (owner's request, 23 Dec).** Exactly six main professions as buttons (lawyer, dentist, jeweller, restaurant, estate agent, hotel), all visible,
   never a sideways-scrolling row; the button of the sample on show is always lit. On phones the showcase comes right after the two hero buttons, price and client lines below it.
-- **Home page samples.** 41 sample cards, the profession index and the 20 language files come from data: `araclar/ornek/yeni/ana/uygula.py`
-  (read `araclar/ornek/README.md`). The name box (`eyBag()`, sessionStorage `ey-ad`) adds `?m=` to every sample link. Index links carry
+- **Home page samples.** The home page shows only 12 chosen cards, each with a short recording of the real page (`media/vitrin/v-<name>.mp4`, made by `araclar/gorsel/canli.js`; they play one at a time, once, only on screen
+  or under the mouse). Cards, profession index and the 20 language files come from `araclar/ornek/yeni/ana/uygula.py` (texts `kart1-4.py`; read `araclar/ornek/README.md`); run it again after adding a sample, it also updates the number on the button.
+  All samples live in `/ornekler` (`araclar/fabrika/liste.py` + `ornekler.py`; opens filtered with `?k=saglik` or `?q=berber`); the sector chips and "Tüm örnekleri göster" on the home page lead there. The name box (`eyBag()`, sessionStorage `ey-ad`) adds `?m=` to every sample link. Index links carry
   `data-sek` (label key) and `data-d` (sample address): in Turkish they open the profession page, in other languages the sample.
 - **Profession pages.** 18 Turkish pages (`/avukat-web-sitesi`, `/qr-menu` …) are generated, never edited by hand: texts in
   `araclar/meslek/veri.py`, layout in `kur.py`, `sayfa.css`, `sayfa.js`; run `python3 araclar/meslek/kur.py` (also writes the sitemap). Pictures: `cek.js`,

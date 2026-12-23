@@ -261,7 +261,19 @@
   "hk_c6": "liber",
   "rf_k": "Referințe",
   "rf_h": "Referințele noastre.",
-  "rf_s": "Afaceri cu care am lucrat, menționate cu acordul lor."
+  "rf_s": "Afaceri cu care am lucrat, menționate cu acordul lor.",
+  "dl_burger": "Burgerie · meniu QR",
+  "dd_burger": "Un burger construit strat cu strat; comanda de la masă ajunge pe WhatsApp.",
+  "dl_mobilya": "Magazin de mobilă",
+  "dd_mobilya": "Alegeți materialul, rotiți canapeaua și vedeți-o în fotografia camerei dumneavoastră.",
+  "dl_kule": "Proiect rezidențial",
+  "dd_kule": "Apropiați-vă de turn și intrați pe fereastră; alegeți apartamentul după etaj și orientare.",
+  "dl_tabak": "Dietetician",
+  "dd_tabak": "Împărțiți farfuria cu degetul: energia, proteinele și lista de cumpărături se schimbă.",
+  "dl_ishukuku": "Avocat de dreptul muncii",
+  "dd_ishukuku": "Calcul pentru compensații, preaviz și concediu; termenul limită intră în calendar.",
+  "dl_cocuk": "Medic pediatru",
+  "dd_cocuk": "Trageți balonul auriu la înălțimea copilului și vedeți curba de creștere."
  },
  "ex": {
   "types": [
@@ -308,7 +320,8 @@
   "Vedeți proiectul OkeyBul",
   "Contact rapid",
   "Meniu de subsol",
-  "Înapoi sus"
+  "Înapoi sus",
+  "Temă întunecată"
  ],
  "msg": {
   "req": "Vă rugăm să completați numele și telefonul.",

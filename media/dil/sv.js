@@ -261,7 +261,19 @@
   "hk_c6": "ledig",
   "rf_k": "Referenser",
   "rf_h": "Våra referenser.",
-  "rf_s": "Företag vi har arbetat med, nämnda här med deras tillstånd."
+  "rf_s": "Företag vi har arbetat med, nämnda här med deras tillstånd.",
+  "dl_burger": "Hamburgerbar · QR-meny",
+  "dd_burger": "En burgare som byggs lager för lager; bordets beställning kommer via WhatsApp.",
+  "dl_mobilya": "Möbelbutik",
+  "dd_mobilya": "Välj tyg, vrid soffan och se den i ett foto av ert eget rum.",
+  "dl_kule": "Bostadsprojekt",
+  "dd_kule": "Flyg fram till tornet och in genom fönstret; välj lägenhet efter våning och läge.",
+  "dl_tabak": "Dietist",
+  "dd_tabak": "Dela tallriken med fingret; energi, protein och inköpslista ändras direkt.",
+  "dl_ishukuku": "Arbetsrättsjurist",
+  "dd_ishukuku": "Beräkning av avgångsvederlag, uppsägningstid och semester; sista dagen läggs i kalendern.",
+  "dl_cocuk": "Barnläkare",
+  "dd_cocuk": "Dra den gyllene ballongen till barnets längd och se tillväxtkurvan."
  },
  "ex": {
   "types": [
@@ -308,7 +320,8 @@
   "Se projektet OkeyBul",
   "Snabbkontakt",
   "Sidfotsmeny",
-  "Till toppen"
+  "Till toppen",
+  "Mörkt tema"
  ],
  "msg": {
   "req": "Fyll i namn och telefon.",

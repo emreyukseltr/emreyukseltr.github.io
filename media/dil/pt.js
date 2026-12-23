@@ -261,7 +261,19 @@
   "hk_c6": "livre",
   "rf_k": "Referências",
   "rf_h": "As nossas referências.",
-  "rf_s": "Negócios com quem trabalhámos, aqui citados com a sua autorização."
+  "rf_s": "Negócios com quem trabalhámos, aqui citados com a sua autorização.",
+  "dl_burger": "Hamburgueria · menu QR",
+  "dd_burger": "Um hambúrguer montado camada a camada; o pedido da mesa chega pelo WhatsApp.",
+  "dl_mobilya": "Loja de móveis",
+  "dd_mobilya": "Escolha o tecido, rode o sofá e veja-o numa fotografia da sua sala.",
+  "dl_kule": "Projeto residencial",
+  "dd_kule": "Aproxime-se da torre e entre pela janela; escolha o apartamento por andar e vista.",
+  "dl_tabak": "Nutricionista",
+  "dd_tabak": "Divida o prato com o dedo: energia, proteína e lista de compras mudam na hora.",
+  "dl_ishukuku": "Advogado do trabalho",
+  "dd_ishukuku": "Cálculo de indemnização, aviso prévio e férias; o prazo final entra no seu calendário.",
+  "dl_cocuk": "Pediatra",
+  "dd_cocuk": "Puxe o balão dourado até à altura da criança e veja a curva de crescimento."
  },
  "ex": {
   "types": [
@@ -308,7 +320,8 @@
   "Ver o projeto OkeyBul",
   "Contato rápido",
   "Menu do rodapé",
-  "Voltar ao topo"
+  "Voltar ao topo",
+  "Tema escuro"
  ],
  "msg": {
   "req": "Informe o seu nome e telefone.",

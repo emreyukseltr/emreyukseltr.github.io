@@ -261,7 +261,19 @@
   "hk_c6": "available",
   "rf_k": "References",
   "rf_h": "Our references.",
-  "rf_s": "Businesses we have worked with, named here with their permission."
+  "rf_s": "Businesses we have worked with, named here with their permission.",
+  "dl_burger": "Burger bar · QR menu",
+  "dd_burger": "A burger built layer by layer; the table's order arrives on WhatsApp.",
+  "dl_mobilya": "Furniture store",
+  "dd_mobilya": "Choose the fabric, turn the sofa and see it in a photo of your own room.",
+  "dl_kule": "Residential tower",
+  "dd_kule": "Fly up to the tower and in through the window; choose a flat by floor and view.",
+  "dl_tabak": "Dietitian",
+  "dd_tabak": "Divide the plate with your finger and watch energy, protein and the shopping list change.",
+  "dl_ishukuku": "Employment lawyer",
+  "dd_ishukuku": "Severance, notice and leave calculator; the filing deadline goes into your calendar.",
+  "dl_cocuk": "Children's doctor",
+  "dd_cocuk": "Pull the golden balloon to your child's height and see it on the growth chart."
  },
  "ex": {
   "types": [
@@ -308,7 +320,8 @@
   "View the OkeyBul project",
   "Quick contact",
   "Footer menu",
-  "Back to top"
+  "Back to top",
+  "Dark theme"
  ],
  "msg": {
   "req": "Please fill in your name and phone.",

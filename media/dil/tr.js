@@ -261,7 +261,19 @@
   "hk_c6": "boşta",
   "rf_k": "Referanslarımız",
   "rf_h": "Referanslarımız.",
-  "rf_s": "Birlikte çalıştığımız, adını kendi izniyle yazdığımız işletmeler."
+  "rf_s": "Birlikte çalıştığımız, adını kendi izniyle yazdığımız işletmeler.",
+  "dl_burger": "Burgerci · QR menü",
+  "dd_burger": "Kat kat kurulan burger; sipariş masadan WhatsApp'a düşer.",
+  "dl_mobilya": "Mobilyacı",
+  "dd_mobilya": "Kumaşı seçin, koltuğu çevirin, kendi odanızın fotoğrafında görün.",
+  "dl_kule": "Konut projesi",
+  "dd_kule": "Kuleye yaklaşın, camdan içeri girin; daireyi katına ve yönüne göre seçin.",
+  "dl_tabak": "Diyetisyen",
+  "dd_tabak": "Tabağı parmağınızla bölün; enerji, protein ve alışveriş listesi değişsin.",
+  "dl_ishukuku": "İş hukuku avukatı",
+  "dd_ishukuku": "Kıdem, ihbar ve izin hesabı; son başvuru günü takviminize eklenir.",
+  "dl_cocuk": "Çocuk doktoru",
+  "dd_cocuk": "Altın balonu çocuğun boyuna çekin, büyüme eğrisindeki yerini görün."
  },
  "ex": {
   "types": [
@@ -308,7 +320,8 @@
   "OkeyBul projesini incele",
   "Hızlı iletişim",
   "Alt menü",
-  "Sayfanın başına dön"
+  "Sayfanın başına dön",
+  "Koyu tema"
  ],
  "msg": {
   "req": "Ad soyad ve telefon alanlarını doldurun.",
