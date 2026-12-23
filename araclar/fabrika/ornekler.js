@@ -39,4 +39,26 @@ $('#duv').addEventListener('click',function(e){if(e.target.closest('a'))try{sess
 function don(){try{var y=JSON.parse(sessionStorage.getItem('ey-yer')||'null');sessionStorage.removeItem('ey-yer');return y}catch(x){return null}}
 function kay(y){var h=D.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,y);h.style.scrollBehavior=b}
 addEventListener('pageshow',function(e){var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type,y=don();if(!y||!(e.persisted||n=='back_forward'))return;if(!e.persisted){$('#q').value=y[1];var b=$('#suz [data-k="'+y[2]+'"]');if(b)b.click();else suz()}kay(y[0]);requestAnimationFrame(function(){kay(y[0])})});
+/* ---------- canlı kartlar: örneğin gerçek kullanımından 4 saniyelik kayıt (kayit.js). Ekrana giren kartlar sırayla birer kez oynar, fareyle ya da klavyeyle gelinen kart oynamayı sürdürür.
+   Kayıt sırası gelince iner; hareketi azaltan, veri tasarrufu açık ya da yavaş bağlantılı cihazda resim durur. Basınca yine doğrudan örnek açılır */
+(function(){
+var nc=navigator.connection||{},ay=matchMedia('(prefers-reduced-motion:reduce)');
+if(!window.IntersectionObserver||nc.saveData||/2g/.test(nc.effectiveType||'')||ay.matches)return;
+var gor=[],bit=[],oyn=[],ust=null,bk=0,COK=innerWidth>760?3:2;
+function sil(A,x){var i=A.indexOf(x);if(i>=0)A.splice(i,1)}
+function dur(a){var v=a.eyV;sil(oyn,a);if(!v)return;a.eyV=null;v.className='';v.pause();setTimeout(function(){v.removeAttribute('src');v.load();v.remove()},320)}
+function bitti(a){if(bit.indexOf(a)<0)bit.push(a);dur(a);sira(260)}
+function oynat(a){if(a.eyV)return;var v=D.createElement('video');a.eyV=v;oyn.push(a);v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disablePictureInPicture=true;
+ v.addEventListener('timeupdate',function(){if(a.eyV==v&&v.currentTime>0)v.className='on'});
+ v.addEventListener('ended',function(){if(a.eyV!=v)return;if(ust==a){v.currentTime=0;v.play().catch(function(){})}else bitti(a)});
+ v.addEventListener('error',function(){if(a.eyV==v)bitti(a)});
+ v.src='/media/ornekler/'+sf(a)+'.mp4?v='+a.dataset.f;$('.cr',a).appendChild(v);var o=v.play();if(o)o.catch(function(){if(a.eyV==v&&!D.hidden)bitti(a)})}
+function sira(ms){clearTimeout(bk);bk=setTimeout(function(){if(D.hidden)return;var B=L.filter(function(a){return gor.indexOf(a)>=0&&bit.indexOf(a)<0&&oyn.indexOf(a)<0});if(B.length&&oyn.length<COK){oynat(B[0]);sira(420)}},ms)}
+function basla(){var io=new IntersectionObserver(function(E){E.forEach(function(x){var a=x.target.parentNode;sil(gor,a);if(x.isIntersecting)gor.push(a);else if(a!=ust&&a.eyV)dur(a)});sira(350)},{threshold:.4});
+ L.forEach(function(a){io.observe($('.cr',a));
+  a.addEventListener('pointerenter',function(e){if(e.pointerType=='mouse'){ust=a;oynat(a)}});a.addEventListener('pointerleave',function(){if(ust==a){ust=null;bitti(a)}});
+  a.addEventListener('focus',function(){if(a.matches(':focus-visible')){ust=a;oynat(a)}});a.addEventListener('blur',function(){if(ust==a){ust=null;bitti(a)}})});
+ D.addEventListener('visibilitychange',function(){oyn.slice().forEach(dur);if(!D.hidden)sira(400)});addEventListener('pagehide',function(){oyn.slice().forEach(dur)});addEventListener('pageshow',function(e){if(e.persisted)sira(400)})}
+D.readyState=='complete'?setTimeout(basla,900):addEventListener('load',function(){setTimeout(basla,900)});
+})();
 })();

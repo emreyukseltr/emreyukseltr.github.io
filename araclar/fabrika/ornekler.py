@@ -8,7 +8,7 @@ R=liste.R;L=liste.oku();n=len(L);ok=lambda f:open(B+f,encoding='utf-8').read()
 v=lambda f:hashlib.md5(open(R+f,'rb').read()).hexdigest()[:5]
 def t(tr,en=''):return e(tr)
 say={k:sum(x['k']==k for x in L) for k,_,_ in liste.GRUP}
-kart=''.join(f'''<li><a href="{e(x['h'])}" data-h="{e(x['h'])}" data-k="{x['k']}" data-s="{e(x['s']+' '+x['a'])}"><span class="cr"><img src="/{x['m']}.webp?v={v(x['m']+'.webp')}" width="300" height="650" alt=""{' loading="lazy"' if i>5 else ''} decoding="async"></span><b>{t(x['t'],x['te'])}</b><p>{t(x['d'],x['de'])}</p></a></li>
+kart=''.join(f'''<li><a href="{e(x['h'])}" data-h="{e(x['h'])}" data-k="{x['k']}" data-f="{v('media/ornekler/'+x['p'].split('?')[0]+'.mp4')}" data-s="{e(x['s']+' '+x['a'])}"><span class="cr"><img src="/{x['m']}.webp?v={v(x['m']+'.webp')}" width="300" height="650" alt=""{' loading="lazy"' if i>5 else ''} decoding="async"></span><b>{t(x['t'],x['te'])}</b><p>{t(x['d'],x['de'])}</p></a></li>
 ''' for i,x in enumerate(L))
 suz=f'<button type="button" data-k="" data-g="hep" aria-pressed="true">{t("Hepsi","All")}</button>'+''.join(f'<button type="button" data-k="{k}" data-g="g_{k}" aria-pressed="false">{t(a,b)}</button>' for k,a,b in liste.GRUP if say[k])
 h1='Mesleğinizi yazın, sitenizi görün'
