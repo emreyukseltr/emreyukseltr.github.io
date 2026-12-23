@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu hali-saha telefon-tamiri is-hukuku'.split()
+SIRA='susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -47,7 +47,6 @@ Duschkabinen|Das beschlagene Glas freiwischen, dann Glas, Profil und Maß wähle
 Rollos und Vorhänge|Am Rollo ziehen, und das Wohnzimmer wird wirklich dunkel. Stoff, Farbe, Maß und Preis auf einer Seite.
 Pizzeria · QR-Speisekarte|Halb und halb. Die Pizza drehen, nach Personen teilen und direkt vom Tisch bestellen.
 Fitnessstudio|Scheiben antippen und die Hantel beladen. Aus Ihren Wiederholungen ergibt sich das Trainingsgewicht.
-Fußballplatz-Vermietung|Freie Stunde antippen, und das Flutlicht geht an. Aufstellung bauen und in die Gruppe schicken.
 Handy-Reparatur|Das gebrochene Glas abheben und ins Innere sehen. Das defekte Teil leuchtet, Dauer und Preis stehen daneben.
 Anwalt für Arbeitsrecht|Jedes Arbeitsjahr lässt in der Fabrik einen Träger aufleuchten. Abfindung, Frist, Urlaub und letzter Klagetag.""",
 'nl':"""Voorbeeldwebsites voor {n} beroepen | EY Studios
@@ -79,7 +78,6 @@ Douchecabines|Veeg het beslagen glas schoon en kies glas, profiel en maat. De pr
 Raamdecoratie|Trek aan het rolgordijn en de kamer wordt echt donker. Stof, kleur, maat en prijs op één pagina.
 Pizzeria · QR-menu|Half om half. Draai de pizza, verdeel hem over het aantal personen en bestel vanaf de tafel.
 Sportschool|Tik op de schijven en laad een echte halter. Uit uw herhalingen volgt uw trainingsgewicht.
-Voetbalveld huren|Tik op een vrij uur en de lichtmasten gaan aan. Maak de opstelling en stuur hem naar de groep.
 Telefoonreparatie|Til het gebroken glas op en kijk naar binnen. Het defecte onderdeel licht op, met tijd en prijs.
 Advocaat arbeidsrecht|Elk gewerkt jaar verlicht een balk in de fabriek. Vergoeding, opzegtermijn, verlof en laatste dag.""",
 'fr':"""Exemples de sites pour {n} métiers | EY Studios
@@ -111,7 +109,6 @@ Parois de douche|Essuyez la vitre embuée, puis choisissez verre, profil et dime
 Stores et rideaux|Tirez le store et le salon s’assombrit vraiment. Tissu, couleur, dimensions et prix sur une page.
 Pizzeria · menu QR|Moitié-moitié. Tournez la pizza, partagez-la selon le nombre de personnes et commandez depuis la table.
 Salle de sport|Touchez les disques et chargez une vraie barre. Vos répétitions donnent votre poids d’entraînement.
-Location de terrain de foot|Touchez une heure libre, les projecteurs s’allument. Composez l’équipe et envoyez-la au groupe.
 Réparation de téléphones|Soulevez la vitre cassée et regardez dedans. La pièce en panne s’éclaire, avec délai et prix.
 Avocat en droit du travail|Chaque année travaillée éclaire une poutre de l’usine. Indemnité, préavis, congés et dernier jour pour agir.""",
 'es':"""Ejemplos de webs para {n} oficios | EY Studios
@@ -143,7 +140,6 @@ Mamparas de ducha|Limpie el cristal empañado y elija vidrio, perfil y medida. E
 Estores y cortinas|Tire del estor y el salón se oscurece de verdad. Tejido, color, medida y precio en una página.
 Pizzería · menú QR|Mitad y mitad. Gire la pizza, divídala según las personas y pida desde la mesa.
 Gimnasio|Toque los discos y cargue una barra real. Sus repeticiones dan el peso de entrenamiento.
-Alquiler de campo de fútbol|Toque una hora libre y se encienden los focos. Arme la alineación y envíela al grupo.
 Reparación de móviles|Levante el cristal roto y mire dentro. La pieza averiada se ilumina, con plazo y precio.
 Abogado laboralista|Cada año trabajado ilumina una viga de la fábrica. Indemnización, preaviso, vacaciones y último día para reclamar.""",
 'pt':"""Exemplos de sites para {n} profissões | EY Studios
@@ -175,7 +171,6 @@ Box de banheiro|Limpe o vidro embaçado e escolha vidro, perfil e medida. O pre�
 Persianas e cortinas|Puxe a persiana e a sala escurece de verdade. Tecido, cor, medida e preço em uma só página.
 Pizzaria · menu QR|Metade e metade. Gire a pizza, divida-a pelas pessoas e peça a partir da mesa.
 Academia|Toque nas anilhas e carregue uma barra real. As suas repetições dão o peso de treino.
-Aluguel de campo de futebol|Toque em um horário livre e os refletores acendem. Monte a equipa e envie-a ao grupo.
 Conserto de celulares|Levante o vidro quebrado e veja por dentro. A peça com defeito acende, com prazo e preço.
 Advogado trabalhista|Cada ano de trabalho ilumina uma viga da fábrica. Indenização, aviso prévio, férias e último dia para agir.""",
 'it':"""Esempi di siti per {n} mestieri | EY Studios
@@ -207,7 +202,6 @@ Box doccia|Pulisca il vetro appannato e scelga vetro, profilo e misura. Il prezz
 Tende e tende a rullo|Tiri la tenda e il soggiorno diventa davvero buio. Tessuto, colore, misura e prezzo in una pagina.
 Pizzeria · menu QR|Metà e metà. Giri la pizza, la divida per il numero di persone e ordini dal tavolo.
 Palestra|Tocchi i dischi e carichi un vero bilanciere. Dalle ripetizioni nasce il peso di allenamento.
-Affitto campo da calcio|Tocchi un’ora libera e si accendono i fari. Componga la squadra e la mandi al gruppo.
 Riparazione telefoni|Sollevi il vetro rotto e guardi dentro. Il pezzo guasto si illumina, con tempi e prezzo.
 Avvocato del lavoro|Ogni anno di lavoro illumina una trave della fabbrica. Indennità, preavviso, ferie e ultimo giorno utile.""",
 'pl':"""Przykładowe strony dla {n} branż | EY Studios
@@ -239,7 +233,6 @@ Kabiny prysznicowe|Zaparowaną szybę można przetrzeć dłonią, potem wybrać 
 Rolety i zasłony|Pociągnięta roleta naprawdę zaciemnia salon. Tkanina, kolor, wymiar i cena na jednej stronie.
 Pizzeria · menu QR|Pół na pół. Pizzę można obrócić, podzielić na osoby i zamówić od stolika.
 Siłownia|Dotknięte talerze ładują prawdziwą sztangę. Z liczby powtórzeń wychodzi ciężar treningowy.
-Wynajem boiska|Wolna godzina zapala reflektory. Skład układa się na zdjęciu boiska i wysyła do grupy.
 Naprawa telefonów|Podniesiona szybka odsłania wnętrze. Uszkodzona część świeci, obok czas i cena.
 Adwokat prawa pracy|Każdy przepracowany rok zapala belkę w fabryce. Odprawa, wypowiedzenie, urlop i ostatni dzień na pozew.""",
 'ro':"""Exemple de site pentru {n} meserii | EY Studios
@@ -271,7 +264,6 @@ Cabine de duș|Ștergeți sticla aburită, apoi alegeți sticla, profilul și di
 Rolete și perdele|Trageți ruleta și livingul chiar se întunecă. Material, culoare, dimensiune și preț pe o pagină.
 Pizzerie · meniu QR|Jumătate-jumătate. Rotiți pizza, împărțiți-o la numărul de persoane și comandați de la masă.
 Sală de fitness|Atingeți discurile și încărcați o bară reală. Din repetări rezultă greutatea de antrenament.
-Închiriere teren de fotbal|Atingeți o oră liberă și se aprind reflectoarele. Faceți echipa și trimiteți-o grupului.
 Reparații telefoane|Ridicați sticla spartă și priviți înăuntru. Piesa defectă se luminează, cu durată și preț.
 Avocat dreptul muncii|Fiecare an lucrat aprinde o grindă în fabrică. Compensație, preaviz, concediu și ultima zi de depunere.""",
 'sv':"""Webbplatsexempel för {n} yrken | EY Studios
@@ -303,7 +295,6 @@ Duschväggar|Torka av det immiga glaset och välj glas, profil och mått. Priset
 Rullgardiner och gardiner|Dra i gardinen så blir rummet mörkt på riktigt. Tyg, färg, mått och pris på en sida.
 Pizzeria · QR-meny|Hälften var. Snurra pizzan, dela den efter antal personer och beställ från bordet.
 Gym|Tryck på vikterna och lasta en riktig stång. Era repetitioner ger träningsvikten.
-Hyra fotbollsplan|Tryck på en ledig timme så tänds strålkastarna. Sätt laget och skicka det till gruppen.
 Mobilreparation|Lyft det spruckna glaset och titta in. Den trasiga delen lyser upp, med tid och pris.
 Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvederlag, uppsägning, semester och sista dag.""",
 'el':"""Δείγματα ιστοσελίδων για {n} επαγγέλματα | EY Studios
@@ -335,7 +326,6 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Ρόλερ και κουρτίνες|Τραβήξτε το ρόλερ και το σαλόνι σκοτεινιάζει πραγματικά. Ύφασμα, χρώμα, διάσταση και τιμή σε μία σελίδα.
 Πιτσαρία · μενού QR|Μισή μισή. Γυρίστε την πίτσα, μοιράστε την στα άτομα και παραγγείλετε από το τραπέζι.
 Γυμναστήριο|Αγγίξτε τους δίσκους και φορτώστε αληθινή μπάρα. Οι επαναλήψεις σας δίνουν το βάρος προπόνησης.
-Ενοικίαση γηπέδου|Αγγίξτε μια ελεύθερη ώρα και ανάβουν οι προβολείς. Στήστε την ομάδα και στείλτε την στην παρέα.
 Επισκευή κινητών|Σηκώστε το σπασμένο τζάμι και δείτε μέσα. Το χαλασμένο εξάρτημα φωτίζεται, με χρόνο και τιμή.
 Δικηγόρος εργατικού δικαίου|Κάθε χρόνος εργασίας φωτίζει ένα δοκάρι στο εργοστάσιο. Αποζημίωση, προειδοποίηση, άδεια και τελευταία μέρα.""",
 'bg':"""Примерни сайтове за {n} професии | EY Studios
@@ -367,7 +357,6 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Щори и завеси|Дръпнете щората и холът наистина притъмнява. Плат, цвят, размер и цена на една страница.
 Пицария · QR меню|Половин на половин. Завъртете пицата, разделете я според хората и поръчайте от масата.
 Фитнес зала|Докоснете дисковете и заредете истинска щанга. Повторенията дават тренировъчната тежест.
-Наем на футболно игрище|Докоснете свободен час и прожекторите светват. Подредете състава и го изпратете на групата.
 Ремонт на телефони|Вдигнете счупеното стъкло и вижте вътре. Повредената част светва, със срок и цена.
 Адвокат по трудово право|Всяка отработена година осветява греда във фабриката. Обезщетение, предизвестие, отпуск и последен ден.""",
 'uk':"""Приклади сайтів для {n} професій | EY Studios
@@ -399,7 +388,6 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Ролети й штори|Потягніть ролету, і вітальня справді темніє. Тканина, колір, розмір і ціна на одній сторінці.
 Піцерія · QR-меню|Навпіл. Крутіть піцу, діліть на кількість людей і замовляйте зі столика.
 Спортзал|Торкайтеся дисків і навантажуйте справжню штангу. Ваші повторення дають робочу вагу.
-Оренда футбольного поля|Торкніться вільної години, і вмикаються прожектори. Складіть команду й надішліть у групу.
 Ремонт телефонів|Підніміть розбите скло й загляньте всередину. Несправна деталь світиться, поруч час і ціна.
 Адвокат із трудового права|Кожен рік роботи запалює балку на фабриці. Вихідна допомога, попередження, відпустка й останній день.""",
 'ru':"""Примеры сайтов для {n} профессий | EY Studios
@@ -431,7 +419,6 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Рулонные шторы|Потяните штору, и гостиная правда темнеет. Ткань, цвет, размер и цена на одной странице.
 Пиццерия · QR-меню|Пополам. Крутите пиццу, делите на число гостей и заказывайте со столика.
 Спортзал|Касайтесь дисков и нагружайте настоящую штангу. Ваши повторы дают рабочий вес.
-Аренда футбольного поля|Коснитесь свободного часа, и загорятся прожекторы. Соберите состав и отправьте в группу.
 Ремонт телефонов|Поднимите разбитое стекло и загляните внутрь. Неисправная деталь светится, рядом срок и цена.
 Адвокат по трудовому праву|Каждый год работы зажигает балку на фабрике. Выходное пособие, уведомление, отпуск и последний день.""",
 'az':"""{n} peşə üçün sayt nümunələri | EY Studios
@@ -463,7 +450,6 @@ Duş kabinləri|Buğlanmış şüşəni silin, şüşə, profil və ölçü seç
 Pərdə və jalüz|Pərdəni çəkin, qonaq otağı həqiqətən qaralsın. Parça, rəng, ölçü və qiymət bir səhifədə.
 Pizza salonu · QR menyu|Yarı-yarıya. Pizzanı çevirin, adam sayına bölün və masadan sifariş verin.
 İdman zalı|Disklərə toxunun, əsl ştanqı yükləyin. Təkrar sayından məşq çəkiniz çıxsın.
-Futbol meydançası icarəsi|Boş saata toxunun, projektorlar yansın. Heyəti qurun və qrupa göndərin.
 Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə işıqlanır, yanında müddət və qiymət.
 Əmək hüququ vəkili|İşlədiyiniz hər il fabrikdə bir tiri işıqlandırır. Təzminat, xəbərdarlıq, məzuniyyət və son müraciət günü.""",
 'ar':"""نماذج مواقع لـ {n} مهنة | EY Studios
@@ -495,7 +481,6 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 ستائر رول وستائر|اسحبوا الستارة فتُظلم الغرفة حقًا. القماش واللون والمقاس والسعر في صفحة واحدة.
 بيتزا · قائمة QR|نصف ونصف. أديروا البيتزا وقسّموها على عدد الأشخاص واطلبوا من الطاولة.
 نادٍ رياضي|المسوا الأقراص وحمّلوا بارًا حقيقيًا. من عدد التكرارات يظهر وزن التمرين.
-تأجير ملعب كرة قدم|المسوا ساعة خالية فتضيء الكشافات. رتّبوا التشكيلة وأرسلوها إلى المجموعة.
 إصلاح الهواتف|ارفعوا الزجاج المكسور وانظروا إلى الداخل. القطعة المعطلة تضيء ومعها المدة والسعر.
 محامي قانون العمل|كل سنة عمل تضيء عارضة في المصنع. التعويض والإشعار والإجازة وآخر يوم للدعوى.""",
 'fa':"""نمونه وب‌سایت برای {n} شغل | EY Studios
@@ -527,7 +512,6 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 پرده و شید|پرده را بکشید تا اتاق واقعاً تاریک شود. پارچه، رنگ، اندازه و قیمت در یک صفحه.
 پیتزافروشی · منوی QR|نصف نصف. پیتزا را بچرخانید، میان نفرات تقسیم کنید و از سر میز سفارش دهید.
 باشگاه بدنسازی|صفحه‌ها را لمس کنید و هالتر واقعی را پر کنید. از تکرارها وزنهٔ تمرین شما به دست می‌آید.
-اجارهٔ زمین فوتبال|ساعت خالی را لمس کنید تا نورافکن‌ها روشن شوند. ترکیب را بچینید و به گروه بفرستید.
 تعمیر موبایل|شیشهٔ شکسته را بردارید و درون آن را ببینید. قطعهٔ خراب روشن می‌شود، با زمان و قیمت.
 وکیل حقوق کار|هر سال کار، یک تیر را در کارخانه روشن می‌کند. سنوات، اخطار، مرخصی و آخرین روز شکایت.""",
 'zh':"""{n} 个行业的网站示例 | EY Studios
@@ -559,7 +543,6 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 卷帘与窗帘|拉下卷帘，客厅真的会变暗。面料、颜色、尺寸和价格都在一页。
 披萨店 · 二维码菜单|一人一半。转动披萨，按人数切分，在餐桌上直接下单。
 健身房|点击杠铃片，给真实的杠铃加重。根据您的次数算出训练重量。
-足球场租赁|点击空闲时段，球场灯光亮起。排好阵容，发到群里。
 手机维修|掀开碎屏看看内部。故障部件会亮起，旁边标出时间和价格。
 劳动法律师|每工作一年，工厂里就亮起一根钢梁。补偿金、通知期、假期和最后起诉日。""",
 'ja':"""{n}業種のウェブサイト見本 | EY Studios
@@ -591,7 +574,6 @@ WhatsAppで連絡する
 ロールスクリーンとカーテン|引くと居間が本当に暗くなります。生地、色、寸法、料金が一ページに。
 ピザ店 · QRメニュー|半分ずつ。ピザを回し、人数で分けて、テーブルから注文できます。
 ジム|プレートに触れて本物のバーベルに重りをつけます。回数から練習の重さがわかります。
-フットサル場の貸し出し|空き時間に触れると照明がつきます。布陣を組んでグループに送れます。
 スマホ修理|割れたガラスを持ち上げて中を見ます。故障した部品が光り、時間と料金が並びます。
 労働法の弁護士|勤続一年ごとに工場の梁が一本光ります。退職金、予告、休暇、提訴の期限。"""}
 def oku():
