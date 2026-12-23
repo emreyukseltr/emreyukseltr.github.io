@@ -7,6 +7,7 @@ const {chromium}=require('playwright'),{execFileSync:X}=require('child_process')
 const S={
  kuyumcu:[0,[[.04,.96,'k',0,3000]],{n:120,gercek:1,bek:5000}],
  kule:[0,[[.03,.94,'k',0,5560]],{n:132}],
+ petshop:[0,[[.05,.3,'r','#kilo',18,45],[.52,.7,'r','#kilo',45,9],[.76,.77,'t','#tur label@1']]],
  susi:[0,[[.06,.2,'d'],[.3,.45,'d'],[.54,.68,'d'],[.76,.94,'k',0,170]]],
  havuz:[0,[[.03,.3,'s','#gl',.3,.35,.7,.5,.4,.62,.7,.42],[.34,.6,'r','#iL',8,13,9],[.62,.9,'r','#iW',4,6,4]]],
  dondurma:[0,[[.06,.07,'t','#tat button@2'],[.22,.23,'t','#tat button@0'],[.38,.39,'t','#tat button@3'],[.54,.55,'t','#tat button@1'],[.7,.71,'t','#tat button@4']]],

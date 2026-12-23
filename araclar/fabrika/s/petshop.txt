@@ -1,0 +1,194 @@
+=== bilgi
+{"ad":"Kuyruk Petshop","son":" · Günde kaç gram mama?","il":"Pozcu, Mersin","aciklama":"Kiloyu kaydırın, günlük mama ölçü kabına dökülsün. Torbanın biteceği günü takvimde görün, bitmeden kapınıza gelsin.","tema":"#D6E957","ikon":"<rect width='64' height='64' rx='14' fill='#D6E957'/><ellipse cx='32' cy='41' rx='13' ry='11' fill='#1D1930'/><ellipse cx='15' cy='29' rx='5.5' ry='7.5' fill='#1D1930'/><ellipse cx='26' cy='18' rx='5.5' ry='8' fill='#1D1930'/><ellipse cx='39' cy='18' rx='5.5' ry='8' fill='#1D1930'/><ellipse cx='50' cy='29' rx='5.5' ry='7.5' fill='#1D1930'/>","yazi":["Paytone One","Nunito:wght@400;600;800"],"onyuk":["Paytone One"],"gorsel":[["kopek.webp",""],["kap.webp",""]],"og":["Petshop için örnek site","Kiloyu kaydırın, günlük mama kaba dökülsün. Torbanın biteceği gün takvimde."],"baslik_en":"Kuyruk Pet Shop · How many grams a day?"}
+=== foto
+r-kopek 7b3bafbf 3:4 760 .5,.36,.94 q=74
+r-kedi 0325a8f8 3:4 760 .3,.5,1 q=74
+r-kus 2a4912ad 3:4 760 .4,.2,.72 q=74
+r-balik 759d2312 3:4 760 .5,.5,1 q=74
+r-kemirgen 5ae34588 3:4 760 .36,.5,.9 q=74
+dukkan 1b3bced0 4:5 1100 .5,.45,1 q=74
+=== css
+:root{--top:#D6E957;--zem:#C2D73F;--mur:#1D1930;--mur2:#4A4560;--kir:#CF2A1B;--gz:#1D1930;--gy:#fff;--en:1540px;--ust:64px}
+html{scroll-padding-top:calc(var(--ust) + 8px)}
+body{background:var(--top);color:var(--mur);font:600 17px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,.dv{font-family:'Paytone One',Nunito,sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.012em}
+h1{font-size:clamp(2.35rem,5.1vw,5rem)}h2{font-size:clamp(1.95rem,3.9vw,3.5rem)}
+:focus-visible{outline:3px solid var(--mur);outline-offset:3px;border-radius:6px}
+.dg{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:11px 26px 13px;border-radius:99px;background:var(--kir);color:#fff;font-weight:800;line-height:1.2;text-align:center;text-decoration:none;transition:background .2s}
+.dg:hover{background:#B01F12}
+header{position:sticky;top:0;z-index:30;background:var(--top);height:var(--ust)}
+header .kap{display:flex;align-items:center;gap:6px clamp(12px,2vw,28px);height:100%}
+header b{font-family:'Paytone One',Nunito,sans-serif;font-weight:400;font-size:clamp(1.02rem,4.8vw,1.35rem);line-height:1.3;margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}header a:not(.dg):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+header .dg{min-height:44px;padding:7px 18px 9px;white-space:nowrap}
+/* ---- mama kabı ---- */
+.gir{position:relative;overflow:hidden;background:linear-gradient(var(--top) 0 calc(100% - 15svh),var(--zem) 0)}
+.gir .kap{position:relative;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);grid-template-rows:auto 1fr;gap:0 clamp(20px,3.4vw,64px);min-height:min(calc(100svh - var(--ust)),900px)}
+.bas{align-self:end;padding-top:clamp(10px,3svh,40px)}.bas p{margin-top:12px;max-width:42ch;font-size:1.1rem}
+.sah{grid-column:2;grid-row:1/3;position:relative;min-height:440px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;container-type:size}
+.kab,.hay{position:absolute;pointer-events:none;-webkit-user-drag:none;max-width:none}
+.kab{left:0;bottom:6cqh;width:min(66cqw,80cqh);z-index:3}
+.sah::before{content:"";position:absolute;z-index:0;left:min(9cqw,12cqh);bottom:4.6cqh;width:min(50cqw,70cqh);height:5cqh;border-radius:50%;background:radial-gradient(closest-side,rgba(36,44,0,.62),rgba(36,44,0,.24) 62%,rgba(36,44,0,0))}
+#tv{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.hay{z-index:1;right:calc(var(--sx,0) * -1cqw);bottom:calc(var(--sy,0) * 1cqh);width:auto;height:min(calc(var(--bh,60) * 1cqh),calc(var(--bw,60) * 1cqw));transform-origin:60% 100%;transform:scale(var(--k,1));transition:transform .35s cubic-bezier(.3,.8,.3,1),opacity .25s}
+.hay.git{opacity:0}
+.ol{position:absolute;inset:0;z-index:4;pointer-events:none;font-weight:800;font-size:clamp(.72rem,2.5cqw,1rem)}
+.ol i{position:absolute;font-style:normal;transform:translateY(-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;color:#fff;-webkit-text-stroke:4px var(--mur);paint-order:stroke fill}.ol i::before{content:"";width:clamp(12px,3cqw,24px);height:3px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--mur)}
+.sv{position:absolute;z-index:5;left:0;top:0;pointer-events:none;background:var(--mur);color:#fff;border-radius:99px;padding:.18em .7em .3em;font-size:clamp(1.15rem,5.2cqw,2.1rem);line-height:1.2;white-space:nowrap;will-change:transform}
+.kon{align-self:start;padding:clamp(12px,2.4svh,26px) 0 clamp(20px,4svh,44px);display:grid;gap:clamp(10px,1.9svh,20px);max-width:560px;min-width:0}
+fieldset{border:0;min-width:0}legend,.et{font-weight:800;margin-bottom:6px;display:block}
+.kg{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 14px}.kg output{font-size:1.5rem}.kg input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,var(--mur) var(--d,40%),rgba(29,25,48,.24) var(--d,40%))}
+input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:rgba(29,25,48,.24)}input[type=range]::-moz-range-progress{height:12px;border-radius:9px;background:var(--mur)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-13px;border-radius:50%;background:var(--kir);border:5px solid #fff;box-shadow:0 2px 8px rgba(29,25,48,.4)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--kir);border:5px solid #fff;box-shadow:0 2px 8px rgba(29,25,48,.4)}
+.sec{display:flex;flex-wrap:wrap;gap:8px}
+.sec label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:7px 18px 9px;border-radius:99px;background:rgba(255,255,255,.62);line-height:1.2;cursor:pointer;transition:background .2s,color .2s}
+.sec label:hover{background:#fff}.sec input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sec label:has(:checked){background:var(--mur);color:#fff}.sec label:has(:focus-visible){outline:3px solid var(--mur);outline-offset:3px}
+.sat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 26px}.sat>*{min-width:0}
+select,input[type=text]{width:100%;min-height:48px;padding:9px 14px 11px;border:2px solid var(--mur);border-radius:14px;background:#fff;color:var(--mur);font-weight:600}
+.snc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}.snc p{flex:1 1 210px;min-width:0}.snc strong{display:block;font-weight:800;font-size:1.15rem}
+.kck{font-size:.94rem;color:#3B3650}
+/* ---- takvim ---- */
+.trb{overflow:hidden;overflow:clip;background:#fff;padding-block:clamp(56px,9vh,110px)}
+.trb .kap{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(26px,5vw,84px);align-items:center}
+.trb .sec{margin-top:22px;gap:10px}.trb .sec label{flex-direction:column;align-items:flex-start;gap:1px;min-width:118px;padding:11px 20px 13px;border-radius:20px;background:#EEF4C4}.trb .sec label:hover{background:#E2EDA0}.trb .sec label:has(:checked){background:var(--mur)}
+.trb .sec b{font-family:'Paytone One',Nunito,sans-serif;font-weight:400;font-size:1.4rem;line-height:1.2}
+.bit{margin-top:24px;font-size:1.12rem;min-height:6.1em}.bit .dv{display:block;font-size:clamp(1.5rem,2.7vw,2.15rem);line-height:1.18;margin-bottom:8px}
+.tak{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,268px),1fr));gap:26px clamp(18px,2.4vw,34px)}
+.ay h3{font-weight:800;font-size:1.05rem;margin-bottom:8px}
+.ay ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.ay li{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:.9rem;line-height:1;color:#5E5973;border-radius:50%}
+.ay li.g{color:#726D85}.ay li span{position:relative}
+.ay li.m{color:#fff;font-weight:800;text-shadow:0 0 4px #2A1206,0 1px 2px #2A1206}
+.ay li.m::before{content:"";position:absolute;inset:-3%;background:url(media/petshop/tane.webp) var(--x,0) var(--y,0)/400% 300%;transform:rotate(var(--r,0deg)) scale(var(--o,1));filter:brightness(.74);animation:kon .32s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:var(--g,0s)}
+@keyframes kon{from{opacity:0;transform:translateY(-60%) rotate(var(--r,0deg)) scale(1.2)}}
+.ay li.t{background:var(--kir);color:#fff;font-weight:800;text-shadow:none}.ay li.t::before{display:none}
+.ay li.s{box-shadow:0 0 0 3px var(--kir)}
+.acl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:.96rem}.acl span{display:flex;align-items:center;gap:9px}.acl i{width:22px;height:22px;border-radius:50%;flex:none}.acl .a{background:url(media/petshop/tane.webp) 0 0/400% 300%}.acl .b{background:var(--kir)}.acl .c{box-shadow:inset 0 0 0 3px var(--kir)}
+/* ---- raflar ---- */
+.raf{background:var(--mur);color:#fff;padding-block:clamp(56px,9vh,110px)}.raf :focus-visible{outline-color:var(--top)}
+.raf h2{margin-bottom:clamp(20px,3vw,34px)}
+.kpk{display:flex;gap:clamp(5px,.8vw,12px);height:clamp(230px,34vw,440px)}
+.kpk label{position:relative;flex:1 1 0;min-width:0;border-radius:clamp(14px,2vw,28px);overflow:hidden;cursor:pointer;transition:flex-grow .5s cubic-bezier(.3,.8,.2,1)}
+.kpk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%);transition:filter .4s;filter:brightness(.72)}
+.kpk label:hover img,.kpk label:has(:checked) img{filter:none}
+.kpk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+.kpk span{position:absolute;left:0;right:0;bottom:0;padding:40px clamp(8px,1.4vw,22px) clamp(8px,1.2vw,18px);background:linear-gradient(transparent,rgba(17,13,32,.86));font:400 clamp(1rem,2vw,1.6rem)/1.25 'Paytone One',Nunito,sans-serif;white-space:nowrap}
+.kpk label:has(:checked){flex-grow:3.4}.kpk label:has(:focus-visible){outline:3px solid var(--top);outline-offset:3px}
+.urn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,72px);margin-top:clamp(14px,2vw,26px)}
+.urn li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 18px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.urn b{font-weight:800;font-size:1.08rem}.urn em{font-style:normal;white-space:nowrap}
+.urn button{min-width:96px;min-height:44px;padding:6px 16px 8px;border-radius:99px;background:var(--top);color:var(--mur);font-weight:800;transition:background .2s}.urn button:hover{background:#fff}.urn button.v{background:#fff}
+.lst{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:clamp(20px,3vw,34px)}.lst p{font-size:1.12rem;flex:1 1 260px;min-width:0}.lst .dg{background:#fff;color:var(--mur)}.lst .dg:hover{background:var(--top)}
+/* ---- dükkân ---- */
+.duk{background:#EEF4C4;padding-block:clamp(56px,9vh,110px)}
+.duk .kap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,5vw,84px);align-items:center}
+.duk img{border-radius:28px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.duk p{max-width:54ch;margin-top:16px;font-size:1.1rem}
+.duk dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 24px;margin:26px 0 28px}.duk dt{font-weight:800}
+footer.ey-son{background:var(--mur);color:#fff}
+@media(max-width:900px){
+ .gir{background:linear-gradient(var(--top) 0 var(--zy,470px),var(--zem) var(--zy,470px) var(--zb,560px),var(--top) 0)}
+ .gir .kap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0}
+ .bas{padding-top:10px}.bas p{margin-top:8px;font-size:1rem;line-height:1.4}
+ .sah{grid-column:1;grid-row:2;min-height:0;height:clamp(288px,43svh,440px);margin-inline:-6px}
+ .bas{grid-row:1}.kon,.kd{display:contents}.kon>*,.kd>*{grid-column:1;margin-bottom:14px}.kg{margin-top:6px}.kck{margin-bottom:26px}
+ .kim{grid-row:2;justify-self:end;align-self:start;z-index:6;margin-top:4px}.kim legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kim label{min-height:44px}
+ .kab{width:min(66cqw,76cqh);bottom:5cqh}.sah::before{left:min(10cqw,11.5cqh);width:min(54cqw,62cqh)}
+ .trb .kap,.duk .kap{grid-template-columns:minmax(0,1fr)}.bit{min-height:0;margin-bottom:18px}
+ .duk img{aspect-ratio:4/3.4;object-position:50% 42%}
+}
+@media(min-width:901px) and (max-width:1200px){.snc .dg{padding-inline:17px;font-size:.95rem}.snc p{flex-basis:140px}.kon .sec{gap:6px}.kon .sec label{padding-inline:12px;min-height:44px;font-size:.95rem}.sat{gap:10px 14px}h1{font-size:clamp(2.35rem,4.7vw,3.4rem)}.kon{gap:9px;padding-block:8px 18px}.bas{padding-top:8px}}
+@media(max-width:620px){.kpk span{opacity:0;transition:opacity .3s}.kpk label:has(:checked) span{opacity:1}header a.gz-m{display:none}.urn{grid-template-columns:minmax(0,1fr)}.sat{grid-template-columns:minmax(0,1fr)}.sec label{padding-inline:15px}.trb .sec label{flex:1 1 92px;min-width:0;padding-inline:14px}.tak{gap:22px}.urn li{gap:4px 12px}.urn button{min-width:84px}}
+@media(max-width:380px){.dg{padding-inline:20px}header .dg{padding-inline:14px;font-size:.95rem}.duk dl{grid-template-columns:minmax(0,1fr);gap:0}.duk dd{margin-bottom:10px}}
+@media(max-height:560px) and (min-width:700px){.gir .kap{min-height:0}.sah{min-height:330px}}
+=== html
+<header><div class="kap"><b class="logo" data-ad>Kuyruk Petshop</b><a class="gz-m" href="#raf">{{Raflar||Shelves}}</a><a class="gz-m" href="#dukkan">{{Dükkân||The shop}}</a><a class="dg" href="#torba">{{Mama isteyin||Order food}}</a></div></header>
+<main>
+<section class="gir" id="ust" aria-labelledby="h"><div class="kap">
+<div class="bas"><h1 id="h">{{Günde kaç gram mama?||How many grams a day?}}</h1><p>{{Kiloyu kaydırın, günlük mama kaba dökülsün. Kabı parmağınızla karıştırabilirsiniz.||Slide the weight and the daily food pours into the cup. You can stir it with your finger.}}</p></div>
+<div class="sah" id="sah"><img class="hay" id="hay" src="/media/petshop/kopek.webp" width="957" height="1000" alt="" fetchpriority="high"><canvas id="tv" aria-hidden="true"></canvas><img class="kab" id="kab" src="/media/petshop/kap.webp" width="800" height="920" alt=""><div class="ol" id="ol" aria-hidden="true"></div><span class="sv dv" id="sv" aria-hidden="true">0 g</span></div>
+<form class="kon" id="kon" onsubmit="return false">
+<div class="kg"><label class="et" for="kilo">{{Kilosu||Weight}}</label><output class="dv" id="ko" for="kilo">18 kg</output><input type="range" id="kilo" min="1" max="45" step="1" value="18"></div>
+<div class="snc"><p role="status"><strong id="s1"></strong><span id="s2"></span></p><a class="dg" href="#torba">{{Torba ne zaman biter?||When will the bag run out?}}</a></div>
+<div class="sat kd"><fieldset class="kim"><legend>{{Kim yiyecek?||Who is eating?}}</legend><div class="sec" id="tur"><label><input type="radio" name="tur" value="kopek" checked><span>{{Köpek||Dog}}</span></label><label><input type="radio" name="tur" value="kedi"><span>{{Kedi||Cat}}</span></label></div></fieldset>
+<fieldset><legend>{{Dönemi||Life stage}}</legend><div class="sec" id="don"></div></fieldset></div>
+<div class="sat"><fieldset id="kf"><legend>{{Kısırlaştırıldı mı?||Neutered?}}</legend><div class="sec"><label><input type="radio" name="kis" value="1" checked><span>{{Evet||Yes}}</span></label><label><input type="radio" name="kis" value="0"><span>{{Hayır||No}}</span></label></div></fieldset>
+<div><label class="et" for="en">{{Mamanın enerjisi, paketinde yazar||Energy of the food, printed on the bag}}</label><select id="en"><option value="3500">{{3.500 kcal/kg, hafif||3,500 kcal/kg, light}}</option><option value="3800" selected>{{3.800 kcal/kg, standart||3,800 kcal/kg, standard}}</option><option value="4100">{{4.100 kcal/kg, yoğun||4,100 kcal/kg, rich}}</option></select></div></div>
+<p class="kck">{{Bu bir başlangıç değeridir. İki haftada bir tartın; veteriner hekiminizin söylediği miktar önce gelir.||This is a starting point. Weigh every two weeks; the amount your vet gives comes first.}}</p>
+</form></div></section>
+<section class="trb" id="torba" aria-labelledby="th"><div class="kap"><div><h2 id="th">{{Torba bitmeden kapınızda||At your door before the bag is empty}}</h2>
+<fieldset><legend class="gz">{{Torba boyu||Bag size}}</legend><div class="sec" id="tor"></div></fieldset>
+<p class="bit" role="status"><span class="dv" id="b1"></span><span id="b2"></span></p>
+<button class="dg" id="tg" type="button">{{Bitmeden getirin||Bring it in time}}</button></div>
+<div class="tak" id="tak"></div></div></section>
+<section class="raf" id="raf" aria-labelledby="rh"><div class="kap"><h2 id="rh">{{Raflarda ne var?||What is on the shelves?}}</h2>
+<div class="kpk" id="kpk" role="radiogroup" aria-labelledby="rh"></div><ul class="urn" id="urn"></ul>
+<div class="lst"><p id="lt" role="status">{{Eklediğiniz ürünler burada toplanır.||What you add is collected here.}}</p><button class="dg" id="lg" type="button">{{Listeyi WhatsApp’tan gönder||Send the list via WhatsApp}}</button></div></div></section>
+<section class="duk" id="dukkan" aria-labelledby="dh"><div class="kap"><img src="/media/petshop/dukkan.webp" width="1100" height="1375" loading="lazy" alt="{{Başı okşanan sarı tüylü köpek||A golden dog having its head stroked}}"><div><h2 id="dh">{{Kedi ve köpek satmıyoruz||We do not sell cats or dogs}}</h2>
+<p>{{Yuva arayanı barınağa yönlendiriyoruz. Yeni sahiplendiyseniz gelin; tasmasını, kabını ve kumunu birlikte seçelim.||If you want to give one a home, we point you to the shelter. Just adopted? Come in and we will pick the collar, bowl and litter together.}}</p>
+<dl><dt>{{Dükkân||The shop}}</dt><dd data-il>Pozcu, Mersin</dd><dt>{{Saatler||Hours}}</dt><dd>{{Pazartesi–Cumartesi 09.30⁠–⁠20.30||Monday–Saturday 09:30⁠–⁠20:30}}</dd><dt>{{Eve servis||Delivery}}</dt><dd>{{Pazar hariç her akşam 18.00⁠–⁠21.00||Every evening 18:00⁠–⁠21:00 except Sunday}}</dd></dl>
+<a class="dg" id="dw" href="https://wa.me/905306284284">{{WhatsApp’tan sorun||Ask on WhatsApp}}</a></div></div></section>
+</main>
+{{ALT||Mama hesabı genel bir formüle dayanır, veteriner muayenesinin yerini tutmaz. Fiyatlar örnektir.||The food estimate uses a general formula and does not replace a vet visit. Prices are examples.}}
+=== js
+/*@mama*/
+/* günlük enerji = 70 × kilo^0,75 × dönem katsayısı (kcal). Katsayılar MSD Veteriner El Kitabı ve AAHA 2021 tablosundan: köpek yavru 3 ve 2, yetişkin 1,8, kısır 1,6; kedi yetişkin 1,4, kısır 1,2, yavru 2,5 */
+var T={
+kopek:{en:1,ec:45,ad:1,il:18,d:[['{{0–4 ay||0–4 months}}',3,4,20],['{{4–12 ay||4–12 months}}',2,3,45],['{{Yetişkin||Adult}}',0,2,45]],k:[1.8,1.6],kap:640,g:2,o:.0305,is:[200,400,600],t:[[3,690],[12,2390],[15,2790]],ts:1},
+kedi:{en:1,ec:9,ad:.5,il:4.5,d:[['{{Yavru||Kitten}}',2.5,3,5],['{{Yetişkin||Adult}}',0,2,9]],k:[1.4,1.2],kap:160,g:1,o:.0431,is:[50,100,150],t:[[1.5,390],[4,890],[10,1950]],ts:1}};
+/* fotoğraflar: bh/bw sahnedeki boyu ve eni (%), sx sağa, sy yukarı kayma, ağız noktası */
+var H={yavru:{w:689,h:1000,bh:70,bw:62,sx:3,sy:2,ag:[.47,.39]},kopek:{w:957,h:1000,bh:84,bw:68,sx:9,sy:0,ag:[.2,.5]},kedi:{w:751,h:860,bh:70,bw:60,sx:3,sy:2.5,ag:[.12,.3]},yavruk:{w:686,h:860,bh:46,bw:46,sx:5,sy:3,ag:[.17,.44]}};
+var tur='kopek',dn=2,ki=1,kilo=18,hy='kopek',KP=null,sah=$('#sah'),kab=$('#kab'),hay=$('#hay'),PK=.86;
+function sy(n){return String(n).replace('.',',')}function bn(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.')}
+function kcal(){var t=T[tur],q=t.d[dn];return 70*Math.pow(kilo,.75)*(q[1]||t.k[ki])}
+function gram(){return Math.max(1,Math.round(kcal()/+$('#en').value*1000))}
+/* kabın iç ölçüleri (800x920 görselde) */
+function ic(b){var k=kab.getBoundingClientRect(),s=k.width/800,x=k.left-b.left,y=k.top-b.top;return[x+219*s,x+781*s,y+846*s,y+64*s]}
+function yuk(g){var t=T[tur],i=ic(sah.getBoundingClientRect()),w=i[1]-i[0],r=w*t.o;return[i,Math.PI*r*r*(g/t.g)/PK/w]}
+function cizgi(){var i=yuk(1)[0];$('#ol').innerHTML=T[tur].is.map(function(g){return'<i style="left:'+(i[0]+(i[1]-i[0])*.045)+'px;top:'+(i[2]-yuk(g)[1])+'px">'+g+' g</i>'}).join('')}
+function etiket(y){var i=ic(sah.getBoundingClientRect()),v=$('#sv'),t=y==null?i[2]:y;v.style.transform='translate('+(i[0]+(i[1]-i[0])*.4)+'px,'+(Math.max(i[3]+4,t)-v.offsetHeight-8)+'px)'}
+function hayvan(ilk){var t=T[tur],n=tur=='kopek'?(dn<2?'yavru':'kopek'):(dn<1?'yavruk':'kedi'),h=H[n];function kur(){hay.style.cssText='--bh:'+h.bh+';--bw:'+h.bw+';--sx:'+h.sx+';--sy:'+h.sy+';--k:'+boy();hay.width=h.w;hay.height=h.h}
+ if(n!=hy){hy=n;hay.classList.add('git');setTimeout(function(){var i=new Image();i.onload=function(){if(hy!=n)return;hay.src=i.src;kur();hay.classList.remove('git')};i.src='/media/petshop/'+n+'.webp'},ilk?0:220)}else kur()}
+function boy(){var t=T[tur],u=t.d[dn][3];return(.8+.2*Math.sqrt((kilo-t.en)/(u-t.en))).toFixed(3)}
+function agiz(){var b=sah.getBoundingClientRect(),r=hay.getBoundingClientRect(),a=H[hy].ag;return[r.left-b.left+r.width*a[0],r.top-b.top+r.height*a[1]]}
+function donem(){var t=T[tur];$('#don').innerHTML=t.d.map(function(q,i){return'<label><input type="radio" name="don" value="'+i+'"'+(i==dn?' checked':'')+'><span>'+q[0]+'</span></label>'}).join('')}
+function torlar(){var t=T[tur];$('#tor').innerHTML=t.t.map(function(q,i){return'<label><input type="radio" name="tor" value="'+i+'"'+(i==t.ts?' checked':'')+'><b>'+sy(q[0])+' kg</b><span>'+tl(q[1])+'</span></label>'}).join('')}
+function hesap(){var t=T[tur],q=t.d[dn],g=gram(),k=$('#kilo');kilo=+k.value;g=gram();k.style.setProperty('--d',((kilo-k.min)/(k.max-k.min)*100).toFixed(1)+'%');k.setAttribute('aria-valuetext',sy(kilo)+' kg');$('#ko').textContent=sy(kilo)+' kg';
+ $('#s1').textContent='Günde '+g+' g';$('#s2').textContent=q[2]+' öğün, öğün başına '+Math.round(g/q[2])+' g';$('#sv').textContent=g+' g';$('#kf').hidden=!!q[1];hay.style.setProperty('--k',boy());
+ if(KP)KP.adet(g/t.g,t.o);clearTimeout(hesap.z);hesap.z=setTimeout(takvim,160)}
+function sinir(){var t=T[tur],k=$('#kilo'),u=t.d[dn][3];k.min=t.en;k.max=u;k.step=t.ad;if(+k.value>u)k.value=u;kilo=+k.value}
+/* ---------- takvim: her gün bir tane mama ---------- */
+var B={};function takvim(){var t=T[tur],q=t.t[t.ts],g=gram(),n=Math.floor(q[0]*1000/g),b=new Date,s=new Date(b.getFullYear(),b.getMonth(),b.getDate()+n-1),e=new Date(s.getFullYear(),s.getMonth(),s.getDate()-Math.min(3,Math.max(1,n-2)));if(!e.getDay())e.setDate(e.getDate()-1);
+ var gu=function(d){return d.getDate()+' '+AY[d.getMonth()]+' '+GUN[d.getDay()]};B={n:n,s:gu(s),e:gu(e),q:q,g:g};
+ $('#b1').textContent=sy(q[0])+' kg torba '+n+' gün yeter';$('#b2').textContent='Son öğün '+B.s+'. Yenisi '+B.e+' akşamı kapınızda. Günlük maliyeti '+tl(q[1]/n)+'.';
+ var o='',m,i,ay=(s.getFullYear()-b.getFullYear())*12+s.getMonth()-b.getMonth()+1,bas=0,c=0,u=Date.UTC,G=function(d){return u(d.getFullYear(),d.getMonth(),d.getDate())/864e5},b0=G(b),s0=G(s),e0=G(e);if(ay>4)bas=0;
+ for(m=0;m<Math.min(ay,innerWidth<621?2:4);m++){var a=new Date(b.getFullYear(),b.getMonth()+m,1),l=new Date(a.getFullYear(),a.getMonth()+1,0).getDate(),k=(a.getDay()+6)%7;o+='<div class="ay"><h3>'+AY[a.getMonth()]+' '+a.getFullYear()+'</h3><ol>';
+  var bs=m?1:Math.max(1,b.getDate()-(b.getDay()+6)%7);if(bs>1)k=0;for(i=bs;i<=l;i++){var x=G(new Date(a.getFullYear(),a.getMonth(),i)),y=x>=b0&&x<=s0,z=x==e0;o+='<li class="'+(y?'m':'')+(x<b0?'g':'')+(z?' t':'')+(x==s0?' s':'')+'" style="'+(i==bs?'grid-column-start:'+(k+1)+';':'')+(y?'--x:'+(c*5%4)*100/3+'%;--y:'+(c*7%3)*50+'%;--r:'+(c*137%360)+'deg;--g:'+Math.min(c*14,700)+'ms':'')+'"><span>'+i+'</span></li>';if(y)c++}o+='</ol></div>'}
+ $('#tak').innerHTML=o+'<p class="acl"><span><i class="a"></i>{{Mama var||Food in the bag}}</span><span><i class="b"></i>{{Yeni torba gelir||New bag arrives}}</span><span><i class="c"></i>{{Son gün||Last day}}</span></p>'}
+$('#kilo').addEventListener('input',hesap);$('#en').addEventListener('change',hesap);
+$('#kon').addEventListener('change',function(e){var n=e.target.name,v=e.target.value;if(n=='tur'){tur=v;dn=v=='kopek'?2:1;donem();var k=$('#kilo'),t=T[v];k.min=t.en;k.max=t.ec;k.step=t.ad;k.value=t.il;torlar()}else if(n=='don'){dn=+v;if(tur=='kopek'&&dn==0&&kilo>8)$('#kilo').value=5;if(tur=='kedi'&&dn==0&&kilo>3)$('#kilo').value=1.5}else if(n=='kis')ki=+v;else return;sinir();hayvan();cizgi();hesap()});
+$('#tor').addEventListener('change',function(e){T[tur].ts=+e.target.value;takvim()});
+donem();torlar();sinir();hesap();hayvan(1);
+function kur(){KP=mama({tuval:$('#tv'),kap:sah,resim:'/media/petshop/tane.webp',oran:T[tur].o,ic:ic,agiz:agiz,seviye:etiket});function yer(){KP.olc();cizgi();etiket(KP.sev());var b=sah.getBoundingClientRect(),g=$('.gir').getBoundingClientRect();if(innerWidth<901){$('.gir').style.setProperty('--zy',b.bottom-g.top-b.height*.16+'px');$('.gir').style.setProperty('--zb',b.bottom-g.top+'px')}}
+ yer();var w=innerWidth;addEventListener('resize',function(){if(innerWidth!=w||innerWidth>900){w=innerWidth;yer()}});if(D.fonts&&D.fonts.ready)D.fonts.ready.then(yer);hesap()}
+kab.complete&&kab.naturalWidth?kur():kab.addEventListener('load',kur);
+$('#tg').addEventListener('click',function(){var t=T[tur],q=t.d[dn],m=$('input[name=don]:checked').parentNode.querySelector('span'),a=m.getAttribute('data-tr')||m.textContent;yolla('Merhaba, mama siparişi vermek istiyorum.\nKim için: '+(tur=='kopek'?'Köpek':'Kedi')+', '+a.toLocaleLowerCase('tr')+', '+sy(kilo)+' kg\nGünlük: '+B.g+' g\nTorba: '+sy(B.q[0])+' kg ('+tl(B.q[1])+')\nMamam '+B.s+' günü bitiyor, '+B.e+' akşamı getirir misiniz?')});
+/* ---------- raflar ---------- */
+var R=[['{{Köpek||Dog}}','r-kopek','50% 30%',[['{{Tavuklu yetişkin maması, 12 kg||Adult chicken food, 12 kg}}',2390],['{{Göğüs tasması, orta boy||Chest harness, medium}}',420],['{{Diş bakım çubuğu, 7’li||Dental sticks, pack of 7}}',160],['{{Kauçuk top||Rubber ball}}',190]]],
+['{{Kedi||Cat}}','r-kedi','40% 40%',[['{{Somonlu kısır maması, 4 kg||Neutered salmon food, 4 kg}}',890],['{{Topaklanan kum, 10 litre||Clumping litter, 10 litres}}',240],['{{Tırmalama silindiri||Scratching roll}}',680],['{{Yaş mama, 85 g||Wet food, 85 g}}',38]]],
+['{{Kuş||Bird}}','r-kus','50% 30%',[['{{Muhabbet kuşu yemi, 1 kg||Budgie seed, 1 kg}}',120],['{{Mürekkep balığı kemiği||Cuttlebone}}',45],['{{Doğal dal tünek||Natural branch perch}}',110],['{{Kafes, 60 cm||Cage, 60 cm}}',1450]]],
+['{{Balık||Fish}}','r-balik','50% 50%',[['{{Pul yem, 250 ml||Flake food, 250 ml}}',165],['{{Sünger filtre, 20–60 litre||Sponge filter, 20–60 litres}}',190],['{{Su düzenleyici, 120 ml||Water conditioner, 120 ml}}',140],['{{Akvaryum takımı, 40 litre||Aquarium set, 40 litres}}',2350]]],
+['{{Kemirgen||Rodent}}','r-kemirgen','30% 50%',[['{{Kemirgen yemi, 1 kg||Rodent food, 1 kg}}',135],['{{Kuru yonca, 1 kg||Dried alfalfa, 1 kg}}',150],['{{Talaş, 3 kg||Wood shavings, 3 kg}}',130],['{{Koşu çarkı, 21 cm||Running wheel, 21 cm}}',340]]]],rf=0,SP={};
+$('#kpk').innerHTML=R.map(function(r,i){return'<label><img src="/media/petshop/'+r[1]+'.webp" width="760" height="1013" alt="" loading="lazy" style="--p:'+r[2]+'"><input type="radio" name="raf" value="'+i+'"'+(i?'':' checked')+' aria-label="'+r[0]+'"><span>'+r[0]+'</span></label>'}).join('');
+function raflar(){$('#urn').innerHTML=R[rf][3].map(function(u,i){var n=SP[rf+'.'+i]||0;return'<li><b>'+u[0]+'</b><em>'+tl(u[1])+'</em><button type="button" data-i="'+i+'"'+(n?' class="v"':'')+'>'+(n?n+' adet':'{{Ekle||Add}}')+'</button></li>'}).join('')}
+function liste(){var n=0,t=0;for(var k in SP){var p=k.split('.');n+=SP[k];t+=SP[k]*R[p[0]][3][p[1]][1]}$('#lt').textContent=n?n+' ürün, '+tl(t):'{{Eklediğiniz ürünler burada toplanır.||What you add is collected here.}}'}
+$('#kpk').addEventListener('change',function(e){rf=+e.target.value;raflar()});
+$('#urn').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=rf+'.'+b.dataset.i;SP[k]=((SP[k]||0)+1)%10;if(!SP[k])delete SP[k];var i=b.dataset.i;raflar();liste();$('#urn [data-i="'+i+'"]').focus({preventScroll:true})});
+$('#lg').addEventListener('click',function(){var K=Object.keys(SP),t=0;if(!K.length){$('#lt').textContent='{{Önce raftan bir ürün ekleyin.||Add something from the shelf first.}}';return}yolla('Merhaba, şu ürünleri istiyorum:\n'+K.map(function(k){var p=k.split('.'),u=R[p[0]][3][p[1]];t+=SP[k]*u[1];return SP[k]+' × '+u[0]+' ('+R[p[0]][0]+'), '+tl(SP[k]*u[1])}).join('\n')+'\nToplam: '+tl(t))});
+raflar();$('#dw').href=wa('Merhaba, bir şey sormak istiyorum.');
+=== kalip
+[["^Günde (\\d+) g$","$1 g a day"],["^(\\d+) öğün, öğün başına (\\d+) g$","$1 meals, $2 g each"],["^([\\d.]+)(?:,(\\d))? kg torba (\\d+) gün yeter$","This bag lasts $3 days"],["^Son öğün (.+)\\. Yenisi (.+) akşamı kapınızda\\. Günlük maliyeti ([\\d.]+) TL\\.$","Last meal: $1. The new bag is at your door on the evening of $2. It costs $3 TL a day."],["^(\\d+) adet$","$1 pcs"],["^(\\d+) ürün, ([\\d.]+) TL$","$1 items, $2 TL"]]
