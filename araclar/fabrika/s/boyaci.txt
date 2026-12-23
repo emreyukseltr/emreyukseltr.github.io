@@ -1,0 +1,210 @@
+=== bilgi
+{"ad":"Son Kat Boya","son":" · Boya badana, renk denemesi","il":"Çankaya, Ankara","aciklama":"Rengi seçin, duvara dokunun, rulo gerçek odada boyasın. Akşam ışığında nasıl durduğunu görün, metrekareyi, litreyi ve fiyatı hesaplayın.","tema":"#17545F","ikon":"<rect width='64' height='64' rx='14' fill='#17545F'/><rect x='12' y='13' width='36' height='15' rx='4' fill='#fff'/><path d='M48 20h6v14H33v8' fill='none' stroke='#fff' stroke-width='4' stroke-linejoin='round'/><rect x='28' y='41' width='10' height='14' rx='3' fill='#fff'/>","yazi":["Livvic:wght@400;500;600;700"],"onyuk":["Livvic"],"gorsel":[["salon.webp","(min-width:761px)"],["salon-s.webp","(max-width:760px)"]],"og":["Boyacı için örnek site","Rengi seçin, duvara dokunun, rulo boyasın. Metrekare ve fiyat hemen çıksın."],"baslik_en":"Son Kat Painting · Try the colour on the wall"}
+=== foto
+kutu 6cf93b59 4:5 1100 .5,.6 q=66 m=5:4,900,.5,.62
+firca f110fbcb 16:10 1700 .45,.45 q=60 m=4:5,900,.36,.5
+=== css
+:root{--renk:#17545F;--ustu:#fff;--ink:#1B2126;--ink2:#4F5A62;--gz:#fff;--gy:#1B2126;--en:1320px}
+html{scroll-padding-top:12px}
+body{background:#fff;color:var(--ink);font:400 17px/1.55 'Livvic',system-ui,sans-serif}
+h1,h2{font-weight:600;line-height:1.06;letter-spacing:-.018em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.4vw,3.9rem)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff;border-radius:3px}
+.dg{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:13px 28px;border-radius:2px;background:var(--renk);color:var(--ustu);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(27,33,38,.28);transition:background-color .5s,color .5s,filter .2s}.dg:hover{filter:brightness(1.12)}
+/* renk kartı: üstte oda, altında beyaz etiket */
+.kart{height:100svh;min-height:600px;max-height:1240px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;padding:0 14px}
+.bas{display:flex;align-items:center;gap:4px 28px;min-height:62px;padding:0 6px}
+.bas b{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-block:.2em}
+.bas a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}.bas a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.oda{position:relative;overflow:hidden;background:#C9C8C6;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.oda.var{cursor:none}
+.oda>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.oda>canvas{opacity:0}.oda.var>canvas{opacity:1}
+.oda>img,.oda picture>img{position:absolute;pointer-events:none;object-fit:cover;object-position:var(--px,50%) var(--py,46%);width:calc(100%*var(--z,1));height:calc(100%*var(--z,1));left:calc((1 - var(--z,1))*var(--px,50%));top:calc((1 - var(--z,1))*var(--py,46%))}
+.rulo{position:absolute;left:0;top:0;width:200px;transform-origin:36.8% 4.74%;opacity:0;pointer-events:none;will-change:transform;transition:opacity .3s;margin:-26.4px 0 0 -73.6px}
+.rulo.on{opacity:1}
+.rulo img{display:block;width:100%;height:auto}
+.rulo .gg{position:absolute;left:-9%;top:0;width:126.7%;max-width:none;transform:translate(-9%,4.6%)}
+.rulo span{position:relative;display:block;isolation:isolate}
+.rulo i{position:absolute;left:0;top:0;width:100%;aspect-ratio:300/92;background:var(--renk);mix-blend-mode:multiply;-webkit-mask:url(media/boyaci/silindir.webp) 0 0/100% 100%;mask:url(media/boyaci/silindir.webp) 0 0/100% 100%}
+.ark{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;cursor:default}
+.ark button{min-height:44px;padding:8px 16px;border-radius:2px;background:#fff;color:var(--ink);font-weight:500;line-height:1.2;transition:background-color .2s}
+.ark button:not([aria-pressed=true]):hover{background:#ECEEEF}.ark [aria-pressed=true]{background:var(--ink);color:#fff}
+.ser{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;z-index:2}
+.ser button{position:relative;height:58px;background:var(--r);color:var(--u);display:flex;align-items:flex-end;padding:0;border-radius:0}
+.ser button::before{content:'';position:absolute;left:0;right:0;bottom:0;height:100%;background:var(--r);transition:height .28s cubic-bezier(.3,1.3,.5,1)}
+.ser button:hover::before{height:118%}.ser [aria-pressed=true]::before{height:158%}
+.ser span{position:relative;opacity:0;padding:7px 8px;font-size:.94rem;font-weight:600;line-height:1.15;text-align:left;transition:opacity .2s}
+.ser [aria-pressed=true] span{opacity:1}
+.ser button:focus-visible{z-index:3}
+.eti{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 34px;align-items:center;padding:20px 6px 66px}
+h1{font-size:clamp(2rem,min(3.5vw,7.4svh),4.4rem)}
+.eti p{color:var(--ink2);line-height:1.4;text-align:right}.eti p>span{display:inline-block;white-space:nowrap;margin-left:14px}.eti p b{color:var(--ink);font-weight:600}
+/* hesap */
+.hes{padding:clamp(52px,7vw,104px) 0}
+.hes .kap{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:32px clamp(32px,6vw,96px);align-items:center}
+.hes picture,.hes img{display:block;width:100%}.hes img{height:auto}
+.sat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 26px;margin-top:30px}
+.sat label{display:grid;gap:4px;font-weight:500}.sat output{font-size:1.5rem;font-weight:600;line-height:1.2}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:10px;background:var(--renk);transition:background-color .5s;box-shadow:inset 0 0 0 1px rgba(27,33,38,.35)}
+input[type=range]::-moz-range-track{height:10px;background:var(--renk);box-shadow:inset 0 0 0 1px rgba(27,33,38,.35)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:36px;margin-top:-13px;background:var(--ink);border-radius:2px;border:0}
+input[type=range]::-moz-range-thumb{width:18px;height:36px;background:var(--ink);border-radius:2px;border:0}
+.dur{border:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}.dur legend{font-weight:500;margin-bottom:8px}
+.dur label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:2px;box-shadow:inset 0 0 0 1.5px #77828A;cursor:pointer;line-height:1.25}
+.dur input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.dur label:has(:checked){background:var(--ink);color:#fff;box-shadow:none;font-weight:600}.dur label:has(:focus-visible){outline:3px solid var(--renk);outline-offset:3px}
+.son{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 24px;margin-top:30px;padding-top:22px;border-top:10px solid var(--renk);transition:border-color .5s}
+.son div{display:flex;flex-direction:column-reverse}.son dd{font-size:clamp(1.7rem,2.9vw,2.7rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}.son dt{color:var(--ink2)}
+.not{color:var(--ink2);margin-top:16px;max-width:62ch;font-size:.97rem}
+/* boyanmış gün */
+.gun{position:relative;background:var(--renk);color:var(--ustu);transition:background-color .9s;overflow:hidden;isolation:isolate}
+.gun picture{position:absolute;inset:0 0 0 -22%;z-index:-1;mix-blend-mode:multiply}.gun img{width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.gun .kap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:min(100svh,980px);align-items:center;padding-block:clamp(56px,7vw,110px)}
+.gun .kap>div{grid-column:2}.gun h2{font-size:clamp(2.1rem,3.5vw,3.5rem)}
+.gun ol{list-style:none;margin-top:26px}.gun li{display:grid;grid-template-columns:4.6em 1fr;gap:4px 18px;padding:12px 0;align-items:baseline}
+.gun time{font-size:1.4rem;font-weight:600}
+/* keşif */
+.kes{padding:clamp(52px,7vw,104px) 0}
+.kes .kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);align-items:start}
+.kes p{color:var(--ink2);max-width:46ch;margin-top:14px}
+.oz{margin-top:26px;display:grid;gap:0;max-width:460px}.oz div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid #C9CFD3}.oz dd{font-weight:600;display:flex;align-items:center;gap:10px;text-align:right}.oz i{width:34px;height:34px;flex:none;box-shadow:inset 0 0 0 1px rgba(27,33,38,.3)}
+.frm{display:grid;gap:18px}.frm label{display:grid;gap:7px;font-weight:500}
+input[type=text],select{width:100%;min-height:54px;padding:11px 14px;border:1.5px solid #77828A;border-radius:2px;background:#fff;color:var(--ink);font-weight:400}
+.hata{color:#A3201B!important;font-weight:600;margin:0!important;min-height:1.5em}
+@media(max-width:1100px){.eti{grid-template-columns:minmax(0,1fr) auto}.eti p{grid-row:2;grid-column:1/-1;text-align:left;padding-left:236px;margin-top:-4px}.eti{padding-bottom:26px}.ser span{font-size:.84rem;padding:6px 5px}.ser button{height:52px}.ser [aria-pressed=true]::before{height:170%}}
+@media(max-width:1000px){.gun picture{inset:0 0 auto}.gun img{object-position:50% 45%;height:auto;aspect-ratio:16/10}.gun .kap{grid-template-columns:1fr;min-height:0;padding-top:calc(62.5vw + 30px)}.gun .kap>div{grid-column:1}}
+@media(max-width:760px){
+ h2,.gun h2{font-size:clamp(1.75rem,8.4vw,2.5rem)}
+ body{font-size:16.5px}
+ .kart{padding:0 10px;min-height:560px;max-height:940px}.bas{min-height:54px;gap:4px 16px;padding:0 4px}.bas a:nth-of-type(2){display:none}
+ .oda{--px:22%;--py:30%;--z:1.3}
+ .ark{left:8px;top:8px;gap:6px}.ark button{padding:6px 12px;font-size:.95rem}
+ .ser{grid-template-columns:repeat(6,minmax(0,1fr))}.ser button{height:46px}.ser button:nth-child(n+7){z-index:1}.ser button::before,.ser button:hover::before,.ser [aria-pressed=true]::before{height:100%}
+ .ser [aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff,0 0 0 3px var(--ink);z-index:2}.ser span{display:none}
+ .eti p{grid-row:auto;padding:0;margin:0}.eti p>span{margin:0 14px 0 0}.eti{grid-template-columns:minmax(0,1fr);padding:14px 4px 72px;gap:10px}.eti p{text-align:left}.eti .dg{width:100%}
+ h1{font-size:clamp(1.75rem,min(8.6vw,5svh),2.6rem)}
+ .hes .kap,.kes .kap{grid-template-columns:minmax(0,1fr)}.sat{grid-template-columns:1fr 1fr;gap:12px 20px}.sat label:last-child{grid-column:1/-1}
+ .son{grid-template-columns:1fr 1fr}
+ .gun img{object-position:50% 62%;aspect-ratio:1}.gun .kap{padding-top:calc(100vw + 26px)}.gun li{grid-template-columns:3.6em 1fr}
+}
+@media(max-width:350px){.bas{gap:4px 12px}.bas b{font-size:1.12rem}.bas a{font-size:.95rem}.ark button{padding:6px 9px;font-size:.9rem}}
+@media(max-height:560px) and (min-width:761px){.kart{height:auto;grid-template-rows:auto 420px auto auto}}
+@media(min-width:1700px){body{font-size:19px}.ser button{height:74px}.bas{min-height:74px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+=== html
+<main>
+<section class="kart" aria-labelledby="h">
+<div class="bas"><b class="logo" data-ad>Son Kat Boya</b><a href="#hesap">{{Fiyat hesabı||Price}}</a><a href="#gun">{{Boya günü||Painting day}}</a><a href="#kesif">{{Keşif||Visit}}</a></div>
+<div class="oda" id="oda"><picture style="display:contents"><source media="(max-width:760px)" srcset="media/boyaci/salon-s.webp"><img id="fo" src="media/boyaci/salon.webp" width="1700" height="1135" alt="{{Duvarları boyanmayı bekleyen aydınlık salon||Bright living room with walls waiting for paint}}" fetchpriority="high"></picture><canvas id="gl" aria-hidden="true"></canvas>
+<div class="rulo" id="ru" aria-hidden="true"><img class="gg" src="media/boyaci/golge.webp" width="190" height="458" alt=""><span><img src="media/boyaci/rulo.webp" width="300" height="837" alt=""><i></i></span></div>
+<div class="ark"><button type="button" id="ak" aria-pressed="false">{{Akşam ışığı||Evening light}}</button><button type="button" id="uy">{{Uyumlu üçlü||Matching trio}}</button><button type="button" id="si">{{Sil||Clear}}</button></div></div>
+<div class="ser" id="ser" role="group" aria-label="{{Renk seçin||Choose a colour}}"></div>
+<div class="eti"><div><h1 id="h">{{Rengi duvarda görün, sonra karar verin||See the colour on the wall, then decide}}</h1></div><p id="oz" role="status"><span>{{Duvara dokunun, rulo boyasın.||Tap a wall and the roller paints it.}}</span></p><a class="dg" href="#kesif">{{Keşif günü alın||Book a visit}}</a></div>
+</section>
+<section class="hes" id="hesap" aria-labelledby="hh"><div class="kap"><div><h2 id="hh">{{Odanın ölçüsünü verin, boyanın hesabı çıksın||Give the room size, get the paint maths}}</h2>
+<div class="sat"><label><span>{{En||Width}}</span><output id="o0"></output><input type="range" id="r0" min="2" max="8" step=".1" value="3.4"></label><label><span>{{Boy||Length}}</span><output id="o1"></output><input type="range" id="r1" min="2" max="10" step=".1" value="5.4"></label><label><span>{{Tavan yüksekliği||Ceiling height}}</span><output id="o2"></output><input type="range" id="r2" min="2.2" max="4" step=".05" value="2.6"></label></div>
+<fieldset class="dur" id="dur"><legend>{{Duvarlar şu an nasıl?||How are the walls now?}}</legend><label><input type="radio" name="d" value="0" checked><span>{{Sağlam||Sound}}</span></label><label><input type="radio" name="d" value="1"><span>{{Çatlak ya da leke var||Cracks or stains}}</span></label><label><input type="radio" name="d" value="2"><span>{{Koyudan açığa dönecek||Going from dark to light}}</span></label></fieldset>
+<fieldset class="dur"><legend>{{Tavan da boyansın mı?||Paint the ceiling too?}}</legend><label><input type="radio" name="t" value="1" checked><span>{{Evet||Yes}}</span></label><label><input type="radio" name="t" value="0"><span>{{Hayır, yalnız duvarlar||No, walls only}}</span></label></fieldset>
+<dl class="son" aria-live="polite"><div><dt>{{boyanacak yüzey||surface}}</dt><dd id="s0"></dd></div><div><dt id="st">{{boya, iki kat||paint, two coats}}</dt><dd id="s1"></dd></div><div><dt>{{süre||time}}</dt><dd id="s2"></dd></div><div><dt>{{boya ve işçilik||paint and labour}}</dt><dd id="s3"></dd></div></dl>
+<p class="not">{{Bir litre boya yaklaşık 10 metrekareyi tek kat örter. Bir kapı ve bir pencere düşülür. Kesin fiyat keşifte yazılı verilir.||One litre covers about 10 square metres in one coat. One door and one window are deducted. The final price is given in writing after the visit.}}</p></div>
+<picture><source media="(max-width:760px)" srcset="media/boyaci/kutu-m.webp"><img src="media/boyaci/kutu.webp" width="1100" height="1375" alt="{{Kapağı açılmış, renk renk boya kutuları||Open paint tins in many colours}}" loading="lazy" decoding="async"></picture></div></section>
+<section class="gun" id="gun" aria-labelledby="gh"><picture><source media="(max-width:760px)" srcset="media/boyaci/firca-m.webp"><img src="media/boyaci/firca.webp" width="1700" height="1062" alt="{{Duvara boya süren geniş fırça||Wide brush laying paint on a wall}}" loading="lazy" decoding="async"></picture><div class="kap"><div><h2 id="gh">{{Sabah gireriz, akşam odanız hazır||In by morning, your room is ready by evening}}</h2>
+<ol><li><time>08.30</time><span>{{Eşyalar ortaya toplanıp örtülür, parke ve süpürgelik bantlanır.||Furniture moves to the middle and is covered; floor and skirting are taped.}}</span></li><li><time>09.15</time><span>{{Çivi delikleri ve çatlaklar macunlanır, zımparalanır, tozu alınır.||Nail holes and cracks are filled, sanded and dusted.}}</span></li><li><time>11.00</time><span>{{Astar sürülür. Boya yüzeye eşit tutunsun diye bu kat atlanmaz.||Primer goes on. We never skip it, so the paint grips evenly.}}</span></li><li><time>13.30</time><span>{{İlk kat. Kuruması beklenir, pencere aralık kalır.||First coat, then drying time with the window ajar.}}</span></li><li><time>17.00</time><span>{{İkinci kat, köşeler fırçayla, geniş yüzey ruloyla.||Second coat: brush in the corners, roller on the wide areas.}}</span></li><li><time>18.30</time><span>{{Bantlar sökülür, yer silinir, eşyalar yerine konur.||Tape comes off, floors are wiped, furniture goes back.}}</span></li></ol></div></div></section>
+<section class="kes" id="kesif" aria-labelledby="kh"><div class="kap"><div><h2 id="kh">{{Gelip duvara bakalım||Let us come and see the walls}}</h2><p>{{Denediğiniz renkler ve ölçüler mesajla birlikte gelir. Keşifte kartelayı yanımızda getiririz.||The colours and sizes you tried arrive with the message. We bring the colour chart to the visit.}}</p><dl class="oz" id="ol"></dl></div>
+<div class="frm"><label>{{Adınız||Your name}}<input type="text" id="ra" maxlength="50" autocomplete="name"></label><label>{{Semtiniz||Your area}}<input type="text" id="rs" maxlength="60"></label><label>{{Uygun gün||Suitable day}}<select id="rg"></select></label><p class="hata" id="rh" role="alert"></p><button type="button" class="dg" id="yo">{{Keşif isteğini gönder||Send visit request}}</button></div></div></section>
+</main>
+{{ALT||Fiyatlar örnektir.||Prices are examples.}}
+=== js
+var RE=[['{{Petrol||Petrol}}','#17545F'],['{{Lacivert||Navy}}','#25375C'],['{{Patlıcan||Aubergine}}','#553449'],['{{Kiremit||Brick}}','#A9553F'],['{{Gül kurusu||Dusty rose}}','#B97F7C'],['{{Safran||Saffron}}','#DBA132'],['{{Zeytin||Olive}}','#7A8058'],['{{Adaçayı||Sage}}','#A7B49C'],['{{Buz mavisi||Ice blue}}','#A9C1CC'],['{{Kum||Sand}}','#D6C4A4'],['{{Pudra||Powder}}','#E3C6BA'],['{{Kırık beyaz||Off-white}}','#EFEAE0']],UC=[[0,9,11],[3,10,11],[6,11,7],[5,1,11],[2,4,10],[1,8,11],[7,11,9],[9,3,11]],DA=['{{Arka duvar||Back wall}}','{{Sağ duvar||Right wall}}','{{Sol duvar||Left wall}}'],sec=0,uc=0,rk=D.documentElement.style,oda=$('#oda'),ru=$('#ru'),az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rgb(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)/255})}
+function isik(h){var c=rgb(h).map(function(v){return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function ust(h){var l=isik(h);return 1.05/(l+.05)>(l+.05)/.0615?'#fff':'#1B2126'}
+$('#ser').innerHTML=RE.map(function(r,i){return'<button type="button" style="--r:'+r[1]+';--u:'+ust(r[1])+'" aria-pressed="'+(i==0)+'" aria-label="'+r[0]+'"><span>'+r[0]+'</span></button>'}).join('');
+function renk(i){if(Z)Z.pisir(i);sec=i;rk.setProperty('--renk',RE[i][1]);rk.setProperty('--ustu',ust(RE[i][1]));$$('#ser button').forEach(function(b,j){b.setAttribute('aria-pressed',j==i)})}
+/* duvarlar: fotoğraftaki dörtgen (1700x1135) ve metre ölçüsü; TI = boya dokusundaki yeri */
+var DV=[{q:[187,284,723,374,723,655,187,711],w:3.5,h:2.6,t:[0,0,.5,.5]},{q:[705,371,1700,-75,1700,932,705,661],w:5.4,h:2.6,t:[0,.5,1,.5]},{q:[0,96,187,284,187,711,0,872],w:1.7,h:2.6,t:[.5,0,.5,.5]}],GX=20,GY=10,Z=null;
+DV.forEach(function(d){var x=[],y=[];for(var i=0;i<4;i++){x.push(d.q[i*2]/1700);y.push(d.q[i*2+1]/1135)}
+ var a=x[1]-x[2],b=x[3]-x[2],s=x[0]-x[1]+x[2]-x[3],c=y[1]-y[2],e=y[3]-y[2],t=y[0]-y[1]+y[2]-y[3],k=a*e-b*c,g=(s*e-b*t)/k,h=(a*t-s*c)/k;
+ var m=d.m=[x[1]-x[0]+g*x[1],x[3]-x[0]+h*x[3],x[0],y[1]-y[0]+g*y[1],y[3]-y[0]+h*y[3],y[0],g,h,1];
+ d.i=[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]];d.g=new Int8Array(GX*GY).fill(-1)});
+function uy(m,x,y){var w=m[6]*x+m[7]*y+m[8];return[(m[0]*x+m[1]*y+m[2])/w,(m[3]*x+m[4]*y+m[5])/w]}
+/* sahnenin kırpılması: object-fit:cover ile aynı */
+var SW=1,SH=1,KR=[1,1,0,0],EN=.5;
+function olc(){SW=oda.clientWidth;SH=oda.clientHeight;var s=getComputedStyle(oda),px=parseFloat(s.getPropertyValue('--px'))||50,py=parseFloat(s.getPropertyValue('--py'))||46,o=Math.max(SW/1700,SH/1135)*(+s.getPropertyValue('--z')||1),a=SW/(1700*o),b=SH/(1135*o);KR=[a,b,(1-a)*px/100,(1-b)*py/100];EN=SW<700?.66:.5}
+function duvar(x,y){var p=[x/SW*KR[0]+KR[2],y/SH*KR[1]+KR[3]];for(var i=0;i<3;i++){var u=uy(DV[i].i,p[0],p[1]);if(u[0]>=0&&u[0]<=1&&u[1]>=0&&u[1]<=1)return{d:i,x:u[0]*DV[i].w,y:u[1]*DV[i].h}}return null}
+function ekran(d,x,y){var p=uy(DV[d].m,x/DV[d].w,y/DV[d].h);return[(p[0]-KR[2])/KR[0]*SW,(p[1]-KR[3])/KR[1]*SH]}
+/* boya motoru */
+function motor(foto,maske){var c=$('#gl'),o={alpha:false,antialias:false,depth:false},g=c.getContext('webgl2',o)||c.getContext('webgl',o);if(!g)return null;var MX=g.MAX||(g.getExtension('EXT_blend_minmax')||{}).MAX_EXT;if(!MX)return null;
+ var BW=SW<700?1024:2048,BH=BW/2,V='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}',
+ ORT='precision highp float;uniform sampler2D F,M,A,B,N;uniform vec3 C;varying vec2 v;vec4 kat(vec2 t,vec2 m){vec4 b=texture2D(B,t);float a=texture2D(A,t).r,n=texture2D(N,m*1.7).r*.55+texture2D(N,m*vec2(4.7,3.1)+.37).r*.45;float k=smoothstep(n-.09,n+.09,a*1.32-.16);return vec4(C*k+b.rgb*(1.-k),k+b.a*(1.-k));}',
+ P={
+ surt:pr('attribute vec2 a;uniform vec4 S;uniform vec4 U;uniform vec2 L;varying vec2 m;void main(){vec2 d=S.zw,n=vec2(-d.y,d.x);m=vec2(a.x*(U.x*.5+.03),a.y*(U.y+.1));vec2 p=S.xy+n*m.x+d*m.y;gl_Position=vec4(p/L*2.-1.,0.,1.);}','precision highp float;uniform sampler2D N;uniform vec4 U;varying vec2 m;void main(){float e=1.-smoothstep(U.x*.5-.05,U.x*.5+.01,abs(m.x)),b=1.-smoothstep(U.y-.01,U.y+.09,abs(m.y));float s=texture2D(N,vec2(m.x*2.3+U.w,.31)).r*.6+texture2D(N,vec2(m.x*6.1+U.w,.67)).r*.4;gl_FragColor=vec4(clamp(e*b*(U.z-.24*s),0.,1.));}'),
+ pis:pr(V,ORT+'uniform vec4 T0,T1,T2;uniform vec2 L0,L1,L2;void main(){vec2 m=v.y>.5?(v-T1.xy)/T1.zw*L1:v.x<.5?(v-T0.xy)/T0.zw*L0:(v-T2.xy)/T2.zw*L2;gl_FragColor=kat(v,m);}'),
+ gos:pr('attribute vec2 a;uniform vec4 K;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5)*K.xy+K.zw;gl_Position=vec4(a,0.,1.);}',ORT+'uniform mat3 W0,W1,W2;uniform vec4 T0,T1,T2;uniform vec2 L0,L1,L2;uniform float G,Y;vec4 du(mat3 W,vec4 T,vec2 L){vec3 q=W*vec3(v,1.);vec2 u=clamp(q.xy/q.z,.003,.997);return kat(T.xy+u*T.zw,u*L);}'
+ +'void main(){vec3 c=texture2D(F,v).rgb,k=texture2D(M,v).rgb;vec4 b=vec4(0.);if(k.r>.004)b+=du(W0,T0,L0)*k.r;if(k.g>.004)b+=du(W1,T1,L1)*k.g;if(k.b>.004)b+=du(W2,T2,L2)*k.b;float l=dot(c,vec3(.3,.59,.11));vec3 r=c*(1.-b.a)+b.rgb*pow(l/.8,1.12)*mix(vec3(1.),c/max(l,.05),.4)*G;'
+ +'vec2 z=vec2(1.5,1.);float e=length((v-vec2(.897,.36))*z),f=length((v-vec2(.427,.12))*z);vec3 n=vec3(.33,.3,.32)+vec3(1.,.74,.45)*(.95/(1.+e*e*24.)+.62/(1.+f*f*20.));gl_FragColor=vec4(mix(r,min(r*n,1.),Y),1.);}')};
+ function pr(v,f){var p=g.createProgram();[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]].forEach(function(s){var h=g.createShader(s[0]);g.shaderSource(h,s[1]);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(h));g.attachShader(p,h)});g.bindAttribLocation(p,0,'a');g.linkProgram(p);var u={};return{p:p,u:function(n){return n in u?u[n]:u[n]=g.getUniformLocation(p,n)}}}
+ function dk(i,w,h,img,tek){var t=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);if(img&&!img.length)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,img);else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,w,h,0,g.RGBA,g.UNSIGNED_BYTE,img||null);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,tek?g.LINEAR_MIPMAP_LINEAR:g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,tek?g.REPEAT:g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,tek?g.REPEAT:g.CLAMP_TO_EDGE);if(tek)g.generateMipmap(g.TEXTURE_2D);return t}
+ function fb(t){var f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);return f}
+ /* rulo pütürü: bulanık gürültü, sıralanıp eşit dağıtılır */
+ var n=256,a=new Float32Array(n*n),i,x,y,q=new Uint8Array(n*n*4);for(i=0;i<a.length;i++)a[i]=Math.random();for(var t=0;t<2;t++){var b2=new Float32Array(a.length);for(y=0;y<n;y++)for(x=0;x<n;x++){var s=0;for(var j=-1;j<2;j++)for(var k=-1;k<2;k++)s+=a[((y+j+n)%n)*n+(x+k+n)%n];b2[y*n+x]=s}a=b2}
+ var sr=Array.from(a.keys()).sort(function(p,r){return a[p]-a[r]});for(i=0;i<sr.length;i++){var o4=sr[i]*4;q[o4]=q[o4+1]=q[o4+2]=i/sr.length*255;q[o4+3]=255}
+ g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);
+ dk(0,0,0,foto);dk(1,0,0,maske);dk(2,n,n,q,1);var tA=dk(3,BW,BH),B=[dk(4,BW,BH),dk(5,BW,BH)],fA=fb(tA),FB=[fb(B[0]),fb(B[1])],bi=0,dolu=false,bf=g.createBuffer();
+ g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+ for(var ad in P){var r=P[ad];g.useProgram(r.p);g.uniform1i(r.u('F'),0);g.uniform1i(r.u('M'),1);g.uniform1i(r.u('N'),2);g.uniform1i(r.u('A'),3);g.uniform1i(r.u('B'),4);if(ad!='surt')DV.forEach(function(d,i){g.uniform4fv(r.u('T'+i),d.t);g.uniform2f(r.u('L'+i),d.w,d.h);if(ad=='gos'){var m=d.i;g.uniformMatrix3fv(r.u('W'+i),false,[m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]])}})}
+ var M={kuru:1,ak:0,
+ surt:function(d,x0,y0,x1,y1,dx,dy,yuk,toh){var w=DV[d],p=P.surt;g.bindFramebuffer(g.FRAMEBUFFER,fA);g.viewport(w.t[0]*BW,w.t[1]*BH,w.t[2]*BW,w.t[3]*BH);g.useProgram(p.p);g.enable(g.BLEND);g.blendEquation(MX);g.blendFunc(g.ONE,g.ONE);var hl=Math.abs((x1-x0)*dx+(y1-y0)*dy)/2;g.uniform4f(p.u('S'),(x0+x1)/2,(y0+y1)/2,dx,dy);g.uniform4f(p.u('U'),EN,hl,yuk,toh);g.uniform2f(p.u('L'),w.w,w.h);g.drawArrays(g.TRIANGLE_STRIP,0,4);g.disable(g.BLEND);dolu=true;M.kuru=0;
+  for(var j=0;j<GY;j++)for(var i=0;i<GX;i++){var X=(i+.5)/GX*w.w-(x0+x1)/2,Y=(j+.5)/GY*w.h-(y0+y1)/2;if(Math.abs(X*dx+Y*dy)<hl+.1&&Math.abs(-X*dy+Y*dx)<EN*.5)w.g[j*GX+i]=sec}},
+ pisir:function(){if(!dolu)return;var p=P.pis,c=rgb(RE[sec][1]);g.bindFramebuffer(g.FRAMEBUFFER,FB[1-bi]);g.viewport(0,0,BW,BH);g.useProgram(p.p);g.uniform1i(p.u('B'),4+bi);g.uniform3f(p.u('C'),c[0],c[1],c[2]);g.drawArrays(g.TRIANGLE_STRIP,0,4);bi=1-bi;g.bindFramebuffer(g.FRAMEBUFFER,fA);g.clear(g.COLOR_BUFFER_BIT);dolu=false},
+ sil:function(){[fA,FB[0],FB[1]].forEach(function(f){g.bindFramebuffer(g.FRAMEBUFFER,f);g.clear(g.COLOR_BUFFER_BIT)});dolu=false;DV.forEach(function(d){d.g.fill(-1)})},
+ boy:function(){olc();var o=Math.min(devicePixelRatio||1,2,Math.sqrt(1.9e6/(SW*SH)));c.width=Math.round(SW*o);c.height=Math.round(SH*o)},
+ ciz:function(){var p=P.gos,c3=rgb(RE[sec][1]);g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,c.width,c.height);g.useProgram(p.p);g.uniform1i(p.u('B'),4+bi);g.uniform4fv(p.u('K'),KR);g.uniform3f(p.u('C'),c3[0],c3[1],c3[2]);g.uniform1f(p.u('G'),.93+.07*M.kuru);g.uniform1f(p.u('Y'),M.ak);g.drawArrays(g.TRIANGLE_STRIP,0,4)}};
+ c.addEventListener('webglcontextlost',function(e){e.preventDefault();oda.classList.remove('var');Z=null});return M}
+/* rulonun yeri: duvarın eğimine göre yatar */
+var ac=0,ha=0,rs=null;
+function rulo(d,x,y){var p=ekran(d,x,y),a=ekran(d,x+.02,y),b=ekran(d,x,y+.02),f=141/EN*.02,s=(b[1]-p[1])/f,k=.45,m=[(a[0]-p[0])/f*(1-k)+s*k,(a[1]-p[1])/f*(1-k),(b[0]-p[0])/f*(1-k),s];ru.style.transform='translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px) matrix('+m.map(function(v){return v.toFixed(4)})+',0,0) rotate('+ac.toFixed(1)+'deg)';ru.classList.add('on')}
+function don(dx,dy,h){var t=Math.atan2(-dx,dy)*180/Math.PI;while(t>45)t-=180;while(t<=-135)t+=180;ha=t;ac+=(ha-ac)*h}
+/* kendi kendine boyama sırası */
+var IS=[],is=null,cal=0,son=0,akh=0,el=null;
+function yol(d){var w=DV[d],n=Math.ceil(w.w/(EN*.84)),a=(w.w-EN*.9)/(n-1),p=[];for(var i=0;i<n;i++){var x=EN*.45+a*i,u=i%2;p.push([x,u?-.05:w.h+.05],[x,u?w.h+.05:-.05])}if(d==2)p=p.map(function(q){return[w.w-q[0],q[1]]});return p}
+function hepsi(){var n=0;while((is||IS.length)&&n++<9)adim(9)}
+function boya(d,r){IS.push({d:d,r:r});uyan()}
+function dogru(s,x1,y1,hz){var dx=x1-s.x,dy=y1-s.y,L=Math.hypot(dx,dy);if(L<.004)return;don(dx,dy,hz);var r=-ac*Math.PI/180,ex=Math.sin(r),ey=Math.cos(r);s.yol+=L;Z.surt(s.d,s.x,s.y,x1,y1,ex,ey,Math.max(.62,1.04-s.yol*s.kur),s.toh);s.x=x1;s.y=y1}
+function adim(dt){if(!is){var n=IS.shift();if(!n)return;if(n.r!=sec)renk(n.r);var p=yol(n.d);is={p:p,i:1,s:{d:n.d,x:p[0][0],y:p[0][1],yol:0,kur:.05,toh:Math.random()},v:n.d==1?12.5:10};if(az)is.v=1e4}
+ var k=is.v*dt;while(k>0&&is){var s=is.s,h=is.p[is.i];if(!h){is=null;ozet();break}var dx=h[0]-s.x,dy=h[1]-s.y,L=Math.hypot(dx,dy);if(is.i%2==0){s.x=h[0];s.y=h[1];s.yol=0;s.toh=Math.random();is.i++;k-=L*.5;continue}if(k>=L){dogru(s,h[0],h[1],.5);k-=L;is.i++}else{dogru(s,s.x+dx/L*k,s.y+dy/L*k,.5);k=0}}
+ if(is)rulo(is.s.d,is.s.x,Math.max(.1,Math.min(DV[is.s.d].h-.1,is.s.y)));else if(!IS.length){clearTimeout(cek);cek=setTimeout(function(){if(!el&&!is&&!uz)ru.classList.remove('on')},900)}}
+var cek=0,uz=false;
+function uyan(){if(!cal&&Z){son=0;cal=requestAnimationFrame(don2)}}
+function don2(t){cal=0;if(!Z)return;var dt=son?Math.min(.05,(t-son)/1e3):.016;son=t;if(!el&&(is||IS.length))adim(dt);var r=0;if(Z.kuru<1&&!is&&!el){Z.kuru=Math.min(1,Z.kuru+dt/2);r=1}var f=akh-Z.ak;if(Math.abs(f)>.002){Z.ak=az?akh:Z.ak+f*Math.min(1,dt*3.2);r=1}else Z.ak=akh;Z.ciz();if(r||is||IS.length||el)cal=requestAnimationFrame(don2);else son=0}
+function baskin(d){var s={},m=-1,k=0;DV[d].g.forEach(function(v){if(v>=0){s[v]=(s[v]||0)+1;if(s[v]>k){k=s[v];m=+v}}});return k>GX*GY*.3?m:-1}
+function ozet(){var l=[0,1,2].map(baskin),v=l.map(function(r,d){return r<0?'':'<span><span>'+DA[d]+'</span> <b>'+RE[r][0]+'</b></span>'}).filter(Boolean);$('#oz').innerHTML=v.length?v.join(' '):'<span>{{Duvara dokunun, rulo boyasın.||Tap a wall and the roller paints it.}}</span>';liste(l)}
+function liste(l){$('#ol').innerHTML=l.map(function(r,d){return r<0?'':'<div><dt>'+DA[d]+'</dt><dd><span>'+RE[r][0]+'</span><i style="background:'+RE[r][1]+'"></i></dd></div>'}).join('')+'<div><dt>{{Boyanacak yüzey||Surface to paint}}</dt><dd>'+$('#s0').textContent+'</dd></div><div><dt>{{Yaklaşık tutar||Estimate}}</dt><dd>'+$('#s3').textContent+'</dd></div>'}
+/* el */
+function yer(e){var r=oda.getBoundingClientRect();return duvar(e.clientX-r.left,e.clientY-r.top)}
+oda.addEventListener('pointerdown',function(e){if(e.button||!Z||e.target.closest('button'))return;var p=yer(e);if(!p)return;if(is||IS.length)hepsi();el={id:e.pointerId,X:e.clientX,Y:e.clientY,s:{d:p.d,x:p.x,y:p.y,yol:0,kur:.035,toh:Math.random()},sur:false};try{oda.setPointerCapture(e.pointerId)}catch(x){}rulo(p.d,p.x,p.y);uyan()});
+oda.addEventListener('pointermove',function(e){if(!Z)return;if(!el){if(e.pointerType=='mouse'&&!is&&!IS.length){var q=e.target.closest('button')?null:yer(e);uz=!!q;if(q){ac+=(0-ac)*.2;rulo(q.d,q.x,q.y)}else ru.classList.remove('on')}return}
+ if(e.pointerId!=el.id)return;if(!el.sur){if(Math.hypot(e.clientX-el.X,e.clientY-el.Y)<7)return;el.sur=true}
+ var ol=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!ol.length)ol=[e];ol.forEach(function(v){var p=yer(v);if(!p)return;if(p.d!=el.s.d){el.s={d:p.d,x:p.x,y:p.y,yol:el.s.yol,kur:.035,toh:Math.random()};return}var s=el.s,L=Math.hypot(p.x-s.x,p.y-s.y),n=Math.max(1,Math.ceil(L/.12)),x=s.x,y=s.y;for(var i=1;i<=n;i++)dogru(s,x+(p.x-x)*i/n,y+(p.y-y)*i/n,.28)});rulo(el.s.d,el.s.x,el.s.y);uyan()});
+function bit(e){if(!el||e.pointerId!=el.id)return;var k=el;el=null;if(e.type=='pointerup'&&!k.sur)boya(k.s.d,sec);else ozet();if(e.pointerType!='mouse')cek=setTimeout(function(){if(!is&&!el)ru.classList.remove('on')},700);uyan()}
+oda.addEventListener('pointerup',bit);oda.addEventListener('pointercancel',bit);oda.addEventListener('pointerleave',function(){uz=false;if(!el&&!is)ru.classList.remove('on')});
+$('#ser').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=$$('#ser button').indexOf(b);hepsi();renk(i);var d=DV.map(function(w,j){return baskin(j)});boya(d[0]<0||d[1]>=0&&d[2]>=0?0:d[1]<0?1:2,i)});
+$('#ak').addEventListener('click',function(){akh=akh?0:1;this.setAttribute('aria-pressed',!!akh);uyan()});
+$('#uy').addEventListener('click',function(){hepsi();var u=UC[uc++%UC.length];[2,1,0].forEach(function(d){boya(d,u[d])})});
+$('#si').addEventListener('click',function(){IS=[];is=null;if(Z){Z.sil();uyan()}ru.classList.remove('on');ozet()});
+/* hesap */
+var FI=[118,148,152],m2=function(v){return String(v).replace('.',',')};
+function hesap(){var e=[0,1,2].map(function(i){var v=+$('#r'+i).value;$('#o'+i).textContent=m2(v.toFixed(i==2?2:1))+' m';return v}),d=+$('#dur :checked').value,t=+$('[name=t]:checked').value,a=2*(e[0]+e[1])*e[2]-3.5,b=t?e[0]*e[1]:0,k=d==2?3:2,y=Math.round(a+b),l=(a*k+b*2)/10,g=Math.ceil((a+b)/85)+(d?1:0);
+ $('#s0').textContent=y+' m²';$('#st').textContent=k==3?'{{boya, üç kat||paint, three coats}}':'{{boya, iki kat||paint, two coats}}';$('#s1').textContent=m2(l.toFixed(1))+' litre';$('#s2').textContent=g+' gün';$('#s3').textContent=tl(Math.round((a*FI[d]+b*96)/50)*50);ozet()}
+$$('.hes input').forEach(function(i){i.addEventListener('input',hesap)});
+/* keşif */
+var g0=new Date(),gs='';for(var i=1;i<9;i++){var t=new Date(g0.getFullYear(),g0.getMonth(),g0.getDate()+i);if(t.getDay())gs+='<option>'+t.getDate()+' '+AY[t.getMonth()]+' '+GUN[t.getDay()]+'</option>'}$('#rg').innerHTML=gs;
+$('#yo').addEventListener('click',function(){var a=temiz($('#ra').value,50),s=temiz($('#rs').value,60);if(!a||!s){$('#rh').textContent=a?'{{Semtinizi yazar mısınız?||Please enter your area.}}':'{{Adınızı yazar mısınız?||Please enter your name.}}';$(a?'#rs':'#ra').focus();return}$('#rh').textContent='';var r=[0,1,2].map(baskin).map(function(r,d){return r<0?'':DA[d]+': '+RE[r][0]}).filter(Boolean);
+ yolla('Merhaba, boya için keşif istiyorum.\nAd: '+a+'\nSemt: '+s+'\nGün: '+$('#rg').value+'\nOda: '+[0,1,2].map(function(i){return $('#o'+i).textContent}).join(' x ')+'\nYüzey: '+$('#s0').textContent+'\nDuvarlar: '+$('#dur :checked').parentNode.textContent+(r.length?'\n'+r.join('\n'):'')+'\nYaklaşık tutar: '+$('#s3').textContent)});
+hesap();
+/* başlat: ilk boyamadan sonra kendi kendine */
+function yukle(){var f=$('#fo'),m=new Image;m.onload=function(){(f.decode?f.decode():Promise.resolve()).catch(function(){}).then(function(){olc();try{Z=motor(f,m)}catch(x){Z=null;if(window.console)console.warn(x)}if(!Z)return;Z.boy();Z.ciz();oda.classList.add('var');new ResizeObserver(function(){if(Z&&(oda.clientWidth!=SW||oda.clientHeight!=SH)){Z.boy();Z.ciz()}}).observe(oda);if(!is&&!IS.length&&!el)setTimeout(function(){if(!el&&!IS.length&&!is&&baskin(0)<0)boya(0,sec)},450)})};m.src='media/boyaci/maske.webp'}
+if(D.readyState=='complete')yukle();else addEventListener('load',yukle);
+=== kalip
+[["^([\\d,]+) litre$","$1 litres"],["^1 gün$","1 day"],["^(\\d+) gün$","$1 days"]]
