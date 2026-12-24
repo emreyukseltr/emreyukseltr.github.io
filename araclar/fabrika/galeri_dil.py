@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Kindergarten|Geben Sie den Namen Ihres Kindes ein, und Holzbuchstaben reihen sich auf. Danach wirft eine Kugel sie um. Drehen Sie an der Uhr und sehen Sie einen Tag bei uns.
 Fahrschule|Lenken Sie, setzen Sie zurück und parken Sie zwischen zwei Autos ein. Wenn es hakt, zeigt es der Fahrlehrer. Tragen Sie Ihre Fahrstunden in den Kalender ein.
 Teppichreinigung|Ziehen Sie den Abzieher über den Teppich: Der Schaum nimmt den Schmutz mit, die Farbe kommt zurück; Preis nach m² und Abholtag
 Balkonverglasung|Glas mit dem Finger zuschieben: Der Regen bleibt draußen, der Boden trocknet, die Lampe geht an; Maß eingeben, Preis sehen
@@ -74,6 +75,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Kleuterschool|Typ de naam van uw kind en houten letterblokken komen op een rij. Gooi ze daarna om met de bal. Draai aan de klok en bekijk een dag op school.
 Rijschool|Draai aan het stuur, rijd achteruit en parkeer tussen twee auto's. Lukt het niet, dan doet de instructeur het voor. Zet daarna uw lessen in de kalender.
 Tapijtreiniging|Trek de wisser over het kleed: het schuim neemt het vuil mee en de kleur komt terug; prijs per m² en ophaaldag kiezen
 Balkonbeglazing|Schuif het glas dicht: de regen blijft buiten, de vloer droogt, de lamp gaat aan; maat invoeren en prijs zien
@@ -114,6 +116,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+École maternelle|Écrivez le prénom de votre enfant : les cubes en bois s'alignent, puis une balle les renverse. Tournez l'horloge pour voir une journée à l'école.
 Auto-école|Tournez le volant, reculez et garez-vous entre deux voitures. Si vous bloquez, le moniteur vous montre. Placez ensuite vos leçons dans le calendrier.
 Lavage de tapis|Passez la raclette sur le tapis : la mousse emporte la saleté, la couleur revient ; prix au m² et jour d’enlèvement
 Balcon vitré|Fermez les vitres du doigt : la pluie reste dehors, le sol sèche, la lampe s’allume ; entrez vos mesures, voyez le prix
@@ -154,6 +157,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Escuela infantil|Escriba el nombre de su hijo y los bloques de madera se colocan solos. Luego derríbelos con la pelota. Gire el reloj y vea un día en la escuela.
 Autoescuela|Gire el volante, dé marcha atrás y aparque entre dos coches. Si se atasca, el profesor se lo enseña. Después coloque sus clases en el calendario.
 Lavado de alfombras|Pasa la rasqueta por la alfombra: la espuma se lleva la suciedad y vuelve el color; precio por m² y día de recogida
 Balcón acristalado|Cierra los cristales con el dedo: la lluvia queda fuera, el suelo se seca y la lámpara se enciende; mide y ve el precio
@@ -194,6 +198,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Jardim de infância|Escreva o nome da criança e os blocos de madeira alinham-se. Depois derrube-os com a bola. Rode o relógio e veja um dia na escola.
 Escola de condução|Rode o volante, faça marcha-atrás e estacione entre dois carros. Se ficar preso, o instrutor mostra como se faz. Depois marque as aulas no calendário.
 Lavagem de tapetes|Passe o rodo no tapete: a espuma leva a sujidade e a cor volta; preço por m² e dia de recolha
 Varanda envidraçada|Feche os vidros com o dedo: a chuva fica lá fora, o chão seca e a luz acende; insira a medida e veja o preço
@@ -234,6 +239,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Scuola dell'infanzia|Scrivete il nome del bambino e i cubi di legno si mettono in fila. Poi buttateli giù con la palla. Girate l'orologio e guardate una giornata a scuola.
 Autoscuola|Girate il volante, fate retromarcia e parcheggiate tra due auto. Se vi bloccate, l'istruttore vi mostra come fare. Poi inserite le lezioni nel calendario.
 Lavaggio tappeti|Passa il tergivetro sul tappeto: la schiuma porta via lo sporco e torna il colore; prezzo al m² e giorno di ritiro
 Balcone vetrato|Chiudi i vetri con il dito: la pioggia resta fuori, il pavimento si asciuga, la lampada si accende; misura e prezzo subito
@@ -274,6 +280,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Przedszkole|Proszę wpisać imię dziecka, a drewniane klocki ułożą się w rząd. Potem można je przewrócić piłką. Obrót zegara pokazuje dzień w przedszkolu.
 Szkoła jazdy|Proszę skręcić kierownicą, cofnąć i zaparkować między dwoma autami. W razie kłopotu pokaże to instruktor. Potem można wpisać lekcje do kalendarza.
 Pranie dywanów|Przeciągnij ściągaczkę po dywanie: piana zabiera brud, kolor wraca; cena za m² i dzień odbioru
 Zabudowa balkonu|Zasuń szyby palcem: deszcz zostaje na zewnątrz, podłoga schnie, lampa się zapala; podaj wymiar i zobacz cenę
@@ -314,6 +321,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Grădiniță|Scrieți numele copilului și cuburile de lemn se așază la rând. Apoi dărâmați-le cu mingea. Rotiți ceasul și vedeți o zi la grădiniță.
 Școală de șoferi|Rotiți volanul, dați înapoi și parcați între două mașini. Dacă vă blocați, instructorul vă arată cum se face. Apoi puneți lecțiile în calendar.
 Spălătorie de covoare|Trageți racleta pe covor: spuma ia murdăria, culoarea revine; preț pe m² și ziua ridicării
 Închidere de balcon|Închideți sticla cu degetul: ploaia rămâne afară, podeaua se usucă, lampa se aprinde; introduceți mărimea, vedeți prețul
@@ -354,6 +362,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Förskola|Skriv barnets namn så ställer träklossarna upp sig. Vält dem sedan med bollen. Vrid på klockan och se en dag på förskolan.
 Trafikskola|Vrid på ratten, backa och parkera mellan två bilar. Om det kör ihop sig visar läraren hur man gör. Lägg sedan in lektionerna i kalendern.
 Mattvätt|Dra skrapan över mattan: skummet tar smutsen och färgen kommer tillbaka; pris per m² och hämtningsdag
 Inglasad balkong|Dra igen glaset: regnet stannar ute, golvet torkar, lampan tänds; ange mått och se priset
@@ -394,6 +403,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Νηπιαγωγείο|Γράψτε το όνομα του παιδιού σας και τα ξύλινα τουβλάκια μπαίνουν στη σειρά. Μετά ρίξτε τα με την μπάλα. Γυρίστε το ρολόι και δείτε μια μέρα στο σχολείο.
 Σχολή οδηγών|Στρίψτε το τιμόνι, κάντε όπισθεν και παρκάρετε ανάμεσα σε δύο αυτοκίνητα. Αν δυσκολευτείτε, σας δείχνει ο εκπαιδευτής. Μετά βάλτε τα μαθήματα στο ημερολόγιο.
 Καθαρισμός χαλιών|Περάστε τη σπάτουλα στο χαλί: ο αφρός παίρνει τη βρωμιά και το χρώμα επιστρέφει· τιμή ανά m² και ημέρα παραλαβής
 Υαλοστάσια μπαλκονιού|Κλείστε τα τζάμια με το δάχτυλο: η βροχή μένει έξω, το πάτωμα στεγνώνει, η λάμπα ανάβει· δώστε μέτρα, δείτε τιμή
@@ -434,6 +444,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Детска градина|Напишете името на детето и дървените кубчета се нареждат. После ги съборете с топката. Завъртете часовника и вижте един ден в градината.
 Автошкола|Завъртете волана, дайте на заден ход и паркирайте между две коли. Ако се затрудните, инструкторът ще ви покаже. После поставете уроците си в календара.
 Пране на килими|Прокарайте чистачката по килима: пяната отнася мръсотията, цветът се връща; цена на m² и ден за вземане
 Остъкляване на балкони|Затворете стъклата с пръст: дъждът остава навън, подът изсъхва, лампата светва; въведете размер и вижте цената
@@ -474,6 +485,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Дитячий садок|Введіть ім'я дитини, і дерев'яні кубики стануть у ряд. Потім збийте їх м'ячем. Поверніть годинник і побачите день у садку.
 Автошкола|Поверніть кермо, здайте назад і припаркуйтеся між двома авто. Якщо не виходить, інструктор покаже. Потім розставте заняття в календарі.
 Миття килимів|Проведіть скребком по килиму: піна забирає бруд, колір повертається; ціна за м² і день забору
 Скління балконів|Зсуньте скло пальцем: дощ лишається надворі, підлога сохне, лампа вмикається; введіть розмір і побачте ціну
@@ -514,6 +526,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Детский сад|Введите имя ребёнка, и деревянные кубики встанут в ряд. Потом сбейте их мячом. Поверните часы и посмотрите день в саду.
 Автошкола|Поверните руль, сдайте назад и припаркуйтесь между двумя машинами. Если не выходит, инструктор покажет. Затем расставьте занятия в календаре.
 Стирка ковров|Проведите сгоном по ковру: пена уносит грязь, цвет возвращается; цена за м² и день вывоза
 Остекление балконов|Сдвиньте стёкла пальцем: дождь остаётся снаружи, пол сохнет, загорается лампа; введите размер и узнайте цену
@@ -554,6 +567,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Uşaq bağçası|Uşağınızın adını yazın, taxta hərf kubları düzülsün, sonra topla aşırın. Saatı çevirib bağçada bir günü görün.
 Sürücülük kursu|Sükanı çevirin, geri gəlin, maşını iki avtomobilin arasında park edin. Çətinlik çəksəniz, təlimatçı göstərir. Sonra dərslərinizi təqvimə yerləşdirin.
 Xalça yuma|Sıyırıcını xalçanın üstündə çəkin: köpük kiri aparır, rəng qayıdır; m² qiyməti və götürülmə günü
 Şüşə balkon|Şüşəni barmağınızla bağlayın: yağış bayırda qalır, döşəmə quruyur, lampa yanır; ölçünü yazın, qiyməti görün
@@ -594,6 +608,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+روضة أطفال|اكتبوا اسم طفلكم فتصطفّ مكعبات الحروف الخشبية، ثم أسقطوها بالكرة. أديروا الساعة لتروا يومًا في الروضة.
 مدرسة تعليم القيادة|أديروا المقود وارجعوا إلى الخلف واركنوا السيارة بين سيارتين. وإن تعثّرتم يريكم المدرّب الطريقة. ثم ضعوا دروسكم في التقويم.
 غسيل السجاد|اسحب الممسحة على السجادة: تحمل الرغوة الأوساخ ويعود اللون؛ السعر بالمتر المربع ويوم الاستلام
 زجاج الشرفات|أغلق الزجاج بإصبعك: يبقى المطر في الخارج وتجف الأرضية ويضيء المصباح؛ أدخل القياس لترى السعر
@@ -634,6 +649,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+مهدکودک|نام کودکتان را بنویسید تا مکعب‌های چوبی کنار هم بنشینند، بعد با توپ آن‌ها را بیندازید. ساعت را بچرخانید و یک روز مهد را ببینید.
 آموزشگاه رانندگی|فرمان را بچرخانید، دنده‌عقب بیایید و خودرو را بین دو ماشین پارک کنید. اگر گیر کردید، مربی نشان می‌دهد. بعد جلسه‌هایتان را در تقویم بچینید.
 قالیشویی|تی را روی فرش بکشید: کف چرک را می‌برد و رنگ برمی‌گردد؛ قیمت هر متر مربع و روز تحویل
 شیشه بالکن|شیشه‌ها را با انگشت ببندید: باران بیرون می‌ماند، کف خشک می‌شود و چراغ روشن؛ اندازه را بدهید و قیمت را ببینید
@@ -674,6 +690,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+幼儿园|输入孩子的名字，木质字母积木就会排好队，再用球把它们撞倒。转动时钟，看看园里的一天。
 驾校|转动方向盘，倒车，把车停进两辆车之间。遇到困难时，教练会为您示范。然后把课程排进日历。
 地毯清洗|在地毯上拉动刮板：泡沫带走污垢，颜色重现；按平方米计价，选择上门取件日
 阳台玻璃封窗|用手指推上玻璃：雨被挡在外面，地面变干，灯亮起；输入尺寸即可看到价格
@@ -714,6 +731,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+幼稚園|お子さまの名前を入力すると、木の文字ブロックが並びます。ボールで倒すこともできます。時計を回すと、園での一日が見られます。
 自動車教習所|ハンドルを回してバックし、2台の車の間に駐車してみてください。難しいときは教官がお手本を見せます。そのあと、教習日をカレンダーに入れられます。
 絨毯クリーニング|スクイージーを動かすと泡が汚れを運び、色がよみがえります。平米料金と集荷日も選べます
 ベランダのガラス囲い|指でガラスを閉めると雨は外に残り、床が乾いて明かりが灯ります。寸法を入れると料金がわかります

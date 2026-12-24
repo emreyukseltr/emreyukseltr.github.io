@@ -1,0 +1,6 @@
+// anaokulu: sayfanın ilk resmi (ilk-g/ilk-t.webp) motorun kendi ilk karesidir. node uret/ana_ilk.js [adres]
+const {chromium}=require('playwright'),fs=require('fs'),{execFileSync}=require('child_process');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+for(const [e,w,h,vw,vh] of [['g',1800,1045,1440,900],['t',900,1350,450,900]]){const p=await b.newPage({viewport:{width:vw,height:vh},serviceWorkers:'block',deviceScaleFactor:1});await p.goto((process.argv[2]||'http://localhost:8401')+'/anaokulu');await p.waitForFunction(()=>window.EYB&&document.querySelector("#cm.hzr"));await p.waitForTimeout(600);
+const d=await p.evaluate(([w,h,vw])=>{const c=document.querySelector('#cm'),k=w/vw,g=c.parentNode;Object.assign(g.style,{height:h/k+'px',flex:'none'});return new Promise(r=>setTimeout(()=>{const q=devicePixelRatio;EYB.boy(9,k);r(c.toDataURL('image/png'))},200))},[w,h,vw]);fs.writeFileSync('/tmp/ey/yp/ana/ilk.png',Buffer.from(d.split(',')[1],'base64'));await p.close();
+execFileSync('python3',['-I','-c',`from PIL import Image\nimport os\na=Image.open('/tmp/ey/yp/ana/ilk.png').convert('RGB');f='${__dirname}/../../../media/anaokulu/ilk-${e}.webp';a.save(f,quality=${e=='g'?80:76},method=6);print(a.size,os.path.getsize(f)//1024)`],{stdio:'inherit'})}await b.close()})()
