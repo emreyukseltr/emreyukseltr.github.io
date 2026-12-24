@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Marmorwerkstatt|Wählen Sie den Stein, sehen Sie ihn in der Küche und schieben Sie die Maserung an ihren Platz. Mit Plattenbedarf und Beispielpreis.
 Uhrmacher|Wählen Sie das Problem Ihrer Uhr. Sie öffnet sich Teil für Teil und zeigt, was wir prüfen. Dazu Armbänder zum Ausprobieren, Dauer und Preise.
 Imkerei und Honig|Drei Honigsorten in drei Farben. Gießen Sie den Honig selbst über die Pfannkuchen, wählen Sie Ihr Glas und bestellen Sie per WhatsApp.
 Kindergarten|Geben Sie den Namen Ihres Kindes ein, und Holzbuchstaben reihen sich auf. Danach wirft eine Kugel sie um. Drehen Sie an der Uhr und sehen Sie einen Tag bei uns.
@@ -77,6 +78,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Marmeratelier|Kies de steen, bekijk hem in de keuken en schuif de aders op hun plaats. Met het aantal platen en een voorbeeldprijs.
 Horlogemaker|Kies wat er mis is met uw horloge. Het gaat laag voor laag open en toont het onderdeel dat we nakijken. Met bandjes om te proberen, tijd en prijs.
 Imkerij en honing|Drie soorten honing in drie kleuren. Giet de honing zelf over de pannenkoeken, kies uw pot en bestel via WhatsApp.
 Kleuterschool|Typ de naam van uw kind en houten letterblokken komen op een rij. Gooi ze daarna om met de bal. Draai aan de klok en bekijk een dag op school.
@@ -120,6 +122,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Marbrerie|Choisissez la pierre, voyez-la dans la cuisine et faites glisser les veines à leur place. Avec le nombre de plaques et un prix indicatif.
 Horloger|Choisissez le souci de votre montre : elle s'ouvre pièce par pièce et montre ce que nous vérifions. Bracelets à essayer, délais et prix.
 Apiculteur|Trois miels, trois couleurs. Versez vous-même le miel sur les pancakes, choisissez votre pot et commandez par WhatsApp.
 École maternelle|Écrivez le prénom de votre enfant : les cubes en bois s'alignent, puis une balle les renverse. Tournez l'horloge pour voir une journée à l'école.
@@ -163,6 +166,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Marmolería|Elija la piedra, véala en la cocina y deslice las vetas hasta su sitio. Con el número de planchas y un precio de ejemplo.
 Relojero|Elija qué le pasa a su reloj: se abre pieza a pieza y muestra lo que revisamos. Correas para probar, plazos y precios.
 Apicultor|Tres mieles de tres colores. Vierta usted la miel sobre las tortitas, elija su tarro y haga el pedido por WhatsApp.
 Escuela infantil|Escriba el nombre de su hijo y los bloques de madera se colocan solos. Luego derríbelos con la pelota. Gire el reloj y vea un día en la escuela.
@@ -206,6 +210,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Marmoraria|Escolha a pedra, veja-a na cozinha e deslize os veios para o lugar certo. Com o número de placas e um preço de exemplo.
 Relojoeiro|Escolha o problema do seu relógio: ele abre peça a peça e mostra o que verificamos. Braceletes para experimentar, prazos e preços.
 Apicultor|Três méis, três cores. Verta o mel sobre as panquecas, escolha o seu frasco e encomende pelo WhatsApp.
 Jardim de infância|Escreva o nome da criança e os blocos de madeira alinham-se. Depois derrube-os com a bola. Rode o relógio e veja um dia na escola.
@@ -249,6 +254,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Marmista|Scelga la pietra, la veda in cucina e faccia scorrere le venature al loro posto. Con il numero di lastre e un prezzo di esempio.
 Orologiaio|Scelga il problema del Suo orologio: si apre pezzo per pezzo e mostra cosa controlliamo. Cinturini da provare, tempi e prezzi.
 Apicoltore|Tre mieli, tre colori. Versi il miele sui pancake, scelga il vasetto e ordini su WhatsApp.
 Scuola dell'infanzia|Scrivete il nome del bambino e i cubi di legno si mettono in fila. Poi buttateli giù con la palla. Girate l'orologio e guardate una giornata a scuola.
@@ -292,6 +298,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Zakład kamieniarski|Proszę wybrać kamień, zobaczyć go w kuchni i przesunąć żyłki na miejsce. Z liczbą płyt i przykładową ceną.
 Zegarmistrz|Proszę wybrać, co dolega zegarkowi. Otworzy się część po części i pokaże, co sprawdzamy. Do tego paski do przymierzenia, czas i ceny.
 Pasieka i miód|Trzy miody w trzech kolorach. Proszę samodzielnie polać naleśniki, wybrać słoik i zamówić przez WhatsApp.
 Przedszkole|Proszę wpisać imię dziecka, a drewniane klocki ułożą się w rząd. Potem można je przewrócić piłką. Obrót zegara pokazuje dzień w przedszkolu.
@@ -335,6 +342,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Atelier de marmură|Alegeți piatra, vedeți-o în bucătărie și glisați venele la locul lor. Cu numărul de plăci și un preț orientativ.
 Ceasornicar|Alegeți problema ceasului: se deschide piesă cu piesă și arată ce verificăm. Curele de probat, durată și prețuri.
 Apicultor|Trei sortimente de miere, trei culori. Turnați mierea peste clătite, alegeți borcanul și comandați pe WhatsApp.
 Grădiniță|Scrieți numele copilului și cuburile de lemn se așază la rând. Apoi dărâmați-le cu mingea. Rotiți ceasul și vedeți o zi la grădiniță.
@@ -378,6 +386,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Marmorverkstad|Välj sten, se den i köket och dra ådringen på plats. Med antal skivor och ett exempelpris.
 Urmakare|Välj vad som är fel på klockan. Den öppnas del för del och visar vad vi kontrollerar. Prova armband och se tid och pris.
 Biodlare och honung|Tre sorters honung i tre färger. Häll själv honungen över pannkakorna, välj burk och beställ via WhatsApp.
 Förskola|Skriv barnets namn så ställer träklossarna upp sig. Vält dem sedan med bollen. Vrid på klockan och se en dag på förskolan.
@@ -421,6 +430,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Μαρμαράς|Επιλέξτε πέτρα, δείτε τη στην κουζίνα και σύρετε τα νερά στη θέση τους. Με αριθμό πλακών και ενδεικτική τιμή.
 Ωρολογοποιός|Επιλέξτε τι έχει το ρολόι σας: ανοίγει κομμάτι κομμάτι και δείχνει τι ελέγχουμε. Λουράκια για δοκιμή, χρόνοι και τιμές.
 Μελισσοκόμος|Τρία μέλια, τρία χρώματα. Ρίξτε εσείς το μέλι στις τηγανίτες, διαλέξτε βάζο και παραγγείλετε μέσω WhatsApp.
 Νηπιαγωγείο|Γράψτε το όνομα του παιδιού σας και τα ξύλινα τουβλάκια μπαίνουν στη σειρά. Μετά ρίξτε τα με την μπάλα. Γυρίστε το ρολόι και δείτε μια μέρα στο σχολείο.
@@ -464,6 +474,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Мраморно ателие|Изберете камъка, вижте го в кухнята и плъзнете жилките на мястото им. С броя на плочите и примерна цена.
 Часовникар|Изберете какво му е на часовника: отваря се част по част и показва какво проверяваме. Каишки за проба, срокове и цени.
 Пчелар и мед|Три вида мед в три цвята. Полейте сами палачинките, изберете буркан и поръчайте през WhatsApp.
 Детска градина|Напишете името на детето и дървените кубчета се нареждат. После ги съборете с топката. Завъртете часовника и вижте един ден в градината.
@@ -507,6 +518,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Мармурова майстерня|Виберіть камінь, подивіться на нього в кухні й посуньте прожилки на місце. З кількістю плит і орієнтовною ціною.
 Годинникар|Виберіть, що сталося з годинником: він відкриється деталь за деталлю й покаже, що ми перевіримо. Ремінці на вибір, строки й ціни.
 Пасіка та мед|Три сорти меду трьох кольорів. Полийте млинці самі, виберіть баночку й замовте через WhatsApp.
 Дитячий садок|Введіть ім'я дитини, і дерев'яні кубики стануть у ряд. Потім збийте їх м'ячем. Поверніть годинник і побачите день у садку.
@@ -550,6 +562,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Мраморная мастерская|Выберите камень, посмотрите на него в кухне и сдвиньте прожилки на место. С числом плит и примерной ценой.
 Часовщик|Выберите, что случилось с часами: они раскроются деталь за деталью и покажут, что мы проверим. Ремешки на выбор, сроки и цены.
 Пасека и мёд|Три сорта мёда трёх цветов. Полейте оладьи сами, выберите банку и закажите через WhatsApp.
 Детский сад|Введите имя ребёнка, и деревянные кубики встанут в ряд. Потом сбейте их мячом. Поверните часы и посмотрите день в саду.
@@ -593,6 +606,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Mərmər emalatxanası|Daşı seçin, mətbəxdə görün, damarı barmağınızla yerinə çəkin. Neçə lövhə lazım olduğu və nümunə qiymətlə.
 Saatsaz|Saatınızın problemini seçin: saat hissə-hissə açılır və nəyi yoxladığımızı göstərir. Kəmər seçimi, müddət və qiymətlər.
 Arıçı və bal|Üç bal, üç rəng. Balı pancake üzərinə özünüz tökün, bankanızı seçin və WhatsApp ilə sifariş verin.
 Uşaq bağçası|Uşağınızın adını yazın, taxta hərf kubları düzülsün, sonra topla aşırın. Saatı çevirib bağçada bir günü görün.
@@ -636,6 +650,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+ورشة رخام|اختاروا الحجر وشاهدوه في المطبخ وحرّكوا العروق إلى مكانها. مع عدد الألواح وسعر تقريبي.
 مصلّح ساعات|اختاروا مشكلة ساعتكم فتنفتح قطعة قطعة وتُظهر ما سنفحصه. مع أحزمة لتجربتها والمدة والأسعار.
 منتج عسل|ثلاثة أنواع من العسل بثلاثة ألوان. اسكبوا العسل بأنفسكم على الفطائر، واختاروا العبوة واطلبوا عبر واتساب.
 روضة أطفال|اكتبوا اسم طفلكم فتصطفّ مكعبات الحروف الخشبية، ثم أسقطوها بالكرة. أديروا الساعة لتروا يومًا في الروضة.
@@ -679,6 +694,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+کارگاه سنگ مرمر|سنگ را انتخاب کنید، آن را در آشپزخانه ببینید و رگه‌ها را سر جایشان بکشید. همراه با تعداد اسلب و قیمت نمونه.
 تعمیرکار ساعت|مشکل ساعت خود را انتخاب کنید تا قطعه‌به‌قطعه باز شود و قطعهٔ مورد بررسی را نشان دهد. همراه با بند برای امتحان، زمان و قیمت.
 تولیدکنندهٔ عسل|سه عسل با سه رنگ. عسل را خودتان روی پنکیک بریزید، شیشه را انتخاب کنید و از واتساپ سفارش دهید.
 مهدکودک|نام کودکتان را بنویسید تا مکعب‌های چوبی کنار هم بنشینند، بعد با توپ آن‌ها را بیندازید. ساعت را بچرخانید و یک روز مهد را ببینید.
@@ -722,6 +738,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+大理石工坊|选择石材，在厨房里看效果，用手指把纹路移到合适的位置。还可计算所需板数和参考价格。
 钟表维修|选择手表的问题，手表会逐层打开，显示我们要检查的零件。还可试换表带，查看时间和价格。
 蜂蜜农场|三种蜂蜜，三种颜色。您可以亲手把蜂蜜淋在松饼上，选好罐装后通过 WhatsApp 订购。
 幼儿园|输入孩子的名字，木质字母积木就会排好队，再用球把它们撞倒。转动时钟，看看园里的一天。
@@ -765,6 +782,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+大理石工房|石を選んでキッチンで確かめ、指で模様の位置を合わせられます。必要な枚数と参考価格も計算できます。
 時計修理店|時計の不具合を選ぶと、部品ごとに開いて点検する箇所を示します。ベルトの試着、所要日数と料金も確認できます。
 養蜂園・はちみつ|3種のはちみつ、3つの色。パンケーキにご自分ではちみつをかけ、瓶を選んでWhatsAppで注文できます。
 幼稚園|お子さまの名前を入力すると、木の文字ブロックが並びます。ボールで倒すこともできます。時計を回すと、園での一日が見られます。
