@@ -481,6 +481,8 @@ legend.ph+*{clear:both}
   .pill{padding:10px 15px;font-size:13px}
   .svc{grid-template-columns:minmax(0,1fr) 44px;gap:14px;padding:22px 0}
   .svc-t,.svc-p{display:none}
+  #randevu form,#randevu fieldset{min-width:0;max-width:100%}
+  #randevu form{grid-template-columns:minmax(0,1fr)}
   .svc-tm{display:block}
   .svc-d{display:none}
   .svc[aria-pressed="true"] .svc-d{display:block}
@@ -2483,7 +2485,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   function fitHeader() {
     var h = $('#hdr');
     h.classList.remove('tight');
-    if (h.scrollWidth > h.clientWidth + 1) h.classList.add('tight');
+    if (h.scrollWidth > Math.min(h.clientWidth, document.documentElement.clientWidth) + 1) h.classList.add('tight'); /* taşan sayfada sabit başlık da genişler: ekran genişliğiyle ölç */
     /* Uzun salon adları alttaki büyük yazıdan taşmasın */
     var big = $('.ftr-big');
     big.style.fontSize = '';
@@ -2744,7 +2746,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
     if (Math.abs(window.innerWidth - rw) > 120) { rw = window.innerWidth; }
   });
   lookProgress();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeader);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitHeader); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitHeader); }
   restartQuotes();
   setInterval(function () { renderHours(); renderAvail(); }, 60000);
 
