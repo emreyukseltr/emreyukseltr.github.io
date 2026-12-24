@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Balkonverglasung|Glas mit dem Finger zuschieben: Der Regen bleibt draußen, der Boden trocknet, die Lampe geht an; Maß eingeben, Preis sehen
 Schlüsseldienst|Schlüssel ins aufgeschnittene Schloss schieben, die Stifte heben sich und es dreht; Preis vorab, Standort per WhatsApp
 Videoüberwachung|Ziehen Sie die Kamera durch den Laden: Was sie sieht, wird hell, der tote Winkel bleibt dunkel. Speicherdauer und Preis sehen Sie sofort.
 Kaffeerösterei|Die Bohnen rösten Minute für Minute von Grün zu Schwarz und springen beim Crack. Stoppen Sie, wann Sie möchten, und bestellen Sie genau diese Röstung.
@@ -71,6 +72,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Balkonbeglazing|Schuif het glas dicht: de regen blijft buiten, de vloer droogt, de lamp gaat aan; maat invoeren en prijs zien
 Slotenmaker|Schuif de sleutel in het opengewerkte slot, de pennen komen omhoog en het draait; prijs vooraf, locatie via WhatsApp
 Camerabeveiliging|Sleep de camera door de winkel: wat zij ziet licht op, de dode hoek blijft donker. Bewaartijd en prijs ziet u meteen.
 Koffiebranderij|De bonen branden minuut voor minuut van groen naar zwart en springen bij de crack. Stop wanneer u wilt en vraag om die branding.
@@ -108,6 +110,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Balcon vitré|Fermez les vitres du doigt : la pluie reste dehors, le sol sèche, la lampe s’allume ; entrez vos mesures, voyez le prix
 Serrurier|Glissez la clé dans la serrure en coupe, les goupilles montent et elle tourne ; prix annoncé avant, position par WhatsApp
 Vidéosurveillance|Déplacez la caméra dans le magasin : ce qu’elle voit s’éclaire, l’angle mort reste sombre. La durée d’enregistrement et le prix s’affichent aussitôt.
 Torréfacteur|Les grains passent du vert au noir, minute par minute, et sautent quand ils craquent. Arrêtez au moment voulu et commandez cette torréfaction.
@@ -145,6 +148,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Balcón acristalado|Cierra los cristales con el dedo: la lluvia queda fuera, el suelo se seca y la lámpara se enciende; mide y ve el precio
 Cerrajero|Empuja la llave en la cerradura cortada, los pernos suben y gira; precio por adelantado y ubicación por WhatsApp
 Cámaras de seguridad|Arrastre la cámara por la tienda: lo que ve se ilumina y el punto ciego queda a oscuras. Los días de grabación y el precio aparecen al momento.
 Tostador de café|Los granos pasan del verde al negro minuto a minuto y saltan al crujir. Detenga el tueste cuando quiera y pida ese punto.
@@ -182,6 +186,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Varanda envidraçada|Feche os vidros com o dedo: a chuva fica lá fora, o chão seca e a luz acende; insira a medida e veja o preço
 Chaveiro|Empurre a chave na fechadura em corte, os pinos sobem e ela gira; preço antes, localização pelo WhatsApp
 Câmaras de segurança|Arraste a câmara pela loja: o que ela vê ilumina-se e o ponto cego fica às escuras. O tempo de gravação e o preço aparecem de imediato.
 Torrefação de café|Os grãos passam do verde ao preto, minuto a minuto, e saltam ao estalar. Pare quando quiser e peça essa torra.
@@ -219,6 +224,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Balcone vetrato|Chiudi i vetri con il dito: la pioggia resta fuori, il pavimento si asciuga, la lampada si accende; misura e prezzo subito
 Fabbro|Spingi la chiave nella serratura in sezione, i perni salgono e gira; prezzo prima, posizione su WhatsApp
 Videosorveglianza|Trascini la telecamera nel negozio: ciò che vede si illumina, l’angolo cieco resta buio. Durata delle registrazioni e prezzo compaiono subito.
 Torrefazione|I chicchi passano dal verde al nero minuto dopo minuto e saltano quando scoppiettano. Fermi la tostatura quando vuole e la ordini così.
@@ -256,6 +262,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Zabudowa balkonu|Zasuń szyby palcem: deszcz zostaje na zewnątrz, podłoga schnie, lampa się zapala; podaj wymiar i zobacz cenę
 Ślusarz|Wsuń klucz do przeciętego zamka, zapadki się unoszą i zamek się obraca; cena z góry, lokalizacja przez WhatsApp
 Monitoring wizyjny|Proszę przeciągnąć kamerę po sklepie: to, co widzi, rozjaśnia się, a martwe pole pozostaje ciemne. Czas nagrań i cena pojawiają się od razu.
 Palarnia kawy|Ziarna minuta po minucie przechodzą od zieleni do czerni i podskakują przy pękaniu. Można zatrzymać w dowolnej chwili i zamówić taki stopień.
@@ -293,6 +300,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Închidere de balcon|Închideți sticla cu degetul: ploaia rămâne afară, podeaua se usucă, lampa se aprinde; introduceți mărimea, vedeți prețul
 Lăcătuș|Împingeți cheia în yala secționată, pinii urcă și se rotește; preț dinainte, locația pe WhatsApp
 Supraveghere video|Trageți camera prin magazin: ce vede se luminează, iar unghiul mort rămâne întunecat. Durata înregistrărilor și prețul apar imediat.
 Prăjitorie de cafea|Boabele trec de la verde la negru, minut cu minut, și sar când pocnesc. Opriți când doriți și cereți exact acea prăjire.
@@ -330,6 +338,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Inglasad balkong|Dra igen glaset: regnet stannar ute, golvet torkar, lampan tänds; ange mått och se priset
 Låssmed|Skjut in nyckeln i det uppskurna låset, stiften lyfts och det vrids; pris i förväg, plats via WhatsApp
 Kameraövervakning|Dra kameran genom butiken: det den ser lyses upp, döda vinkeln förblir mörk. Lagringstid och pris visas direkt.
 Kafferosteri|Bönorna rostas minut för minut från grönt till svart och hoppar när de spricker. Stoppa när ni vill och beställ just den rostningen.
@@ -367,6 +376,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Υαλοστάσια μπαλκονιού|Κλείστε τα τζάμια με το δάχτυλο: η βροχή μένει έξω, το πάτωμα στεγνώνει, η λάμπα ανάβει· δώστε μέτρα, δείτε τιμή
 Κλειδαράς|Σπρώξτε το κλειδί στην τομή της κλειδαριάς, οι πείροι ανεβαίνουν και γυρίζει· τιμή από πριν, τοποθεσία στο WhatsApp
 Κάμερες ασφαλείας|Σύρετε την κάμερα μέσα στο κατάστημα: ό,τι βλέπει φωτίζεται, το τυφλό σημείο μένει σκοτεινό. Ο χρόνος εγγραφής και η τιμή εμφανίζονται αμέσως.
 Καβουρδιστήριο καφέ|Οι κόκκοι καβουρδίζονται λεπτό προς λεπτό από πράσινοι σε μαύρους και πηδούν όταν σκάνε. Σταματήστε όποτε θέλετε και ζητήστε αυτό το καβούρδισμα.
@@ -404,6 +414,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Остъкляване на балкони|Затворете стъклата с пръст: дъждът остава навън, подът изсъхва, лампата светва; въведете размер и вижте цената
 Ключар|Пъхнете ключа в разрязаната ключалка, щифтовете се вдигат и тя се завърта; цена предварително, локация в WhatsApp
 Видеонаблюдение|Плъзнете камерата из магазина: каквото вижда, се осветява, а сляпата зона остава тъмна. Срокът на записа и цената се показват веднага.
 Пекарна за кафе|Зърната минават от зелено към черно минута по минута и подскачат при пукането. Спрете, когато пожелаете, и поръчайте това изпичане.
@@ -441,6 +452,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Скління балконів|Зсуньте скло пальцем: дощ лишається надворі, підлога сохне, лампа вмикається; введіть розмір і побачте ціну
 Слюсар із замків|Вставте ключ у замок у розрізі, штифти піднімуться і він повернеться; ціна наперед, локація у WhatsApp
 Відеоспостереження|Перетягніть камеру магазином: те, що вона бачить, освітлюється, а сліпа зона лишається темною. Термін запису й ціну видно одразу.
 Обсмаження кави|Зерна хвилина за хвилиною темнішають від зеленого до чорного й підстрибують, коли тріскають. Зупиніть, коли забажаєте, і замовте саме таке обсмаження.
@@ -478,6 +490,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Остекление балконов|Сдвиньте стёкла пальцем: дождь остаётся снаружи, пол сохнет, загорается лампа; введите размер и узнайте цену
 Вскрытие замков|Вставьте ключ в замок в разрезе, штифты поднимутся и он повернётся; цена заранее, геопозиция в WhatsApp
 Видеонаблюдение|Перетащите камеру по магазину: то, что она видит, освещается, а слепая зона остаётся тёмной. Срок хранения записи и цена видны сразу.
 Обжарка кофе|Зёрна минута за минутой темнеют от зелёного до чёрного и подпрыгивают при треске. Остановите, когда захотите, и закажите именно эту обжарку.
@@ -515,6 +528,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Şüşə balkon|Şüşəni barmağınızla bağlayın: yağış bayırda qalır, döşəmə quruyur, lampa yanır; ölçünü yazın, qiyməti görün
 Çilingər|Açarı kəsilmiş kilidə itələyin, pinlər qalxır və kilid dönür; qiymət əvvəlcədən, məkan WhatsApp ilə
 Təhlükəsizlik kamerası|Kameranı mağazanın içində sürüşdürün: gördüyü yer işıqlanır, kor nöqtə qaranlıq qalır. Yazı müddətini və qiyməti dərhal görün.
 Qəhvə qovurma atelyesi|Dənələr yaşıldan qaraya dəqiqə-dəqiqə qovrulur, çatlayanda sıçrayır. İstədiyiniz anda dayandırın və o qovurmanı sifariş edin.
@@ -552,6 +566,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+زجاج الشرفات|أغلق الزجاج بإصبعك: يبقى المطر في الخارج وتجف الأرضية ويضيء المصباح؛ أدخل القياس لترى السعر
 فني أقفال|ادفع المفتاح في القفل المقطوع فترتفع المسامير ويدور؛ السعر مسبقًا والموقع عبر واتساب
 كاميرات المراقبة|اسحبوا الكاميرا داخل المتجر: ما تراه يُضاء، وتبقى النقطة العمياء مظلمة. تظهر مدة التسجيل والسعر فوراً.
 محمصة قهوة|تتحول الحبوب من الأخضر إلى الأسود دقيقة بعد دقيقة وتقفز عند الطقطقة. أوقفوا التحميص متى شئتم واطلبوا هذه الدرجة.
@@ -589,6 +604,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+شیشه بالکن|شیشه‌ها را با انگشت ببندید: باران بیرون می‌ماند، کف خشک می‌شود و چراغ روشن؛ اندازه را بدهید و قیمت را ببینید
 قفل‌ساز|کلید را در قفل برش‌خورده فرو کنید، پین‌ها بالا می‌روند و می‌چرخد؛ قیمت از پیش و موقعیت با واتساپ
 دوربین مداربسته|دوربین را در فروشگاه بکشید: هر جا را ببیند روشن می‌شود و نقطهٔ کور تاریک می‌ماند. مدت ضبط و قیمت را همان لحظه ببینید.
 رُستری قهوه|دانه‌ها دقیقه‌به‌دقیقه از سبز به سیاه برشته می‌شوند و هنگام ترک خوردن می‌پرند. هر لحظه خواستید متوقف کنید و همان رُست را سفارش دهید.
@@ -626,6 +642,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+阳台玻璃封窗|用手指推上玻璃：雨被挡在外面，地面变干，灯亮起；输入尺寸即可看到价格
 开锁匠|把钥匙推进剖开的锁，弹子升起，锁芯转动；上门前报价，用 WhatsApp 发送位置
 安防监控|在店内拖动摄像头：看得到的地方会亮起，盲区仍是暗的。录像天数和价格立即显示。
 咖啡烘焙坊|咖啡豆一分一分由绿变黑，爆裂时会跳动。随时停下，即可订购这一烘焙度。
@@ -663,6 +680,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+ベランダのガラス囲い|指でガラスを閉めると雨は外に残り、床が乾いて明かりが灯ります。寸法を入れると料金がわかります
 鍵屋|断面の錠に鍵を差し込むとピンが上がって回ります。料金は事前に提示、位置は WhatsApp で送信
 防犯カメラ|店内でカメラをドラッグすると、映る範囲が明るくなり、死角は暗いまま残ります。録画日数と料金もすぐに分かります。
 コーヒー焙煎所|豆が一分ごとに緑から黒へ焼け、はぜると跳ねます。お好きなところで止めて、その焙煎度をご注文いただけます。
