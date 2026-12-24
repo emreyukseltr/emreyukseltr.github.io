@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='mali-musavir oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Steuerberater|Tippen Sie auf eine zerknüllte Rechnung: Sie glättet sich, wird gebucht, und die fällige Umsatzsteuer sinkt.
 Autoglas|Tippen Sie auf die Scheibe, der Stein schlägt ein, und mit jedem Tag Warten wächst der Riss
 Aufzugsfirma|Drücken Sie eine Etage, fahren Sie in echter Geschwindigkeit hoch, und die Tür öffnet sich in einem anderen Gebäude
 Matratzengeschäft|Lassen Sie die Kugel fallen und beobachten Sie das volle Glas daneben
@@ -85,6 +86,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Accountant|Tik op een verfrommelde factuur: hij strijkt glad, gaat de boeken in en de te betalen btw daalt.
 Autoruiten|Tik op de ruit, de steen slaat in en met elke dag wachten groeit de barst
 Liftbedrijf|Druk op een verdieping, reis op echte snelheid mee en de deur opent in een ander gebouw
 Matrassenwinkel|Laat de bal vallen en kijk naar het volle glas ernaast
@@ -136,6 +138,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Expert-comptable|Touchez une facture froissée : elle se défroisse, entre dans les comptes, et la TVA à payer baisse.
 Vitrage automobile|Touchez le pare-brise, la pierre frappe, et la fissure avance à chaque jour d'attente
 Ascensoriste|Appuyez sur un étage, montez à la vitesse réelle et la porte s'ouvre sur un autre immeuble
 Magasin de matelas|Lâchez la boule et observez le verre plein juste à côté
@@ -187,6 +190,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Asesor fiscal|Toque una factura arrugada: se alisa, pasa a los libros y el IVA a pagar baja.
 Lunas de coche|Toque el parabrisas, llega la piedra y la grieta crece con cada día de espera
 Empresa de ascensores|Pulse un piso, suba a velocidad real y la puerta se abre a otro edificio
 Tienda de colchones|Suelte la bola y observe el vaso lleno que está al lado
@@ -238,6 +242,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Contabilista|Toque numa fatura amarrotada: ela alisa-se, entra nos livros e o IVA a pagar desce.
 Vidros de automóvel|Toque no para-brisas, vem a pedra e a fenda cresce a cada dia de espera
 Empresa de elevadores|Carregue num andar, suba à velocidade real e a porta abre noutro edifício
 Loja de colchões|Largue a bola e observe o copo cheio ao lado
@@ -289,6 +294,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Commercialista|Tocchi una fattura stropicciata: si distende, entra nei libri e l’IVA da versare scende.
 Vetri auto|Tocchi il parabrezza, arriva il sasso e la crepa cresce a ogni giorno di attesa
 Ditta di ascensori|Prema un piano, salga a velocità reale e la porta si apre su un altro edificio
 Negozio di materassi|Lasci cadere la palla e guardi il bicchiere pieno accanto
@@ -340,6 +346,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Biuro rachunkowe|Proszę dotknąć zmiętej faktury: wygładza się, trafia do ksiąg, a VAT do zapłaty maleje.
 Szyby samochodowe|Proszę dotknąć szyby, uderzy kamień, a pęknięcie rośnie z każdym dniem czekania
 Firma windowa|Proszę wybrać piętro, wjechać z prawdziwą prędkością i zobaczyć, jak drzwi otwierają się w innym budynku
 Sklep z materacami|Proszę upuścić kulę i obserwować pełną szklankę obok
@@ -391,6 +398,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Contabil|Atingeți o factură mototolită: se netezește, intră în registre, iar TVA-ul de plată scade.
 Parbrize auto|Atingeți parbrizul, vine piatra, iar fisura crește cu fiecare zi de așteptare
 Firmă de ascensoare|Apăsați un etaj, urcați cu viteza reală și ușa se deschide în altă clădire
 Magazin de saltele|Lăsați bila să cadă și priviți paharul plin de alături
@@ -442,6 +450,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Redovisningskonsult|Tryck på en skrynklig faktura: den slätas ut, bokförs och momsen att betala sjunker.
 Bilglas|Tryck på rutan, stenen slår i och sprickan växer för varje dag ni väntar
 Hissfirma|Tryck på en våning, åk upp i verklig hastighet och dörren öppnas mot en annan byggnad
 Madrassbutik|Släpp klotet och se på det fulla glaset bredvid
@@ -493,6 +502,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Λογιστής|Αγγίξτε ένα τσαλακωμένο τιμολόγιο: ισιώνει, περνά στα βιβλία και ο ΦΠΑ προς πληρωμή μειώνεται.
 Κρύσταλλα αυτοκινήτων|Αγγίξτε το παρμπρίζ, έρχεται η πέτρα και η ρωγμή μεγαλώνει κάθε μέρα που περιμένετε
 Εταιρεία ανελκυστήρων|Πατήστε έναν όροφο, ανεβείτε με πραγματική ταχύτητα και η πόρτα ανοίγει σε άλλο κτίριο
 Κατάστημα στρωμάτων|Αφήστε την μπάλα να πέσει και δείτε το γεμάτο ποτήρι δίπλα
@@ -544,6 +554,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Счетоводител|Докоснете смачкана фактура: тя се изглажда, влиза в счетоводството и дължимият ДДС намалява.
 Автостъкла|Докоснете стъклото, идва камъкът и пукнатината расте с всеки ден чакане
 Асансьорна фирма|Натиснете етаж, качете се с истинска скорост и вратата се отваря към друга сграда
 Магазин за матраци|Пуснете топката и гледайте пълната чаша до нея
@@ -595,6 +606,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Бухгалтер|Торкніться зім’ятого рахунка: він розгладиться, потрапить в облік, і ПДВ до сплати зменшиться.
 Автоскло|Торкніться скла, прилетить камінь, і тріщина росте з кожним днем очікування
 Ліфтова компанія|Натисніть поверх, підніміться з реальною швидкістю, і двері відчиняться в іншій будівлі
 Магазин матраців|Киньте кулю й подивіться на повну склянку поруч
@@ -646,6 +658,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Бухгалтер|Коснитесь смятого счёта: он разгладится, попадёт в учёт, и НДС к уплате уменьшится.
 Автостёкла|Коснитесь стекла, прилетит камень, и трещина растёт с каждым днём ожидания
 Лифтовая компания|Нажмите этаж, поднимитесь с настоящей скоростью, и двери откроются в другом здании
 Магазин матрасов|Бросьте шар и посмотрите на полный стакан рядом
@@ -697,6 +710,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Mühasib|Əzik fakturaya toxunun: açılsın, dəftərə işlənsin, ödəniləcək ƏDV azalsın.
 Avtomobil şüşəsi|Şüşəyə toxunun, daş gəlsin, gözlədiyiniz hər gün çat böyüsün
 Lift şirkəti|Mərtəbəni basın, kabin həqiqi sürətlə qalxsın, qapı başqa binaya açılsın
 Döşək mağazası|Topu buraxın, yanındakı dolu stəkana baxın
@@ -748,6 +762,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+محاسب قانوني|المسوا فاتورة مجعّدة: تنبسط وتُقيَّد في الدفاتر، وتنخفض ضريبة القيمة المضافة المستحقة.
 زجاج السيارات|المسوا الزجاج فيصيبه الحجر، ويمتد الشرخ مع كل يوم انتظار
 شركة مصاعد|اضغطوا على طابق واصعدوا بالسرعة الحقيقية، ثم يُفتح الباب على مبنى آخر
 متجر مراتب|أسقطوا الكرة وراقبوا الكأس الممتلئة بجانبها
@@ -799,6 +814,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+مشاور مالیاتی|روی یک فاکتور مچاله بزنید: صاف می‌شود، در دفتر ثبت می‌شود و مالیات قابل پرداخت کم می‌شود.
 شیشهٔ خودرو|شیشه را لمس کنید، سنگ می‌خورد و ترک با هر روز صبر بزرگ‌تر می‌شود
 شرکت آسانسور|طبقه‌ای را بزنید، با سرعت واقعی بالا بروید و در به ساختمان دیگری باز می‌شود
 فروشگاه تشک|توپ را رها کنید و لیوان پر کنارش را ببینید
@@ -850,6 +866,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+会计师|轻触一张揉皱的发票：它会展平、入账，应缴增值税随之减少。
 汽车玻璃|点一下挡风玻璃，石子飞来，多等一天裂纹就长一截
 电梯公司|按下楼层，以真实速度上行，门会在另一栋楼里打开
 床垫店|松开保龄球，看看旁边那杯满满的水
@@ -901,6 +918,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+会計士|しわくちゃの請求書をタップすると、広がって帳簿に記録され、納める付加価値税が減ります。
 自動車ガラス|ガラスに触れると石が当たり、待つ日数だけひびが伸びます
 エレベーター会社|階のボタンを押すと実際の速度で上がり、扉が別の建物へ開きます
 マットレス専門店|ボールを落として、隣の満杯のグラスをご覧ください
