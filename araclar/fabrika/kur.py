@@ -21,13 +21,16 @@ def kur(p):
     s=oku(p);b=json.loads(s['bilgi']);S={}
     e=lambda x:x.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;')
     nz=lambda x:re.sub(r'\s+',' ',x).strip()
+    js_=[0]
     def al(m):
         tr,en=m.group(1),m.group(2)
+        ham=tr
+        if js_[0]:tr,en=tr.replace("\\'","'"),en.replace("\\'","'")   # JS içindeki \' kaçışı sözlüğe girmesin
         if tr=='ALT':
             n,ne=en.split('||') if '||' in en else (en,en)
             S[nz(n)]=nz(ne);return f'<footer class="ey-son"><div class="kap"><b class="logo" data-ad>{e(b["ad"])}</b><p data-il>{e(b["il"])}</p><div class="im"><span>{n}</span><a href="/">Tasarım &amp; geliştirme: EY Studios</a></div></div></footer>'
-        k=H_.unescape(re.sub(r'<[^>]+>','',nz(tr)));assert S.get(k,nz(en))==nz(en) or not en,(p,k,S.get(k),en);S[k]=nz(en);return tr
-    css=s['css'];html=PAR.sub(al,s['html']);js=PAR.sub(al,s.get('js',''))
+        k=H_.unescape(re.sub(r'<[^>]+>','',nz(tr)));assert S.get(k,nz(en))==nz(en) or not en,(p,k,S.get(k),en);S[k]=nz(en);return ham
+    css=s['css'];html=PAR.sub(al,s['html']);js_[0]=1;js=PAR.sub(al,s.get('js',''))
     js=re.sub(r'/\*@(\w+)\*/',lambda m:open(B+'motor/'+m.group(1)+'.js',encoding='utf-8').read().strip(),js)
     js=re.sub(r'/\*%([\w.]+)%\*/(?:\{\}|\d+)',lambda m:open(B+f's/{p}.{m.group(1)}',encoding='utf-8').read().strip(),js)   # /*%veri.json%*/{} -> s/<sayfa>.veri.json
     foto.yap(p,s.get('foto',''))

@@ -81,7 +81,7 @@ eyOrnek({"Çelik kirişleri uzayıp giden boş fabrika salonu": "Empty factory h
 "Tutarlar yaklaşık ve brüttür. Yol, yemek gibi düzenli ödemeler de hesaba katılır.": "Amounts are approximate and gross. Regular extras such as travel and meals also count.",
 "Bordrolar": "Payslips",
 "Ücretin yattığı hesabın dökümü": "Bank statement showing your wages",
-"e-Devlet\\'ten SGK hizmet dökümü": "Social security record from e-Devlet",
+"e-Devlet'ten SGK hizmet dökümü": "Social security record from e-Devlet",
 "Çıkış bildirimi ya da ihtarname": "Dismissal notice or formal warning",
 "İşle ilgili mesaj ve e-postalar": "Messages and emails about work",
 "Hepsi hazır.": "All ready.",

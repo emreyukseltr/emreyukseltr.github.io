@@ -7,6 +7,8 @@ const {chromium}=require('playwright'),{execFileSync:X}=require('child_process')
 const S={
  kuyumcu:[0,[[.04,.96,'k',0,3000]],{n:120,gercek:1,bek:5000}],
  kule:[0,[[.03,.94,'k',0,5560]],{n:132}],
+ asansor:[0,[[.02,.022,'t','#lv button@5']],{n:262,bek:3000}],
+ 'oto-cam':[0,[[.16,.42,'r','#gn',0,14],[.50,.502,'t','#do'],[.58,.582,'t','#do']],{n:250,bek:300}],
  yatak:[0,[[.03,.034,'t','#br'],[.52,.524,'t','#tr input@1']],{n:156,bek:3000}],
  nakis:[0,[[.01,.13,'y','#mt','Nar Usta'],[.76,.764,'t','#km input@1'],[.86,.864,'t','#km input@3'],[.866,.87,'t','#ip input@1']],{n:215,bek:300}],
  seramik:[0,[[.01,.011,'t','#frm button@0'],[.16,.25,'s','#cv',.68,.62,.55,.63],[.28,.281,'t','#adm button@1'],[.36,.361,'t','#srl label@1'],[.45,.451,'t','#adm button@2']],{n:240,bek:2500}],

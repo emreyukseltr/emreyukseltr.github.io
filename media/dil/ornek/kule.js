@@ -90,7 +90,6 @@ eyOrnek({"Bölümler": "Sections",
 "Satıldı": "Sold",
 "Boş": "Available",
 "Aynı hattaki en yakın boş daire": "Nearest available flat in this line",
-"Bu daireyi WhatsApp\\'tan sorun": "Ask about this flat on WhatsApp",
 "Bu bir örnek sitedir.": "This is a sample site.",
 "Tasarım & geliştirme: EY Studios": "Design & development: EY Studios",
 "Kıvrım Kule · Konut projesi, 28 kat, 84 daire": "Kıvrım Kule · Residential tower, 28 floors, 84 flats"},[["^(\\d+) sa (\\d+) dk$", "$1 h $2 min"], ["^(\\d+) sa$", "$1 h"], ["^(\\d+)\\. kat, (.+)$", "Floor $1, $2"], ["^Seçtiğiniz daire: (\\d+)\\. kat, (.+)$", "Your flat: floor $1, $2"], ["^(\\d+),(\\d) m²$", "$1.$2 m²"], ["^(\\d+),(\\d) m$", "$1.$2 m"]]);

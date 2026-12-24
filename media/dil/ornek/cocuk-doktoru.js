@@ -53,7 +53,7 @@ eyOrnek({"Beyaz basamakta oturan, elinde balon ipi tutan çocuk": "Child sitting
 "Beyaz şeridin altında kaldı.": "Below the white band.",
 "Beyaz şeridin üstünde kaldı.": "Above the white band.",
 "Önce ölçümü tekrarlayın. Sonuç aynıysa birlikte bakalım.": "Measure again first. If it is the same, let us look at it together.",
-"Beyaz şeridin içinde. Aynı yaştaki 100 çocuktan 94\\'ü bu aralıktadır.": "Inside the white band, where 94 in 100 children of this age are.",
+"Beyaz şeridin içinde. Aynı yaştaki 100 çocuktan 94'ü bu aralıktadır.": "Inside the white band, where 94 in 100 children of this age are.",
 "Kız çocukları için boy eğrisi": "Height chart for girls",
 "Erkek çocukları için boy eğrisi": "Height chart for boys",
 "Bu ölçümü sil": "Delete this measurement",
@@ -73,7 +73,7 @@ eyOrnek({"Beyaz basamakta oturan, elinde balon ipi tutan çocuk": "Child sitting
 "Okula hazırlık": "Getting ready for school",
 "5 yaş sonrası": "After 5",
 "Yılda bir kontrol yeter.": "One check-up a year is enough.",
-"Çocuğun adını yazın.": "Enter the child\\'s name.",
+"Çocuğun adını yazın.": "Enter the child's name.",
 "Bu bir örnek sitedir.": "This is a sample site.",
 "Tasarım & geliştirme: EY Studios": "Design & development: EY Studios",
 "Dr. Ece Yalın · Çocuk doktoru": "Dr. Ece Yalın · Children's doctor"},[["^Aynı yaştaki 100 (kızın|erkeğin) yaklaşık (\\d+) tanesinden uzun\\.$", "Taller than about $2 in 100 children of the same age and sex."], ["^(\\d+) yaş (\\d+) ay$", "$1 yr $2 mo"], ["^(\\d+) yaş$", "$1 yr"], ["^(\\d+) ay$", "$1 mo"], ["^(\\d+) yaş( \\d+ ay)?, ([\\d,]+ cm)$", "$1 yr, $3"]]);

@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,8 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Autoglas|Tippen Sie auf die Scheibe, der Stein schlägt ein, und mit jedem Tag Warten wächst der Riss
+Aufzugsfirma|Drücken Sie eine Etage, fahren Sie in echter Geschwindigkeit hoch, und die Tür öffnet sich in einem anderen Gebäude
 Matratzengeschäft|Lassen Sie die Kugel fallen und beobachten Sie das volle Glas daneben
 Stickerei und Arbeitskleidung|Der getippte Name wird vor Ihren Augen in den Stoff gestickt
 Keramikatelier|Formen Sie den Ton auf der Scheibe mit dem Finger, glasieren und brennen Sie ihn, und wählen Sie Ihren Kurstag.
@@ -83,6 +85,8 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Autoruiten|Tik op de ruit, de steen slaat in en met elke dag wachten groeit de barst
+Liftbedrijf|Druk op een verdieping, reis op echte snelheid mee en de deur opent in een ander gebouw
 Matrassenwinkel|Laat de bal vallen en kijk naar het volle glas ernaast
 Borduurwerk en werkkleding|De naam die u typt wordt voor uw ogen in de stof geborduurd
 Keramiekatelier|Vorm de klei op de draaischijf met uw vinger, glazuur en bak hem, en kies uw lesdag.
@@ -132,6 +136,8 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Vitrage automobile|Touchez le pare-brise, la pierre frappe, et la fissure avance à chaque jour d'attente
+Ascensoriste|Appuyez sur un étage, montez à la vitesse réelle et la porte s'ouvre sur un autre immeuble
 Magasin de matelas|Lâchez la boule et observez le verre plein juste à côté
 Broderie et vêtements de travail|Le nom que vous tapez est brodé sous vos yeux
 Atelier de céramique|Façonnez l'argile du doigt sur le tour, émaillez-la, cuisez-la, puis choisissez votre jour de cours.
@@ -181,6 +187,8 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Lunas de coche|Toque el parabrisas, llega la piedra y la grieta crece con cada día de espera
+Empresa de ascensores|Pulse un piso, suba a velocidad real y la puerta se abre a otro edificio
 Tienda de colchones|Suelte la bola y observe el vaso lleno que está al lado
 Bordado y ropa de trabajo|El nombre que escribe se borda ante sus ojos
 Taller de cerámica|Dé forma a la arcilla en el torno con el dedo, esmáltela, hornéela y elija el día de su clase.
@@ -230,6 +238,8 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Vidros de automóvel|Toque no para-brisas, vem a pedra e a fenda cresce a cada dia de espera
+Empresa de elevadores|Carregue num andar, suba à velocidade real e a porta abre noutro edifício
 Loja de colchões|Largue a bola e observe o copo cheio ao lado
 Bordados e roupa de trabalho|O nome que escreve é bordado diante dos seus olhos
 Ateliê de cerâmica|Molde o barro na roda com o dedo, vidre-o, leve-o ao forno e escolha o dia da sua aula.
@@ -279,6 +289,8 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Vetri auto|Tocchi il parabrezza, arriva il sasso e la crepa cresce a ogni giorno di attesa
+Ditta di ascensori|Prema un piano, salga a velocità reale e la porta si apre su un altro edificio
 Negozio di materassi|Lasci cadere la palla e guardi il bicchiere pieno accanto
 Ricamo e abbigliamento da lavoro|Il nome che scrive viene ricamato sotto i suoi occhi
 Laboratorio di ceramica|Modelli l'argilla sul tornio con un dito, la smalti, la cuocia e scelga il giorno della lezione.
@@ -328,6 +340,8 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Szyby samochodowe|Proszę dotknąć szyby, uderzy kamień, a pęknięcie rośnie z każdym dniem czekania
+Firma windowa|Proszę wybrać piętro, wjechać z prawdziwą prędkością i zobaczyć, jak drzwi otwierają się w innym budynku
 Sklep z materacami|Proszę upuścić kulę i obserwować pełną szklankę obok
 Haft i odzież robocza|Wpisana nazwa zostaje wyhaftowana na Państwa oczach
 Pracownia ceramiki|Proszę uformować glinę palcem na kole, poszkliwić ją, wypalić i wybrać dzień zajęć.
@@ -377,6 +391,8 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Parbrize auto|Atingeți parbrizul, vine piatra, iar fisura crește cu fiecare zi de așteptare
+Firmă de ascensoare|Apăsați un etaj, urcați cu viteza reală și ușa se deschide în altă clădire
 Magazin de saltele|Lăsați bila să cadă și priviți paharul plin de alături
 Broderie și haine de lucru|Numele scris este brodat sub ochii dumneavoastră
 Atelier de ceramică|Modelați lutul pe roată cu degetul, smălțuiți-l, ardeți-l și alegeți ziua cursului.
@@ -426,6 +442,8 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Bilglas|Tryck på rutan, stenen slår i och sprickan växer för varje dag ni väntar
+Hissfirma|Tryck på en våning, åk upp i verklig hastighet och dörren öppnas mot en annan byggnad
 Madrassbutik|Släpp klotet och se på det fulla glaset bredvid
 Brodyr och arbetskläder|Namnet du skriver broderas på tyget framför dina ögon
 Keramikverkstad|Forma leran på drejskivan med fingret, glasera och bränn den och välj sedan kursdag.
@@ -475,6 +493,8 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Κρύσταλλα αυτοκινήτων|Αγγίξτε το παρμπρίζ, έρχεται η πέτρα και η ρωγμή μεγαλώνει κάθε μέρα που περιμένετε
+Εταιρεία ανελκυστήρων|Πατήστε έναν όροφο, ανεβείτε με πραγματική ταχύτητα και η πόρτα ανοίγει σε άλλο κτίριο
 Κατάστημα στρωμάτων|Αφήστε την μπάλα να πέσει και δείτε το γεμάτο ποτήρι δίπλα
 Κέντημα και ρούχα εργασίας|Το όνομα που γράφετε κεντιέται μπροστά στα μάτια σας
 Εργαστήρι κεραμικής|Πλάστε τον πηλό στον τροχό με το δάχτυλο, γυαλώστε τον, ψήστε τον και διαλέξτε ημέρα μαθήματος.
@@ -524,6 +544,8 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Автостъкла|Докоснете стъклото, идва камъкът и пукнатината расте с всеки ден чакане
+Асансьорна фирма|Натиснете етаж, качете се с истинска скорост и вратата се отваря към друга сграда
 Магазин за матраци|Пуснете топката и гледайте пълната чаша до нея
 Бродерия и работно облекло|Името, което напишете, се бродира пред очите Ви
 Керамично ателие|Оформете глината на колелото с пръст, глазирайте я, изпечете я и изберете ден за урок.
@@ -573,6 +595,8 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Автоскло|Торкніться скла, прилетить камінь, і тріщина росте з кожним днем очікування
+Ліфтова компанія|Натисніть поверх, підніміться з реальною швидкістю, і двері відчиняться в іншій будівлі
 Магазин матраців|Киньте кулю й подивіться на повну склянку поруч
 Вишивка та робочий одяг|Введена назва вишивається на тканині у Вас на очах
 Керамічна майстерня|Сформуйте глину на крузі пальцем, вкрийте поливою, випаліть і оберіть день заняття.
@@ -622,6 +646,8 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Автостёкла|Коснитесь стекла, прилетит камень, и трещина растёт с каждым днём ожидания
+Лифтовая компания|Нажмите этаж, поднимитесь с настоящей скоростью, и двери откроются в другом здании
 Магазин матрасов|Бросьте шар и посмотрите на полный стакан рядом
 Вышивка и рабочая одежда|Введённое имя вышивается на ткани у Вас на глазах
 Керамическая мастерская|Придайте глине форму на круге пальцем, покройте глазурью, обожгите и выберите день занятия.
@@ -671,6 +697,8 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Avtomobil şüşəsi|Şüşəyə toxunun, daş gəlsin, gözlədiyiniz hər gün çat böyüsün
+Lift şirkəti|Mərtəbəni basın, kabin həqiqi sürətlə qalxsın, qapı başqa binaya açılsın
 Döşək mağazası|Topu buraxın, yanındakı dolu stəkana baxın
 Tikmə və iş geyimi|Yazdığınız ad gözünüzün önündə parçaya tikilir
 Keramika emalatxanası|Çarxdakı gilə barmağınızla forma verin, şirləyin, bişirin və dərs gününüzü seçin.
@@ -720,6 +748,8 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+زجاج السيارات|المسوا الزجاج فيصيبه الحجر، ويمتد الشرخ مع كل يوم انتظار
+شركة مصاعد|اضغطوا على طابق واصعدوا بالسرعة الحقيقية، ثم يُفتح الباب على مبنى آخر
 متجر مراتب|أسقطوا الكرة وراقبوا الكأس الممتلئة بجانبها
 تطريز وملابس عمل|الاسم الذي تكتبونه يُطرَّز على القماش أمام أعينكم
 ورشة خزف|شكّلوا الطين على الدولاب بإصبعكم، ثم زجّجوه واحرقوه واختاروا يوم الدرس.
@@ -769,6 +799,8 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+شیشهٔ خودرو|شیشه را لمس کنید، سنگ می‌خورد و ترک با هر روز صبر بزرگ‌تر می‌شود
+شرکت آسانسور|طبقه‌ای را بزنید، با سرعت واقعی بالا بروید و در به ساختمان دیگری باز می‌شود
 فروشگاه تشک|توپ را رها کنید و لیوان پر کنارش را ببینید
 گلدوزی و لباس کار|نامی که می‌نویسید جلوی چشمتان روی پارچه گلدوزی می‌شود
 کارگاه سفال|گل را روی چرخ با انگشت شکل دهید، لعاب بزنید، در کوره بپزید و روز کلاس را انتخاب کنید.
@@ -818,6 +850,8 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+汽车玻璃|点一下挡风玻璃，石子飞来，多等一天裂纹就长一截
+电梯公司|按下楼层，以真实速度上行，门会在另一栋楼里打开
 床垫店|松开保龄球，看看旁边那杯满满的水
 刺绣与工作服|您输入的名字会在眼前绣到布料上
 陶艺工作室|用手指在转盘上塑形，上釉、烧制，再选择上课日期。
@@ -867,6 +901,8 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+自動車ガラス|ガラスに触れると石が当たり、待つ日数だけひびが伸びます
+エレベーター会社|階のボタンを押すと実際の速度で上がり、扉が別の建物へ開きます
 マットレス専門店|ボールを落として、隣の満杯のグラスをご覧ください
 刺繍・作業着|入力した名前が目の前で生地に刺繍されます
 陶芸工房|ろくろの上の土を指で形づくり、釉薬をかけて焼き、レッスンの日を選べます。
