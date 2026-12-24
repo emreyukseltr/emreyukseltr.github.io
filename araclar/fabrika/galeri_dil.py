@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Videoüberwachung|Ziehen Sie die Kamera durch den Laden: Was sie sieht, wird hell, der tote Winkel bleibt dunkel. Speicherdauer und Preis sehen Sie sofort.
 Kaffeerösterei|Die Bohnen rösten Minute für Minute von Grün zu Schwarz und springen beim Crack. Stoppen Sie, wann Sie möchten, und bestellen Sie genau diese Röstung.
 Parkettgeschäft|Tippen Sie auf den Boden, und das Parkett wird von dort Diele für Diele verlegt. Raummaße eingeben, Paketzahl ablesen.
 Hochzeitsfotografie|Tippen Sie auf ein Gesicht und drehen Sie den Objektivring, der Hintergrund zerfließt zu Licht. Dazu die goldene Stunde Ihres Tages.
@@ -69,6 +70,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Camerabeveiliging|Sleep de camera door de winkel: wat zij ziet licht op, de dode hoek blijft donker. Bewaartijd en prijs ziet u meteen.
 Koffiebranderij|De bonen branden minuut voor minuut van groen naar zwart en springen bij de crack. Stop wanneer u wilt en vraag om die branding.
 Parketwinkel|Tik op de vloer en het parket wordt vanaf daar plank voor plank gelegd. Vul de maten in en zie hoeveel pakken u nodig hebt.
 Trouwfotograaf|Tik op een gezicht en draai aan de lensring, de achtergrond smelt tot licht. Met het gouden uur van uw dag.
@@ -104,6 +106,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Vidéosurveillance|Déplacez la caméra dans le magasin : ce qu’elle voit s’éclaire, l’angle mort reste sombre. La durée d’enregistrement et le prix s’affichent aussitôt.
 Torréfacteur|Les grains passent du vert au noir, minute par minute, et sautent quand ils craquent. Arrêtez au moment voulu et commandez cette torréfaction.
 Magasin de parquet|Touchez le sol du salon et le parquet se pose lame par lame à partir de là. Entrez les dimensions, le nombre de paquets s’affiche.
 Photographe de mariage|Touchez un visage et tournez la bague de l’objectif, l’arrière-plan fond en lumière. Avec l’heure dorée du jour choisi.
@@ -139,6 +142,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Cámaras de seguridad|Arrastre la cámara por la tienda: lo que ve se ilumina y el punto ciego queda a oscuras. Los días de grabación y el precio aparecen al momento.
 Tostador de café|Los granos pasan del verde al negro minuto a minuto y saltan al crujir. Detenga el tueste cuando quiera y pida ese punto.
 Tienda de parquet|Toque el suelo del salón y el parquet se coloca tabla a tabla desde ese punto. Indique las medidas y verá cuántos paquetes necesita.
 Fotógrafo de bodas|Toque un rostro y gire el anillo del objetivo: el fondo se deshace en luz. Con la hora dorada del día elegido.
@@ -174,6 +178,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Câmaras de segurança|Arraste a câmara pela loja: o que ela vê ilumina-se e o ponto cego fica às escuras. O tempo de gravação e o preço aparecem de imediato.
 Torrefação de café|Os grãos passam do verde ao preto, minuto a minuto, e saltam ao estalar. Pare quando quiser e peça essa torra.
 Loja de pavimentos|Toque no chão da sala e o parquet é colocado tábua a tábua a partir daí. Indique as medidas e veja quantas embalagens precisa.
 Fotógrafo de casamentos|Toque num rosto e rode o anel da objetiva: o fundo desfaz-se em luz. Com a hora dourada do dia escolhido.
@@ -209,6 +214,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Videosorveglianza|Trascini la telecamera nel negozio: ciò che vede si illumina, l’angolo cieco resta buio. Durata delle registrazioni e prezzo compaiono subito.
 Torrefazione|I chicchi passano dal verde al nero minuto dopo minuto e saltano quando scoppiettano. Fermi la tostatura quando vuole e la ordini così.
 Negozio di parquet|Tocchi il pavimento e il parquet si posa asse dopo asse da quel punto. Inserisca le misure e vedrà quanti pacchi servono.
 Fotografo di matrimoni|Toccate un volto e girate la ghiera dell’obiettivo: lo sfondo si scioglie in luce. Con l’ora d’oro del giorno scelto.
@@ -244,6 +250,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Monitoring wizyjny|Proszę przeciągnąć kamerę po sklepie: to, co widzi, rozjaśnia się, a martwe pole pozostaje ciemne. Czas nagrań i cena pojawiają się od razu.
 Palarnia kawy|Ziarna minuta po minucie przechodzą od zieleni do czerni i podskakują przy pękaniu. Można zatrzymać w dowolnej chwili i zamówić taki stopień.
 Sklep z parkietami|Proszę dotknąć podłogi, a parkiet ułoży się od tego miejsca deska po desce. Po podaniu wymiarów widać liczbę paczek.
 Fotograf ślubny|Proszę dotknąć twarzy i obrócić pierścień obiektywu, tło rozpłynie się w światło. Jest też złota godzina wybranego dnia.
@@ -279,6 +286,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Supraveghere video|Trageți camera prin magazin: ce vede se luminează, iar unghiul mort rămâne întunecat. Durata înregistrărilor și prețul apar imediat.
 Prăjitorie de cafea|Boabele trec de la verde la negru, minut cu minut, și sar când pocnesc. Opriți când doriți și cereți exact acea prăjire.
 Magazin de parchet|Atingeți podeaua și parchetul se montează de acolo, scândură cu scândură. Introduceți dimensiunile și aflați câte pachete vă trebuie.
 Fotograf de nuntă|Atingeți un chip și rotiți inelul obiectivului, iar fundalul se topește în lumină. Cu ora de aur a zilei alese.
@@ -314,6 +322,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Kameraövervakning|Dra kameran genom butiken: det den ser lyses upp, döda vinkeln förblir mörk. Lagringstid och pris visas direkt.
 Kafferosteri|Bönorna rostas minut för minut från grönt till svart och hoppar när de spricker. Stoppa när ni vill och beställ just den rostningen.
 Parkettbutik|Tryck på golvet så läggs parketten bräda för bräda därifrån. Ange rummets mått och se hur många paket som behövs.
 Bröllopsfotograf|Tryck på ett ansikte och vrid på objektivringen, så smälter bakgrunden till ljus. Med den gyllene timmen för vald dag.
@@ -349,6 +358,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Κάμερες ασφαλείας|Σύρετε την κάμερα μέσα στο κατάστημα: ό,τι βλέπει φωτίζεται, το τυφλό σημείο μένει σκοτεινό. Ο χρόνος εγγραφής και η τιμή εμφανίζονται αμέσως.
 Καβουρδιστήριο καφέ|Οι κόκκοι καβουρδίζονται λεπτό προς λεπτό από πράσινοι σε μαύρους και πηδούν όταν σκάνε. Σταματήστε όποτε θέλετε και ζητήστε αυτό το καβούρδισμα.
 Κατάστημα παρκέ|Αγγίξτε το πάτωμα και το παρκέ στρώνεται από εκεί, σανίδα σανίδα. Δώστε τις διαστάσεις και δείτε πόσα πακέτα χρειάζεστε.
 Φωτογράφος γάμου|Αγγίξτε ένα πρόσωπο και γυρίστε το δαχτυλίδι του φακού, το φόντο λιώνει σε φως. Με τη χρυσή ώρα της ημέρας σας.
@@ -384,6 +394,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Видеонаблюдение|Плъзнете камерата из магазина: каквото вижда, се осветява, а сляпата зона остава тъмна. Срокът на записа и цената се показват веднага.
 Пекарна за кафе|Зърната минават от зелено към черно минута по минута и подскачат при пукането. Спрете, когато пожелаете, и поръчайте това изпичане.
 Магазин за паркет|Докоснете пода и паркетът се реди оттам дъска по дъска. Въведете размерите и ще видите колко пакета са нужни.
 Сватбен фотограф|Докоснете лице и завъртете пръстена на обектива, фонът се разтапя в светлина. Със златния час за избрания ден.
@@ -419,6 +430,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Відеоспостереження|Перетягніть камеру магазином: те, що вона бачить, освітлюється, а сліпа зона лишається темною. Термін запису й ціну видно одразу.
 Обсмаження кави|Зерна хвилина за хвилиною темнішають від зеленого до чорного й підстрибують, коли тріскають. Зупиніть, коли забажаєте, і замовте саме таке обсмаження.
 Магазин паркету|Торкніться підлоги, і паркет ляже від цього місця дошка за дошкою. Вкажіть розміри кімнати й дізнайтеся кількість упаковок.
 Весільний фотограф|Торкніться обличчя й поверніть кільце об’єктива, і тло розтане у світло. Є й золота година обраного дня.
@@ -454,6 +466,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Видеонаблюдение|Перетащите камеру по магазину: то, что она видит, освещается, а слепая зона остаётся тёмной. Срок хранения записи и цена видны сразу.
 Обжарка кофе|Зёрна минута за минутой темнеют от зелёного до чёрного и подпрыгивают при треске. Остановите, когда захотите, и закажите именно эту обжарку.
 Магазин паркета|Коснитесь пола, и паркет ляжет от этой точки доска за доской. Укажите размеры комнаты и узнайте число упаковок.
 Свадебный фотограф|Коснитесь лица и поверните кольцо объектива, и фон растает в свет. Есть и золотой час выбранного дня.
@@ -489,6 +502,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Təhlükəsizlik kamerası|Kameranı mağazanın içində sürüşdürün: gördüyü yer işıqlanır, kor nöqtə qaranlıq qalır. Yazı müddətini və qiyməti dərhal görün.
 Qəhvə qovurma atelyesi|Dənələr yaşıldan qaraya dəqiqə-dəqiqə qovrulur, çatlayanda sıçrayır. İstədiyiniz anda dayandırın və o qovurmanı sifariş edin.
 Parket mağazası|Döşəməyə toxunun, parket toxunduğunuz yerdən taxta-taxta döşənsin. Otağın ölçüsünü yazın, paket sayı çıxsın.
 Toy fotoqrafı|Üzə toxunun, obyektivin halqasını çevirin, arxa plan işığa dönsün. Seçdiyiniz günün qızıl saatı da görünür.
@@ -524,6 +538,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+كاميرات المراقبة|اسحبوا الكاميرا داخل المتجر: ما تراه يُضاء، وتبقى النقطة العمياء مظلمة. تظهر مدة التسجيل والسعر فوراً.
 محمصة قهوة|تتحول الحبوب من الأخضر إلى الأسود دقيقة بعد دقيقة وتقفز عند الطقطقة. أوقفوا التحميص متى شئتم واطلبوا هذه الدرجة.
 متجر باركيه|المسوا أرضية الصالة فيُركَّب الباركيه لوحًا بعد لوح من موضع اللمس. أدخلوا مقاس الغرفة ليظهر عدد العبوات.
 مصوّر أعراس|المسوا وجهًا وأديروا حلقة العدسة فتذوب الخلفية في الضوء، مع الساعة الذهبية لليوم الذي تختارونه.
@@ -559,6 +574,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+دوربین مداربسته|دوربین را در فروشگاه بکشید: هر جا را ببیند روشن می‌شود و نقطهٔ کور تاریک می‌ماند. مدت ضبط و قیمت را همان لحظه ببینید.
 رُستری قهوه|دانه‌ها دقیقه‌به‌دقیقه از سبز به سیاه برشته می‌شوند و هنگام ترک خوردن می‌پرند. هر لحظه خواستید متوقف کنید و همان رُست را سفارش دهید.
 فروشگاه پارکت|کف سالن را لمس کنید تا پارکت از همان نقطه تخته‌تخته چیده شود. اندازهٔ اتاق را وارد کنید تا تعداد بسته‌ها مشخص شود.
 عکاس عروسی|روی یک چهره بزنید و حلقهٔ لنز را بچرخانید تا پس‌زمینه در نور حل شود؛ همراه با ساعت طلایی روز انتخابی شما.
@@ -594,6 +610,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+安防监控|在店内拖动摄像头：看得到的地方会亮起，盲区仍是暗的。录像天数和价格立即显示。
 咖啡烘焙坊|咖啡豆一分一分由绿变黑，爆裂时会跳动。随时停下，即可订购这一烘焙度。
 木地板店|轻触客厅地面，地板便从该处一块块铺开。输入房间尺寸，即可得出所需包数。
 婚礼摄影师|轻点一张脸，转动镜头光圈环，背景便化成光斑。还能查看所选日期的黄金时刻。
@@ -629,6 +646,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+防犯カメラ|店内でカメラをドラッグすると、映る範囲が明るくなり、死角は暗いまま残ります。録画日数と料金もすぐに分かります。
 コーヒー焙煎所|豆が一分ごとに緑から黒へ焼け、はぜると跳ねます。お好きなところで止めて、その焙煎度をご注文いただけます。
 フローリング専門店|床に触れると、その場所からフローリングが一枚ずつ張られていきます。部屋の寸法を入れると必要な箱数がわかります。
 ウェディングフォトグラファー|顔をタップしてレンズのリングを回すと、背景が光に溶けます。選んだ日のゴールデンアワーもわかります。

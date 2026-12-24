@@ -1,0 +1,7 @@
+// guvenlik-kamerasi: sayfanın ilk resmi (ust-ilk.webp) motorun kendi ilk karesidir. node uret/guvenlik_kamerasi_ilk.js [adres]
+const {chromium}=require('playwright'),fs=require('fs'),{execFileSync}=require('child_process');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:2300,height:1500},serviceWorkers:'block',reducedMotion:'reduce'});
+await p.goto((process.argv[2]||'http://localhost:8401')+'/guvenlik-kamerasi');await p.waitForFunction(()=>window.EYG&&EYG.O());await p.waitForTimeout(1200);
+const d=await p.evaluate(()=>{const c=document.querySelector('#tv');window.devicePixelRatio=1;const q=document.querySelector('#pl');q.parentNode.style.display='block';q.style.cssText='width:1390px;max-width:none;height:1060px';EYG.O().oranla();return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(c.toDataURL('image/png')))))});
+fs.writeFileSync('/tmp/ey/yp/market/ilk.png',Buffer.from(d.split(',')[1],'base64'));await b.close();
+execFileSync('python3',['-I','-c',"from PIL import Image\na=Image.open('/tmp/ey/yp/market/ilk.png').convert('RGBA');print(a.size);M='"+__dirname+"/../../../media/guvenlik-kamerasi/';a.resize((1390,1060),Image.LANCZOS).save(M+'ust-ilk.webp',quality=76,method=6,alpha_quality=90);a.resize((780,595),Image.LANCZOS).save(M+'ust-ilk-m.webp',quality=70,method=6,alpha_quality=90)"],{stdio:'inherit'})})()
