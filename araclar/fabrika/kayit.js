@@ -7,6 +7,7 @@ const {chromium}=require('playwright'),{execFileSync:X}=require('child_process')
 const S={
  kuyumcu:[0,[[.04,.96,'k',0,3000]],{n:120,gercek:1,bek:5000}],
  kule:[0,[[.03,.94,'k',0,5560]],{n:132}],
+ seramik:[0,[[.01,.011,'t','#frm button@0'],[.16,.25,'s','#cv',.68,.62,.55,.63],[.28,.281,'t','#adm button@1'],[.36,.361,'t','#srl label@1'],[.45,.451,'t','#adm button@2']],{n:240,bek:2500}],
  tabela:[0,[[.03,.24,'r','#gn',0,100],[.36,.361,'t','#sek button@1'],[.42,.421,'t','#tp label@2'],[.47,.471,'t','#sek button@2'],[.52,.521,'t','#rn label@5'],[.66,.661,'t','#rn label@4'],[.76,.761,'t','#sek button@1'],[.82,.821,'t','#tp label@1'],[.86,.861,'t','#sek button@2'],[.9,.901,'t','#rn label@2']],{n:150,bek:2500}],
  matbaa:[0,[[.03,.50,'r','#kt',0,100],[.55,.551,'t','#sek button@2'],[.60,.601,'t','#kr label@2'],[.68,.681,'t','#sek button@3'],[.73,.731,'t','#rn label@5'],[.82,.821,'t','#ds label@3']],{n:150,bek:2500}],
  mermer:[0,[[.08,.22,'s','#shn',.62,.62,.28,.68],[.28,.29,'t','#sec label@3'],[.54,.55,'t','#sec label@2'],[.74,.741,'t','#dv']],{n:140,bek:1800}],
