@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='balon-turu mali-musavir oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='dalis-okulu balon-turu mali-musavir oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Tauchschule|Das Lot nach unten ziehen: Mit der Tiefe verschwindet das Rot. Wo die Lampe hinleuchtet, kehren die Farben zurück.
 Ballonfahrten|Brenner gedrückt halten: Der Ballon steigt über die Feenkamine und die Sonne geht auf. Datum wählen, und die Zeiten für diesen Morgen erscheinen.
 Steuerberater|Tippen Sie auf eine zerknüllte Rechnung: Sie glättet sich, wird gebucht, und die fällige Umsatzsteuer sinkt.
 Autoglas|Tippen Sie auf die Scheibe, der Stein schlägt ein, und mit jedem Tag Warten wächst der Riss
@@ -87,6 +88,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Duikschool|Trek het lood omlaag: met de diepte verdwijnt het rood. Waar de lamp schijnt, komen de kleuren terug.
 Ballonvaarten|Houd de brander ingedrukt: de ballon stijgt boven de feeënschoorstenen en de zon komt op. Kies een datum en u ziet de tijden van die ochtend.
 Accountant|Tik op een verfrommelde factuur: hij strijkt glad, gaat de boeken in en de te betalen btw daalt.
 Autoruiten|Tik op de ruit, de steen slaat in en met elke dag wachten groeit de barst
@@ -140,6 +142,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+École de plongée|Tirez le plomb vers le bas : le rouge disparaît avec la profondeur. Là où la lampe éclaire, les couleurs reviennent.
 Vols en montgolfière|Maintenez le brûleur allumé : la montgolfière s’élève au-dessus des cheminées de fées et le soleil se lève. Choisissez une date pour voir les horaires de ce matin-là.
 Expert-comptable|Touchez une facture froissée : elle se défroisse, entre dans les comptes, et la TVA à payer baisse.
 Vitrage automobile|Touchez le pare-brise, la pierre frappe, et la fissure avance à chaque jour d'attente
@@ -193,6 +196,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Escuela de buceo|Baje la plomada: el rojo desaparece con la profundidad. Donde alumbra la linterna, vuelven los colores.
 Vuelos en globo|Mantenga encendido el quemador: el globo sube sobre las chimeneas de hadas y sale el sol. Elija una fecha y verá los horarios de esa mañana.
 Asesor fiscal|Toque una factura arrugada: se alisa, pasa a los libros y el IVA a pagar baja.
 Lunas de coche|Toque el parabrisas, llega la piedra y la grieta crece con cada día de espera
@@ -246,6 +250,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Escola de mergulho|Puxe o prumo para baixo: o vermelho desaparece com a profundidade. Onde a lanterna ilumina, as cores voltam.
 Voos de balão|Mantenha o queimador aceso: o balão sobe sobre as chaminés de fadas e o sol nasce. Escolha uma data para ver os horários dessa manhã.
 Contabilista|Toque numa fatura amarrotada: ela alisa-se, entra nos livros e o IVA a pagar desce.
 Vidros de automóvel|Toque no para-brisas, vem a pedra e a fenda cresce a cada dia de espera
@@ -299,6 +304,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Scuola di immersione|Tiri giù lo scandaglio: con la profondità il rosso scompare. Dove arriva la torcia, i colori tornano.
 Voli in mongolfiera|Tenga acceso il bruciatore: la mongolfiera sale sopra i camini delle fate e sorge il sole. Scelga una data per vedere gli orari di quella mattina.
 Commercialista|Tocchi una fattura stropicciata: si distende, entra nei libri e l’IVA da versare scende.
 Vetri auto|Tocchi il parabrezza, arriva il sasso e la crepa cresce a ogni giorno di attesa
@@ -352,6 +358,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Szkoła nurkowania|Proszę pociągnąć ciężarek w dół: z głębokością znika czerwień. Tam, gdzie świeci latarka, kolory wracają.
 Loty balonem|Proszę przytrzymać palnik: balon wznosi się nad skalnymi kominami i wschodzi słońce. Po wyborze daty widać godziny tego poranka.
 Biuro rachunkowe|Proszę dotknąć zmiętej faktury: wygładza się, trafia do ksiąg, a VAT do zapłaty maleje.
 Szyby samochodowe|Proszę dotknąć szyby, uderzy kamień, a pęknięcie rośnie z każdym dniem czekania
@@ -405,6 +412,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Școală de scufundări|Trageți greutatea în jos: roșul dispare odată cu adâncimea. Unde luminează lanterna, culorile revin.
 Zboruri cu balonul|Țineți arzătorul aprins: balonul urcă deasupra hornurilor de piatră și răsare soarele. Alegeți o dată și vedeți orele din acea dimineață.
 Contabil|Atingeți o factură mototolită: se netezește, intră în registre, iar TVA-ul de plată scade.
 Parbrize auto|Atingeți parbrizul, vine piatra, iar fisura crește cu fiecare zi de așteptare
@@ -458,6 +466,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Dykskola|Dra ner lodet: det röda försvinner med djupet. Där lampan lyser kommer färgerna tillbaka.
 Ballongflygningar|Håll brännaren tänd: ballongen stiger över klippskorstenarna och solen går upp. Välj ett datum så visas tiderna för den morgonen.
 Redovisningskonsult|Tryck på en skrynklig faktura: den slätas ut, bokförs och momsen att betala sjunker.
 Bilglas|Tryck på rutan, stenen slår i och sprickan växer för varje dag ni väntar
@@ -511,6 +520,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Σχολή καταδύσεων|Τραβήξτε το βαρίδι προς τα κάτω: το κόκκινο χάνεται με το βάθος. Όπου πέφτει ο φακός, τα χρώματα επιστρέφουν.
 Πτήσεις με αερόστατο|Κρατήστε αναμμένο τον καυστήρα: το αερόστατο ανεβαίνει πάνω από τις καμινάδες των νεράιδων και ο ήλιος ανατέλλει. Διαλέξτε ημερομηνία για να δείτε τις ώρες εκείνου του πρωινού.
 Λογιστής|Αγγίξτε ένα τσαλακωμένο τιμολόγιο: ισιώνει, περνά στα βιβλία και ο ΦΠΑ προς πληρωμή μειώνεται.
 Κρύσταλλα αυτοκινήτων|Αγγίξτε το παρμπρίζ, έρχεται η πέτρα και η ρωγμή μεγαλώνει κάθε μέρα που περιμένετε
@@ -564,6 +574,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Школа по гмуркане|Издърпайте тежестта надолу: с дълбочината червеното изчезва. Където светне фенерът, цветовете се връщат.
 Полети с балон|Задръжте горелката: балонът се издига над скалните комини и слънцето изгрява. Изберете дата и ще видите часовете за тази сутрин.
 Счетоводител|Докоснете смачкана фактура: тя се изглажда, влиза в счетоводството и дължимият ДДС намалява.
 Автостъкла|Докоснете стъклото, идва камъкът и пукнатината расте с всеки ден чакане
@@ -617,6 +628,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Школа дайвінгу|Потягніть грузило вниз: з глибиною зникає червоний. Там, куди світить ліхтар, кольори повертаються.
 Польоти на повітряній кулі|Утримуйте пальник: куля піднімається над скельними стовпами, і сходить сонце. Оберіть дату, щоб побачити розклад того ранку.
 Бухгалтер|Торкніться зім’ятого рахунка: він розгладиться, потрапить в облік, і ПДВ до сплати зменшиться.
 Автоскло|Торкніться скла, прилетить камінь, і тріщина росте з кожним днем очікування
@@ -670,6 +682,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Школа дайвинга|Потяните грузило вниз: с глубиной исчезает красный. Там, куда светит фонарь, цвета возвращаются.
 Полёты на воздушном шаре|Удерживайте горелку: шар поднимается над каменными столбами, и восходит солнце. Выберите дату, чтобы увидеть расписание того утра.
 Бухгалтер|Коснитесь смятого счёта: он разгладится, попадёт в учёт, и НДС к уплате уменьшится.
 Автостёкла|Коснитесь стекла, прилетит камень, и трещина растёт с каждым днём ожидания
@@ -723,6 +736,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Dalğıc məktəbi|Qurğuşunu aşağı çəkin: dərinlik artdıqca qırmızı itir. Fənərin düşdüyü yerdə rənglər qayıdır.
 Hava şarı uçuşları|Alovu basıb saxlayın: şar pəri bacalarının üzərindən yüksəlir və günəş doğur. Tarixi seçin, həmin səhərin saatlarını görün.
 Mühasib|Əzik fakturaya toxunun: açılsın, dəftərə işlənsin, ödəniləcək ƏDV azalsın.
 Avtomobil şüşəsi|Şüşəyə toxunun, daş gəlsin, gözlədiyiniz hər gün çat böyüsün
@@ -776,6 +790,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+مدرسة غوص|اسحبوا الثقل إلى الأسفل فيختفي اللون الأحمر مع العمق، وحيث يصل ضوء المصباح تعود الألوان.
 رحلات المنطاد|اضغطوا باستمرار لإشعال الشعلة: يرتفع المنطاد فوق مداخن الجنيات وتشرق الشمس. اختاروا يومًا لتظهر مواعيد ذلك الصباح.
 محاسب قانوني|المسوا فاتورة مجعّدة: تنبسط وتُقيَّد في الدفاتر، وتنخفض ضريبة القيمة المضافة المستحقة.
 زجاج السيارات|المسوا الزجاج فيصيبه الحجر، ويمتد الشرخ مع كل يوم انتظار
@@ -829,6 +844,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+مدرسه غواصی|وزنه را پایین بکشید؛ با عمق بیشتر، رنگ قرمز محو می‌شود. هرجا نور چراغ بیفتد، رنگ‌ها برمی‌گردند.
 پرواز با بالن|مشعل را نگه دارید تا بالن از فراز دودکش‌های پری بالا برود و خورشید طلوع کند. تاریخ را انتخاب کنید تا ساعت‌های آن صبح را ببینید.
 مشاور مالیاتی|روی یک فاکتور مچاله بزنید: صاف می‌شود، در دفتر ثبت می‌شود و مالیات قابل پرداخت کم می‌شود.
 شیشهٔ خودرو|شیشه را لمس کنید، سنگ می‌خورد و ترک با هر روز صبر بزرگ‌تر می‌شود
@@ -882,6 +898,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+潜水学校|把铅锤往下拉，红色会随着深度消失。手电照到的地方，颜色又会回来。
 热气球飞行|按住点燃燃烧器，热气球从仙人烟囱上空升起，太阳随之出现。选择日期即可查看当天清晨的时间安排。
 会计师|轻触一张揉皱的发票：它会展平、入账，应缴增值税随之减少。
 汽车玻璃|点一下挡风玻璃，石子飞来，多等一天裂纹就长一截
@@ -935,6 +952,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+ダイビングスクール|おもりを下へ引くと、深くなるにつれて赤が消えていきます。ライトを当てた所だけ、色が戻ります。
 熱気球フライト|バーナーを押し続けると、気球が妖精の煙突の上へ昇り、朝日が昇ります。日付を選ぶと、その朝の予定時刻が表示されます。
 会計士|しわくちゃの請求書をタップすると、広がって帳簿に記録され、納める付加価値税が減ります。
 自動車ガラス|ガラスに触れると石が当たり、待つ日数だけひびが伸びます
