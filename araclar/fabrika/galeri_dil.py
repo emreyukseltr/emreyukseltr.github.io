@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Schilder und Leuchtreklame|Geben Sie den Namen Ihres Geschäfts ein und sehen Sie ihn an einer echten Fassade, bei Tag und beleuchtet am Abend.
 Druckerei und Verpackung|Falten Sie Ihren Versandkarton am Bildschirm, geben Sie die Maße ein und drucken Sie Name oder Logo darauf. Mit Beispielpreis je Stückzahl.
 Marmorwerkstatt|Wählen Sie den Stein, sehen Sie ihn in der Küche und schieben Sie die Maserung an ihren Platz. Mit Plattenbedarf und Beispielpreis.
 Uhrmacher|Wählen Sie das Problem Ihrer Uhr. Sie öffnet sich Teil für Teil und zeigt, was wir prüfen. Dazu Armbänder zum Ausprobieren, Dauer und Preise.
@@ -79,6 +80,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Reclameborden|Typ de naam van uw zaak en zie die op een echte gevel, overdag en 's avonds verlicht.
 Drukkerij en verpakking|Vouw uw verzenddoos op het scherm, kies de maat en druk uw naam of logo erop. Met voorbeeldprijs per aantal.
 Marmeratelier|Kies de steen, bekijk hem in de keuken en schuif de aders op hun plaats. Met het aantal platen en een voorbeeldprijs.
 Horlogemaker|Kies wat er mis is met uw horloge. Het gaat laag voor laag open en toont het onderdeel dat we nakijken. Met bandjes om te proberen, tijd en prijs.
@@ -124,6 +126,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Enseignes|Saisissez le nom de votre boutique et voyez-le sur une vraie façade, de jour comme éclairé le soir.
 Imprimerie et emballage|Pliez votre boîte d'expédition à l'écran, donnez ses dimensions et imprimez votre nom ou logo. Prix indicatif selon la quantité.
 Marbrerie|Choisissez la pierre, voyez-la dans la cuisine et faites glisser les veines à leur place. Avec le nombre de plaques et un prix indicatif.
 Horloger|Choisissez le souci de votre montre : elle s'ouvre pièce par pièce et montre ce que nous vérifions. Bracelets à essayer, délais et prix.
@@ -169,6 +172,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Rótulos|Escriba el nombre de su tienda y véalo en una fachada real, de día e iluminado de noche.
 Imprenta y embalaje|Pliegue su caja de envío en pantalla, elija la medida e imprima su nombre o logotipo. Con precio de ejemplo según la cantidad.
 Marmolería|Elija la piedra, véala en la cocina y deslice las vetas hasta su sitio. Con el número de planchas y un precio de ejemplo.
 Relojero|Elija qué le pasa a su reloj: se abre pieza a pieza y muestra lo que revisamos. Correas para probar, plazos y precios.
@@ -214,6 +218,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Letreiros|Escreva o nome da sua loja e veja-o numa fachada real, de dia e iluminado à noite.
 Gráfica e embalagem|Dobre a sua caixa de envio no ecrã, escolha a medida e imprima o seu nome ou logótipo. Com preço de exemplo por quantidade.
 Marmoraria|Escolha a pedra, veja-a na cozinha e deslize os veios para o lugar certo. Com o número de placas e um preço de exemplo.
 Relojoeiro|Escolha o problema do seu relógio: ele abre peça a peça e mostra o que verificamos. Braceletes para experimentar, prazos e preços.
@@ -259,6 +264,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Insegne|Scriva il nome del Suo negozio e lo veda su una facciata vera, di giorno e illuminato la sera.
 Tipografia e imballaggi|Pieghi la Sua scatola di spedizione sullo schermo, scelga le misure e stampi nome o logo. Con prezzo di esempio per quantità.
 Marmista|Scelga la pietra, la veda in cucina e faccia scorrere le venature al loro posto. Con il numero di lastre e un prezzo di esempio.
 Orologiaio|Scelga il problema del Suo orologio: si apre pezzo per pezzo e mostra cosa controlliamo. Cinturini da provare, tempi e prezzi.
@@ -304,6 +310,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Szyldy i reklamy świetlne|Proszę wpisać nazwę sklepu i zobaczyć ją na prawdziwej fasadzie, w dzień i podświetloną wieczorem.
 Drukarnia i opakowania|Proszę złożyć karton wysyłkowy na ekranie, podać wymiary i nadrukować nazwę lub logo. Z przykładową ceną dla nakładu.
 Zakład kamieniarski|Proszę wybrać kamień, zobaczyć go w kuchni i przesunąć żyłki na miejsce. Z liczbą płyt i przykładową ceną.
 Zegarmistrz|Proszę wybrać, co dolega zegarkowi. Otworzy się część po części i pokaże, co sprawdzamy. Do tego paski do przymierzenia, czas i ceny.
@@ -349,6 +356,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Firme luminoase|Scrieți numele magazinului și vedeți-l pe o fațadă reală, ziua și luminat seara.
 Tipografie și ambalaje|Pliați cutia de expediere pe ecran, alegeți dimensiunea și imprimați numele sau sigla. Cu preț orientativ după cantitate.
 Atelier de marmură|Alegeți piatra, vedeți-o în bucătărie și glisați venele la locul lor. Cu numărul de plăci și un preț orientativ.
 Ceasornicar|Alegeți problema ceasului: se deschide piesă cu piesă și arată ce verificăm. Curele de probat, durată și prețuri.
@@ -394,6 +402,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Skyltar|Skriv butikens namn och se det på en riktig fasad, på dagen och upplyst på kvällen.
 Tryckeri och förpackning|Vik er fraktlåda på skärmen, välj mått och tryck ert namn eller er logotyp. Med exempelpris per antal.
 Marmorverkstad|Välj sten, se den i köket och dra ådringen på plats. Med antal skivor och ett exempelpris.
 Urmakare|Välj vad som är fel på klockan. Den öppnas del för del och visar vad vi kontrollerar. Prova armband och se tid och pris.
@@ -439,6 +448,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Επιγραφές|Γράψτε το όνομα του καταστήματός σας και δείτε το σε πραγματική πρόσοψη, τη μέρα και φωτισμένο το βράδυ.
 Τυπογραφείο και συσκευασία|Διπλώστε το κουτί αποστολής στην οθόνη, δώστε διαστάσεις και τυπώστε το όνομα ή το λογότυπό σας. Με ενδεικτική τιμή ανά ποσότητα.
 Μαρμαράς|Επιλέξτε πέτρα, δείτε τη στην κουζίνα και σύρετε τα νερά στη θέση τους. Με αριθμό πλακών και ενδεικτική τιμή.
 Ωρολογοποιός|Επιλέξτε τι έχει το ρολόι σας: ανοίγει κομμάτι κομμάτι και δείχνει τι ελέγχουμε. Λουράκια για δοκιμή, χρόνοι και τιμές.
@@ -484,6 +494,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Рекламни табели|Напишете името на магазина си и го вижте на истинска фасада, денем и осветено вечер.
 Печатница и опаковки|Сгънете кутията за доставка на екрана, задайте размера и отпечатайте името или логото си. С примерна цена според броя.
 Мраморно ателие|Изберете камъка, вижте го в кухнята и плъзнете жилките на мястото им. С броя на плочите и примерна цена.
 Часовникар|Изберете какво му е на часовника: отваря се част по част и показва какво проверяваме. Каишки за проба, срокове и цени.
@@ -529,6 +540,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Вивіски|Введіть назву свого магазину й подивіться на неї на справжньому фасаді, вдень і з підсвіткою ввечері.
 Друкарня та пакування|Складіть коробку для відправлень на екрані, задайте розмір і надрукуйте назву чи логотип. З орієнтовною ціною за кількістю.
 Мармурова майстерня|Виберіть камінь, подивіться на нього в кухні й посуньте прожилки на місце. З кількістю плит і орієнтовною ціною.
 Годинникар|Виберіть, що сталося з годинником: він відкриється деталь за деталлю й покаже, що ми перевіримо. Ремінці на вибір, строки й ціни.
@@ -574,6 +586,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Вывески|Введите название магазина и посмотрите на него на настоящем фасаде, днём и с подсветкой вечером.
 Типография и упаковка|Сложите коробку для отправки на экране, задайте размер и нанесите название или логотип. С примерной ценой по тиражу.
 Мраморная мастерская|Выберите камень, посмотрите на него в кухне и сдвиньте прожилки на место. С числом плит и примерной ценой.
 Часовщик|Выберите, что случилось с часами: они раскроются деталь за деталью и покажут, что мы проверим. Ремешки на выбор, сроки и цены.
@@ -619,6 +632,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Lövhə ustası|Dükanınızın adını yazın, onu əsl fasadda gündüz və axşam işıqlı görün.
 Mətbəə və qablaşdırma|Kargo qutunuzu ekranda qatlayın, ölçüsünü verin, adınızı və ya loqonuzu çap edin. Saya görə nümunə qiymətlə.
 Mərmər emalatxanası|Daşı seçin, mətbəxdə görün, damarı barmağınızla yerinə çəkin. Neçə lövhə lazım olduğu və nümunə qiymətlə.
 Saatsaz|Saatınızın problemini seçin: saat hissə-hissə açılır və nəyi yoxladığımızı göstərir. Kəmər seçimi, müddət və qiymətlər.
@@ -664,6 +678,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+لافتات المحلات|اكتبوا اسم متجركم وشاهدوه على واجهة حقيقية نهارًا ومضاءً في المساء.
 مطبعة وتغليف|اطووا علبة الشحن على الشاشة وحدّدوا قياسها واطبعوا اسمكم أو شعاركم عليها. مع سعر تقريبي حسب الكمية.
 ورشة رخام|اختاروا الحجر وشاهدوه في المطبخ وحرّكوا العروق إلى مكانها. مع عدد الألواح وسعر تقريبي.
 مصلّح ساعات|اختاروا مشكلة ساعتكم فتنفتح قطعة قطعة وتُظهر ما سنفحصه. مع أحزمة لتجربتها والمدة والأسعار.
@@ -709,6 +724,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+تابلوسازی|نام فروشگاه خود را بنویسید و آن را روی نمای واقعی در روز و روشن در شب ببینید.
 چاپخانه و بسته‌بندی|جعبهٔ ارسال را روی صفحه تا کنید، اندازه بدهید و نام یا لوگوی خود را روی آن چاپ کنید. همراه با قیمت نمونه بر اساس تعداد.
 کارگاه سنگ مرمر|سنگ را انتخاب کنید، آن را در آشپزخانه ببینید و رگه‌ها را سر جایشان بکشید. همراه با تعداد اسلب و قیمت نمونه.
 تعمیرکار ساعت|مشکل ساعت خود را انتخاب کنید تا قطعه‌به‌قطعه باز شود و قطعهٔ مورد بررسی را نشان دهد. همراه با بند برای امتحان، زمان و قیمت.
@@ -754,6 +770,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+招牌制作|输入您的店名，看看它在真实门面上白天和夜晚亮灯的样子。
 印刷与包装|在屏幕上折好快递盒，设定尺寸，印上您的名称或标志。并按数量显示参考价格。
 大理石工坊|选择石材，在厨房里看效果，用手指把纹路移到合适的位置。还可计算所需板数和参考价格。
 钟表维修|选择手表的问题，手表会逐层打开，显示我们要检查的零件。还可试换表带，查看时间和价格。
@@ -799,6 +816,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+看板製作|店名を入力すると、実際の店先での昼の姿と夜に光る姿を確認できます。
 印刷・パッケージ|画面上で発送用の箱を折り、寸法を決め、店名やロゴを印刷できます。数量ごとの参考価格も表示します。
 大理石工房|石を選んでキッチンで確かめ、指で模様の位置を合わせられます。必要な枚数と参考価格も計算できます。
 時計修理店|時計の不具合を選ぶと、部品ごとに開いて点検する箇所を示します。ベルトの試着、所要日数と料金も確認できます。
