@@ -22,6 +22,11 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Ağır Uyku · Kayseri</title>
 <meta name="description" content="Yedi kiloluk topu yatağa bırakın, yanındaki dolu bardağa bakın. Açık yay, paket yay, visko ve lateks yatağı ekranda deneyin, kilonuza göre öneri alın.">
+<!-- ey-og: bağlantı paylaşılınca görünen başlık, açıklama ve resim -->
+<meta property="og:type" content="website"><meta property="og:site_name" content="EY Studios"><meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://eystudios.com.tr/yatak"><meta property="og:title" content="Yatak mağazası için örnek site"><meta property="og:description" content="Topu yatağa bırakın, yanındaki dolu bardağa bakın. Dört yatak, ekranda denenir.">
+<meta property="og:image" content="https://eystudios.com.tr/media/paylas/yatak.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Yatak mağazası için örnek site"><meta name="twitter:card" content="summary_large_image">
+<!-- /ey-og -->
 <meta name="theme-color" content="#A3978F">
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
@@ -201,15 +206,15 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){gor=e[e
 function sif(){H.fill(0);V.fill(0);B.y=46;B.v=0;B.d=0;g.ax=g.az=g.vx=g.vz=0;g.py=null;g.pv=0;su.h=11.1;su.x=su.z=su.vx=su.vz=su.ta=0;enB=enS=0;mod=1}
 var A={tur:function(a){t=TR[a]||t;sif();uyan();return A},birak:function(kg){sif();if(kg)B.kg=kg;B.d=1;mod=2;son=performance.now();sus=1;uyan()},kaldir:function(){if(mod==2||mod==4){mod=3;B.v=0;son=performance.now();uyan()}},dur:function(s){for(var i=0;i<s/.0026;i++)adim(.0026);uyan()},hal:function(){return{mod:mod,batma:-enB,egim:enS*57.3,dokulen:su.ta,y:B.y,su:su.h}}};
 sif();boyut();setTimeout(function(){o.hazir&&o.hazir()},0);return A}
-var az=matchMedia('(prefers-reduced-motion:reduce)').matches,DK=matchMedia('(max-width:960px),(max-aspect-ratio:1/1)'),YA=matchMedia('(max-height:520px) and (min-width:600px)'),T=null,cv=$('#cv'),son=0,ilk=1,H0={acik:[12.3,13,18],paket:[10,1,0],visko:[7.2,.3,0],lateks:[10.9,6.8,0]};
+var az=matchMedia('(prefers-reduced-motion:reduce)').matches,DK=matchMedia('(max-width:960px),(max-aspect-ratio:1/1)'),YA=matchMedia('(max-height:520px) and (min-width:600px)'),T=null,cv=$('#cv'),son=0,ilk=1,bt=0,H0={acik:[12.3,13,18],paket:[10,1,0],visko:[7.2,.3,0],lateks:[10.9,6.8,0]};
 var TP={acik:['Açık yay','açık yaylı'],paket:['Paket yay','paket yaylı'],visko:['Visko','visko'],lateks:['Lateks','lateks']},tp='acik';
 $('#tr').insertAdjacentHTML('beforeend',Object.keys(TP).map(function(a){return'<label><input type="radio" name="t" value="'+a+'"'+(a==tp?' checked':'')+'>'+TP[a][0]+'</label>'}).join(''));
-function sonuc(h){var d=h.dokulen>.02,e=h.egim,k=d?['Su döküldü.','Sarsıntı öbür tarafa geçiyor. Yanınızdaki dönünce uyanırsınız.']:e>4.5?['Su çalkalandı, dökülmedi.','Diri ve esnek. Sarsıntının bir kısmı geçer.']:tp=='visko'?['Bardak kımıldamadı.','Topun izi yavaşça kapanır, yüzey sizi sarar.']:['Bardak neredeyse kımıldamadı.','Her yay kendi kesesinde, yalnız basılan yer çöker.'];$('#sn').innerHTML='<span><b>'+k[0]+'</b> <span>'+k[1]+'</span></span>'}
-function dugme(){$('#br').innerHTML=son=='acik'&&tp=='acik'?'Paket yayda deneyin':son?'Yeniden bırakın':'Topu bırakın'}
+function sonuc(h){var d=h.dokulen>.02,e=h.egim,k=d?['Su döküldü.','Sarsıntı öbür tarafa geçiyor. Yanınızdaki dönünce uyanırsınız.']:e>4.5?['Su çalkalandı, dökülmedi.','Diri ve esnek. Sarsıntının bir kısmı geçer.']:tp=='visko'?['Bardak kımıldamadı.','Topun izi yavaşça kapanır, yüzey sizi sarar.']:['Bardak neredeyse kımıldamadı.','Her yay kendi kesesinde, yalnız basılan yer çöker.'];k='<span><b>'+k[0]+'</b> <span>'+k[1]+'</span></span>';if(k!=sonuc.k||!$('#sn b')){sonuc.k=k;$('#sn').innerHTML=k}}
+function dugme(){var b=son=='acik'&&tp=='acik'?'Paket yayda deneyin':son?'Yeniden bırakın':'Topu bırakın';if(b!=dugme.b){dugme.b=b;$('#br').innerHTML=b}}
 function sec(a){tp=a;$('#tr input[value='+a+']').checked=true;if(T)T.tur(a);son=0;dugme();$('#sn').innerHTML='<span>Bardak ağzına kadar dolu. Top hazır.</span>'}
-function birak(){son=tp;ilk=0;if(!T){sonuc({egim:H0[tp][1],dokulen:H0[tp][2]});dugme();return}T.birak(7);if(az){T.dur(tp=='acik'?2.6:1.4);sonuc(T.hal());dugme()}else $('#sn').innerHTML='<span>Düşüyor…</span>'}
+function birak(){son=tp;ilk=0;if(!T){sonuc({egim:H0[tp][1],dokulen:H0[tp][2]});dugme();return}bt=performance.now();T.birak(7);if(az){T.dur(tp=='acik'?2.6:1.4);sonuc(T.hal());dugme()}else $('#sn').innerHTML='<span>Düşüyor…</span>'}
 function cer(w,h){if(YA.matches)return[.56,.66,130,30,.4];if(!DK.matches)return[w/h>1.5?.69:.66,.67,w/h>1.5?130:112,40,.42];/* dar ekran: bardak alttaki kutunun hemen üstünde dursun */var e=w<600?66:92,y=$('.alt').offsetTop;return[w<600?.5:.6,(y-10.5*w/e)/h,e,30,.46]}
-T=yatakKur({tuval:cv,az:az,cerceve:cer,olmadi:function(){T=null;cv.classList.remove('hzr')},degis:function(h){if((h.mod==4||h.mod==2&&h.y<14&&(h.dokulen>.02))&&son)sonuc(h);if(h.mod==4)dugme()},hazir:function(){T.tur(tp);setTimeout(function(){cv.classList.add('hzr');if(!window.EYTAM&&!az)setTimeout(function(){if(ilk&&T)birak()},1000)},80)}});window.EYY=T;sec(tp);
+T=yatakKur({tuval:cv,az:az,cerceve:cer,olmadi:function(){T=null;cv.classList.remove('hzr')},degis:function(h){if((h.mod==4||h.mod==2&&h.y<14&&(h.dokulen>.02||performance.now()-bt>1300))&&son){sonuc(h);dugme()}},hazir:function(){T.tur(tp);setTimeout(function(){cv.classList.add('hzr');if(!window.EYTAM&&!az)setTimeout(function(){if(ilk&&T)birak()},1000)},80)}});window.EYY=T;sec(tp);
 $('#tr').onchange=function(e){sec(e.target.value);clearTimeout(son._);setTimeout(birak,az?0:420)};
 $('#br').onclick=function(){if(son=='acik'&&tp=='acik')sec('paket');else if(T)T.tur(tp);setTimeout(birak,az?0:380)};cv.onclick=function(){if(T){T.tur(tp);setTimeout(birak,az?0:300)}};
 /* öneri */

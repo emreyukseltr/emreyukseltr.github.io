@@ -7,6 +7,7 @@ const {chromium}=require('playwright'),{execFileSync:X}=require('child_process')
 const S={
  kuyumcu:[0,[[.04,.96,'k',0,3000]],{n:120,gercek:1,bek:5000}],
  kule:[0,[[.03,.94,'k',0,5560]],{n:132}],
+ yatak:[0,[[.03,.034,'t','#br'],[.52,.524,'t','#tr input@1']],{n:156,bek:3000}],
  nakis:[0,[[.01,.13,'y','#mt','Nar Usta'],[.76,.764,'t','#km input@1'],[.86,.864,'t','#km input@3'],[.866,.87,'t','#ip input@1']],{n:215,bek:300}],
  seramik:[0,[[.01,.011,'t','#frm button@0'],[.16,.25,'s','#cv',.68,.62,.55,.63],[.28,.281,'t','#adm button@1'],[.36,.361,'t','#srl label@1'],[.45,.451,'t','#adm button@2']],{n:240,bek:2500}],
  tabela:[0,[[.03,.24,'r','#gn',0,100],[.36,.361,'t','#sek button@1'],[.42,.421,'t','#tp label@2'],[.47,.471,'t','#sek button@2'],[.52,.521,'t','#rn label@5'],[.66,.661,'t','#rn label@4'],[.76,.761,'t','#sek button@1'],[.82,.821,'t','#tp label@1'],[.86,.861,'t','#sek button@2'],[.9,.901,'t','#rn label@2']],{n:150,bek:2500}],

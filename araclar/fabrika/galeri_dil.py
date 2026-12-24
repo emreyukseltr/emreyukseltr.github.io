@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Matratzengeschäft|Lassen Sie die Kugel fallen und beobachten Sie das volle Glas daneben
 Stickerei und Arbeitskleidung|Der getippte Name wird vor Ihren Augen in den Stoff gestickt
 Keramikatelier|Formen Sie den Ton auf der Scheibe mit dem Finger, glasieren und brennen Sie ihn, und wählen Sie Ihren Kurstag.
 Schilder und Leuchtreklame|Geben Sie den Namen Ihres Geschäfts ein und sehen Sie ihn an einer echten Fassade, bei Tag und beleuchtet am Abend.
@@ -82,6 +83,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Matrassenwinkel|Laat de bal vallen en kijk naar het volle glas ernaast
 Borduurwerk en werkkleding|De naam die u typt wordt voor uw ogen in de stof geborduurd
 Keramiekatelier|Vorm de klei op de draaischijf met uw vinger, glazuur en bak hem, en kies uw lesdag.
 Reclameborden|Typ de naam van uw zaak en zie die op een echte gevel, overdag en 's avonds verlicht.
@@ -130,6 +132,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Magasin de matelas|Lâchez la boule et observez le verre plein juste à côté
 Broderie et vêtements de travail|Le nom que vous tapez est brodé sous vos yeux
 Atelier de céramique|Façonnez l'argile du doigt sur le tour, émaillez-la, cuisez-la, puis choisissez votre jour de cours.
 Enseignes|Saisissez le nom de votre boutique et voyez-le sur une vraie façade, de jour comme éclairé le soir.
@@ -178,6 +181,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Tienda de colchones|Suelte la bola y observe el vaso lleno que está al lado
 Bordado y ropa de trabajo|El nombre que escribe se borda ante sus ojos
 Taller de cerámica|Dé forma a la arcilla en el torno con el dedo, esmáltela, hornéela y elija el día de su clase.
 Rótulos|Escriba el nombre de su tienda y véalo en una fachada real, de día e iluminado de noche.
@@ -226,6 +230,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Loja de colchões|Largue a bola e observe o copo cheio ao lado
 Bordados e roupa de trabalho|O nome que escreve é bordado diante dos seus olhos
 Ateliê de cerâmica|Molde o barro na roda com o dedo, vidre-o, leve-o ao forno e escolha o dia da sua aula.
 Letreiros|Escreva o nome da sua loja e veja-o numa fachada real, de dia e iluminado à noite.
@@ -274,6 +279,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Negozio di materassi|Lasci cadere la palla e guardi il bicchiere pieno accanto
 Ricamo e abbigliamento da lavoro|Il nome che scrive viene ricamato sotto i suoi occhi
 Laboratorio di ceramica|Modelli l'argilla sul tornio con un dito, la smalti, la cuocia e scelga il giorno della lezione.
 Insegne|Scriva il nome del Suo negozio e lo veda su una facciata vera, di giorno e illuminato la sera.
@@ -322,6 +328,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Sklep z materacami|Proszę upuścić kulę i obserwować pełną szklankę obok
 Haft i odzież robocza|Wpisana nazwa zostaje wyhaftowana na Państwa oczach
 Pracownia ceramiki|Proszę uformować glinę palcem na kole, poszkliwić ją, wypalić i wybrać dzień zajęć.
 Szyldy i reklamy świetlne|Proszę wpisać nazwę sklepu i zobaczyć ją na prawdziwej fasadzie, w dzień i podświetloną wieczorem.
@@ -370,6 +377,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Magazin de saltele|Lăsați bila să cadă și priviți paharul plin de alături
 Broderie și haine de lucru|Numele scris este brodat sub ochii dumneavoastră
 Atelier de ceramică|Modelați lutul pe roată cu degetul, smălțuiți-l, ardeți-l și alegeți ziua cursului.
 Firme luminoase|Scrieți numele magazinului și vedeți-l pe o fațadă reală, ziua și luminat seara.
@@ -418,6 +426,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Madrassbutik|Släpp klotet och se på det fulla glaset bredvid
 Brodyr och arbetskläder|Namnet du skriver broderas på tyget framför dina ögon
 Keramikverkstad|Forma leran på drejskivan med fingret, glasera och bränn den och välj sedan kursdag.
 Skyltar|Skriv butikens namn och se det på en riktig fasad, på dagen och upplyst på kvällen.
@@ -466,6 +475,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Κατάστημα στρωμάτων|Αφήστε την μπάλα να πέσει και δείτε το γεμάτο ποτήρι δίπλα
 Κέντημα και ρούχα εργασίας|Το όνομα που γράφετε κεντιέται μπροστά στα μάτια σας
 Εργαστήρι κεραμικής|Πλάστε τον πηλό στον τροχό με το δάχτυλο, γυαλώστε τον, ψήστε τον και διαλέξτε ημέρα μαθήματος.
 Επιγραφές|Γράψτε το όνομα του καταστήματός σας και δείτε το σε πραγματική πρόσοψη, τη μέρα και φωτισμένο το βράδυ.
@@ -514,6 +524,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Магазин за матраци|Пуснете топката и гледайте пълната чаша до нея
 Бродерия и работно облекло|Името, което напишете, се бродира пред очите Ви
 Керамично ателие|Оформете глината на колелото с пръст, глазирайте я, изпечете я и изберете ден за урок.
 Рекламни табели|Напишете името на магазина си и го вижте на истинска фасада, денем и осветено вечер.
@@ -562,6 +573,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Магазин матраців|Киньте кулю й подивіться на повну склянку поруч
 Вишивка та робочий одяг|Введена назва вишивається на тканині у Вас на очах
 Керамічна майстерня|Сформуйте глину на крузі пальцем, вкрийте поливою, випаліть і оберіть день заняття.
 Вивіски|Введіть назву свого магазину й подивіться на неї на справжньому фасаді, вдень і з підсвіткою ввечері.
@@ -610,6 +622,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Магазин матрасов|Бросьте шар и посмотрите на полный стакан рядом
 Вышивка и рабочая одежда|Введённое имя вышивается на ткани у Вас на глазах
 Керамическая мастерская|Придайте глине форму на круге пальцем, покройте глазурью, обожгите и выберите день занятия.
 Вывески|Введите название магазина и посмотрите на него на настоящем фасаде, днём и с подсветкой вечером.
@@ -658,6 +671,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Döşək mağazası|Topu buraxın, yanındakı dolu stəkana baxın
 Tikmə və iş geyimi|Yazdığınız ad gözünüzün önündə parçaya tikilir
 Keramika emalatxanası|Çarxdakı gilə barmağınızla forma verin, şirləyin, bişirin və dərs gününüzü seçin.
 Lövhə ustası|Dükanınızın adını yazın, onu əsl fasadda gündüz və axşam işıqlı görün.
@@ -706,6 +720,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+متجر مراتب|أسقطوا الكرة وراقبوا الكأس الممتلئة بجانبها
 تطريز وملابس عمل|الاسم الذي تكتبونه يُطرَّز على القماش أمام أعينكم
 ورشة خزف|شكّلوا الطين على الدولاب بإصبعكم، ثم زجّجوه واحرقوه واختاروا يوم الدرس.
 لافتات المحلات|اكتبوا اسم متجركم وشاهدوه على واجهة حقيقية نهارًا ومضاءً في المساء.
@@ -754,6 +769,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+فروشگاه تشک|توپ را رها کنید و لیوان پر کنارش را ببینید
 گلدوزی و لباس کار|نامی که می‌نویسید جلوی چشمتان روی پارچه گلدوزی می‌شود
 کارگاه سفال|گل را روی چرخ با انگشت شکل دهید، لعاب بزنید، در کوره بپزید و روز کلاس را انتخاب کنید.
 تابلوسازی|نام فروشگاه خود را بنویسید و آن را روی نمای واقعی در روز و روشن در شب ببینید.
@@ -802,6 +818,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+床垫店|松开保龄球，看看旁边那杯满满的水
 刺绣与工作服|您输入的名字会在眼前绣到布料上
 陶艺工作室|用手指在转盘上塑形，上釉、烧制，再选择上课日期。
 招牌制作|输入您的店名，看看它在真实门面上白天和夜晚亮灯的样子。
@@ -850,6 +867,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+マットレス専門店|ボールを落として、隣の満杯のグラスをご覧ください
 刺繍・作業着|入力した名前が目の前で生地に刺繍されます
 陶芸工房|ろくろの上の土を指で形づくり、釉薬をかけて焼き、レッスンの日を選べます。
 看板製作|店名を入力すると、実際の店先での昼の姿と夜に光る姿を確認できます。
