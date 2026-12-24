@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Stickerei und Arbeitskleidung|Der getippte Name wird vor Ihren Augen in den Stoff gestickt
 Keramikatelier|Formen Sie den Ton auf der Scheibe mit dem Finger, glasieren und brennen Sie ihn, und wählen Sie Ihren Kurstag.
 Schilder und Leuchtreklame|Geben Sie den Namen Ihres Geschäfts ein und sehen Sie ihn an einer echten Fassade, bei Tag und beleuchtet am Abend.
 Druckerei und Verpackung|Falten Sie Ihren Versandkarton am Bildschirm, geben Sie die Maße ein und drucken Sie Name oder Logo darauf. Mit Beispielpreis je Stückzahl.
@@ -81,6 +82,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Borduurwerk en werkkleding|De naam die u typt wordt voor uw ogen in de stof geborduurd
 Keramiekatelier|Vorm de klei op de draaischijf met uw vinger, glazuur en bak hem, en kies uw lesdag.
 Reclameborden|Typ de naam van uw zaak en zie die op een echte gevel, overdag en 's avonds verlicht.
 Drukkerij en verpakking|Vouw uw verzenddoos op het scherm, kies de maat en druk uw naam of logo erop. Met voorbeeldprijs per aantal.
@@ -128,6 +130,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Broderie et vêtements de travail|Le nom que vous tapez est brodé sous vos yeux
 Atelier de céramique|Façonnez l'argile du doigt sur le tour, émaillez-la, cuisez-la, puis choisissez votre jour de cours.
 Enseignes|Saisissez le nom de votre boutique et voyez-le sur une vraie façade, de jour comme éclairé le soir.
 Imprimerie et emballage|Pliez votre boîte d'expédition à l'écran, donnez ses dimensions et imprimez votre nom ou logo. Prix indicatif selon la quantité.
@@ -175,6 +178,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Bordado y ropa de trabajo|El nombre que escribe se borda ante sus ojos
 Taller de cerámica|Dé forma a la arcilla en el torno con el dedo, esmáltela, hornéela y elija el día de su clase.
 Rótulos|Escriba el nombre de su tienda y véalo en una fachada real, de día e iluminado de noche.
 Imprenta y embalaje|Pliegue su caja de envío en pantalla, elija la medida e imprima su nombre o logotipo. Con precio de ejemplo según la cantidad.
@@ -222,6 +226,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Bordados e roupa de trabalho|O nome que escreve é bordado diante dos seus olhos
 Ateliê de cerâmica|Molde o barro na roda com o dedo, vidre-o, leve-o ao forno e escolha o dia da sua aula.
 Letreiros|Escreva o nome da sua loja e veja-o numa fachada real, de dia e iluminado à noite.
 Gráfica e embalagem|Dobre a sua caixa de envio no ecrã, escolha a medida e imprima o seu nome ou logótipo. Com preço de exemplo por quantidade.
@@ -269,6 +274,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Ricamo e abbigliamento da lavoro|Il nome che scrive viene ricamato sotto i suoi occhi
 Laboratorio di ceramica|Modelli l'argilla sul tornio con un dito, la smalti, la cuocia e scelga il giorno della lezione.
 Insegne|Scriva il nome del Suo negozio e lo veda su una facciata vera, di giorno e illuminato la sera.
 Tipografia e imballaggi|Pieghi la Sua scatola di spedizione sullo schermo, scelga le misure e stampi nome o logo. Con prezzo di esempio per quantità.
@@ -316,6 +322,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Haft i odzież robocza|Wpisana nazwa zostaje wyhaftowana na Państwa oczach
 Pracownia ceramiki|Proszę uformować glinę palcem na kole, poszkliwić ją, wypalić i wybrać dzień zajęć.
 Szyldy i reklamy świetlne|Proszę wpisać nazwę sklepu i zobaczyć ją na prawdziwej fasadzie, w dzień i podświetloną wieczorem.
 Drukarnia i opakowania|Proszę złożyć karton wysyłkowy na ekranie, podać wymiary i nadrukować nazwę lub logo. Z przykładową ceną dla nakładu.
@@ -363,6 +370,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Broderie și haine de lucru|Numele scris este brodat sub ochii dumneavoastră
 Atelier de ceramică|Modelați lutul pe roată cu degetul, smălțuiți-l, ardeți-l și alegeți ziua cursului.
 Firme luminoase|Scrieți numele magazinului și vedeți-l pe o fațadă reală, ziua și luminat seara.
 Tipografie și ambalaje|Pliați cutia de expediere pe ecran, alegeți dimensiunea și imprimați numele sau sigla. Cu preț orientativ după cantitate.
@@ -410,6 +418,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Brodyr och arbetskläder|Namnet du skriver broderas på tyget framför dina ögon
 Keramikverkstad|Forma leran på drejskivan med fingret, glasera och bränn den och välj sedan kursdag.
 Skyltar|Skriv butikens namn och se det på en riktig fasad, på dagen och upplyst på kvällen.
 Tryckeri och förpackning|Vik er fraktlåda på skärmen, välj mått och tryck ert namn eller er logotyp. Med exempelpris per antal.
@@ -457,6 +466,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Κέντημα και ρούχα εργασίας|Το όνομα που γράφετε κεντιέται μπροστά στα μάτια σας
 Εργαστήρι κεραμικής|Πλάστε τον πηλό στον τροχό με το δάχτυλο, γυαλώστε τον, ψήστε τον και διαλέξτε ημέρα μαθήματος.
 Επιγραφές|Γράψτε το όνομα του καταστήματός σας και δείτε το σε πραγματική πρόσοψη, τη μέρα και φωτισμένο το βράδυ.
 Τυπογραφείο και συσκευασία|Διπλώστε το κουτί αποστολής στην οθόνη, δώστε διαστάσεις και τυπώστε το όνομα ή το λογότυπό σας. Με ενδεικτική τιμή ανά ποσότητα.
@@ -504,6 +514,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Бродерия и работно облекло|Името, което напишете, се бродира пред очите Ви
 Керамично ателие|Оформете глината на колелото с пръст, глазирайте я, изпечете я и изберете ден за урок.
 Рекламни табели|Напишете името на магазина си и го вижте на истинска фасада, денем и осветено вечер.
 Печатница и опаковки|Сгънете кутията за доставка на екрана, задайте размера и отпечатайте името или логото си. С примерна цена според броя.
@@ -551,6 +562,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Вишивка та робочий одяг|Введена назва вишивається на тканині у Вас на очах
 Керамічна майстерня|Сформуйте глину на крузі пальцем, вкрийте поливою, випаліть і оберіть день заняття.
 Вивіски|Введіть назву свого магазину й подивіться на неї на справжньому фасаді, вдень і з підсвіткою ввечері.
 Друкарня та пакування|Складіть коробку для відправлень на екрані, задайте розмір і надрукуйте назву чи логотип. З орієнтовною ціною за кількістю.
@@ -598,6 +610,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Вышивка и рабочая одежда|Введённое имя вышивается на ткани у Вас на глазах
 Керамическая мастерская|Придайте глине форму на круге пальцем, покройте глазурью, обожгите и выберите день занятия.
 Вывески|Введите название магазина и посмотрите на него на настоящем фасаде, днём и с подсветкой вечером.
 Типография и упаковка|Сложите коробку для отправки на экране, задайте размер и нанесите название или логотип. С примерной ценой по тиражу.
@@ -645,6 +658,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Tikmə və iş geyimi|Yazdığınız ad gözünüzün önündə parçaya tikilir
 Keramika emalatxanası|Çarxdakı gilə barmağınızla forma verin, şirləyin, bişirin və dərs gününüzü seçin.
 Lövhə ustası|Dükanınızın adını yazın, onu əsl fasadda gündüz və axşam işıqlı görün.
 Mətbəə və qablaşdırma|Kargo qutunuzu ekranda qatlayın, ölçüsünü verin, adınızı və ya loqonuzu çap edin. Saya görə nümunə qiymətlə.
@@ -692,6 +706,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+تطريز وملابس عمل|الاسم الذي تكتبونه يُطرَّز على القماش أمام أعينكم
 ورشة خزف|شكّلوا الطين على الدولاب بإصبعكم، ثم زجّجوه واحرقوه واختاروا يوم الدرس.
 لافتات المحلات|اكتبوا اسم متجركم وشاهدوه على واجهة حقيقية نهارًا ومضاءً في المساء.
 مطبعة وتغليف|اطووا علبة الشحن على الشاشة وحدّدوا قياسها واطبعوا اسمكم أو شعاركم عليها. مع سعر تقريبي حسب الكمية.
@@ -739,6 +754,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+گلدوزی و لباس کار|نامی که می‌نویسید جلوی چشمتان روی پارچه گلدوزی می‌شود
 کارگاه سفال|گل را روی چرخ با انگشت شکل دهید، لعاب بزنید، در کوره بپزید و روز کلاس را انتخاب کنید.
 تابلوسازی|نام فروشگاه خود را بنویسید و آن را روی نمای واقعی در روز و روشن در شب ببینید.
 چاپخانه و بسته‌بندی|جعبهٔ ارسال را روی صفحه تا کنید، اندازه بدهید و نام یا لوگوی خود را روی آن چاپ کنید. همراه با قیمت نمونه بر اساس تعداد.
@@ -786,6 +802,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+刺绣与工作服|您输入的名字会在眼前绣到布料上
 陶艺工作室|用手指在转盘上塑形，上釉、烧制，再选择上课日期。
 招牌制作|输入您的店名，看看它在真实门面上白天和夜晚亮灯的样子。
 印刷与包装|在屏幕上折好快递盒，设定尺寸，印上您的名称或标志。并按数量显示参考价格。
@@ -833,6 +850,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+刺繍・作業着|入力した名前が目の前で生地に刺繍されます
 陶芸工房|ろくろの上の土を指で形づくり、釉薬をかけて焼き、レッスンの日を選べます。
 看板製作|店名を入力すると、実際の店先での昼の姿と夜に光る姿を確認できます。
 印刷・パッケージ|画面上で発送用の箱を折り、寸法を決め、店名やロゴを印刷できます。数量ごとの参考価格も表示します。
