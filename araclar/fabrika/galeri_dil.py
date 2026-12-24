@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='zeytinyagi dalis-okulu balon-turu mali-musavir oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='tesisatci zeytinyagi dalis-okulu balon-turu mali-musavir oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Klempner|Drehen Sie den roten Hebel am spritzenden Rohr nach unten: Das Wasser versiegt und zurück bleiben nur die letzten Tropfen.
 Olivenölproduzent|Erntetag verschieben: Die Oliven am Zweig reifen von Grün zu Schwarz, das Öl im Teller wird golden.
 Tauchschule|Das Lot nach unten ziehen: Mit der Tiefe verschwindet das Rot. Wo die Lampe hinleuchtet, kehren die Farben zurück.
 Ballonfahrten|Brenner gedrückt halten: Der Ballon steigt über die Feenkamine und die Sonne geht auf. Datum wählen, und die Zeiten für diesen Morgen erscheinen.
@@ -89,6 +90,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Loodgieter|Draai de rode hendel bij de spuitende leiding omlaag: het water stopt en alleen de laatste druppels vallen nog.
 Olijfolieproducent|Verschuif de oogstdag: de olijven aan de tak rijpen van groen naar zwart en de olie in het schaaltje wordt goud.
 Duikschool|Trek het lood omlaag: met de diepte verdwijnt het rood. Waar de lamp schijnt, komen de kleuren terug.
 Ballonvaarten|Houd de brander ingedrukt: de ballon stijgt boven de feeënschoorstenen en de zon komt op. Kies een datum en u ziet de tijden van die ochtend.
@@ -144,6 +146,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Plombier|Le tuyau gicle : abaissez la manette rouge, l’eau s’arrête et seules les dernières gouttes tombent.
 Producteur d’huile d’olive|Faites glisser le jour de récolte : les olives passent du vert au noir et l’huile dans l’assiette devient dorée.
 École de plongée|Tirez le plomb vers le bas : le rouge disparaît avec la profondeur. Là où la lampe éclaire, les couleurs reviennent.
 Vols en montgolfière|Maintenez le brûleur allumé : la montgolfière s’élève au-dessus des cheminées de fées et le soleil se lève. Choisissez une date pour voir les horaires de ce matin-là.
@@ -199,6 +202,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Fontanero|La tubería pierde a chorro: gire la palanca roja hacia abajo, el agua se corta y solo caen las últimas gotas.
 Productor de aceite de oliva|Deslice el día de la cosecha: las aceitunas pasan del verde al negro y el aceite del plato se vuelve dorado.
 Escuela de buceo|Baje la plomada: el rojo desaparece con la profundidad. Donde alumbra la linterna, vuelven los colores.
 Vuelos en globo|Mantenga encendido el quemador: el globo sube sobre las chimeneas de hadas y sale el sol. Elija una fecha y verá los horarios de esa mañana.
@@ -254,6 +258,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Canalizador|O cano está a jorrar: baixe a alavanca vermelha, a água para e só caem as últimas gotas.
 Produtor de azeite|Deslize o dia da colheita: as azeitonas passam do verde ao preto e o azeite no prato fica dourado.
 Escola de mergulho|Puxe o prumo para baixo: o vermelho desaparece com a profundidade. Onde a lanterna ilumina, as cores voltam.
 Voos de balão|Mantenha o queimador aceso: o balão sobe sobre as chaminés de fadas e o sol nasce. Escolha uma data para ver os horários dessa manhã.
@@ -309,6 +314,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Idraulico|Il tubo spruzza: abbassi la leva rossa, l’acqua si ferma e cadono solo le ultime gocce.
 Produttore di olio d’oliva|Scorra il giorno della raccolta: le olive passano dal verde al nero e l’olio nel piatto diventa dorato.
 Scuola di immersione|Tiri giù lo scandaglio: con la profondità il rosso scompare. Dove arriva la torcia, i colori tornano.
 Voli in mongolfiera|Tenga acceso il bruciatore: la mongolfiera sale sopra i camini delle fate e sorge il sole. Scelga una data per vedere gli orari di quella mattina.
@@ -364,6 +370,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Hydraulik|Z rury tryska woda: proszę obrócić czerwoną dźwignię w dół, a woda ustanie i spadną tylko ostatnie krople.
 Producent oliwy|Proszę przesunąć dzień zbioru: oliwki na gałązce ciemnieją z zielonych na czarne, a oliwa na talerzu staje się złota.
 Szkoła nurkowania|Proszę pociągnąć ciężarek w dół: z głębokością znika czerwień. Tam, gdzie świeci latarka, kolory wracają.
 Loty balonem|Proszę przytrzymać palnik: balon wznosi się nad skalnymi kominami i wschodzi słońce. Po wyborze daty widać godziny tego poranka.
@@ -419,6 +426,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Instalator|Țeava țâșnește: rotiți maneta roșie în jos, apa se oprește și mai cad doar ultimele picături.
 Producător de ulei de măsline|Glisați ziua recoltei: măslinele trec de la verde la negru, iar uleiul din farfurie devine auriu.
 Școală de scufundări|Trageți greutatea în jos: roșul dispare odată cu adâncimea. Unde luminează lanterna, culorile revin.
 Zboruri cu balonul|Țineți arzătorul aprins: balonul urcă deasupra hornurilor de piatră și răsare soarele. Alegeți o dată și vedeți orele din acea dimineață.
@@ -474,6 +482,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Rörmokare|Röret sprutar: vrid den röda spaken nedåt så stannar vattnet och bara de sista dropparna faller.
 Olivoljeproducent|Dra i skördedagen: oliverna på grenen mognar från grönt till svart och oljan på fatet blir gyllene.
 Dykskola|Dra ner lodet: det röda försvinner med djupet. Där lampan lyser kommer färgerna tillbaka.
 Ballongflygningar|Håll brännaren tänd: ballongen stiger över klippskorstenarna och solen går upp. Välj ett datum så visas tiderna för den morgonen.
@@ -529,6 +538,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Υδραυλικός|Ο σωλήνας εκτοξεύει νερό: γυρίστε τον κόκκινο μοχλό προς τα κάτω, το νερό σταματά και πέφτουν μόνο οι τελευταίες σταγόνες.
 Παραγωγός ελαιολάδου|Σύρετε την ημέρα συγκομιδής: οι ελιές ωριμάζουν από πράσινες σε μαύρες και το λάδι στο πιάτο γίνεται χρυσό.
 Σχολή καταδύσεων|Τραβήξτε το βαρίδι προς τα κάτω: το κόκκινο χάνεται με το βάθος. Όπου πέφτει ο φακός, τα χρώματα επιστρέφουν.
 Πτήσεις με αερόστατο|Κρατήστε αναμμένο τον καυστήρα: το αερόστατο ανεβαίνει πάνω από τις καμινάδες των νεράιδων και ο ήλιος ανατέλλει. Διαλέξτε ημερομηνία για να δείτε τις ώρες εκείνου του πρωινού.
@@ -584,6 +594,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Водопроводчик|Тръбата пръска: завъртете червената ръкохватка надолу, водата спира и падат само последните капки.
 Производител на зехтин|Плъзнете деня на беритбата: маслините узряват от зелени до черни, а зехтинът в чинията става златист.
 Школа по гмуркане|Издърпайте тежестта надолу: с дълбочината червеното изчезва. Където светне фенерът, цветовете се връщат.
 Полети с балон|Задръжте горелката: балонът се издига над скалните комини и слънцето изгрява. Изберете дата и ще видите часовете за тази сутрин.
@@ -639,6 +650,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Сантехнік|З труби б’є вода: поверніть червоний важіль униз, і вода зупиниться, впадуть лише останні краплі.
 Виробник оливкової олії|Пересуньте день збору: оливки на гілці дозрівають від зелених до чорних, а олія в тарілці стає золотою.
 Школа дайвінгу|Потягніть грузило вниз: з глибиною зникає червоний. Там, куди світить ліхтар, кольори повертаються.
 Польоти на повітряній кулі|Утримуйте пальник: куля піднімається над скельними стовпами, і сходить сонце. Оберіть дату, щоб побачити розклад того ранку.
@@ -694,6 +706,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Сантехник|Из трубы бьёт вода: поверните красный рычаг вниз, и вода остановится, упадут лишь последние капли.
 Производитель оливкового масла|Передвиньте день сбора: оливки на ветке созревают от зелёных до чёрных, а масло в тарелке становится золотым.
 Школа дайвинга|Потяните грузило вниз: с глубиной исчезает красный. Там, куда светит фонарь, цвета возвращаются.
 Полёты на воздушном шаре|Удерживайте горелку: шар поднимается над каменными столбами, и восходит солнце. Выберите дату, чтобы увидеть расписание того утра.
@@ -749,6 +762,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Santexnik|Borudan su fışqırır: qırmızı qolu aşağı çevirin, su kəsilsin, yalnız son damcılar düşsün.
 Zeytun yağı istehsalçısı|Yığım gününü sürüşdürün: budaqdakı zeytunlar yaşıldan qaraya dönür, boşqabdakı yağ qızılı olur.
 Dalğıc məktəbi|Qurğuşunu aşağı çəkin: dərinlik artdıqca qırmızı itir. Fənərin düşdüyü yerdə rənglər qayıdır.
 Hava şarı uçuşları|Alovu basıb saxlayın: şar pəri bacalarının üzərindən yüksəlir və günəş doğur. Tarixi seçin, həmin səhərin saatlarını görün.
@@ -804,6 +818,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+سبّاك|الماء يندفع من الأنبوب: أديروا المقبض الأحمر إلى الأسفل فينقطع الماء ولا تبقى إلا القطرات الأخيرة.
 منتج زيت زيتون|حرّكوا يوم القطاف، فينضج الزيتون على الغصن من الأخضر إلى الأسود ويصبح الزيت في الطبق ذهبياً.
 مدرسة غوص|اسحبوا الثقل إلى الأسفل فيختفي اللون الأحمر مع العمق، وحيث يصل ضوء المصباح تعود الألوان.
 رحلات المنطاد|اضغطوا باستمرار لإشعال الشعلة: يرتفع المنطاد فوق مداخن الجنيات وتشرق الشمس. اختاروا يومًا لتظهر مواعيد ذلك الصباح.
@@ -859,6 +874,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+لوله‌کش|آب از لوله فواره می‌زند؛ اهرم قرمز را پایین بچرخانید تا آب قطع شود و فقط چند قطرهٔ آخر بچکد.
 تولیدکننده روغن زیتون|روز برداشت را جابه‌جا کنید؛ زیتون‌های شاخه از سبز به سیاه می‌رسند و روغن داخل بشقاب طلایی می‌شود.
 مدرسه غواصی|وزنه را پایین بکشید؛ با عمق بیشتر، رنگ قرمز محو می‌شود. هرجا نور چراغ بیفتد، رنگ‌ها برمی‌گردند.
 پرواز با بالن|مشعل را نگه دارید تا بالن از فراز دودکش‌های پری بالا برود و خورشید طلوع کند. تاریخ را انتخاب کنید تا ساعت‌های آن صبح را ببینید.
@@ -914,6 +930,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+水管工|水管正在喷水：把红色阀柄向下转，水就停了，只剩最后几滴。
 橄榄油生产商|拖动采收日期，枝头的橄榄由绿变黑，盘中的橄榄油也变成金黄色。
 潜水学校|把铅锤往下拉，红色会随着深度消失。手电照到的地方，颜色又会回来。
 热气球飞行|按住点燃燃烧器，热气球从仙人烟囱上空升起，太阳随之出现。选择日期即可查看当天清晨的时间安排。
@@ -969,6 +986,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+水道修理|配管から水が噴き出しています。赤いレバーを下に回すと水が止まり、最後の数滴だけが落ちます。
 オリーブオイル生産者|収穫日を動かすと、枝のオリーブが緑から黒へ熟し、お皿のオイルも黄金色に変わります。
 ダイビングスクール|おもりを下へ引くと、深くなるにつれて赤が消えていきます。ライトを当てた所だけ、色が戻ります。
 熱気球フライト|バーナーを押し続けると、気球が妖精の煙突の上へ昇り、朝日が昇ります。日付を選ぶと、その朝の予定時刻が表示されます。
