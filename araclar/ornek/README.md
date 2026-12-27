@@ -23,3 +23,9 @@ Dikkat: sayfalar üretildikten sonra elle de düzeltildi. Yeniden üretmeden ön
 5. Yazı tipi seçerken Türkçe harfleri `gb.py` ile denetleyin (Golos Text'te ğ bozuk).
 
 Yılda bir bakılacaklar: `is-hukuku` kıdem tavanı (`TAVAN`, Ocak ve Temmuz), `kurs` sınav tarihleri, `avukat` dini bayramları.
+
+## İçine yürünen mekân (`steakhouse`)
+Görüntüler yerelde, ücretsiz çizildi (`araclar/fabrika/uret/steakhouse`: `istemler.json` metinler, `klein.py` çizim, `buyut.py` büyütme, `son.py` büyüt + derinlik haritası + webp,
+`kk.py` zeminsiz kesimler, `pis.py` pişme dereceleri, `ray.py` korkuluk derinliği). `cfg.py` sahne listesini (`s/steakhouse.sahne.json`) yazar, `dene.html` + `kare.js` yürüyüşü tek tek karelerle dener.
+Yeni mekân için: aynı eksende, aynı göz yüksekliğinde 4-5 kare çiz (her kare öncekinin dar açıdan devamı olsun), derinliği ölç (`zem.py`), `of` değerlerini kare geçişleri oturana kadar ayarla,
+ilk kareyi motordan al (`ilk-d.webp`, `ilk-m.webp`). Betiklerdeki yollar o günkü çalışma klasörünü gösterir.

@@ -1,0 +1,4 @@
+// node kare.js sayfa GxY u,u,u çıktı-öneki
+const {chromium}=require('playwright');(async()=>{const [,,s,b,us,o]=process.argv,[w,h]=b.split('x').map(Number);const B=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await B.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log('HATA',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));
+await p.goto('http://localhost:8391/'+s);await p.waitForFunction(()=>document.title=='HAZIR'||document.title=='HATA',null,{timeout:30000});console.log(await p.title());
+for(const u of us.split(',')){await p.evaluate(u=>{Y.gor(0);Y.ciz(+u,1.3)},u);const d=await p.evaluate(u=>{Y.ciz(+u,1.3);return c.toDataURL('image/png')},u);require('fs').writeFileSync(`${o}${u}.png`,Buffer.from(d.split(',')[1],'base64'))}await B.close()})()

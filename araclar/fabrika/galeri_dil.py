@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='tesisatci zeytinyagi dalis-okulu balon-turu mali-musavir oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='steakhouse tesisatci zeytinyagi dalis-okulu balon-turu mali-musavir oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,7 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Steakhouse|Gehen Sie von der Straße hinein: Die Türen öffnen sich, und Sie laufen bis ans Feuer. Schieben Sie die Temperatur, und das Fleisch verändert sich innen.
 Klempner|Drehen Sie den roten Hebel am spritzenden Rohr nach unten: Das Wasser versiegt und zurück bleiben nur die letzten Tropfen.
 Olivenölproduzent|Erntetag verschieben: Die Oliven am Zweig reifen von Grün zu Schwarz, das Öl im Teller wird golden.
 Tauchschule|Das Lot nach unten ziehen: Mit der Tiefe verschwindet das Rot. Wo die Lampe hinleuchtet, kehren die Farben zurück.
@@ -90,6 +91,7 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Steakhouse|Loop vanaf de straat naar binnen: de deuren gaan open en u loopt door tot aan het vuur. Schuif de temperatuur en het vlees verandert vanbinnen.
 Loodgieter|Draai de rode hendel bij de spuitende leiding omlaag: het water stopt en alleen de laatste druppels vallen nog.
 Olijfolieproducent|Verschuif de oogstdag: de olijven aan de tak rijpen van groen naar zwart en de olie in het schaaltje wordt goud.
 Duikschool|Trek het lood omlaag: met de diepte verdwijnt het rood. Waar de lamp schijnt, komen de kleuren terug.
@@ -146,6 +148,7 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Steakhouse|Entrez depuis la rue : les portes s’ouvrent et vous avancez jusqu’au feu. Réglez la température et l’intérieur de la viande change.
 Plombier|Le tuyau gicle : abaissez la manette rouge, l’eau s’arrête et seules les dernières gouttes tombent.
 Producteur d’huile d’olive|Faites glisser le jour de récolte : les olives passent du vert au noir et l’huile dans l’assiette devient dorée.
 École de plongée|Tirez le plomb vers le bas : le rouge disparaît avec la profondeur. Là où la lampe éclaire, les couleurs reviennent.
@@ -202,6 +205,7 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Asador|Entre desde la calle: las puertas se abren y camina hasta el fuego. Mueva la temperatura y el interior de la carne cambia.
 Fontanero|La tubería pierde a chorro: gire la palanca roja hacia abajo, el agua se corta y solo caen las últimas gotas.
 Productor de aceite de oliva|Deslice el día de la cosecha: las aceitunas pasan del verde al negro y el aceite del plato se vuelve dorado.
 Escuela de buceo|Baje la plomada: el rojo desaparece con la profundidad. Donde alumbra la linterna, vuelven los colores.
@@ -258,6 +262,7 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Steakhouse|Entre a partir da rua: as portas abrem-se e caminha até ao fogo. Deslize a temperatura e o interior da carne muda.
 Canalizador|O cano está a jorrar: baixe a alavanca vermelha, a água para e só caem as últimas gotas.
 Produtor de azeite|Deslize o dia da colheita: as azeitonas passam do verde ao preto e o azeite no prato fica dourado.
 Escola de mergulho|Puxe o prumo para baixo: o vermelho desaparece com a profundidade. Onde a lanterna ilumina, as cores voltam.
@@ -314,6 +319,7 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Steakhouse|Entrate dalla strada: le porte si aprono e camminate fino al fuoco. Spostate la temperatura e l’interno della carne cambia.
 Idraulico|Il tubo spruzza: abbassi la leva rossa, l’acqua si ferma e cadono solo le ultime gocce.
 Produttore di olio d’oliva|Scorra il giorno della raccolta: le olive passano dal verde al nero e l’olio nel piatto diventa dorato.
 Scuola di immersione|Tiri giù lo scandaglio: con la profondità il rosso scompare. Dove arriva la torcia, i colori tornano.
@@ -370,6 +376,7 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Steakhouse|Proszę wejść z ulicy: drzwi się otwierają, a droga prowadzi prosto do ognia. Proszę przesunąć temperaturę, a wnętrze mięsa się zmieni.
 Hydraulik|Z rury tryska woda: proszę obrócić czerwoną dźwignię w dół, a woda ustanie i spadną tylko ostatnie krople.
 Producent oliwy|Proszę przesunąć dzień zbioru: oliwki na gałązce ciemnieją z zielonych na czarne, a oliwa na talerzu staje się złota.
 Szkoła nurkowania|Proszę pociągnąć ciężarek w dół: z głębokością znika czerwień. Tam, gdzie świeci latarka, kolory wracają.
@@ -426,6 +433,7 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Steakhouse|Intrați de pe stradă: ușile se deschid și mergeți până la foc. Mutați temperatura și interiorul cărnii se schimbă.
 Instalator|Țeava țâșnește: rotiți maneta roșie în jos, apa se oprește și mai cad doar ultimele picături.
 Producător de ulei de măsline|Glisați ziua recoltei: măslinele trec de la verde la negru, iar uleiul din farfurie devine auriu.
 Școală de scufundări|Trageți greutatea în jos: roșul dispare odată cu adâncimea. Unde luminează lanterna, culorile revin.
@@ -482,6 +490,7 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Steakhouse|Gå in från gatan: dörrarna öppnas och ni går ända fram till elden. Dra i temperaturen och köttet förändras inuti.
 Rörmokare|Röret sprutar: vrid den röda spaken nedåt så stannar vattnet och bara de sista dropparna faller.
 Olivoljeproducent|Dra i skördedagen: oliverna på grenen mognar från grönt till svart och oljan på fatet blir gyllene.
 Dykskola|Dra ner lodet: det röda försvinner med djupet. Där lampan lyser kommer färgerna tillbaka.
@@ -538,6 +547,7 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Steakhouse|Μπείτε από τον δρόμο: οι πόρτες ανοίγουν και περπατάτε μέχρι τη φωτιά. Σύρετε τη θερμοκρασία και το εσωτερικό του κρέατος αλλάζει.
 Υδραυλικός|Ο σωλήνας εκτοξεύει νερό: γυρίστε τον κόκκινο μοχλό προς τα κάτω, το νερό σταματά και πέφτουν μόνο οι τελευταίες σταγόνες.
 Παραγωγός ελαιολάδου|Σύρετε την ημέρα συγκομιδής: οι ελιές ωριμάζουν από πράσινες σε μαύρες και το λάδι στο πιάτο γίνεται χρυσό.
 Σχολή καταδύσεων|Τραβήξτε το βαρίδι προς τα κάτω: το κόκκινο χάνεται με το βάθος. Όπου πέφτει ο φακός, τα χρώματα επιστρέφουν.
@@ -594,6 +604,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Стекхаус|Влезте от улицата: вратите се отварят и стигате до огъня. Плъзнете температурата и месото отвътре се променя.
 Водопроводчик|Тръбата пръска: завъртете червената ръкохватка надолу, водата спира и падат само последните капки.
 Производител на зехтин|Плъзнете деня на беритбата: маслините узряват от зелени до черни, а зехтинът в чинията става златист.
 Школа по гмуркане|Издърпайте тежестта надолу: с дълбочината червеното изчезва. Където светне фенерът, цветовете се връщат.
@@ -650,6 +661,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Стейк-хаус|Зайдіть з вулиці: двері відчиняються, і ви йдете просто до вогню. Пересуньте температуру, і м’ясо всередині зміниться.
 Сантехнік|З труби б’є вода: поверніть червоний важіль униз, і вода зупиниться, впадуть лише останні краплі.
 Виробник оливкової олії|Пересуньте день збору: оливки на гілці дозрівають від зелених до чорних, а олія в тарілці стає золотою.
 Школа дайвінгу|Потягніть грузило вниз: з глибиною зникає червоний. Там, куди світить ліхтар, кольори повертаються.
@@ -706,6 +718,7 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Стейк-хаус|Войдите с улицы: двери открываются, и вы идёте прямо к огню. Сдвиньте температуру, и мясо внутри изменится.
 Сантехник|Из трубы бьёт вода: поверните красный рычаг вниз, и вода остановится, упадут лишь последние капли.
 Производитель оливкового масла|Передвиньте день сбора: оливки на ветке созревают от зелёных до чёрных, а масло в тарелке становится золотым.
 Школа дайвинга|Потяните грузило вниз: с глубиной исчезает красный. Там, куда светит фонарь, цвета возвращаются.
@@ -762,6 +775,7 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Steakhouse|Küçədən içəri keçin: qapılar açılır və ocağa qədər gedirsiniz. Temperaturu sürüşdürün, ətin içi dəyişsin.
 Santexnik|Borudan su fışqırır: qırmızı qolu aşağı çevirin, su kəsilsin, yalnız son damcılar düşsün.
 Zeytun yağı istehsalçısı|Yığım gününü sürüşdürün: budaqdakı zeytunlar yaşıldan qaraya dönür, boşqabdakı yağ qızılı olur.
 Dalğıc məktəbi|Qurğuşunu aşağı çəkin: dərinlik artdıqca qırmızı itir. Fənərin düşdüyü yerdə rənglər qayıdır.
@@ -818,6 +832,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+مطعم ستيك|ادخلوا من الشارع: تُفتح الأبواب وتمشون حتى النار. حرّكوا درجة الحرارة فيتغيّر لون اللحم من الداخل.
 سبّاك|الماء يندفع من الأنبوب: أديروا المقبض الأحمر إلى الأسفل فينقطع الماء ولا تبقى إلا القطرات الأخيرة.
 منتج زيت زيتون|حرّكوا يوم القطاف، فينضج الزيتون على الغصن من الأخضر إلى الأسود ويصبح الزيت في الطبق ذهبياً.
 مدرسة غوص|اسحبوا الثقل إلى الأسفل فيختفي اللون الأحمر مع العمق، وحيث يصل ضوء المصباح تعود الألوان.
@@ -874,6 +889,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+استیک‌هاوس|از خیابان وارد شوید؛ درها باز می‌شوند و تا کنار آتش پیش می‌روید. دما را بکشید تا داخل گوشت تغییر کند.
 لوله‌کش|آب از لوله فواره می‌زند؛ اهرم قرمز را پایین بچرخانید تا آب قطع شود و فقط چند قطرهٔ آخر بچکد.
 تولیدکننده روغن زیتون|روز برداشت را جابه‌جا کنید؛ زیتون‌های شاخه از سبز به سیاه می‌رسند و روغن داخل بشقاب طلایی می‌شود.
 مدرسه غواصی|وزنه را پایین بکشید؛ با عمق بیشتر، رنگ قرمز محو می‌شود. هرجا نور چراغ بیفتد، رنگ‌ها برمی‌گردند.
@@ -930,6 +946,7 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+牛排馆|从街上走进来：大门打开，一路走到炉火前。滑动温度，牛排内部的颜色随之变化。
 水管工|水管正在喷水：把红色阀柄向下转，水就停了，只剩最后几滴。
 橄榄油生产商|拖动采收日期，枝头的橄榄由绿变黑，盘中的橄榄油也变成金黄色。
 潜水学校|把铅锤往下拉，红色会随着深度消失。手电照到的地方，颜色又会回来。
@@ -986,6 +1003,7 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+ステーキハウス|通りから中へ。扉が開き、炉の火の前まで歩いて進みます。温度を動かすと、肉の中の色が変わります。
 水道修理|配管から水が噴き出しています。赤いレバーを下に回すと水が止まり、最後の数滴だけが落ちます。
 オリーブオイル生産者|収穫日を動かすと、枝のオリーブが緑から黒へ熟し、お皿のオイルも黄金色に変わります。
 ダイビングスクール|おもりを下へ引くと、深くなるにつれて赤が消えていきます。ライトを当てた所だけ、色が戻ります。

@@ -83,6 +83,8 @@ self-contained HTML file in the repo root.
   (texts `araclar/fabrika/galeri_dil.py` → `media/dil/galeri/<lang>.js`) and the up button; home and up button come from `araclar/meslek/kur.py` (`EV`, `UPB`, `UPJ`), also for profession and guide pages.
   Cards play a 4-second recording of real use (`media/ornekler/<page>.mp4`, `araclar/fabrika/kayit.js`), at most three at a time, once each, loaded only on screen. Record again when a sample's first screen changes.
 - **New samples are built, not hand-written.** `araclar/fabrika/s/<page>.txt` + `python3 araclar/fabrika/kur.py <page>`; steps in `araclar/ornek/README.md`. Never edit the HTML of these pages.
+  Walk-in venues (`steakhouse`): `motor/yuru.js` turns photos plus depth maps into one camera walk (scene lists `s/steakhouse.sahne.json`, `d` landscape and `m` portrait; distances in one shared unit). All pictures were generated
+  for the sample (note in its footer). After changing the first scene renew `ilk-d.webp`/`ilk-m.webp`: they are the engine's own first frame, so nothing jumps when the canvas takes over.
   Pages with a render as first picture need it renewed after a change (`kule` film, `dondurma` poster, `havuz` `ilk-d`/`ilk-m`). `/vitrinac/` is generated too (from the shop system in the private repo): never edit it here.
 - **Hidden samples.** A sample missing from `liste.py` was taken down on purpose: do not bring one back from git history without the owner's word.
 - **Profession pages.** 18 Turkish pages (`/avukat-web-sitesi`, `/qr-menu` …) are generated, never edited by hand: texts in
