@@ -1,0 +1,5 @@
+// ilk resim ile tuvalin ilk karesi aynı mı
+const {chromium}=require('playwright');(async()=>{const B=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+for(const [p,w,h] of [['butik-otel',1900,911],['butik-otel',390,844],['balikci',1900,911],['balikci',390,844],['steakhouse',1366,768]]){const P=await B.newPage({viewport:{width:w,height:h},serviceWorkers:'block'});P.on('pageerror',e=>console.log('JS',e.message));P.on('response',r=>r.status()>=400&&console.log(r.status(),r.url()));
+await P.goto('http://localhost:8401/'+p);await P.waitForFunction(()=>document.querySelector('#film.hz'),null,{timeout:40000});await P.waitForTimeout(1500);
+await P.addStyleTag({content:'#sahne~*,header,.geri,a[class*=geri]{visibility:hidden!important}'});await P.screenshot({path:`i-${p}-${w}-a.png`});await P.addStyleTag({content:'#sahne canvas{opacity:0!important;transition:none!important}'});await P.waitForTimeout(400);await P.screenshot({path:`i-${p}-${w}-b.png`});await P.close()}await B.close()})()

@@ -1,0 +1,5 @@
+// node ilkal.js sayfa : motorun kendi ilk karesini ilk-d / ilk-m ölçüsünde alır
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const p=process.argv[2],B=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+for(const [x,w,h] of [['d',1680,960],['m',1008,1440]]){const P=await B.newPage({viewport:{width:w,height:h},serviceWorkers:'block'});await P.addInitScript(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){return g.call(this,t,/webgl/.test(t)?Object.assign({},o,{preserveDrawingBuffer:true}):o)}});
+await P.goto('http://localhost:8401/'+p);await P.waitForFunction(()=>document.querySelector('#film.hz'),null,{timeout:40000});await P.waitForTimeout(3000);
+const r=await P.evaluate(()=>{const c=document.querySelector('#sahne canvas');return[c.width,c.height,c.toDataURL('image/png')]});console.log(x,r[0],r[1]);fs.writeFileSync(`ilk-${p}-${x}.png`,Buffer.from(r[2].split(',')[1],'base64'));await P.close()}await B.close()})()
