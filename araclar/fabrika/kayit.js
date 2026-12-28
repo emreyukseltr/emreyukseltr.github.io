@@ -6,6 +6,8 @@
 const {chromium}=require('playwright'),{execFileSync:X}=require('child_process'),fs=require('fs'),R=require('path').resolve(__dirname,'../..')+'/',G='/tmp/ey/fab/ky/';
 const S={
  kuyumcu:[0,[[.04,.96,'k',0,3000]],{n:120,gercek:1,bek:5000}],
+ 'butik-otel':[0,[[.02,.97,'k',0,4600]],{n:150,bek:4500}],
+ balikci:[0,[[.02,.97,'k',0,4000]],{n:144,bek:4500}],
  steakhouse:[0,[[.02,.97,'k',0,3800]],{n:144,bek:4500}],
  kule:[0,[[.03,.94,'k',0,5560]],{n:132}],
  asansor:[0,[[.02,.022,'t','#lv button@5']],{n:262,bek:3000}],

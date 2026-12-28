@@ -1,7 +1,7 @@
 """/ornekler sayfasının dilleri. Her dil: ARA satırları (sayfanın yazıları, sırası UI) + '---' + YENI örnekler (sırası SIRA) 'ad|açıklama'.
 Eski örneklerin 20 dildeki adı ve açıklaması ana sayfanın dil dosyalarından gelir. Yeni örnek ekleyince SIRA'ya adını, her dile bir satır yaz; yazılmayan dilde İngilizcesi görünür."""
 UI='bas h1 led mes mp isl ip say yh yp wa kh kp fi an'.split()
-SIRA='steakhouse tesisatci zeytinyagi dalis-okulu balon-turu mali-musavir oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
+SIRA='butik-otel balikci steakhouse tesisatci zeytinyagi dalis-okulu balon-turu mali-musavir oto-cam asansor yatak nakis seramik tabela matbaa mermer saatci bal anaokulu surucu-kursu hali-yikama cam-balkon cilingir guvenlik-kamerasi kahve-kavurma parke dugun-fotografcisi petshop susi havuz boyaci gunes-enerjisi dondurma klima aydinlatma muzik-okulu bungalov dusakabin perde pizza spor-salonu telefon-tamiri is-hukuku'.split()
 G={
 'en':"""Website samples for {n} trades | EY Studios
 Type your trade, see your site
@@ -34,6 +34,8 @@ Farben, Texte und Bereiche passen wir an Ihr Unternehmen an. Der Preis steht vor
 Preise ansehen
 Startseite
 ---
+Boutique-Hotel|Kommen Sie in der Dämmerung an, gehen Sie durch den Hof in Ihr Zimmer und treten Sie in den Morgen hinaus. Der Regler zeigt das Zimmer zu jeder Stunde.
+Fischrestaurant|Dreißig Schritte vom nebligen Steg bis zum Fisch auf Eis. Wählen Sie den Fisch nach Monat und sagen Sie, wie er zubereitet wird.
 Steakhouse|Gehen Sie von der Straße hinein: Die Türen öffnen sich, und Sie laufen bis ans Feuer. Schieben Sie die Temperatur, und das Fleisch verändert sich innen.
 Klempner|Drehen Sie den roten Hebel am spritzenden Rohr nach unten: Das Wasser versiegt und zurück bleiben nur die letzten Tropfen.
 Olivenölproduzent|Erntetag verschieben: Die Oliven am Zweig reifen von Grün zu Schwarz, das Öl im Teller wird golden.
@@ -91,6 +93,8 @@ Kleuren, teksten en onderdelen passen we aan uw bedrijf aan. De prijs is vooraf 
 Bekijk de prijzen
 Startpagina
 ---
+Boetiekhotel|Kom aan in de schemering, loop via de binnenplaats naar uw kamer en stap de ochtend in. Met de schuif ziet u de kamer op elk uur.
+Visrestaurant|Dertig stappen van een mistige steiger naar de vis op ijs. Kies uw vis per maand en zeg hoe hij bereid wordt.
 Steakhouse|Loop vanaf de straat naar binnen: de deuren gaan open en u loopt door tot aan het vuur. Schuif de temperatuur en het vlees verandert vanbinnen.
 Loodgieter|Draai de rode hendel bij de spuitende leiding omlaag: het water stopt en alleen de laatste druppels vallen nog.
 Olijfolieproducent|Verschuif de oogstdag: de olijven aan de tak rijpen van groen naar zwart en de olie in het schaaltje wordt goud.
@@ -148,6 +152,8 @@ Couleurs, textes et rubriques s’adaptent à votre entreprise. Le prix est conn
 Voir les prix
 Accueil
 ---
+Hôtel de charme|Arrivez au crépuscule, traversez la cour jusqu’à votre chambre et sortez dans le matin. Le curseur montre la chambre à chaque heure.
+Restaurant de poisson|Trente pas entre un ponton dans la brume et le poisson sur la glace. Choisissez-le selon le mois et dites comment le cuire.
 Steakhouse|Entrez depuis la rue : les portes s’ouvrent et vous avancez jusqu’au feu. Réglez la température et l’intérieur de la viande change.
 Plombier|Le tuyau gicle : abaissez la manette rouge, l’eau s’arrête et seules les dernières gouttes tombent.
 Producteur d’huile d’olive|Faites glisser le jour de récolte : les olives passent du vert au noir et l’huile dans l’assiette devient dorée.
@@ -205,6 +211,8 @@ Colores, textos y secciones se adaptan a su negocio. El precio se sabe desde el 
 Ver precios
 Inicio
 ---
+Hotel boutique|Llegue al anochecer, cruce el patio hasta su habitación y salga a la mañana. Deslice el reloj para ver la habitación a cada hora.
+Restaurante de pescado|Treinta pasos desde un muelle con niebla hasta el pescado sobre hielo. Elíjalo por mes y diga cómo lo quiere.
 Asador|Entre desde la calle: las puertas se abren y camina hasta el fuego. Mueva la temperatura y el interior de la carne cambia.
 Fontanero|La tubería pierde a chorro: gire la palanca roja hacia abajo, el agua se corta y solo caen las últimas gotas.
 Productor de aceite de oliva|Deslice el día de la cosecha: las aceitunas pasan del verde al negro y el aceite del plato se vuelve dorado.
@@ -262,6 +270,8 @@ Cores, textos e seções adaptam-se à sua empresa. O preço é definido desde o
 Ver preços
 Página inicial
 ---
+Hotel boutique|Chegue ao anoitecer, atravesse o pátio até ao quarto e saia para a manhã. Deslize o relógio e veja o quarto a cada hora.
+Restaurante de peixe|Trinta passos de um pontão com nevoeiro até ao peixe no gelo. Escolha-o por mês e diga como o quer.
 Steakhouse|Entre a partir da rua: as portas abrem-se e caminha até ao fogo. Deslize a temperatura e o interior da carne muda.
 Canalizador|O cano está a jorrar: baixe a alavanca vermelha, a água para e só caem as últimas gotas.
 Produtor de azeite|Deslize o dia da colheita: as azeitonas passam do verde ao preto e o azeite no prato fica dourado.
@@ -319,6 +329,8 @@ Colori, testi e sezioni si adattano alla sua attività. Il prezzo si conosce fin
 Vedi i prezzi
 Pagina iniziale
 ---
+Boutique hotel|Arrivate al tramonto, attraversate la corte fino alla camera e uscite nel mattino. Spostate l’ora e guardate la camera cambiare.
+Ristorante di pesce|Trenta passi da un pontile nella nebbia al pesce sul ghiaccio. Sceglietelo in base al mese e dite come cucinarlo.
 Steakhouse|Entrate dalla strada: le porte si aprono e camminate fino al fuoco. Spostate la temperatura e l’interno della carne cambia.
 Idraulico|Il tubo spruzza: abbassi la leva rossa, l’acqua si ferma e cadono solo le ultime gocce.
 Produttore di olio d’oliva|Scorra il giorno della raccolta: le olive passano dal verde al nero e l’olio nel piatto diventa dorato.
@@ -376,6 +388,8 @@ Kolory, teksty i sekcje dopasowujemy do firmy. Cena jest znana od początku.
 Zobacz ceny
 Strona główna
 ---
+Hotel butikowy|Proszę przyjść o zmierzchu, przejść przez dziedziniec do pokoju i wyjść prosto w poranek. Suwak pokazuje pokój o każdej godzinie.
+Restauracja rybna|Trzydzieści kroków od mglistego pomostu do ryb na lodzie. Proszę wybrać rybę według miesiąca i sposób jej przyrządzenia.
 Steakhouse|Proszę wejść z ulicy: drzwi się otwierają, a droga prowadzi prosto do ognia. Proszę przesunąć temperaturę, a wnętrze mięsa się zmieni.
 Hydraulik|Z rury tryska woda: proszę obrócić czerwoną dźwignię w dół, a woda ustanie i spadną tylko ostatnie krople.
 Producent oliwy|Proszę przesunąć dzień zbioru: oliwki na gałązce ciemnieją z zielonych na czarne, a oliwa na talerzu staje się złota.
@@ -433,6 +447,8 @@ Culorile, textele și secțiunile se adaptează afacerii. Prețul se știe de la
 Vedeți prețurile
 Pagina principală
 ---
+Hotel boutique|Sosiți la amurg, treceți prin curte până în cameră și ieșiți în dimineață. Mutați ora și vedeți camera în fiecare moment al zilei.
+Restaurant pescăresc|Treizeci de pași de la un ponton în ceață până la peștele de pe gheață. Alegeți peștele după lună și cum să fie gătit.
 Steakhouse|Intrați de pe stradă: ușile se deschid și mergeți până la foc. Mutați temperatura și interiorul cărnii se schimbă.
 Instalator|Țeava țâșnește: rotiți maneta roșie în jos, apa se oprește și mai cad doar ultimele picături.
 Producător de ulei de măsline|Glisați ziua recoltei: măslinele trec de la verde la negru, iar uleiul din farfurie devine auriu.
@@ -490,6 +506,8 @@ Färger, texter och delar anpassas till ert företag. Priset är känt från bö
 Se priser
 Startsida
 ---
+Boutiquehotell|Kom i skymningen, gå genom gården till ert rum och kliv ut i morgonen. Dra i klockan och se rummet vid varje timme.
+Fiskrestaurang|Trettio steg från en dimmig brygga till fisken på is. Välj fisk efter månad och säg hur den ska tillagas.
 Steakhouse|Gå in från gatan: dörrarna öppnas och ni går ända fram till elden. Dra i temperaturen och köttet förändras inuti.
 Rörmokare|Röret sprutar: vrid den röda spaken nedåt så stannar vattnet och bara de sista dropparna faller.
 Olivoljeproducent|Dra i skördedagen: oliverna på grenen mognar från grönt till svart och oljan på fatet blir gyllene.
@@ -547,6 +565,8 @@ Advokat i arbetsrätt|Varje arbetat år tänder en balk i fabriken. Avgångsvede
 Δείτε τις τιμές
 Αρχική σελίδα
 ---
+Μπουτίκ ξενοδοχείο|Φτάστε το σούρουπο, περάστε από την αυλή στο δωμάτιό σας και βγείτε στο πρωινό. Σύρετε την ώρα και δείτε το δωμάτιο όλη τη μέρα.
+Ψαροταβέρνα|Τριάντα βήματα από μια ομιχλώδη προβλήτα ως τα ψάρια στον πάγο. Διαλέξτε ψάρι ανά μήνα και πείτε πώς θα μαγειρευτεί.
 Steakhouse|Μπείτε από τον δρόμο: οι πόρτες ανοίγουν και περπατάτε μέχρι τη φωτιά. Σύρετε τη θερμοκρασία και το εσωτερικό του κρέατος αλλάζει.
 Υδραυλικός|Ο σωλήνας εκτοξεύει νερό: γυρίστε τον κόκκινο μοχλό προς τα κάτω, το νερό σταματά και πέφτουν μόνο οι τελευταίες σταγόνες.
 Παραγωγός ελαιολάδου|Σύρετε την ημέρα συγκομιδής: οι ελιές ωριμάζουν από πράσινες σε μαύρες και το λάδι στο πιάτο γίνεται χρυσό.
@@ -604,6 +624,8 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Вижте цените
 Начална страница
 ---
+Бутиков хотел|Пристигнете по здрач, минете през двора до стаята си и излезте в утрото. Плъзнете часа и вижте стаята по всяко време на деня.
+Рибен ресторант|Тридесет крачки от мъглив кей до рибата върху лед. Изберете риба според месеца и кажете как да се приготви.
 Стекхаус|Влезте от улицата: вратите се отварят и стигате до огъня. Плъзнете температурата и месото отвътре се променя.
 Водопроводчик|Тръбата пръска: завъртете червената ръкохватка надолу, водата спира и падат само последните капки.
 Производител на зехтин|Плъзнете деня на беритбата: маслините узряват от зелени до черни, а зехтинът в чинията става златист.
@@ -661,6 +683,8 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Переглянути ціни
 Головна сторінка
 ---
+Бутик-готель|Приїздіть у сутінках, пройдіть подвір’ям до свого номера й вийдіть просто в ранок. Пересуньте час і побачте номер о будь-якій годині.
+Рибний ресторан|Тридцять кроків від туманного причалу до риби на льоду. Оберіть рибу за місяцем і скажіть, як її приготувати.
 Стейк-хаус|Зайдіть з вулиці: двері відчиняються, і ви йдете просто до вогню. Пересуньте температуру, і м’ясо всередині зміниться.
 Сантехнік|З труби б’є вода: поверніть червоний важіль униз, і вода зупиниться, впадуть лише останні краплі.
 Виробник оливкової олії|Пересуньте день збору: оливки на гілці дозрівають від зелених до чорних, а олія в тарілці стає золотою.
@@ -718,6 +742,8 @@ Pet shop|Σύρετε το βάρος και η ημερήσια μερίδα π
 Посмотреть цены
 Главная страница
 ---
+Бутик-отель|Приезжайте в сумерках, пройдите через двор в свой номер и выйдите прямо в утро. Сдвиньте время и посмотрите номер в любой час.
+Рыбный ресторан|Тридцать шагов от туманного причала до рыбы на льду. Выберите рыбу по месяцу и скажите, как её приготовить.
 Стейк-хаус|Войдите с улицы: двери открываются, и вы идёте прямо к огню. Сдвиньте температуру, и мясо внутри изменится.
 Сантехник|Из трубы бьёт вода: поверните красный рычаг вниз, и вода остановится, упадут лишь последние капли.
 Производитель оливкового масла|Передвиньте день сбора: оливки на ветке созревают от зелёных до чёрных, а масло в тарелке становится золотым.
@@ -775,6 +801,8 @@ Rənglər, yazılar və bölmələr müəssisənizə uyğunlaşır. Qiymət əvv
 Qiymətlərə baxın
 Ana səhifə
 ---
+Butik otel|Axşam qapıdan girin, həyətdən otağınıza keçin və səhərə çıxın. Saatı sürüşdürün, otağın hər saatdakı işığını görün.
+Balıq restoranı|Dumanlı körpüdən buzun üstündəki balığa otuz addım. Balığı aya görə seçin və necə bişəcəyini deyin.
 Steakhouse|Küçədən içəri keçin: qapılar açılır və ocağa qədər gedirsiniz. Temperaturu sürüşdürün, ətin içi dəyişsin.
 Santexnik|Borudan su fışqırır: qırmızı qolu aşağı çevirin, su kəsilsin, yalnız son damcılar düşsün.
 Zeytun yağı istehsalçısı|Yığım gününü sürüşdürün: budaqdakı zeytunlar yaşıldan qaraya dönür, boşqabdakı yağ qızılı olur.
@@ -832,6 +860,8 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 الاطلاع على الأسعار
 الصفحة الرئيسية
 ---
+فندق بوتيك|ادخلوا عند الغروب، واعبروا الفناء إلى غرفتكم، ثم اخرجوا إلى الصباح. حرّكوا الساعة لتروا الغرفة في كل وقت.
+مطعم أسماك|ثلاثون خطوة من رصيف يلفّه الضباب إلى السمك على الثلج. اختاروا السمك حسب الشهر وطريقة طهيه.
 مطعم ستيك|ادخلوا من الشارع: تُفتح الأبواب وتمشون حتى النار. حرّكوا درجة الحرارة فيتغيّر لون اللحم من الداخل.
 سبّاك|الماء يندفع من الأنبوب: أديروا المقبض الأحمر إلى الأسفل فينقطع الماء ولا تبقى إلا القطرات الأخيرة.
 منتج زيت زيتون|حرّكوا يوم القطاف، فينضج الزيتون على الغصن من الأخضر إلى الأسود ويصبح الزيت في الطبق ذهبياً.
@@ -889,6 +919,8 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 دیدن قیمت‌ها
 صفحهٔ اصلی
 ---
+هتل بوتیک|هنگام غروب وارد شوید، از حیاط به اتاقتان بروید و رو به صبح بیرون بیایید. ساعت را بکشید تا نور اتاق را در هر ساعت ببینید.
+رستوران ماهی|سی قدم از اسکلهٔ مه‌آلود تا ماهی روی یخ. ماهی را بر اساس ماه انتخاب کنید و بگویید چگونه پخته شود.
 استیک‌هاوس|از خیابان وارد شوید؛ درها باز می‌شوند و تا کنار آتش پیش می‌روید. دما را بکشید تا داخل گوشت تغییر کند.
 لوله‌کش|آب از لوله فواره می‌زند؛ اهرم قرمز را پایین بچرخانید تا آب قطع شود و فقط چند قطرهٔ آخر بچکد.
 تولیدکننده روغن زیتون|روز برداشت را جابه‌جا کنید؛ زیتون‌های شاخه از سبز به سیاه می‌رسند و روغن داخل بشقاب طلایی می‌شود.
@@ -946,6 +978,8 @@ Telefon təmiri|Sınıq şüşəni qaldırın, içini görün. Xarab hissə iş�
 查看价格
 首页
 ---
+精品酒店|黄昏时走进大门，穿过庭院来到房间，推门便是清晨。滑动时间，看房间在每个时刻的光线。
+海鲜餐厅|从雾中的栈桥到冰上的鲜鱼，只有三十步。按月份挑选鱼，再告诉我们怎么做。
 牛排馆|从街上走进来：大门打开，一路走到炉火前。滑动温度，牛排内部的颜色随之变化。
 水管工|水管正在喷水：把红色阀柄向下转，水就停了，只剩最后几滴。
 橄榄油生产商|拖动采收日期，枝头的橄榄由绿变黑，盘中的橄榄油也变成金黄色。
@@ -1003,6 +1037,8 @@ WhatsAppで連絡する
 料金を見る
 トップページ
 ---
+ブティックホテル|夕暮れに門をくぐり、中庭を抜けて客室へ。扉を開けると朝です。時刻を動かすと、部屋の光が変わります。
+魚料理店|霧の桟橋から氷の上の魚まで三十歩。月ごとに魚を選び、調理法をお選びください。
 ステーキハウス|通りから中へ。扉が開き、炉の火の前まで歩いて進みます。温度を動かすと、肉の中の色が変わります。
 水道修理|配管から水が噴き出しています。赤いレバーを下に回すと水が止まり、最後の数滴だけが落ちます。
 オリーブオイル生産者|収穫日を動かすと、枝のオリーブが緑から黒へ熟し、お皿のオイルも黄金色に変わります。

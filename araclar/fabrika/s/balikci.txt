@@ -1,0 +1,171 @@
+=== bilgi
+{"ad":"Otuz Adım","son":" · İskelede balık restoranı","il":"Balıkçı Barınağı, Foça","aciklama":"İskeleden başlayıp buz tezgâhına kadar yürünen balık restoranı. Hangi ay hangi balığın çıktığını görün, balığınızı ve pişirme şeklini seçin, masanızı ayırtın.","tema":"#DCE6E8","ikon":"<rect width='64' height='64' rx='12' fill='#0E4A41'/><path d='M8 33c9-13 26-15 37-4l10-8c-2 8-2 16 0 24l-10-8C34 48 17 46 8 33z' fill='#F4F8F8'/><circle cx='20' cy='30' r='2.6' fill='#0E4A41'/>","yazi":["Calistoga","Be Vietnam Pro:wght@400;600"],"onyuk":["Calistoga","Be Vietnam Pro"],"gorsel":[["ilk-m.webp","(max-aspect-ratio:1/1)"],["ilk-d.webp","(min-aspect-ratio:1001/1000)"]],"og":["Balık restoranı için örnek site","İskeleden kapıya, kapıdan buz tezgâhına otuz adım. O ay ne çıkıyorsa tezgâhta o var."],"baslik_en":"Otuz Adım · Fish restaurant on the jetty"}
+=== css
+:root{--si:#DCE6E8;--ye:#0E4A41;--ko:#08302B;--sa:#E9592B;--be:#F6FAFA;--mu:#0B2826;--en:1280px;--gz:#0E4A41;--gy:#F6FAFA}
+body{font:400 17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;background:var(--si);color:var(--mu)}
+h1,h2,h3,.ay,.no{font-family:Calistoga,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.6vw,4.1rem);color:var(--ye)}
+.dg{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;background:var(--sa);color:#230B03;font-weight:600;text-decoration:none;border-radius:8px;text-align:center}
+.dg:hover{background:#F47A50}
+:focus-visible{outline:3px solid var(--sa);outline-offset:3px}
+/* film */
+.film{position:relative;height:620vh;background:#B9CBD2}
+.sahne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#B9CBD2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sahne>picture img,.sahne>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.sahne>canvas{opacity:0;transition:opacity .7s}.hz .sahne>canvas{opacity:1}
+.sahne::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgba(6,34,31,.52) 46%,rgba(6,34,31,.9));pointer-events:none;opacity:.12;transition:opacity .5s}.film.yz .sahne::after,.duz .sahne::after{opacity:1}
+header{position:absolute;inset:0 0 auto;z-index:4;color:var(--ko)}
+header .kap{display:flex;align-items:center;gap:8px 30px;min-height:76px}
+header .logo{font:400 1.6rem/1 Calistoga,Georgia,serif;margin-right:auto;min-width:0;overflow-wrap:anywhere;transition:color .4s}
+header a{text-decoration:none;padding:12px 0;white-space:nowrap;font-weight:600;transition:color .4s}header a:not(.dg):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+header .dg{min-height:44px;padding:8px 18px;color:#230B03}
+.sahne::before{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(6,34,31,.74),transparent);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s}
+.ice .sahne::before{opacity:1}.ice header{color:#fff}
+.soz{position:absolute;inset:auto 0 0;z-index:3;color:#fff;padding-bottom:clamp(92px,12vh,120px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .4s,visibility 0s .4s}
+.soz.ac{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .5s}
+.soz .kap>div{max-width:38rem}
+.soz h1,.soz h2{color:#fff}.soz h1{font-size:clamp(2.6rem,5.9vw,5.3rem)}
+.soz h2{font-size:clamp(2.3rem,4.6vw,4.1rem)}
+.soz p{margin-top:14px;max-width:31rem;font-size:clamp(1.02rem,1.2vw,1.14rem);text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.adim{position:absolute;z-index:3;right:max(18px,calc((100vw - 1280px)/2 + 64px));top:calc(50% - 60px);color:#fff;text-align:center;line-height:1.1;font-weight:600;min-width:104px;padding:12px 16px 10px;border-radius:8px;background:rgba(6,34,31,.6);opacity:0;transition:opacity .4s}.hz .adim{opacity:1}
+.adim .no{display:block;font-size:clamp(2.6rem,4.4vw,4rem);line-height:.95;font-variant-numeric:tabular-nums}
+.ses{position:absolute;z-index:4;right:max(18px,calc((100vw - 1280px)/2 + 64px));bottom:clamp(92px,12vh,120px);min-height:46px;padding:8px 16px;border:1px solid rgba(255,255,255,.55);border-radius:8px;color:#fff;background:rgba(6,34,31,.6);display:inline-flex;align-items:center;gap:10px}
+.ses path{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round}.ses .d{fill:#fff;stroke-linejoin:round}.ses .l,.ses[aria-pressed=true] .x{display:none}.ses[aria-pressed=true] .l{display:inline}
+/* ayın tezgâhı */
+.tez{padding-block:clamp(56px,7vw,104px) 0}
+.tez .bas{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px 60px;align-items:end}
+.ayl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:clamp(22px,3vw,40px)}
+.ayl button{min-height:46px;padding:6px 2px;border-radius:8px;background:rgba(14,74,65,.09);font-size:.95rem;font-weight:600;overflow:hidden}.ayl button:hover{background:rgba(14,74,65,.2)}
+.ayl button[aria-pressed=true]{background:var(--ye);color:#fff}
+.buz{position:relative;margin-top:clamp(18px,2vw,28px);background:#C6D6DC url(/media/balikci/buz-zemin.webp) center/cover;border-top:12px solid #F1F4F4;box-shadow:inset 0 26px 40px -22px rgba(8,48,43,.5)}
+.buz .kap{padding-block:clamp(28px,3.4vw,48px) clamp(30px,3.6vw,54px)}
+.bal{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2.2vw,30px) clamp(12px,2vw,28px)}
+.bal button{position:relative;flex:0 1 clamp(150px,19vw,248px);min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:end;gap:4px;animation:gel .5s both}
+@keyframes gel{from{opacity:0;transform:translateY(-26px)}}
+.bal img{width:100%;height:clamp(88px,10.5vw,142px);object-fit:contain;filter:drop-shadow(0 10px 8px rgba(8,40,48,.42));transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.bal button:hover img,.bal [aria-pressed=true] img{transform:translateY(-7px)}
+.bal span{display:block;background:#fff;color:var(--mu);border-radius:5px;padding:6px 12px 7px;line-height:1.2;font-weight:600;box-shadow:0 5px 10px -4px rgba(8,40,48,.5)}
+.bal small{display:block;font-weight:400;font-size:.9rem;font-variant-numeric:tabular-nums}
+.bal [aria-pressed=true] span{background:var(--sa);color:#230B03}
+/* seçilen balık */
+.sec1{background:var(--ye);color:#EAF3F2}
+.sec1 .ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sec1 .gor{position:relative;min-height:clamp(420px,52vw,720px)}
+.sec1 .gor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.sec1 .gor img.ac{opacity:1}
+.sec1 .me{padding:clamp(40px,5vw,84px) max(clamp(18px,5vw,64px),calc((100vw - 1280px)/2 + 64px)) clamp(40px,5vw,84px) clamp(18px,5vw,72px);align-self:center}
+.sec1 h2{color:#fff}
+.sec1 .ac1{margin-top:12px;max-width:32rem;min-height:3.2em}
+.mev{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:22px;max-width:32rem}.mev i{height:12px;background:rgba(234,243,242,.2);border-radius:2px}.mev i.v{background:#9FD3C6}.mev i.b{outline:2px solid var(--sa);outline-offset:2px}
+.mvy{margin-top:8px;font-size:.95rem;color:#C5DDD8}
+.sec1 fieldset{border:0;margin-top:24px;min-width:0}.sec1 legend,.et{font-weight:600;margin-bottom:9px;display:block}
+.sec{display:flex;flex-wrap:wrap;gap:8px}.sec label{position:relative}.sec input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sec label>span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;min-width:62px;padding:7px 16px;border:1.5px solid rgba(234,243,242,.5);border-radius:8px;line-height:1.2}
+.sec small{font-size:.86rem}
+.sec input:checked+span{background:#fff;color:var(--mu);border-color:#fff;font-weight:600}
+.sec input:focus-visible+span{outline:3px solid var(--sa);outline-offset:2px}
+.say{display:inline-flex;align-items:center}.say button{width:46px;height:46px;border:1.5px solid currentColor;border-radius:8px;font-size:1.35rem;line-height:1}.say output{min-width:3.6em;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:end;margin-top:24px}
+.top .tu b{display:block;font:400 2.1rem/1.1 Calistoga,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec1 .dg{margin-top:26px}
+/* meze */
+.mez{padding-block:clamp(58px,8vw,116px)}
+.mez .kap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.mez img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:10px}
+.mez .me{order:-1}
+.mez dl{margin-top:clamp(18px,2.6vw,30px)}
+.mez dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 20px;padding:11px 0;border-bottom:1.5px dotted rgba(14,74,65,.5)}
+.mez dt{font-weight:600}.mez dd{font-variant-numeric:tabular-nums;white-space:nowrap}.mez dd.a{grid-column:1;white-space:normal;color:#3C5F5B;font-size:.95rem}
+/* masa */
+.rez{background:var(--ko);color:#EAF3F2;padding-block:clamp(58px,8vw,116px)}
+.rez h2{color:#fff}
+.rez .kap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px)}
+.rez .kap>div>p{margin-top:16px;max-width:28rem;color:#C5DDD8}
+.oz{margin-top:26px;padding:16px 18px;background:rgba(159,211,198,.13);border-radius:8px;max-width:28rem}.oz b{display:block}
+.rez form{display:grid;gap:22px;align-content:start}
+.rez fieldset{border:0;min-width:0}.rez legend,.rez form>label{font-weight:600;margin-bottom:9px;display:block}
+.rez input[type=text]{display:block;width:100%;max-width:26rem;height:50px;margin-top:9px;padding:0 14px;font-weight:400;background:rgba(0,0,0,.22);border:1.5px solid rgba(234,243,242,.5);border-radius:8px}
+.rez .dg{justify-self:start}
+footer.ey-son{background:var(--ko);color:#C5DDD8;border-top:1px solid rgba(234,243,242,.16)}
+@media(max-width:1000px){.tez .bas{grid-template-columns:1fr}.ayl{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:860px){
+ header a:not(.dg){display:none}
+ .sec1 .ic,.mez .kap,.rez .kap{grid-template-columns:1fr}.sec1 .gor{min-height:0;aspect-ratio:1.12}.sec1 .me{padding-inline:clamp(18px,5vw,64px)}.mez .me{order:0}
+ .ses span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ses{padding:8px 14px;top:76px;bottom:auto}
+ .adim{top:134px;min-width:0;width:56px;padding:7px 0 6px;font-size:.8rem}.adim .no{font-size:1.9rem}
+ .film{height:580vh}
+}
+@media(max-width:560px){.ayl{grid-template-columns:repeat(4,minmax(0,1fr))}.bal button{flex:0 1 calc(50% - 8px)}.bal img{height:25vw}.ayl button{font-size:.85rem}}
+@media(max-height:480px) and (min-width:600px){header{color:#fff}.soz h1{font-size:2.6rem}.soz h2{font-size:2.3rem}.soz{padding-bottom:70px}}
+.duz .film{height:auto}.duz .sahne{position:relative}.duz .soz:not(.ilk),.duz .ses,.duz .adim{display:none}
+@media (min-width:901px) and (min-aspect-ratio:1/1){.sahne::after{height:92%;background:radial-gradient(92% 118% at 0 100%,rgba(6,34,31,.93),rgba(6,34,31,.74) 34%,rgba(6,34,31,.3) 62%,transparent 84%)}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.sahne::after{inset:0;height:auto;background:linear-gradient(90deg,rgba(6,34,31,.88),rgba(6,34,31,.55) 45%,rgba(6,34,31,0) 78%)}.soz p{max-width:34ch}}
+=== html
+<main>
+<section class="film yz" id="film" aria-labelledby="h"><div class="sahne" id="sahne"><picture><source media="(max-aspect-ratio:1/1)" srcset="/media/balikci/ilk-m.webp" width="900" height="1600"><img id="ilk" src="/media/balikci/ilk-d.webp" width="1680" height="960" alt="{{Sisli sabahta durgun denizin üstünde ahşap iskele, ucunda yeşil kapılı beyaz balıkçı kulübesi||A wooden jetty over still water on a misty morning, leading to a white boathouse with green doors}}" fetchpriority="high"></picture>
+<header><div class="kap"><b class="logo" data-ad>Otuz Adım</b><a href="#tezgah">{{Bu ayın balığı||Fish this month}}</a><a href="#meze">{{Mezeler||Starters}}</a><a href="#masa">{{Yer ve saat||Hours}}</a><a class="dg" href="#masa">{{Masa ayırtın||Book a table}}</a></div></header>
+<p class="adim" id="adim" aria-hidden="true"><span class="no" id="no">0</span><span>{{adım||steps}}</span></p>
+<div class="soz ilk ac"><div class="kap"><div><h1 id="h">{{Denizden tezgâha otuz adım||Thirty steps from sea to counter}}</h1><p>{{Kayık buraya yanaşır, balık şu kapıdan girer. Aşağı kaydırın, birlikte yürüyelim.||The boat ties up here and the fish goes in through that door. Scroll down and walk with us.}}</p></div></div></div>
+<div class="soz"><div class="kap"><div><h2>{{Her masa suya bakar||Every table looks onto the water}}</h2><p>{{On iki masa, iki yanda deniz. Hava açıksa camları kaldırırız.||Twelve tables with the sea on both sides. On clear days we lift the windows.}}</p></div></div></div>
+<div class="soz"><div class="kap"><div><h2>{{Bugün ne çıktıysa o||Whatever came in today}}</h2><p>{{Balık biterse menüden silinir, yerine dolaptan bir şey çıkmaz.||When a fish runs out we cross it off. Nothing comes out of a freezer to replace it.}}</p></div></div></div>
+<div class="soz"><div class="kap"><div><h2>{{Önce gözüne bakın||Look it in the eye first}}</h2><p>{{Gözü parlak, solungacı kırmızıysa tazedir. Parmağınızla seçin, biz tartalım.||Bright eyes and red gills mean it’s fresh. Point at one and we’ll weigh it.}}</p></div></div></div>
+<button class="ses" id="ses" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="d" d="M4 9v6h4l5 4V5L8 9z"/><path class="l" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16.6 9.6l4.8 4.8M21.4 9.6l-4.8 4.8"/></svg><span>{{Denizin sesi||Sea sound}}</span></button></div></section>
+<section class="tez" id="tezgah" aria-labelledby="th"><div class="kap"><div class="bas"><h2 id="th"><span id="ayb"></span> <span>{{tezgâhında ne var?||on the counter}}</span></h2><p>{{Ayı değiştirin, tezgâh da değişsin. Bir balığa dokunun, nasıl pişireceğimizi konuşalım.||Change the month and the counter changes with it. Tap a fish and we’ll talk about how to cook it.}}</p></div><div class="ayl" id="ayl" role="group" aria-labelledby="th"></div></div>
+<div class="buz"><div class="kap"><div class="bal" id="bal"></div></div></div></section>
+<section class="sec1" id="secim" aria-labelledby="sh"><div class="ic"><div class="gor" id="pg"></div><div class="me"><h2 id="sh"></h2><p class="ac1" id="sac"></p><div class="mev" id="mev" aria-hidden="true"></div><p class="mvy" id="mvy"></p>
+<fieldset><legend>{{Nasıl pişsin?||How shall we cook it?}}</legend><div class="sec" id="ps"></div></fieldset>
+<div class="top"><div><span class="et" id="kil">{{Kaç kişi paylaşacak?||How many are sharing?}}</span><div class="say" role="group" aria-labelledby="kil"><button type="button" id="ki0" aria-label="{{Azalt||Less}}">−</button><output id="kin">2</output><button type="button" id="ki1" aria-label="{{Artır||More}}">+</button></div></div><div class="tu" id="tu" aria-live="polite"></div></div>
+<a class="dg" href="#masa">{{Bunu masama yazın||Put this on my table}}</a></div></div></section>
+<section class="mez" id="meze" aria-labelledby="mh"><div class="kap"><img src="/media/balikci/meze.webp" width="1400" height="1125" alt="{{Masada küçük tabaklarda lakerda, deniz börülcesi, kalamar, fava ve közlenmiş ekmek||Small plates of cured bonito, samphire, calamari, fava and grilled bread on the table}}" loading="lazy"><div class="me"><h2 id="mh">{{Balık gelene kadar||While the fish cooks}}</h2><dl id="ml"></dl></div></div></section>
+<section class="rez" id="masa" aria-labelledby="rh"><div class="kap"><div><h2 id="rh">{{Masanızı ayıralım||Let’s hold your table}}</h2><p>{{Her gün 12.00 ile 23.00 arası açığız. Tekneyle gelirseniz iskelenin sol yanı misafirindir.||Open every day from noon to 11 pm. If you come by boat, the left side of the jetty is for guests.}}</p><div class="oz"><b>{{Ayıracağımız balık||The fish we’ll set aside}}</b><span id="oz"></span></div></div>
+<form id="bf" autocomplete="off"><fieldset><legend>{{Hangi gün?||Which day?}}</legend><div class="sec" id="gn"></div></fieldset><fieldset><legend>{{Saat||Time}}</legend><div class="sec" id="st"></div></fieldset>
+<fieldset><legend>{{Nereye oturalım?||Where would you like to sit?}}</legend><div class="sec" id="yr"></div></fieldset>
+<label>{{Adınız||Your name}}<input type="text" id="is" maxlength="40" autocomplete="name"></label>
+<button class="dg" type="submit">{{WhatsApp’tan gönderin||Send on WhatsApp}}</button></form></div></section>
+</main>
+{{ALT||Fiyatlar örnektir. Balık ayları yaklaşıktır, havaya ve av yasağına göre değişir. Mekân görselleri bu örnek için üretildi, balık fotoğraflarının çoğu lisanslı arşivdendir. Gerçek sitede mekânın kendi çekimleri kullanılır.||Prices are samples. Fish months are approximate and depend on weather and closed seasons. The venue images were made for this sample and most of the fish photos come from a licensed library. A real site uses the venue’s own photos.}}
+=== js
+/*@yuru*/
+/*@yurusayfa*/
+/*@suses*/
+var Y='/media/balikci/',SN=/*%sahne.json%*/{},fl=$('#film'),no=$('#no'),sn=-1;
+/* kapının üstündeki yeşil tahtaya boyanmış ad */
+function tabela(en,boy){var k=D.createElement('canvas'),q=k.getContext('2d'),a=BIZ.ad,p=boy*.86;k.width=en;k.height=boy;q.textAlign='center';q.textBaseline='alphabetic';do{q.font='400 '+p+'px Calistoga,Georgia,serif';p*=.94}while(q.measureText(a).width>en*.94&&p>10);var y=boy*.5+p*.36;q.fillStyle='rgba(0,20,16,.5)';q.fillText(a,en/2+boy*.012,y+boy*.03);q.fillStyle='#EFEFE4';q.fillText(a,en/2,y);return k}
+var F=yuruSayfa({yer:Y,sn:SN,ad:'Otuz Adım',yazi:'60px Calistoga',soz:[[-1,.08],[.3,.45],[.55,.7],[.82,2]],tabela:tabela,ses:function(){return suSes('deniz')},her:function(v){var n=Math.round(Math.min(1,v/.86)*30);if(n!=sn){sn=n;no.textContent=n;fl.classList.toggle('ice',v>.17)}}}),az=F.az;
+/* ---------- ayın tezgâhı ---------- */
+/* ad, resim, aylar, kg fiyatı, pişirmeler, açıklama, kişi başı gram, mesaj adı */
+var PS={i:['{{Izgara||Grilled}}','izgara','ızgara'],t:['{{Tava||Pan-fried}}','tava','tava'],u:['{{Tuzda||Salt-baked}}','tuzda','tuzda'],b:['{{Buğulama||Poached}}','bugulama','buğulama']};
+var BL=[['{{Hamsi||Anchovy}}','hamsi',[11,12,1,2],480,'tb','{{Kar suyu denize inince yağlanır. Kuyruğundan tutup yenir.||It fattens once snowmelt reaches the sea. Hold it by the tail and eat it whole.}}',300,'hamsi'],
+['{{Lüfer||Bluefish}}','lufer',[10,11,12,1],1650,'i','{{Boğaz’ın sonbaharı. Izgaradan başka bir şey istemez, limon bile çoktur.||The autumn fish of the Bosphorus. It wants nothing but the grill, not even lemon.}}',350,'lüfer'],
+['{{Palamut||Bonito}}','palamut',[9,10,11,12],650,'it','{{Sırtı çizgili, eti koyu. Halka kesip soğanla veririz.||Striped back, dark flesh. We cut it in rounds and serve it with onion.}}',350,'palamut'],
+['{{Levrek||Sea bass}}','levrek',[11,12,1,2,3,4,5],950,'iub','{{Beyaz etli, kılçığı kolay. Tuzda pişince suyu içinde kalır.||White flesh and easy bones. Baked in salt, it keeps all its juice.}}',400,'levrek'],
+['{{Çipura||Sea bream}}','cipura',[7,8,9,10,11,12,1,2],900,'iu','{{Gözlerinin arasındaki altın bant tazeyken parlar.||The gold band between its eyes shines when it’s fresh.}}',400,'çipura'],
+['{{İstavrit||Horse mackerel}}','istavrit',[9,10,11,12,1,2],420,'ti','{{İskeleden oltayla çıkan balık. Unlanır, tavaya girer, tabakta durmaz.||The one people catch off this jetty. Floured, fried and gone in minutes.}}',300,'istavrit'],
+['{{Barbun||Red mullet}}','barbun',[12,1,2,3,4,5],1900,'t','{{Kırmızısı ne kadar canlıysa o kadar taze. Tavada iki dakika yeter.||The brighter the red, the fresher it is. Two minutes in the pan is enough.}}',300,'barbun'],
+['{{Kalkan||Turbot}}','kalkan',[2,3,4],2400,'t','{{Düğmeli derisiyle dilimlenir. İlkbaharı kısa sürer, erken söyleyin.||Sliced with its buttoned skin on. The season is short, so ask early.}}',400,'kalkan'],
+['{{Sarıkuyruk||Amberjack}}','sarikuyruk',[5,6,7,8],1300,'i','{{Yazın büyük balığı. Dilim dilim, közün üstünde.||The big fish of summer, in thick slices over the coals.}}',300,'sarıkuyruk'],
+['{{Mercan||Pandora}}','mercan',[6,7,8],1100,'iub','{{Pembe derili, tatlı etli. Buğulaması domatesle yapılır.||Pink skin and sweet flesh. We poach it with tomatoes.}}',400,'mercan'],
+['{{Sardalya||Sardine}}','sardalya',[6,7,8,9],480,'it','{{Asma yaprağına sarılır, köze konur. Yazın kokusu budur.||Wrapped in vine leaves and laid on the coals. This is what summer smells like.}}',300,'sardalya']],ay=new Date().getMonth()+1,bn=0,pi='i',ki=2;
+$('#ayl').innerHTML=AY.map(function(a,i){return'<button type="button" data-a="'+(i+1)+'"><span>'+a+'</span></button>'}).join('');
+$('#pg').innerHTML=Object.keys(PS).concat('k','h').map(function(k){var alt={i:'{{Izgarada kızarmış bütün balık, limon ve roka||A whole grilled fish with lemon and rocket}}',t:'{{Unlanıp tavada kızarmış küçük balıklar, limon ve soğan||Small floured fish fried in the pan, with lemon and onion}}',u:'{{Kırılmış tuz kabuğunun içinde buharı tüten bütün balık||A whole fish steaming inside a cracked salt crust}}',b:'{{Sahanda domates, defne ve zeytinyağıyla buğulanmış balık||Fish poached in a pan with tomato, bay leaf and olive oil}}',k:'{{Unlanıp kızarmış kalkan dilimleri, limon ve roka||Floured and fried turbot steaks with lemon and rocket}}',h:'{{Bakır sahanda domatesli, maydanozlu hamsi buğulama||Anchovies poached in a copper pan with tomato and parsley}}'}[k];return'<img data-p="'+k+'" src="'+Y+'p-'+(k=='k'?'kalkan':k=='h'?'hamsi':PS[k][1])+'.webp" width="1100" height="1100" loading="lazy" alt="'+alt+'">'}).join('');
+function sira(m,x){return(x-m+12)%12}
+function ayKur(m){ay=m;$('#ayb').innerHTML='<span>'+AY[m-1]+'</span>';$$('#ayl button').forEach(function(b,i){b.setAttribute('aria-pressed',i+1==m)});var L=BL.map(function(b,i){return i}).filter(function(i){return BL[i][2].indexOf(m)>=0});
+ $('#bal').innerHTML=L.map(function(i,n){var b=BL[i];return'<button type="button" data-b="'+i+'" style="animation-delay:'+n*55+'ms"><img src="'+Y+'b-'+b[1]+'.webp" alt="" width="700" height="350"><span>'+b[0]+'<small>'+tl(b[3])+' / kg</small></span></button>'}).join('');
+ if(L.indexOf(bn)<0)bn=L[0];balik(bn)}
+/* mevsimi "Kasım – Şubat" diye yazar (yılbaşını aşan aralıklar da sıralı gelir) */
+function aralik(A){return'<span>'+AY[A[0]-1]+'</span> – <span>'+AY[A[A.length-1]-1]+'</span>'}
+function balik(i){bn=i;var b=BL[i];$$('#bal button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.b==i)});$('#sh').innerHTML=b[0];$('#sac').innerHTML=b[5];$('#mev').innerHTML=AY.map(function(a,n){return'<i class="'+(b[2].indexOf(n+1)>=0?'v':'')+(n+1==ay?' b':'')+'"></i>'}).join('');$('#mvy').innerHTML='<span>{{En iyi olduğu aylar||Best months}}</span>: '+aralik(b[2]);if(b[4].indexOf(pi)<0)pi=b[4][0];
+ $('#ps').innerHTML=b[4].split('').map(function(k){return'<label><input type="radio" name="ps" value="'+k+'"'+(k==pi?' checked':'')+'><span>'+PS[k][0]+'</span></label>'}).join('');pis()}
+function pis(){var b=BL[bn],go=b[1]=='kalkan'?'k':b[1]=='hamsi'&&pi=='b'?'h':pi;$$('#pg img').forEach(function(g){g.classList.toggle('ac',g.dataset.p==go)});var g=b[6]*ki;$('#kin').textContent=ki;$('#tu').innerHTML='<span>{{Yaklaşık||About}}</span> <span>'+(g<1000?g+' gr':String(g/1000).replace('.',',')+' kg')+'</span><b>'+tl(Math.round(g*b[3]/10000)*10)+'</b>';$('#oz').innerHTML='<span>'+b[0]+'</span>, <span>'+PS[pi][0]+'</span>, '+ki+' <span>{{kişilik||people}}</span>'}
+$('#ayl').onclick=function(e){var b=e.target.closest('button');b&&ayKur(+b.dataset.a)};
+$('#bal').onclick=function(e){var b=e.target.closest('button');if(!b)return;balik(+b.dataset.b);var r=$('#secim').getBoundingClientRect();if(r.top>innerHeight*.72)$('#secim').scrollIntoView({behavior:az?'auto':'smooth',block:'start'})};
+$('#ps').onchange=function(e){pi=e.target.value;pis()};
+$('#ki0').onclick=function(){ki=Math.max(1,ki-1);pis()};$('#ki1').onclick=function(){ki=Math.min(12,ki+1);pis()};
+ayKur(ay);
+/* ---------- meze ---------- */
+$('#ml').innerHTML=[['{{Lakerda||Cured bonito}}','{{Kendi tuzumuzda üç hafta, kırmızı soğanla||Three weeks in our own salt, with red onion}}',390],['{{Deniz börülcesi||Samphire}}','{{Sarımsak, limon, ilk sızma zeytinyağı||Garlic, lemon, early-harvest olive oil}}',240],['{{Kalamar tava||Fried calamari}}','{{Yanında cevizli tarator||With walnut tarator}}',420],['{{Fava||Fava}}','{{Dereotu ve arpacık soğan||Dill and shallots}}',210],['{{Balık çorbası||Fish soup}}','{{Kemik suyu sabah kaynar||The stock goes on at dawn}}',260],['{{Fırında tahin helvası||Baked tahini halva}}','{{Limon kabuğuyla||With lemon zest}}',230]].map(function(m){return'<div><dt>'+m[0]+'</dt><dd>'+tl(m[2])+'</dd><dd class="a">'+m[1]+'</dd></div>'}).join('');
+/* ---------- masa ---------- */
+var b0=new Date(),GL=[];if(b0.getHours()>=21)b0.setDate(b0.getDate()+1);for(var i=0;i<6;i++){var d=new Date(b0);d.setDate(d.getDate()+i);GL.push(d)}
+$('#gn').innerHTML=GL.map(function(d,i){return'<label><input type="radio" name="gn" value="'+i+'"'+(i?'':' checked')+'><span><span>'+GUN[d.getDay()]+'</span><small><span>'+d.getDate()+'</span> <span>'+AY[d.getMonth()]+'</span></small></span></label>'}).join('');
+$('#st').innerHTML=['13.00','15.00','18.00','19.30','21.00'].map(function(s,i){return'<label><input type="radio" name="st" value="'+s+'"'+(i==3?' checked':'')+'><span>'+s+'</span></label>'}).join('');
+$('#yr').innerHTML=[['{{Cam kenarı||By the window}}','cam kenarı'],['{{İskelede, açıkta||Outside on the jetty}}','iskelede, açıkta'],['{{Tezgâhın karşısı||Facing the counter}}','tezgâhın karşısı']].map(function(s,i){return'<label><input type="radio" name="yr" value="'+s[1]+'"'+(i?'':' checked')+'><span>'+s[0]+'</span></label>'}).join('');
+$('#bf').onsubmit=function(e){e.preventDefault();var s=function(n){return $('[name='+n+']:checked').value},d=GL[+s('gn')],a=temiz($('#is').value,40),b=BL[bn];yolla('Merhaba, masa ayırtmak istiyorum.\nGün: '+d.getDate()+' '+AY[d.getMonth()]+' '+GUN[d.getDay()]+'\nSaat: '+s('st')+'\nKişi: '+ki+'\nYer: '+s('yr')+'\nBalık: '+b[7]+', '+PS[pi][2]+', yaklaşık '+b[6]*ki+' gr'+(a?'\nAd: '+a:''))};

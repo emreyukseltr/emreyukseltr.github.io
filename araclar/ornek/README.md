@@ -24,8 +24,10 @@ Dikkat: sayfalar üretildikten sonra elle de düzeltildi. Yeniden üretmeden ön
 
 Yılda bir bakılacaklar: `is-hukuku` kıdem tavanı (`TAVAN`, Ocak ve Temmuz), `kurs` sınav tarihleri, `avukat` dini bayramları.
 
-## İçine yürünen mekân (`steakhouse`)
+## İçine yürünen mekân (`steakhouse`, `butik-otel`, `balikci`)
 Görüntüler yerelde, ücretsiz çizildi (`araclar/fabrika/uret/steakhouse`: `istemler.json` metinler, `klein.py` çizim, `buyut.py` büyütme, `son.py` büyüt + derinlik haritası + webp,
 `kk.py` zeminsiz kesimler, `pis.py` pişme dereceleri, `ray.py` korkuluk derinliği). `cfg.py` sahne listesini (`s/steakhouse.sahne.json`) yazar, `dene.html` + `kare.js` yürüyüşü tek tek karelerle dener.
 Yeni mekân için: aynı eksende, aynı göz yüksekliğinde 4-5 kare çiz (her kare öncekinin dar açıdan devamı olsun), derinliği ölç (`zem.py`), `of` değerlerini kare geçişleri oturana kadar ayarla,
 ilk kareyi motordan al (`ilk-d.webp`, `ilk-m.webp`). Betiklerdeki yollar o günkü çalışma klasörünü gösterir.
+Yeni mekânlarda sayfa bağı `motor/yurusayfa.js`, su ve deniz sesi `motor/suses.js`. Ortak betikler `uret/yuru`, mekâna özel olanlar ve çizim metinleri `uret/butik-otel` ile `uret/balikci` içinde. Telefon resimleri ayrıca çizilmez, `mob.py` aynı resmin ortasını keser. Üç ders: (1) arkadaki sahneyi öndekinin kapısına yapıştır (`kemer.py`, `tz.py`), sonra
+aynı iki fotoğrafla yürü: geçiş görünmez. (2) Kemeri, kapıyı saydam yap (`katman.py`), arkasına manzara levhası koy; kenarlar yakından da keskin kalır. (3) Kapıdan uzaktan görünen oda için geniş açılı resim gerekir (`genis.py`, `gen2.py`; sahnede `genis`, `oran`).
