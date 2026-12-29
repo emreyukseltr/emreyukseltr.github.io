@@ -36,30 +36,34 @@ def otel(m,yol):
     a('aksam',ODA2,4.0,oy=-.15,a=u(4.0),b=.62,gir=.022);gn('odag',dk(genis(tc(ODA2,-1.4),.7),1+2*276/1280),2.6,.7*(1+2*276/1280),oy=-.15,a=0,b=.53)
     return dict(yol=yol,s=S)
 # aynı adla değişen resimler: eski ziyaretçinin kaydıyla karışmasın
-SUR={'oda','odag','salon','salong','sofra','tezgah'}
+SUR=dict(oda=2,odag=2,salon=3,salong=2,sofra=3,duvar2=2,tezgah2=2)
 def sur(J):
     for k in J:
         for s in J[k]['s']:
-            if s['r'][:-5].replace('-m','') in SUR:s['r']+='?v=2'
+            n=s['r'][:-5].replace('-m','');s['r']+='?v=%d'%SUR[n] if n in SUR else ''
     return J
 json.dump(sur(dict(d=otel(0,YD),m=otel(1,YM))),open(R+'butik-otel.sahne.json','w'),ensure_ascii=False)
 # ---- balıkçı
+# yerleşim ve ana dokular: tek.py, duvar.py, kare.py
+import tek as K
 KB,TBB=[.4464,.3252,.5776,.6738],[.4297,.2445,.5922,.3095]
-YB=[[0,0,0],[.09,.22,0],[.23,1.55,0],[.36,2.55,0],[.5,3.05,.01],[.62,3.55,.03],[.72,3.84,.042],[.86,3.9,.042],[1,3.99,.03]];YBM=YB[:7]+[[.86,3.85,0],[1,3.88,-.02]]
-TEZ=[[1/1.15,0,0],[1.176-3.438*.64,0,3.438,1/.483]]
+YB=[[0,0,0],[.09,.22,0],[.23,1.55,0],[.36,2.55,0],[.45,2.9,.0078,0],[.62,3.377,.0078,.019],[.73,3.631,.002,.019],[.86,3.655,-.004,.019],[1,3.69,-.012,.019]];YBM=YB[:7]+[[.86,3.65,-.002,.019],[1,3.67,-.006,.019]]
 gxy=lambda Y,g,h:[[a+b*(1-g)/2+c*(1-h)/2,b*g,c*h] for a,b,c in Y]
-DUV=kutu(1.587,sol=.122,sag=.9,tavan=.04,vx=.51,vy=.455)
 def bal(m,yol):
     e='-m' if m else '';q=(lambda Y:rn(dikc(Y))) if m else rn;g=mx if m else (lambda r:r);S=[];u=lambda c:round(pay(yol,c),3)
-    a=lambda r,Y,of,**k:S.append(dict(r=r+e+'.webp',yuz=q(Y),of=of,kir=0,**k))
+    a=lambda r,Y,of,**k:S.append(dict(r=r+e+'.webp',yuz=q(Y),of=round(of,4),kir=0,**k))
     kp=lambda dz:dict(y=g(rt(KB,2.44,dz,0)),z=round(2.44-dz,3),ac=[.07,.17]);tb=lambda dz:dict(y=g(rt(TBB,2.4,dz,0)),z=round(2.4-dz,3),en=1024,boy=234)
     a('iskele3',tc(ISK,1.65),1.65,a=u(1.65),b=.35,gir=.02,yak=1,kapi=kp(1.65),tab=tb(1.65));a('iskele2',tc(ISK,.9),.9,a=u(.9),b=round(u(1.65)+.03,3),gir=.02,yak=1,kapi=kp(.9),tab=tb(.9));a('iskele',ISK,0,a=0,b=round(u(.9)+.03,3),yak=1,kapi=kp(0),tab=tb(0))
-    T2=tc(TEZ,-.437,-.0163);u34=u(3.4);uT=u(3.837)
-    if not m:S.append(dict(r='terazi.webp',yuz=[[round(1/.95,4),0,0]],of=3.837,oy=.042,a=u34,b=1,gir=.025,kir=0))
-    a('tezgah',TEZ,3.837,oy=.042,a=uT,b=1,gir=.02);a('tezgah2',T2,3.4,oy=.0257,a=u34,b=round(uT+.025,3),gir=.02)
-    a('duvar',[TEZ[0]],3.837,oy=.042,a=uT,b=1,gir=.03);a('duvar2',DUV,3.4,oy=.0257,a=u34,b=round(uT+.035,3),gir=.025)
-    a('sofra',tc(SALON,.55,.0078),2.9,oy=.0078,a=u(2.9),b=round(u(3.4)+.035,3),gir=.025)
-    a('salon',SALON,2.35,a=0,b=round(u(2.9)+.035,3));S.append(dict(r='salong.webp',yuz=rn(gxy(SALON,2.6212/1.75,2.6212)),of=2.35,genis=2.6212,oran=.7 if m else 1.75,kir=0,a=0,b=.42))
+    KS=[('3',K.K3),('2',K.K2),('1',K.K1)];U={n:u(c[0]) for n,c in KS};son={'3':1,'2':round(U['3']+.03,3),'1':round(U['2']+.03,3)};ilk=lambda n:{} if n=='1' else dict(gir=.02)
+    yer=lambda c:dict(oy=round(c[1],4),ox=round(c[2],4))
+    for n,c in KS:a('terazi'+n,[[1/(K.CT[0]+.95*K.OL-c[0]),0,0]],c[0],a=U[n],b=son[n],**yer(c),**ilk(n))
+    for n,c in KS:
+        Y=K.tasi3(K.TEZT,K.fark(c,K.CT))
+        if n=='1' and not m:S.append(dict(r='tezgah1.webp',yuz=rn([y+r for y,r in zip(genis([y[:3] for y in Y],.8),[y[3:] for y in Y])]),of=c[0],genis=.8,oran=1.75,kir=0,a=U[n],b=son[n],**yer(c)))
+        else:a('tezgah'+n,Y,c[0],a=U[n],b=son[n],**yer(c),**ilk(n))
+    for n,c in KS[:2]:a('duvar'+n,K.tasi3(K.SAL29,K.fark(c,K.CS)),c[0],a=U[n],b=son[n],gir=.02,**yer(c))
+    a('sofra',K.SAL29,2.9,oy=.0078,a=U['1'],b=son['1'],gir=.02)
+    a('salon',SALON,2.35,a=0,b=round(U['1']+.03,3));S.append(dict(r='salong.webp',yuz=rn(gxy(SALON,2.6212/1.75,2.6212)),of=2.35,genis=2.6212,oran=.7 if m else 1.75,kir=0,a=0,b=.42))
     return dict(yol=yol,s=S)
 json.dump(sur(dict(d=bal(0,YB),m=bal(1,YBM))),open(R+'balikci.sahne.json','w'),ensure_ascii=False)
 for p in('butik-otel','balikci'):

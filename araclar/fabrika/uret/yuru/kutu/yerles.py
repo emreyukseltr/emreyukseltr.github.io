@@ -12,3 +12,11 @@ for a in sys.argv[1:]:
     sak(i.resize((w,round(w*i.height/i.width)),Image.LANCZOS),f'{M}{p}/{n}.webp',q);
     if a=='Tz':continue
     x=(i.width-896)//2;c=i.crop((x,0,x+896,i.height));sak(c if a!='R1o' else c.resize((672,960),Image.LANCZOS),f'{M}{p}/{n}-m.webp',q)
+
+def bal_():
+    for n,q in(('sofra',80),('duvar2',80),('duvar3',80),('tezgah1',84),('tezgah2',84),('tezgah3',84),('terazi1',84),('terazi2',84),('terazi3',84)):
+        i=Image.open(f'y/{n}.png');sak(i.resize((1920,1097),Image.LANCZOS),f'{M}balikci/{n}.webp',q)
+        if n=='tezgah1':i=Image.open('y/tezgah1m.png')
+        sak(i.crop((672,0,1568,1280)),f'{M}balikci/{n}-m.webp',q)
+    i=Image.open('y/salon.png');sak(i,M+'balikci/salon.webp',84);sak(i.crop((504,0,1176,960)),M+'balikci/salon-m.webp',84)
+if not sys.argv[1:]:bal_()
