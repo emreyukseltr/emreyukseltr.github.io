@@ -114,7 +114,7 @@ BOLUM = '''  <section class="block alt" id="hakkimda" aria-labelledby="hm-baslik
       <h2 id="hm-baslik" data-i18n="hm_b">%(hm_b)s</h2>
       <div class="hm-k">
         <div class="hm-d" id="hmD">
-          <div class="hm-o" dir="ltr"><p class="hm-ad" aria-label="Emre Yüksel"><span aria-hidden="true"><b>E</b>mre</span><span aria-hidden="true"><b>Y</b>üksel</span></p><p class="hm-a"><span>EY Studios</span><span>Aydın</span></p></div>
+          <div class="hm-o" dir="ltr"><canvas id="hmS" aria-hidden="true"></canvas><p class="hm-ad" aria-label="Emre Yüksel"><span aria-hidden="true"><b>E</b>mre</span><span aria-hidden="true"><b>Y</b>üksel</span></p><p class="hm-a"><span>EY Studios</span><span>Aydın</span></p></div>
           <div class="hm-r"><svg viewBox="0 0 25 25" role="img" aria-label="WhatsApp"><path fill="none" stroke="currentColor" d="@@QR@@"/></svg><div><p data-i18n="hm_q">%(hm_q)s</p><a href="tel:+905306284284">0530 628 42 84</a><a href="https://www.instagram.com/eystudios.tr/" target="_blank" rel="noopener" dir="ltr">@eystudios.tr</a></div></div>
         </div>
         <button type="button" class="hm-c" id="hmC" aria-pressed="false" data-i18n="hm_c">%(hm_c)s</button>
@@ -141,17 +141,20 @@ CSS = '''  /* Hakkımda: kartvizit (önü adın baş harfleri EY, arkası kareko
   .hm-d { position: relative; aspect-ratio: 85 / 52; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .1, .2, 1); cursor: pointer; }
   .hm-d.ark { transform: rotateY(180deg); }
   .hm-o, .hm-r { position: absolute; inset: 0; display: flex; border-radius: 10px; padding: 1.2rem; padding: clamp(1.15rem, 6.4cqw, 2.3rem); -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: visibility 0s .35s; box-shadow: 0 1px 0 rgba(12,16,32,.12), 0 24px 44px -26px rgba(12,16,60,.55); }
-  .hm-o { flex-direction: column; justify-content: space-between; background: #2B3DF5; color: #fff; }
-  .hm-r { transform: rotateY(180deg); align-items: center; gap: 1rem; gap: clamp(1rem, 4.4cqw, 1.7rem); background: #FCFCFF; color: #0C1020; visibility: hidden; }
+  .hm-o { flex-direction: column; justify-content: space-between; background: linear-gradient(155deg, #0D1B52, #07103A 52%, #040925); color: #fff; }
+  .hm-o canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+  .hm-o p { position: relative; }
+  .hm-o::after, .hm-r::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(142,165,255,.24); pointer-events: none; }
+  .hm-r { transform: rotateY(180deg); align-items: center; gap: 1rem; gap: clamp(1rem, 4.4cqw, 1.7rem); background: linear-gradient(205deg, #0D1B52, #07103A 52%, #040925); color: #fff; visibility: hidden; }
   .hm-d.ark .hm-o { visibility: hidden; }
   .hm-d.ark .hm-r { visibility: visible; }
-  .hm-ad { margin: 0; font: 600 4rem/.98 var(--display); font-size: clamp(2.6rem, 19cqw, 7rem); letter-spacing: -.045em; color: #AEB7FF; }
+  .hm-ad { margin: 0; font: 600 4rem/.98 var(--display); font-size: clamp(2.6rem, 19cqw, 7rem); letter-spacing: -.045em; color: #8DA2FF; }
   .hm-ad span { display: block; }
   .hm-ad b { font-weight: 600; color: #fff; }
   .hm-a { display: flex; justify-content: space-between; gap: 1rem; margin: 0; font-weight: 550; }
-  .hm-r svg { flex: none; width: 44%; height: auto; }
+  .hm-r svg { flex: none; width: 44%; height: auto; padding: 2.6%; border-radius: 6px; background: #fff; color: #07103A; }
   .hm-r p { margin: 0 0 .5rem; font: 600 1rem/1.32 var(--display); font-size: clamp(.95rem, 3.5cqw, 1.25rem); letter-spacing: -.01em; }
-  .hm-r a { display: block; width: fit-content; padding: .22rem 0; color: #2B3DF5; font-weight: 600; text-underline-offset: 4px; }
+  .hm-r a { display: block; width: fit-content; padding: .22rem 0; color: #A9B9FF; font-weight: 600; text-underline-offset: 4px; }
   .hm-c { display: block; min-height: 44px; margin: .5rem 0 0; padding: 0; border: 0; background: none; color: var(--accent); font: 600 1rem/1.3 var(--body, inherit); font-family: inherit; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
   @media (max-width: 420px) { .hm-r a { font-size: .95rem; } }
   @media (max-width: 720px) { .hm { gap: 1.2rem; } .hm-m .hm-t { display: none; } }
@@ -164,10 +167,45 @@ CSS = '''  /* Hakkımda: kartvizit (önü adın baş harfleri EY, arkası kareko
   @media (prefers-reduced-motion: reduce) { .hm-d, .hm-o, .hm-r { transition: none; } }
 
 '''
-JS = '''  /* Hakkımda: kartvizit dokununca döner */
-  (function () { var d = document.getElementById('hmD'), c = document.getElementById('hmC'); if (!d || !c) return;
-    function don(e) { if (e.target.closest('a')) return; c.setAttribute('aria-pressed', d.classList.toggle('ark')); }
-    d.addEventListener('click', don); c.addEventListener('click', don); })();
+JS = '''  /* Hakkımda: kartvizit dokununca döner; ön yüzünde yıldırım düşer (yalnız ekrandayken çizer, hareketi kapatana tek kare) */
+  (function () { var d = document.getElementById('hmD'), c = document.getElementById('hmC'), S = document.getElementById('hmS'); if (!d || !c || !S) return;
+    var x = S.getContext && S.getContext('2d'), az = matchMedia('(prefers-reduced-motion: reduce)').matches, W = 0, H = 0, o = 1, bulut, isik, yeni, eski, bx = 0, t0 = 0, kare = 0, bekle = 0, gor = false, R = Math.random;
+    function tuval(w, h) { var k = document.createElement('canvas'); k.width = w; k.height = h; return k; }
+    function don(e) { if (e.target.closest('a')) return; c.setAttribute('aria-pressed', d.classList.toggle('ark')); if (!d.classList.contains('ark')) dus(); }
+    d.addEventListener('click', don); c.addEventListener('click', don);
+    if (!x || !window.IntersectionObserver) return;
+    function bulutYap() { var w = 170, h = 104, N = 64, a = [], k = tuval(w, h), q = k.getContext('2d'), g = q.createImageData(w, h), i, X, Y;
+      for (i = 0; i < N * N; i++) a.push(R());
+      function n(u, v) { var m = Math.floor(u), l = Math.floor(v), f = u - m, r = v - l; f = f * f * (3 - 2 * f); r = r * r * (3 - 2 * r); m &= 63; l &= 63; var m1 = (m + 1) & 63, l1 = (l + 1) & 63;
+        return (a[l * N + m] * (1 - f) + a[l * N + m1] * f) * (1 - r) + (a[l1 * N + m] * (1 - f) + a[l1 * N + m1] * f) * r; }
+      for (Y = 0; Y < h; Y++) for (X = 0; X < w; X++) { var v = 0, s = .5, z = .026, e; for (i = 0; i < 5; i++) { v += s * n(X * z + i * 7, Y * z * 1.9 + i * 13); s /= 2; z *= 2.1; }
+        e = Math.max(0, Math.min(1, (v - .36) * 2.5)) * (1 - .55 * Y / h); i = (Y * w + X) * 4; g.data[i] = 70 + 80 * e; g.data[i + 1] = 100 + 85 * e; g.data[i + 2] = 255; g.data[i + 3] = 255 * e * e; }
+      q.putImageData(g, 0, 0); return k; }
+    function kol(X, Y, a, L, kal, der, D) { var p = [[X, Y], [X + Math.sin(a) * L, Y + Math.cos(a) * L]], s = L * .115, i, k;
+      for (k = 0; k < (der ? 5 : 7); k++) { var y = [p[0]]; for (i = 1; i < p.length; i++) { var A = p[i - 1], B = p[i], r = (R() + R() - 1) * s, u = B[0] - A[0], v = B[1] - A[1], m = Math.hypot(u, v) || 1, f = .4 + R() * .2; y.push([A[0] + u * f - v / m * r, A[1] + v * f + u / m * r], B); } p = y; s *= .54; }
+      D.push({ p: p, k: kal, d: der });
+      if (der < 3) { var n = der ? 1 + (R() * 2 | 0) : 5 + (R() * 3 | 0); for (k = 0; k < n; k++) { var t = der ? .25 + R() * .5 : .1 + .75 * (k + R() * .7) / n, P = p[t * (p.length - 1) | 0]; kol(P[0], P[1], a + (R() < .5 ? -1 : 1) * (.35 + R() * .6), L * (der ? .3 + R() * .3 : .16 + R() * .3), kal * (der ? .55 : .42), der + 1, D); } }
+      return D; }
+    function cizim(hx) { var k = tuval(S.width, S.height), q = k.getContext('2d'), u = H / 360, x0, a, D; q.scale(o, o); q.lineCap = q.lineJoin = 'round';
+      x0 = W * (.58 + R() * .24); bx = hx == null ? W * (.56 + R() * .3) : hx; a = Math.atan2(bx - x0, H * 1.06); D = kol(x0, -H * .03, a, H * 1.08 / Math.cos(a), 1, 0, []); bx = (x0 + bx) / 2;
+      function yol(p, i, j) { q.beginPath(); q.moveTo(p[i][0], p[i][1]); for (i++; i <= j; i++) q.lineTo(p[i][0], p[i][1]); q.stroke(); }
+      [[15, 46, 'rgba(48,88,255,.20)'], [5.5, 20, 'rgba(88,132,255,.42)'], [2.6, 8, 'rgba(158,190,255,.75)']].forEach(function (g) { q.strokeStyle = g[2]; q.shadowColor = '#3E6BFF'; q.shadowBlur = g[1] * u * o; D.forEach(function (b) { q.globalAlpha = [1, .62, .4, .25][b.d]; q.lineWidth = Math.max(.5, g[0] * u * b.k); yol(b.p, 0, b.p.length - 1); }); });
+      q.shadowBlur = 0; q.strokeStyle = '#F4F8FF'; D.forEach(function (b) { var n = b.p.length - 1, i, m = 8; q.globalAlpha = [1, .85, .6, .4][b.d]; for (i = 0; i < n; i += m) { q.lineWidth = Math.max(.45, 2.7 * u * b.k * (b.d ? 1 - .8 * i / n : 1)); yol(b.p, i, Math.min(n, i + m)); } });
+      return k; }
+    function isikYap() { var k = tuval(bulut.width, bulut.height), q = k.getContext('2d'), w = k.width, h = k.height, X = bx / W * w, g = q.createRadialGradient(X, h * .3, 0, X, h * .3, w * .62); q.drawImage(bulut, 0, 0); q.globalCompositeOperation = 'destination-in'; g.addColorStop(0, '#000'); g.addColorStop(.45, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(0, 0, w, h); return k; }
+    function ciz(t) { var w = S.width, h = S.height, ilk = Math.min(1, t / .1), s = t - .1, F = s < 0 ? 0 : Math.min(1, Math.exp(-s * 9) + .75 * Math.exp(-Math.pow((s - .2) / .045, 2)) + .3 * Math.exp(-s * 2.2)), I = s < 0 ? .6 : .52 + .48 * F, g;
+      x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .3; x.drawImage(bulut, 0, 0, w, h);
+      if (eski && t < .5) { x.globalAlpha = .52 * (1 - t / .5); x.drawImage(eski, 0, 0); }
+      x.globalAlpha = .22 + .78 * F; x.drawImage(isik, 0, 0, w, h);
+      if (F > .02) { g = x.createRadialGradient(bx * o, h * .35, 0, bx * o, h * .35, w * .6); g.addColorStop(0, 'rgba(66,104,255,.42)'); g.addColorStop(1, 'rgba(40,70,255,0)'); x.globalAlpha = F; x.fillStyle = g; x.fillRect(0, 0, w, h); }
+      x.globalAlpha = I; if (ilk < 1) { x.save(); x.beginPath(); x.rect(0, 0, w, h * ilk); x.clip(); } x.drawImage(yeni, 0, 0); if (ilk < 1) x.restore(); }
+    function don2(z) { kare = 0; if (!t0) t0 = z; var t = (z - t0) / 1000; ciz(t); if (!gor) return; if (t < 2.2) kare = requestAnimationFrame(don2); else bekle = setTimeout(dus, 2200 + R() * 2600); }
+    function dus(hx) { if (!gor || document.hidden || (yeni && az)) return; clearTimeout(bekle); cancelAnimationFrame(kare); var w = d.clientWidth, h = d.clientHeight; if (!w) return;
+      if (w != W || h != H) { W = w; H = h; o = Math.min(2, devicePixelRatio || 1); S.width = Math.round(w * o); S.height = Math.round(h * o); yeni = null; }
+      bulut = bulut || bulutYap(); eski = yeni; yeni = cizim(typeof hx == 'number' ? hx : null); isik = isikYap(); t0 = 0; if (az) ciz(9); else kare = requestAnimationFrame(don2); }
+    new IntersectionObserver(function (e) { gor = e[e.length - 1].isIntersecting; clearTimeout(bekle); if (gor) bekle = setTimeout(dus, 150); }, { threshold: .25 }).observe(d.parentNode);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && gor) dus(); });
+    d.addEventListener('pointerenter', function (e) { if (e.pointerType == 'mouse' && !d.classList.contains('ark') && t0 && performance.now() - t0 > 900) dus(e.clientX - d.getBoundingClientRect().left); }); })();
 '''
 if __name__ == '__main__':
     assert len(T) == 20 and all(len(v) == len(K) for v in T.values())
