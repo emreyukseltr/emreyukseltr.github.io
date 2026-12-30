@@ -273,7 +273,14 @@
   "dl_ishukuku": "Avocat en droit du travail",
   "dd_ishukuku": "Calcul des indemnités, du préavis et des congés ; la date limite rejoint votre agenda.",
   "dl_cocuk": "Pédiatre",
-  "dd_cocuk": "Tirez le ballon doré à la taille de l'enfant et voyez sa courbe de croissance."
+  "dd_cocuk": "Tirez le ballon doré à la taille de l'enfant et voyez sa courbe de croissance.",
+  "hm_b": "Bonjour, je suis Emre.",
+  "hm_1": "J’ai 23 ans et je travaille à Aydın, en Turquie. J’ai fondé EY Studios ; le E et le Y sont mes initiales.",
+  "hm_2": "Je crée des sites web pour les entreprises. Avant la mise en ligne, je regarde chaque page sur mon propre téléphone, et ce qui ne me convainc pas est refait.",
+  "hm_3": "Quand vous écrivez sur WhatsApp, c’est moi qui vous réponds. Une fois votre site en ligne, vous me joignez au même numéro.",
+  "hm_w": "M’écrire sur WhatsApp",
+  "hm_q": "Scannez avec votre téléphone et écrivez-moi sur WhatsApp.",
+  "hm_c": "Retourner la carte"
  },
  "ex": {
   "types": [

@@ -273,7 +273,14 @@
   "dl_ishukuku": "Advogado do trabalho",
   "dd_ishukuku": "Cálculo de indemnização, aviso prévio e férias; o prazo final entra no seu calendário.",
   "dl_cocuk": "Pediatra",
-  "dd_cocuk": "Puxe o balão dourado até à altura da criança e veja a curva de crescimento."
+  "dd_cocuk": "Puxe o balão dourado até à altura da criança e veja a curva de crescimento.",
+  "hm_b": "Olá, meu nome é Emre.",
+  "hm_1": "Tenho 23 anos e trabalho em Aydın, na Turquia. Fundei a EY Studios; o E e o Y são as minhas iniciais.",
+  "hm_2": "Faço sites para empresas. Antes da publicação, vejo cada página no meu próprio celular, e o que não me convence é refeito.",
+  "hm_3": "Quando você escreve no WhatsApp, quem responde sou eu. Com o site no ar, você continua falando comigo no mesmo número.",
+  "hm_w": "Escreva para mim no WhatsApp",
+  "hm_q": "Escaneie com o celular e escreva para mim no WhatsApp.",
+  "hm_c": "Virar o cartão"
  },
  "ex": {
   "types": [

@@ -273,7 +273,14 @@
   "dl_ishukuku": "Abogado laboralista",
   "dd_ishukuku": "Cálculo de indemnización, preaviso y vacaciones; la fecha límite va a su calendario.",
   "dl_cocuk": "Pediatra",
-  "dd_cocuk": "Lleve el globo dorado a la altura del niño y vea su curva de crecimiento."
+  "dd_cocuk": "Lleve el globo dorado a la altura del niño y vea su curva de crecimiento.",
+  "hm_b": "Hola, soy Emre.",
+  "hm_1": "Tengo 23 años y trabajo en Aydın, Turquía. Fundé EY Studios; la E y la Y son mis iniciales.",
+  "hm_2": "Hago sitios web para empresas. Antes de publicar una página la reviso en mi propio teléfono, y lo que no me convence se rehace.",
+  "hm_3": "Si escribe por WhatsApp, le respondo yo. Con su sitio ya publicado, me encuentra en el mismo número.",
+  "hm_w": "Escríbame por WhatsApp",
+  "hm_q": "Escanee con su teléfono y escríbame por WhatsApp.",
+  "hm_c": "Girar la tarjeta"
  },
  "ex": {
   "types": [

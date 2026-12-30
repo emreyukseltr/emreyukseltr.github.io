@@ -273,7 +273,14 @@
   "dl_ishukuku": "Avvocato del lavoro",
   "dd_ishukuku": "Calcolo di liquidazione, preavviso e ferie; la scadenza finisce nel calendario.",
   "dl_cocuk": "Pediatra",
-  "dd_cocuk": "Porti il palloncino dorato all'altezza del bambino e veda la curva di crescita."
+  "dd_cocuk": "Porti il palloncino dorato all'altezza del bambino e veda la curva di crescita.",
+  "hm_b": "Buongiorno, sono Emre.",
+  "hm_1": "Ho 23 anni e lavoro ad Aydın, in Turchia. Ho fondato EY Studios; la E e la Y sono le mie iniziali.",
+  "hm_2": "Realizzo siti web per le aziende. Prima della pubblicazione guardo ogni pagina sul mio telefono, e ciò che non mi convince viene rifatto.",
+  "hm_3": "Se scrive su WhatsApp, Le rispondo io. Anche dopo la pubblicazione del sito mi trova allo stesso numero.",
+  "hm_w": "Mi scriva su WhatsApp",
+  "hm_q": "Inquadri il codice con il telefono e mi scriva su WhatsApp.",
+  "hm_c": "Giri il biglietto"
  },
  "ex": {
   "types": [

@@ -273,7 +273,14 @@
   "dl_ishukuku": "Avocat de dreptul muncii",
   "dd_ishukuku": "Calcul pentru compensații, preaviz și concediu; termenul limită intră în calendar.",
   "dl_cocuk": "Medic pediatru",
-  "dd_cocuk": "Trageți balonul auriu la înălțimea copilului și vedeți curba de creștere."
+  "dd_cocuk": "Trageți balonul auriu la înălțimea copilului și vedeți curba de creștere.",
+  "hm_b": "Bună ziua, sunt Emre.",
+  "hm_1": "Am 23 de ani și lucrez în Aydın, Turcia. Am fondat EY Studios; E și Y sunt inițialele mele.",
+  "hm_2": "Fac site-uri pentru firme. Înainte de publicare mă uit la fiecare pagină pe telefonul meu, iar ce nu mă convinge se reface.",
+  "hm_3": "Când scrieți pe WhatsApp, vă răspund eu. Și după publicarea site-ului mă găsiți la același număr.",
+  "hm_w": "Scrieți-mi pe WhatsApp",
+  "hm_q": "Scanați cu telefonul și scrieți-mi pe WhatsApp.",
+  "hm_c": "Întoarceți cartea de vizită"
  },
  "ex": {
   "types": [

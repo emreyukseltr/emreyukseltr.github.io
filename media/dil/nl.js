@@ -273,7 +273,14 @@
   "dl_ishukuku": "Advocaat arbeidsrecht",
   "dd_ishukuku": "Bereken ontslagvergoeding, opzegtermijn en verlof; de uiterste datum komt in uw agenda.",
   "dl_cocuk": "Kinderarts",
-  "dd_cocuk": "Trek de gouden ballon naar de lengte van uw kind en bekijk de groeicurve."
+  "dd_cocuk": "Trek de gouden ballon naar de lengte van uw kind en bekijk de groeicurve.",
+  "hm_b": "Hallo, ik ben Emre.",
+  "hm_1": "Ik ben 23 en werk in Aydın, Turkije. Ik heb EY Studios opgericht; de E en de Y zijn mijn initialen.",
+  "hm_2": "Ik maak websites voor bedrijven. Voordat een pagina online gaat, bekijk ik die op mijn eigen telefoon. Wat me niet bevalt, wordt opnieuw gemaakt.",
+  "hm_3": "Als u via WhatsApp schrijft, krijgt u antwoord van mij. Ook als uw site online staat, bereikt u mij op hetzelfde nummer.",
+  "hm_w": "Schrijf me via WhatsApp",
+  "hm_q": "Scan met uw telefoon en schrijf me via WhatsApp.",
+  "hm_c": "Draai het kaartje om"
  },
  "ex": {
   "types": [

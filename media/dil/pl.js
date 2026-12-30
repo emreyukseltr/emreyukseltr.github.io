@@ -273,7 +273,14 @@
   "dl_ishukuku": "Prawnik prawa pracy",
   "dd_ishukuku": "Obliczanie odprawy, wypowiedzenia i urlopu; ostatni dzień trafia do kalendarza.",
   "dl_cocuk": "Pediatra",
-  "dd_cocuk": "Złoty balonik na wysokość dziecka i od razu widać miejsce na siatce centylowej."
+  "dd_cocuk": "Złoty balonik na wysokość dziecka i od razu widać miejsce na siatce centylowej.",
+  "hm_b": "Dzień dobry, jestem Emre.",
+  "hm_1": "Mam 23 lata i pracuję w Aydın w Turcji. EY Studios to moje studio; E i Y to moje inicjały.",
+  "hm_2": "Tworzę strony internetowe dla firm. Każdą stronę przed publikacją oglądam na własnym telefonie, a to, co mnie nie przekonuje, powstaje od nowa.",
+  "hm_3": "Na wiadomości na WhatsAppie odpowiadam osobiście. Po publikacji strony jestem pod tym samym numerem.",
+  "hm_w": "Proszę napisać na WhatsAppie",
+  "hm_q": "Kod do zeskanowania telefonem: mój WhatsApp.",
+  "hm_c": "Druga strona wizytówki"
  },
  "ex": {
   "types": [

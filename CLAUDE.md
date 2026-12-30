@@ -75,6 +75,8 @@ self-contained HTML file in the repo root.
   the "Sayfa düzeni" block at the end of the page's `<style>`. The share image is `og-image.jpg` (`og-image.png` is the old one, kept for old links).
 - **Home page showcase (owner's request, 23 Dec).** Exactly six main professions as buttons (lawyer, dentist, jeweller, restaurant, estate agent, hotel), all visible,
   never a sideways-scrolling row; the button of the sample on show is always lit. On phones the showcase comes right after the two hero buttons, price and client lines below it.
+- **Home page founder section (`#hakkimda`, owner's request, 30 Dec).** "Merhaba, ben Emre": first person, no school, no photo, a business card that turns over (QR to WhatsApp). Texts in 20 languages and layout come from
+  `araclar/ornek/yeni/ana/hakkimda.py` (then `node araclar/ana/kur.js`); the age is written in every language, raise it on the birthday. `#hakkimizda` right after it speaks as "biz".
 - **Home page samples.** The home page shows only 12 chosen cards, each with a short recording of the real page (`media/vitrin/v-<name>.mp4`, made by `araclar/gorsel/canli.js`; they play one at a time, once, only on screen
   or under the mouse). Cards, profession index and the 20 language files come from `araclar/ornek/yeni/ana/uygula.py` (texts `kart1-4.py`; read `araclar/ornek/README.md`); run it again after adding a sample, it also updates the number on the button.
   All samples live in `/ornekler` (`araclar/fabrika/liste.py` + `ornekler.py`; opens filtered with `?k=saglik` or `?q=berber`); the sector chips and "Tüm örnekleri göster" on the home page lead there. The name box (`eyBag()`, sessionStorage `ey-ad`) adds `?m=` to every sample link. Index links carry

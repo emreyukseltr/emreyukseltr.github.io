@@ -273,7 +273,14 @@
   "dl_ishukuku": "Arbetsrättsjurist",
   "dd_ishukuku": "Beräkning av avgångsvederlag, uppsägningstid och semester; sista dagen läggs i kalendern.",
   "dl_cocuk": "Barnläkare",
-  "dd_cocuk": "Dra den gyllene ballongen till barnets längd och se tillväxtkurvan."
+  "dd_cocuk": "Dra den gyllene ballongen till barnets längd och se tillväxtkurvan.",
+  "hm_b": "Hej, jag heter Emre.",
+  "hm_1": "Jag är 23 och arbetar i Aydın, Turkiet. Jag har grundat EY Studios; E och Y är mina initialer.",
+  "hm_2": "Jag gör webbplatser för företag. Innan en sida publiceras tittar jag på den i min egen telefon, och det jag inte är nöjd med görs om.",
+  "hm_3": "När ni skriver på WhatsApp är det jag som svarar. När webbplatsen är publicerad når ni mig på samma nummer.",
+  "hm_w": "Skriv till mig på WhatsApp",
+  "hm_q": "Skanna med telefonen och skriv till mig på WhatsApp.",
+  "hm_c": "Vänd på kortet"
  },
  "ex": {
   "types": [

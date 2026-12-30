@@ -273,7 +273,14 @@
   "dl_ishukuku": "İş hukuku avukatı",
   "dd_ishukuku": "Kıdem, ihbar ve izin hesabı; son başvuru günü takviminize eklenir.",
   "dl_cocuk": "Çocuk doktoru",
-  "dd_cocuk": "Altın balonu çocuğun boyuna çekin, büyüme eğrisindeki yerini görün."
+  "dd_cocuk": "Altın balonu çocuğun boyuna çekin, büyüme eğrisindeki yerini görün.",
+  "hm_b": "Merhaba, ben Emre.",
+  "hm_1": "23 yaşındayım, Aydın’da çalışıyorum. EY Studios’u ben kurdum; adındaki E ile Y, adımla soyadımın baş harfleri.",
+  "hm_2": "İşim, işletmelere web sitesi yapmak. Her sayfaya yayına çıkmadan önce kendi telefonumda bakarım, içime sinmeyen ekran baştan yapılır.",
+  "hm_3": "WhatsApp’tan yazdığınızda size ben cevap veririm. Siteniz yayına girdikten sonra da bana aynı numaradan ulaşırsınız.",
+  "hm_w": "WhatsApp’tan bana yazın",
+  "hm_q": "Telefonunuzla okutun, WhatsApp’tan bana yazın.",
+  "hm_c": "Kartı çevirin"
  },
  "ex": {
   "types": [

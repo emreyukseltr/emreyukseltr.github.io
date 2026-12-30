@@ -273,7 +273,14 @@
   "dl_ishukuku": "Əmək hüququ vəkili",
   "dd_ishukuku": "Müavinət, xəbərdarlıq və məzuniyyət hesabı; son müraciət günü təqviminizə düşür.",
   "dl_cocuk": "Uşaq həkimi",
-  "dd_cocuk": "Qızılı şarı uşağın boyuna çəkin, böyümə əyrisindəki yerini görün."
+  "dd_cocuk": "Qızılı şarı uşağın boyuna çəkin, böyümə əyrisindəki yerini görün.",
+  "hm_b": "Salam, mən Emreyəm.",
+  "hm_1": "23 yaşım var, Türkiyənin Aydın şəhərində işləyirəm. EY Studios-u mən qurmuşam; E və Y adımla soyadımın baş hərfləridir.",
+  "hm_2": "İşim bizneslər üçün veb-sayt hazırlamaqdır. Hər səhifəyə yayımdan əvvəl öz telefonumda baxıram, ürəyimcə olmayan ekran yenidən hazırlanır.",
+  "hm_3": "WhatsApp-da yazanda sizə mən cavab verirəm. Saytınız yayımlanandan sonra da mənə eyni nömrədən yaza bilərsiniz.",
+  "hm_w": "WhatsApp-da mənə yazın",
+  "hm_q": "Telefonunuzla skan edin, WhatsApp-da mənə yazın.",
+  "hm_c": "Kartı çevirin"
  },
  "ex": {
   "types": [

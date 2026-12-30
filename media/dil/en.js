@@ -273,7 +273,14 @@
   "dl_ishukuku": "Employment lawyer",
   "dd_ishukuku": "Severance, notice and leave calculator; the filing deadline goes into your calendar.",
   "dl_cocuk": "Children's doctor",
-  "dd_cocuk": "Pull the golden balloon to your child's height and see it on the growth chart."
+  "dd_cocuk": "Pull the golden balloon to your child's height and see it on the growth chart.",
+  "hm_b": "Hello, I’m Emre.",
+  "hm_1": "I’m 23 and I work in Aydın, Türkiye. I founded EY Studios; the E and the Y are my initials.",
+  "hm_2": "I make websites for businesses. Before a page goes live I look at it on my own phone, and any screen I’m not happy with gets redone.",
+  "hm_3": "When you write on WhatsApp, I’m the one who answers. Once your site is live, you reach me on the same number.",
+  "hm_w": "Write to me on WhatsApp",
+  "hm_q": "Scan with your phone and write to me on WhatsApp.",
+  "hm_c": "Turn the card over"
  },
  "ex": {
   "types": [
