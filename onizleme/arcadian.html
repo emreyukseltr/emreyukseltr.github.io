@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ey-guard: eski tarayıcı ve bağlantı dalgalanması koruması -->
+<script>
+(function(){
+  if(typeof window.IntersectionObserver!=='function'){window.IntersectionObserver=function(cb){var self=this;self.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,intersectionRatio:1,target:el,boundingClientRect:el.getBoundingClientRect(),intersectionRect:el.getBoundingClientRect(),rootBounds:null,time:Date.now()}],self)},0)};self.unobserve=self.disconnect=function(){};self.takeRecords=function(){return[]}}}
+  function retry(t){var n=+(t.getAttribute('data-eyr')||0),s=t.getAttribute('src');if(!s||s.indexOf('data:')===0)return;if(n>=2){t.style.opacity='0';return}t.setAttribute('data-eyr',n+1);setTimeout(function(){var u=s.replace(/([?&])eyr=\d+&?/,'$1').replace(/[?&]$/,'');var h=u.indexOf('#');var base=h<0?u:u.slice(0,h),hash=h<0?'':u.slice(h);t.src=base+(base.indexOf('?')<0?'?':'&')+'eyr='+(n+1)+hash;var ss=t.getAttribute('srcset');if(ss)t.setAttribute('srcset',ss)},n?4000:1500)}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')retry(t);else if(t&&(t.tagName==='VIDEO'||t.tagName==='SOURCE')){var v=t.tagName==='SOURCE'?t.parentNode:t;if(v&&!v.getAttribute('data-eyr')){v.setAttribute('data-eyr','1');setTimeout(function(){try{v.load()}catch(_){}},2000)}}},true);
+  addEventListener('online',function(){[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){i.removeAttribute('data-eyr');retry(i)}})});
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+})();
+</script>
+<noscript><style>.rv,.reveal{opacity:1!important;transform:none!important;filter:none!important}#pre,#intro,.preloader{display:none!important}</style></noscript>
+<!-- /ey-guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070202">
+<title>Arcadian Cafe &amp; Lounge | Design concept</title>
+<meta name="description" content="Design concept for Arcadian Cafe &amp; Lounge in Mississauga and Richmond Hill: halal grills, zero-proof mocktails and a table plan you can light up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arcadian Cafe &amp; Lounge, a design concept">
+<meta property="og:description" content="Walk into a dark lounge and switch the lights on yourself.">
+<meta property="og:image" content="https://eystudios.com.tr/onizleme/arcadian/paylas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="arcadian/ikon.png">
+<link rel="preload" href="arcadian/cg.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+(function(d){var g=0,s=0;d.className='js';try{s=localStorage.getItem('arc-lit')}catch(e){}try{g=!!document.createElement('canvas').getContext('webgl')}catch(e){}if(!s&&g&&!matchMedia('(prefers-reduced-motion:reduce)').matches)d.className='js intro'})(document.documentElement);
+</script>
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url(arcadian/cg.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Manrope;src:url(arcadian/mr.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#070202;--card:#170a09;--text:#efe7da;--soft:#c3b6a5;--gold:#d8b26a;--bright:#efd89a;--deep:#a67b45;--red:#7c1c14;--green:#12463a;--line:#4a3620;
+--ser:"Cormorant Garamond",Georgia,serif;--pad:clamp(20px,5vw,76px);--max:1340px;--ease:cubic-bezier(.6,0,.15,1)}
+@supports (color:oklch(0 0 0)){:root{--bg:oklch(8.5% .014 25);--card:oklch(16% .026 25);--text:oklch(93% .022 85);--soft:oklch(78% .03 80);--gold:oklch(79% .105 82);--bright:oklch(89% .09 90);--deep:oklch(60% .095 72);--red:oklch(40% .13 31);--green:oklch(36% .06 170);--line:oklch(35% .05 72)}}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;scroll-behavior:smooth;color-scheme:dark}
+body{font:400 1rem/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+*,*:before,*:after{font-variant-numeric:lining-nums!important}
+img,canvas,video{display:block;max-width:100%}img{height:auto}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+h1,h2,h3{font-family:var(--ser);font-weight:500;line-height:1;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(2.7rem,6.2vw,5.4rem)}
+:focus-visible{outline:2px solid var(--bright);outline-offset:4px;border-radius:2px}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;padding:0}
+.skip{position:fixed;left:12px;top:-80px;z-index:90;background:var(--gold);color:#140a04;padding:12px 18px;font-weight:700}.skip:focus{top:12px}
+.w{max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}
+.sec{--b:clamp(88px,13vw,176px);padding-bottom:var(--b);scroll-margin-top:104px}.ust{padding-top:var(--b);scroll-margin-top:calc(104px - var(--b))}
+.lead{color:var(--soft);font-size:clamp(1.02rem,1.3vw,1.16rem);max-width:56ch;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid var(--gold);background:0 0;color:var(--text);text-decoration:none;font-weight:600;font-size:1rem;transition:background .25s,color .25s,border-color .25s;border-radius:2px;text-align:center}
+.btn.g{background:var(--gold);color:#150a03}
+@media(hover:hover){.btn:hover{background:var(--bright);border-color:var(--bright);color:#150a03}}
+.btn:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+/* üst çubuk */
+.bar{position:fixed;inset:0 0 auto;z-index:40;transition:transform .35s var(--ease)}
+.bar:before{content:"";position:absolute;inset:0 0 -26px;background:linear-gradient(rgba(7,2,2,.985) 66%,rgba(7,2,2,0));pointer-events:none;transition:opacity .4s}.js .ust-de .bar:before{opacity:.55}
+.bar .w{position:relative;display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px}.logo img{width:32px;height:46px}
+.logo span{font:600 1.32rem/1 var(--ser)}
+.bar nav{display:flex;gap:4px;margin-left:auto}.bar nav a{text-decoration:none;padding:12px;font-size:.95rem;color:var(--soft);transition:color .2s}
+@media(hover:hover){.bar nav a:hover{color:var(--bright)}}
+.sel{display:flex;align-items:center;gap:10px;font-size:.92rem}
+.sel select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23d8b26a' stroke-width='1.6'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);min-height:46px;padding:0 36px 0 14px;border-radius:2px;font-weight:600}
+.sel option{background:#170a09;color:#efe7da}
+.dur{display:inline-flex;align-items:center;gap:9px}.dur:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--deep);flex:none}
+.dur.ac:before{background:var(--bright);box-shadow:0 0 0 4px rgba(239,216,154,.16)}
+/* açılış */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#050101;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hero picture,.hero picture img,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero picture img{object-position:34% 50%}
+.hero canvas{opacity:0;transition:opacity .25s}.hero canvas.on{opacity:1}
+.intro .hero picture{animation:gor .7s 3.4s both}.intro.bas .hero h1,.intro.bas .hero .lead{opacity:1;transform:none}
+.intro .hero h1,.intro .hero .lead{opacity:0;transform:translateY(14px);transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1);animation:gor .7s 3.4s forwards}
+@keyframes gor{from{opacity:0}to{opacity:1;transform:none}}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#070202 0,rgba(7,2,2,.80) 20%,rgba(7,2,2,.34) 44%,transparent 66%),linear-gradient(90deg,rgba(7,2,2,.55),transparent 55%)}
+.hero .w{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:clamp(28px,5.5vh,64px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px;pointer-events:none}.hero .w>*{pointer-events:auto}
+.hero h1{font-size:clamp(3.1rem,8.4vw,8.2rem);line-height:.9;max-width:13ch;letter-spacing:-.025em}
+.hero .lead{color:var(--text);margin-top:22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.salter{flex:none;display:inline-flex;align-items:center;gap:14px;min-height:48px;border:0;background:0 0;padding:0 2px;font-weight:600;font-size:.98rem}
+.salter i{width:52px;height:28px;border:1px solid var(--gold);border-radius:20px;position:relative;background:rgba(7,2,2,.6);transition:background .3s}
+.salter i:after{content:"";position:absolute;top:4px;left:26px;width:18px;height:18px;border-radius:50%;background:var(--bright);box-shadow:0 0 14px 3px rgba(239,216,154,.55);transition:left .3s var(--ease),background .3s,box-shadow .3s}
+.salter[aria-pressed=true] i:after{left:5px;background:var(--deep);box-shadow:none}
+.gec{position:absolute;right:var(--pad);top:88px;z-index:3;min-height:46px;padding:0 18px;background:rgba(7,2,2,.7);border:1px solid var(--line);border-radius:2px;font-weight:600;font-size:.95rem}
+/* salon kapıları */
+.kapilar{display:flex;gap:clamp(8px,1.3vw,18px);height:clamp(400px,70vh,700px);margin-top:clamp(32px,5vw,60px);border:0;padding:0;min-width:0}
+.kapi{position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;background:#0a0403;perspective:1500px;transition:flex-grow 1s var(--ease);-webkit-tap-highlight-color:transparent}
+.kapi:has(input:checked),.kapi.sec-li{flex-grow:1.9}
+.kapi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 78%}
+.kapi .kn{position:absolute;top:0;bottom:0;width:50.2%;transition:transform 1.15s var(--ease),filter .5s;will-change:transform;box-shadow:0 0 50px rgba(0,0,0,.8)}
+.kapi .kn:before{content:"";position:absolute;inset:0;background:url(arcadian/kanat.webp) right 42%/cover #0c0504}
+.kapi .l{left:0;transform-origin:0 50%;transform:rotateY(17deg)}.kapi .r{right:0;transform-origin:100% 50%;transform:rotateY(-17deg)}.kapi .r:before{transform:scaleX(-1)}
+@media(hover:hover){.kapi:hover .l{transform:rotateY(30deg)}.kapi:hover .r{transform:rotateY(-30deg)}}
+.kapi.sec-li .l{transform:rotateY(96deg)!important}.kapi.sec-li .r{transform:rotateY(-96deg)!important}
+.kapi .yz{position:absolute;inset:auto 0 0;padding:110px clamp(12px,2.2vw,34px) clamp(16px,2.2vw,32px);background:linear-gradient(transparent,rgba(5,1,1,.92) 62%)}
+.kapi b{display:block;font:500 clamp(1.5rem,3.9vw,3.4rem)/.98 var(--ser)}
+.kapi small{display:flex;align-items:baseline;margin-top:10px;font-size:.95rem;color:var(--text);line-height:1.4}
+.kapi input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.kapi:focus-within:has(:focus-visible){outline:2px solid var(--bright);outline-offset:4px}
+.bilgi{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:22px clamp(28px,5vw,76px);align-items:end;margin-top:30px}
+.bilgi dt,.et{color:var(--soft);font-size:.92rem}.bilgi dd{margin:0;font-weight:600}.bilgi dd a{display:inline-flex;min-height:44px;align-items:center}
+.bilgi dl{display:contents}.bilgi dd>span{display:inline-flex;min-height:44px;align-items:center}.bilgi .btn{justify-self:end}
+/* rezervasyon */
+.rez{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(32px,4.5vw,56px);align-items:start}
+.plan{position:relative;border:0;padding:0;min-width:0;aspect-ratio:1600/1015;background:#0b0606;overflow:hidden}
+.plan>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plan:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--bg),transparent 4%,transparent 96%,var(--bg)),linear-gradient(90deg,var(--bg),transparent 3%,transparent 97%,var(--bg))}
+.plan .isk{mix-blend-mode:screen;opacity:0;transition:opacity .9s var(--ease)}.plan .isk.yan{opacity:1}.plan .isk.on{opacity:.4}
+.bol{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bol input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.bol span{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);white-space:nowrap;background:#0b0505;border:1px solid var(--deep);padding:8px 14px;font-size:.92rem;font-weight:600;line-height:1.2;border-radius:2px;transition:background .4s,color .4s,border-color .4s}
+.bol input:checked+span{background:var(--gold);border-color:var(--gold);color:#150a03}.bol input:focus-visible+span{outline:2px solid var(--bright);outline-offset:4px}
+.b1{left:5.5%;top:7.7%;width:24.9%;height:84.8%}.b2{left:31.9%;top:18.4%;width:28.8%;height:45.3%}.b3{left:69.5%;top:7.6%;width:25%;height:35.6%}.b4{left:60.2%;top:54%;width:34.4%;height:38.4%}
+.plan-alt{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;margin-top:16px}.plan-alt p:first-child{font:500 1.5rem/1.2 var(--ser);color:var(--bright)}
+.not{color:var(--soft);font-size:.92rem;line-height:1.5}
+.form{display:grid;gap:30px;min-width:0}.form fieldset{border:0;padding:0;min-width:0}.form legend,.form .lb{font-weight:600;margin-bottom:12px;padding:0;display:block}
+.iki{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:2px}
+.iki label{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 8px;text-align:center;cursor:pointer;line-height:1.25;font-weight:600;transition:background .25s,color .25s}
+.iki input,.cip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.iki label:has(:checked),.cip label:has(:checked){background:var(--gold);color:#150a03;border-color:var(--gold)}
+label:has(:focus-visible){outline:2px solid var(--bright);outline-offset:3px}
+.say{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;border:1px solid var(--line);border-radius:2px}
+.say button{height:52px;border:0;background:0 0;font-size:1.5rem;color:var(--gold);line-height:1}.say output{text-align:center;font:500 1.75rem/1 var(--ser)}
+.gunler{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--ky,0px);margin-inline:calc(-1*var(--ky,0px));padding:4px var(--ky,0px) 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gunler label{position:relative;flex:0 0 62px;scroll-snap-align:start;display:grid;justify-items:center;gap:2px;padding:10px 4px;border:1px solid var(--line);border-radius:2px;cursor:pointer;line-height:1.2;font-size:.88rem;transition:background .25s,color .25s}
+.gunler b{font:500 1.6rem/1 var(--ser)}.gunler input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.gunler label:has(:checked){background:var(--gold);color:#150a03;border-color:var(--gold)}
+.saat{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:0;border:1px solid var(--line);border-radius:2px}.saat button{height:64px;border:0;background:0 0;font-size:1.5rem;color:var(--gold)}
+.saat output{text-align:center;line-height:1.15;display:grid;gap:3px}.saat output b{font:500 1.95rem/1 var(--ser)}.saat output small{color:var(--soft);font-size:.86rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:0 0;margin:6px 0 0;cursor:pointer;--d:50%}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--gold) var(--d),var(--line) var(--d))}
+input[type=range]::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--gold) var(--d),var(--line) var(--d))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--bright);border:0;box-shadow:0 0 0 7px rgba(239,216,154,.14)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--bright);border:0;box-shadow:0 0 0 7px rgba(239,216,154,.14)}
+.uc{display:flex;justify-content:space-between;color:var(--soft);font-size:.86rem;margin-top:-4px}
+/* davetiye */
+dialog{border:0;padding:0;margin:auto;color:var(--text);background:0 0;max-width:min(94vw,520px);width:100%;max-height:94vh;max-height:94dvh;overflow:auto}
+dialog::backdrop{background:rgba(3,1,1,.86)}
+.dav{position:relative;overflow:hidden;padding:clamp(26px,6vw,46px) clamp(22px,6vw,48px);background:linear-gradient(rgba(9,4,3,.62),rgba(9,4,3,.86)),url(arcadian/mermer-m.webp) center/cover #0b0505;border:1px solid var(--gold);outline:1px solid var(--deep);outline-offset:-9px;text-align:center}
+.dav:after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,rgba(255,226,160,.34) 50%,transparent 58%);transform:translateX(-90%);pointer-events:none}
+dialog[open] .dav:after{animation:sup 1.5s .15s cubic-bezier(.4,0,.2,1) forwards}@keyframes sup{to{transform:translateX(90%)}}
+.dav img{width:56px;height:82px;margin:0 auto 14px}.dav h2,.dav h3{font-size:clamp(2.1rem,8vw,2.9rem)}
+.dav dl{margin:22px 0;display:grid;gap:10px}.dav dt{font-size:.9rem;color:var(--soft)}.dav dd{margin:0;font:500 1.5rem/1.15 var(--ser)}
+.demo{color:var(--bright);font-weight:700}.dav .btns{justify-content:center;margin-top:22px}.dav .btn{padding:0 22px}
+/* menü */
+.menu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,84px);margin-top:clamp(28px,4vw,48px)}
+.sahne{position:sticky;top:84px;height:min(calc(100vh - 116px),720px);align-self:start;overflow:hidden;background:url(arcadian/mermer.webp) 30% 50%/cover #0b0606;isolation:isolate}
+.sahne:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 46% 34% at 50% 44%,rgba(255,206,128,.30),rgba(255,190,110,.09) 55%,transparent 75%),radial-gradient(ellipse 72% 60% at 50% 44%,transparent 40%,rgba(5,1,1,.93));transition:opacity .5s}
+.sahne figure{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:1fr auto;justify-items:center;transition:opacity .35s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.sahne figure.git{opacity:0;transform:scale(.97)}
+.sahne img{align-self:center;width:min(78%,440px);max-height:78%;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(0,0,0,.75))}
+.sahne figcaption{width:100%;padding:0 clamp(20px,2.4vw,36px) clamp(22px,2.6vw,36px);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.sahne figcaption b{font:500 clamp(1.7rem,2.6vw,2.6rem)/1 var(--ser);text-wrap:balance}.sahne figcaption span{font:500 1.7rem/1 var(--ser);color:var(--bright)}
+.sahne .yaz{align-self:center;text-align:center;font:400 clamp(1.5rem,2.1vw,2.05rem)/1.25 var(--ser);padding:0 14%;color:var(--text);text-wrap:balance}
+.sekme{display:none}.js .sekme{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.sekme button{border:0;background:0 0;padding:0 18px;min-height:52px;font:500 1.5rem/1 var(--ser);color:var(--soft);position:relative}.sekme button:first-child{padding-left:0}
+.sekme [aria-selected=true]{color:var(--bright)}.sekme [aria-selected=true]:after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:2px;background:var(--gold)}.sekme button:first-child:after{left:0!important}
+.arac{display:none}.js .arac{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:10px}
+.ara{display:flex;gap:10px}.ara input{flex:1;min-width:0;min-height:52px;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:0 16px;font-size:1rem}.ara input::placeholder{color:var(--soft);opacity:1}
+.ara .btn{padding:0 18px;white-space:nowrap}
+.suz{border:1px solid var(--line);background:var(--card);padding:20px clamp(16px,2vw,24px) 22px;display:grid;gap:20px;border-radius:2px}.suz fieldset{border:0;padding:0;min-width:0}.suz legend{font-weight:600;padding:0;margin-bottom:12px}
+.cip{display:flex;flex-wrap:wrap;gap:8px}.cip label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:24px;cursor:pointer;font-size:.95rem;line-height:1.25;transition:background .25s,color .25s}
+.uyari{border-left:2px solid var(--gold);padding-left:14px;font-size:.95rem;line-height:1.5}
+.sayim{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;color:var(--soft);font-size:.95rem}.sayim button{border:0;background:0 0;min-height:44px;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:.25em;padding:0}
+.grup{padding-top:38px}.grup h3{font-size:clamp(1.9rem,3vw,2.5rem);color:var(--gold)}.grup>p{color:var(--soft);font-size:.95rem;margin-top:8px}
+.grup ul{list-style:none;padding:0;margin-top:10px}
+.ye{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 48px;column-gap:16px;align-items:start;padding:16px 0 18px;border-bottom:1px solid rgba(216,178,106,.16);transition:opacity .45s,background .4s;scroll-margin-top:140px}
+.ye:before{content:"";position:absolute;inset:0 -18px;background:radial-gradient(ellipse 60% 90% at 26% 50%,rgba(255,206,128,.13),transparent 72%);opacity:0;transition:opacity .4s;pointer-events:none}
+.ye.isikta:before{opacity:1}.ye.sonuk{opacity:0}
+.ye h4{font:600 1.32rem/1.2 var(--ser);position:relative}.ye p{color:var(--soft);font-size:.95rem;line-height:1.5;margin-top:4px;max-width:58ch;position:relative}
+.ye .fi{font:500 1.42rem/1.15 var(--ser);color:var(--bright);text-align:right;white-space:nowrap;position:relative}.ye .fi small{font:400 .86rem/1 Manrope,sans-serif;color:var(--soft)}
+.ye .ekle{width:48px;height:48px;margin:-8px 0;border:1px solid var(--line);border-radius:50%;background:0 0;color:var(--gold);font-size:1.4rem;line-height:1;position:relative;display:none;transition:background .25s,color .25s}.js .ye .ekle{display:block}
+.ye .ekle.var{background:var(--gold);color:#150a03;border-color:var(--gold)}
+.tag{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:.88rem;color:var(--gold);position:relative}.tag .ac:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d2553c;margin-right:7px;vertical-align:.08em}.tag .yok{color:var(--soft);display:none}.suzuk .tag .yok{display:inline}
+.ye .kf{display:none}
+.bos{padding:40px 0;color:var(--soft)}
+.masa-ac{position:fixed;right:max(20px,calc((100vw - var(--max))/2));bottom:24px;z-index:35;box-shadow:0 12px 40px rgba(0,0,0,.6);background:var(--gold);color:#150a03}
+.liste{list-style:none;padding:0;margin:20px 0;text-align:left}.liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid rgba(216,178,106,.2);padding:10px 0}.liste b{font:600 1.2rem/1.2 var(--ser)}
+.adet{display:flex;align-items:center}.adet button{width:44px;height:44px;border:0;background:0 0;color:var(--gold);font-size:1.3rem}.adet span{min-width:22px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:baseline;font:500 1.6rem/1.2 var(--ser)}
+/* duman barı */
+.bar-s{position:relative;height:250vh;height:250svh}
+.sis{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#050202}
+.sis picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 42%}
+.sis canvas{position:absolute;inset:0;width:100%;height:100%}
+.sis:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#070202,rgba(7,2,2,.62) 13%,rgba(7,2,2,.34) 27%,transparent 42%,transparent 56%,rgba(7,2,2,.88) 90%,#070202)}
+.sis .w{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sis h2{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);font-size:clamp(3.2rem,9.6vw,9rem);line-height:.9;text-align:center;letter-spacing:-.025em;text-shadow:0 0 44px rgba(7,2,2,.6),0 2px 14px rgba(7,2,2,.35)}
+.sis .son{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,64px);display:flex;justify-content:space-between;align-items:end;gap:28px}.sis .son>*{pointer-events:auto}.sis .son p{max-width:40ch;font-size:clamp(1.05rem,1.35vw,1.2rem)}
+/* etkinlik */
+.etk{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);gap:clamp(28px,4.4vw,72px);margin-top:clamp(32px,4.5vw,56px);align-items:start}
+.sol{position:sticky;top:88px}
+.masa{position:relative;aspect-ratio:4/3;overflow:hidden;background:#080303}.masa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}.masa .k{mix-blend-mode:screen}.serit{display:none}
+.masa .mum.can{animation:mum 3.4s infinite}@keyframes mum{0%,100%{opacity:1}22%{opacity:.88}31%{opacity:.97}47%{opacity:.84}63%{opacity:.99}78%{opacity:.9}}
+.paket{border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-8px;padding:28px clamp(22px,2.6vw,34px)}
+.paket h3{font-size:1.9rem}.paket ul{list-style:none;padding:0;margin:16px 0}.paket li{display:flex;justify-content:space-between;gap:18px;padding:7px 0;line-height:1.4}.paket li span:last-child{white-space:nowrap;font-weight:600}
+.paket .tut{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:16px;font-weight:600}.paket .tut output{font:500 clamp(2.4rem,4vw,3.2rem)/1 var(--ser);color:var(--bright)}
+.gercek{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.3vw,18px);margin-top:14px}.gercek img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gs{display:flex;align-items:baseline;justify-content:space-between}.gs output{font:500 2rem/1 var(--ser);color:var(--bright)}
+/* nargile, ziyaret, alt */
+.nar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,100px);align-items:center}.nar>img{width:100%;aspect-ratio:4/5;object-fit:cover;max-height:76vh}
+.nar h2{font-size:clamp(2.4rem,4.6vw,4rem)}.nar ul{list-style:none;padding:0;margin:26px 0 30px}.nar li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(216,178,106,.16)}.nar li b{font:500 1.35rem/1.2 var(--ser)}.nar li span{font:500 1.35rem/1.2 var(--ser);color:var(--bright);white-space:nowrap}
+.yer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);margin-top:clamp(32px,4.5vw,56px)}.yer h3{font-size:clamp(2.1rem,3.4vw,3rem)}
+.yer table{border-collapse:collapse;margin:14px 0 8px;width:100%;max-width:440px}.yer th{font-weight:400;text-align:left;color:var(--soft);padding:8px 16px 8px 0}.yer td{text-align:right;padding:8px 0}
+.yer address{font-style:normal;margin-top:18px}.bag{display:flex;flex-wrap:wrap;gap:0 24px}.bag a{display:inline-flex;min-height:46px;align-items:center;overflow-wrap:anywhere}
+.harita{margin-top:12px;aspect-ratio:16/9;background:var(--card);max-width:560px}.harita iframe{width:100%;height:100%;border:0;display:block;filter:invert(.9) hue-rotate(180deg) saturate(.6)}
+footer{border-top:1px solid var(--line);padding:30px 0 34px;color:var(--soft);font-size:.95rem}footer .w{display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}footer a{color:var(--text);padding:12px 0}
+.alt{display:none}
+.soyle{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--bright);color:#150a03;font-weight:600;padding:12px 20px;border-radius:2px;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:88vw;text-align:center}.soyle.on{opacity:1;transform:translate(-50%,0)}
+.kat{display:none}.js .kat{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--ky,0px));padding:2px var(--ky,0px);overscroll-behavior-x:contain}.kat a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:24px;text-decoration:none;font-size:.95rem;color:var(--soft)}@media(hover:hover){.kat a:hover{color:var(--bright);border-color:var(--gold)}}
+@media(min-width:1081px){.js .kat{flex-wrap:wrap}.gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;gap:7px}}
+.grup{scroll-margin-top:84px}.dahasi{margin-top:30px;width:100%}
+@media(max-width:1080px){.bar nav{display:none}.sel{margin-left:auto}.rez,.etk{grid-template-columns:minmax(0,1fr)}.etk{display:flex;flex-direction:column;align-items:stretch;gap:0}.sol{display:contents}.masa{aspect-ratio:16/10;z-index:6}.form{margin-top:34px}.gercek{order:3;margin-top:44px!important}.gercek+.not{order:4}.serit{position:absolute;inset:auto 0 0;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:16px;padding:34px var(--pad) 9px;background:linear-gradient(transparent,rgba(7,2,2,.9));font:500 1.2rem/1.2 var(--ser);color:var(--text)}.serit b{font-weight:600;font-size:1.5rem;line-height:1;color:var(--bright)}.menu{grid-template-columns:minmax(0,1fr)}.sahne{display:none}
+.ye .kf{display:block;grid-column:1/-1;width:min(230px,62%);height:auto;margin:2px 0 12px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.7));position:relative}.bilgi{grid-template-columns:repeat(3,auto)}.bilgi .btn{justify-self:start}}
+@media(max-width:760px){
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.alt{position:fixed;inset:auto 0 0;z-index:45;display:grid;grid-template-columns:repeat(3,1fr);background:#0c0504;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.alt a{display:flex;align-items:center;justify-content:center;min-height:60px;text-decoration:none;font-weight:600}.alt a+a{border-left:1px solid var(--line)}.alt a.g{background:var(--gold);color:#150a03}
+.bar .w{height:64px;gap:12px}.logo span,.bar .btn{display:none}.sel{flex:1;justify-content:flex-end;gap:8px}.sel .dur{font-size:.8rem;gap:7px;margin-right:auto;white-space:nowrap}.logo img{width:29px;height:42px}.sel select{min-height:46px;padding:0 28px 0 10px;background-position:right 9px center;font-size:.92rem}
+.hero{height:calc(100svh - 60px - env(safe-area-inset-bottom));min-height:480px}.hero .w{flex-direction:column;align-items:stretch;gap:14px;padding-bottom:18px}.hero h1{font-size:clamp(2.9rem,15.4vw,4.4rem)}.hero .lead{margin-top:14px;font-size:1rem;line-height:1.5}.btns{margin-top:18px;gap:10px}.hero .btn{flex:1 1 46%;padding:0 12px}
+.hero:after{background:linear-gradient(0deg,#070202 0,rgba(7,2,2,.86) 32%,rgba(7,2,2,.30) 58%,transparent 76%)}.gec{top:74px}
+.kapilar{height:clamp(360px,62vh,520px)}.bilgi{grid-template-columns:1fr 1fr;gap:14px 24px}.bilgi>dl>div:first-child{grid-column:1/-1}.bilgi .btn{grid-column:1/-1;justify-self:stretch}
+.rez,.sol{--ky:0px}.plan{aspect-ratio:960/1512;margin-inline:calc(-1*var(--pad))}
+.b1{left:7.7%;top:5.5%;width:84.7%;height:24.8%}.b2{left:36.1%;top:31.9%;width:45.4%;height:28.8%}.b3{left:56.9%;top:69.8%;width:35.5%;height:24.8%}.b4{left:7.7%;top:60.3%;width:38.3%;height:34.3%}.bol span{padding:9px 11px;font-size:.88rem}
+.gunler,.kat{--ky:var(--pad)}
+.sekme button{padding:0 14px;font-size:1.4rem}.ye{column-gap:12px;grid-template-columns:minmax(0,1fr) auto 46px}.ye .ekle{width:46px;height:46px}
+.masa-ac{right:16px;bottom:calc(74px + env(safe-area-inset-bottom));min-height:48px;padding:0 18px}.soyle{bottom:calc(136px + env(safe-area-inset-bottom))}
+.sis picture img{object-position:44% 50%}.sis .son{flex-direction:column;align-items:flex-start;gap:18px;bottom:calc(84px + env(safe-area-inset-bottom))}.bar-s{height:220vh;height:220svh}
+.masa{margin-inline:calc(-1*var(--pad))}.nar{grid-template-columns:minmax(0,1fr)}.nar>img{aspect-ratio:1}.yer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1080px) and (min-height:600px){.masa{position:sticky;top:64px;box-shadow:0 12px 18px #050101}}
+@media(max-width:368px){.sel .uz{display:none}}
+@media(max-width:350px){.sel select{max-width:190px}.bol span{font-size:.8rem;padding:9px 8px}.hero .lead{display:none}}
+@media(max-height:480px) and (orientation:landscape){.hero{height:auto;min-height:0;padding-top:150px}.hero .w{position:relative}.hero h1{font-size:3rem;max-width:none}.sis h2{font-size:3.4rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.bar-s{height:auto}.sis{position:relative}.sis h2{top:20%}.dav:after{display:none}.gec{display:none}}
+html:not(.js) .rez,html:not(.js) #etk,html:not(.js) #sube,html:not(.js) .kapi small:before,html:not(.js) #masa-yazi{display:none}html:not(.js) .kapi .kn{display:none}html:not(.js) .bar-s{height:auto}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
+@media(max-width:760px){.kapi b{font-size:clamp(1.15rem,6vw,1.6rem)}.kapi:not(.sec-li) .uz{display:none}.kapi:has(input:checked),.kapi.sec-li{flex-grow:1.7}}
+@media(max-width:350px){.hero .btn{padding-inline:10px;font-size:.95rem}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="w">
+<a class="logo" href="#opening" aria-label="Arcadian Cafe and Lounge, back to the top"><img src="arcadian/aslan-s.webp" width="132" height="192" alt=""><span>Arcadian</span></a>
+<nav aria-label="Main"><a href="#lounges">Lounges</a><a href="#menu">Menu</a><a href="#bar">Zero-proof bar</a><a href="#events">Events</a><a href="#visit">Visit</a></nav>
+<div class="sel"><span class="dur" data-durum>Mississauga and Richmond Hill</span><label class="vh" for="sube">Your lounge</label><select id="sube"><option value="mi">Mississauga</option><option value="rh">Richmond Hill</option></select></div>
+<a class="btn g" href="#reserve">Reserve</a>
+</div></header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="opening" aria-label="Welcome">
+<picture><source media="(max-width:760px) and (orientation:portrait)" srcset="arcadian/salon-m.webp"><img id="salon" src="arcadian/salon-d.webp" width="2000" height="1333" fetchpriority="high" alt="The Richmond Hill lounge at night: gold lanterns over cream chairs, red velvet booths with zebra cushions, a copper tile wall and a large painting of a golden lion."></picture>
+<canvas id="isik" aria-hidden="true"></canvas>
+<div class="w"><div>
+<h1>The night opens for you</h1>
+<p class="lead">Halal grills, zero-proof mocktails and velvet booths in Mississauga and Richmond Hill.</p>
+<div class="btns"><a class="btn g" href="#reserve">Reserve a table</a><a class="btn" href="#menu">See the menu</a></div>
+</div>
+<button class="salter" id="salter" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Turn the lights down</span></button>
+</div>
+<button class="gec" id="gec" type="button" hidden>Skip intro</button>
+</section>
+
+<section class="sec ust w" id="lounges" aria-labelledby="h-l">
+<h2 id="h-l">Choose your lounge</h2>
+<p class="lead">Hours, phone and reservations follow the door you open.</p>
+<fieldset class="kapilar"><legend class="vh">Lounge</legend>
+<label class="kapi sec-li" data-s="mi"><picture><source media="(max-width:760px)" srcset="arcadian/kapi-mi-m.webp"><img src="arcadian/kapi-mi.webp" width="1100" height="1232" loading="lazy" decoding="async" alt="The Mississauga lounge: pillars wrapped in red blossom, emerald shell chairs and a black marble floor with gold veins."></picture><span class="kn l"></span><span class="kn r"></span><span class="yz"><b>Mississauga</b><small class="dur" data-d="mi">4120 Dixie Rd</small></span><input type="radio" name="sube1" value="mi" checked aria-label="Mississauga, 4120 Dixie Road"></label>
+<label class="kapi" data-s="rh"><picture><source media="(max-width:760px)" srcset="arcadian/kapi-rh-m.webp"><img src="arcadian/kapi-rh.webp" width="1100" height="1015" loading="lazy" decoding="async" alt="The Richmond Hill lounge: gold lanterns, a golden lion painting, cream chairs and a red velvet booth with zebra cushions."></picture><span class="kn l"></span><span class="kn r"></span><span class="yz"><b>Richmond Hill</b><small class="dur" data-d="rh">115 York Blvd, Unit 9</small></span><input type="radio" name="sube1" value="rh" aria-label="Richmond Hill, 115 York Boulevard, Unit 9"></label>
+</fieldset>
+<div class="bilgi"><dl>
+<div><dt>Address</dt><dd data-adres><a href="https://www.google.com/maps/search/?api=1&amp;query=4120+Dixie+Rd+Mississauga+ON+L4W+4V8" target="_blank" rel="noopener">4120 Dixie Rd, ON L4W 4V8</a></dd></div>
+<div><dt data-gun>Hours</dt><dd><span data-saat>1:00 pm to 2:00 am</span></dd></div>
+<div><dt>Phone</dt><dd data-tel><a href="tel:+16476155582">647-615-5582</a></dd></div>
+</dl><a class="btn" href="#reserve">Reserve at <span data-ad style="margin-left:.3em">Mississauga</span></a></div>
+</section>
+
+<section class="sec w" id="reserve" aria-labelledby="h-r">
+<h2 id="h-r">Choose where the light falls</h2>
+<p class="lead">Tap a part of the room to light it. Pick your night, and your invitation writes itself.</p>
+<noscript><p class="lead"><strong>To reserve, call Mississauga on 647-615-5582 or Richmond Hill on 289-269-2433.</strong></p></noscript>
+<div class="rez">
+<div>
+<fieldset class="plan"><legend class="vh">Table area on the sample floor plan</legend>
+<picture><source media="(max-width:760px)" srcset="arcadian/plan-m.webp"><img src="arcadian/plan-d.webp" width="1600" height="1015" loading="lazy" decoding="async" alt="Sample floor plan seen from above: two curved velvet booths, a round area under a chandelier, a corner with small tables and one long table, outlined in gold on black marble."></picture>
+<picture><source media="(max-width:760px)" srcset="arcadian/plan-m-loca.webp"><img class="isk" data-b="loca" src="arcadian/plan-d-loca.webp" loading="lazy" decoding="async" alt=""></picture>
+<picture><source media="(max-width:760px)" srcset="arcadian/plan-m-avize.webp"><img class="isk" data-b="avize" src="arcadian/plan-d-avize.webp" loading="lazy" decoding="async" alt=""></picture>
+<picture><source media="(max-width:760px)" srcset="arcadian/plan-m-kose.webp"><img class="isk" data-b="kose" src="arcadian/plan-d-kose.webp" loading="lazy" decoding="async" alt=""></picture>
+<picture><source media="(max-width:760px)" srcset="arcadian/plan-m-buyuk.webp"><img class="isk" data-b="buyuk" src="arcadian/plan-d-buyuk.webp" loading="lazy" decoding="async" alt=""></picture>
+<label class="bol b1"><input type="radio" name="bolge" value="loca"><span>Velvet booth</span></label>
+<label class="bol b2"><input type="radio" name="bolge" value="avize"><span>Under the chandelier</span></label>
+<label class="bol b3"><input type="radio" name="bolge" value="kose"><span>Quiet corner</span></label>
+<label class="bol b4"><input type="radio" name="bolge" value="buyuk"><span>The long table</span></label>
+</fieldset>
+<div class="plan-alt"><p id="bolge-yazi" aria-live="polite">Four places to sit. Light one up.</p><p class="not">Sample floor plan, not to scale.</p></div>
+</div>
+<form class="form" id="rez" novalidate>
+<fieldset><legend>Lounge</legend><div class="iki"><label><input type="radio" name="sube2" value="mi" checked>Mississauga</label><label><input type="radio" name="sube2" value="rh">Richmond Hill</label></div></fieldset>
+<div role="group" aria-labelledby="l-k"><span class="lb" id="l-k">Guests</span><div class="say"><button type="button" data-k="-1" aria-label="One guest fewer">−</button><output id="kisi" aria-live="polite">2</output><button type="button" data-k="1" aria-label="One guest more">+</button></div></div>
+<fieldset><legend>Night</legend><div class="gunler" id="gunler"></div></fieldset>
+<div><label class="lb" for="saat">Arrive at</label><div class="saat"><button type="button" data-t="-1" aria-label="30 minutes earlier">−</button><output for="saat"><b id="saat-b">8:00 pm</b><small id="saat-k">Evening</small></output><button type="button" data-t="1" aria-label="30 minutes later">+</button></div>
+<input type="range" id="saat" min="0" max="20" step="1" value="14"><div class="uc" aria-hidden="true"><span id="uc1">1 pm</span><span id="uc2">1 am</span></div></div>
+<div><button class="btn g" type="submit" style="width:100%">See your invitation</button><p class="not" style="margin-top:14px"><span class="demo">This is a demo, no booking is made.</span> Sample times within opening hours.</p></div>
+</form>
+</div>
+</section>
+
+<section class="sec w" id="menu" aria-labelledby="h-m">
+<h2 id="h-m">Halal grills, built for the table</h2>
+<p class="lead">Sizzlers, platters and plates to pass around. Prices in Canadian dollars, before tax.</p>
+<div class="menu">
+<aside class="sahne" aria-hidden="true"><figure id="sahne"><img src="arcadian/d-meat-platter.webp" width="698" height="591" alt="" loading="lazy"><figcaption><b>Arcadian Meat Platter</b><span>$80</span></figcaption></figure></aside>
+<div>
+<div class="sekme" role="tablist" aria-label="Menu"><button type="button" role="tab" id="t-k" aria-controls="p-k" aria-selected="true">Kitchen</button><button type="button" role="tab" id="t-b" aria-controls="p-b" aria-selected="false" tabindex="-1">Bar</button><button type="button" role="tab" id="t-s" aria-controls="p-s" aria-selected="false" tabindex="-1">Shisha</button></div>
+<div class="arac"><div class="ara"><label class="vh" for="ara">Search the menu</label><input type="search" id="ara" placeholder="Search a dish or ingredient" autocomplete="off" enterkeyhint="search"><button type="button" class="btn" id="suz-ac" aria-expanded="false" aria-controls="suz">Filters</button></div>
+<div class="suz" id="suz" hidden>
+<fieldset><legend>Hide dishes listing…</legend><div class="cip" id="gizle"><label><input type="checkbox" value="shrimp">Shrimp</label><label><input type="checkbox" value="lobster">Lobster</label><label><input type="checkbox" value="shell">Calamari, mussel or scallop</label><label><input type="checkbox" value="fish">Fish or salmon</label><label><input type="checkbox" value="cheese">Cheese or paneer</label><label><input type="checkbox" value="cream">Cream or butter</label><label><input type="checkbox" value="mayo">Mayo</label></div></fieldset>
+<fieldset><legend>Heat</legend><div class="cip" id="aci"><label><input type="radio" name="aci" value="" checked>All dishes</label><label><input type="radio" name="aci" value="1">Only spicy by description</label><label><input type="radio" name="aci" value="0">Hide spicy by description</label></div></fieldset>
+<p class="uyari"><strong>Based on menu descriptions only. Please tell your server about any allergies.</strong> The menu text never names nuts, egg, sesame or gluten, so this filter cannot check for them.</p>
+</div>
+<nav class="kat" id="kat" aria-label="Kitchen sections"><a href="#g-appetizers">Appetizers</a><a href="#g-pizza-and-breads">Pizza and breads</a><a href="#g-wings-and-fries">Wings and fries</a><a href="#g-sizzlers">Sizzlers</a><a href="#g-plates">Plates</a><a href="#g-pasta">Pasta</a><a href="#g-salad">Salad</a><a href="#g-steak">Steak</a><a href="#g-arcadian-platters">Arcadian platters</a><a href="#g-four-course-tasting">Four-Course Tasting</a><a href="#g-seafood">Seafood</a><a href="#g-handhelds">Handhelds</a><a href="#g-desserts">Desserts</a><a href="#g-fruit-plate">Fruit plate</a></nav><div class="sayim"><span id="sayim" role="status">75 dishes</span><button type="button" id="temizle" hidden>Clear all</button></div></div>
+<div id="p-k" class="pan" role="tabpanel" aria-labelledby="t-k"><section class="grup" id="g-appetizers"><h3>Appetizers</h3><ul><li class="ye" id="m-hummus-with-pita" data-c="" data-p="15"><div><h4>Hummus With Pita</h4><p>Homemade hummus served with pita bread</p><p>Add: Chicken $5, Beef $5, Guacamole $3</p></div><span class="fi">$15</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Hummus With Pita to my table">+</button></li>
+<li class="ye" id="m-nawabi-loaded-nachos" data-c="cream" data-a data-p="19"><div><h4>Nawabi Loaded Nachos</h4><p>Nachos topped with jalapeños, tomatoes, green onions and red pepper, served with salsa and sour cream</p><p>Add: Chicken $5, Beef $5, Guacamole $3</p><p class="tag"><span>Contains cream</span><span class="ac">Heat: jalapeños</span></p></div><span class="fi">$19</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Nawabi Loaded Nachos to my table">+</button></li>
+<li class="ye" id="m-peri-peri-shrimps" data-c="shrimp" data-p="20" data-f="peri-peri-shrimps"><div><h4>Peri-Peri Shrimps</h4><p>Breaded shrimps, deep fried, served with peri-peri sauce</p><p class="tag"><span>Contains shrimp</span></p></div><span class="fi">$20</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Peri-Peri Shrimps to my table">+</button><img class="kf" src="arcadian/d-peri-peri-shrimps.webp" width="528" height="558" alt="A skewer of seasoned shrimps with peri-peri sauce and lemon" loading="lazy" decoding="async"></li>
+<li class="ye" id="m-chilli-fried-calamari" data-c="shell" data-a data-p="20"><div><h4>Chilli Fried Calamari</h4><p>Calamari fritti served with spicy Thai sauce</p><p class="tag"><span>Contains calamari</span><span class="ac">Heat: spicy, chilli</span></p></div><span class="fi">$20</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Chilli Fried Calamari to my table">+</button></li>
+<li class="ye" id="m-paneer-kurkure" data-c="cheese cream" data-p="18"><div><h4>Paneer Kurkure</h4><p>Paneer fried to perfection, served with chipotle and sour cream</p><p class="tag"><span>Contains paneer</span><span>Contains cream</span></p></div><span class="fi">$18</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Paneer Kurkure to my table">+</button></li>
+<li class="ye" id="m-zingy-chicken-sliders" data-c="" data-p="22"><div><h4>Zingy Chicken Sliders</h4><p>Four delectable chicken sliders accompanied by a side of fries</p></div><span class="fi">$22</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Zingy Chicken Sliders to my table">+</button></li>
+<li class="ye" id="m-tiktok-tacos" data-c="cream mayo" data-a data-p="18"><div><h4>TikTok Tacos</h4><p>3 tacos topped with jalapeños, tomatoes, onions, green onions, green pepper, served with salsa, sour cream and chipotle mayo</p><p>Add: Chicken $5, Beef $5, Guacamole $3</p><p class="tag"><span>Contains cream</span><span>Contains mayo</span><span class="ac">Heat: jalapeños</span></p></div><span class="fi">$18</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add TikTok Tacos to my table">+</button></li>
+<li class="ye" id="m-gol-gappe-shots" data-c="" data-p="16"><div><h4>Gol Gappe Shots</h4><p>8 gol gappay with spiced potatoes with a shot of tangy water</p></div><span class="fi">$16</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Gol Gappe Shots to my table">+</button></li>
+<li class="ye" id="m-dumplings-momos" data-c="" data-a data-p="19"><div><h4>Dumplings Momos</h4><p>8 dumplings stuffed with protein, onion, veggies and spices, steamed or fried</p><p>Add: Chilli $2, Chicken $2</p><p class="tag"><span class="ac">Heat: chilli add-on</span></p></div><span class="fi">$19</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Dumplings Momos to my table">+</button></li>
+<li class="ye" id="m-chicken-tenders" data-c="" data-p="19"><div><h4>Chicken Tenders</h4><p>Come with fries and plum sauce</p></div><span class="fi">$19</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Chicken Tenders to my table">+</button></li></ul></section>
+<section class="grup" id="g-pizza-and-breads"><h3>Pizza and breads</h3><ul><li class="ye" id="m-pizza-stick" data-c="" data-a data-p="18"><div><h4>Pizza Stick</h4><p>Italian ciabatta bread filled with marinara sauce, tomato, bell pepper, jalapeños and red onion, served with garlic sauce</p><p>Add: Chicken $3, Beef $3</p><p class="tag"><span class="ac">Heat: jalapeños</span></p></div><span class="fi">$18</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Pizza Stick to my table">+</button></li>
+<li class="ye" id="m-cheese-twisted-bread" data-c="cheese" data-p="15"><div><h4>Cheese Twisted Bread</h4><p>Italian ciabatta bread filled with garlic spread and cheese</p><p class="tag"><span>Contains cheese</span></p></div><span class="fi">$15</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Cheese Twisted Bread to my table">+</button></li>
+<li class="ye" id="m-chicken-pizza" data-c="cheese" data-a data-p="24"><div><h4>Chicken Pizza</h4><p>Green pepper, red onion, banana hot pepper, chicken, tomato sauce, mozzarella cheese</p><p class="tag"><span>Contains cheese</span><span class="ac">Heat: hot pepper</span></p></div><span class="fi">$24</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Chicken Pizza to my table">+</button></li>
+<li class="ye" id="m-shawarma-pizza" data-c="cheese" data-a data-p="25"><div><h4>Shawarma Pizza</h4><p>Chilli sauce, red onion, green pepper, banana hot pepper, shawarma chicken, mozzarella cheese</p><p class="tag"><span>Contains cheese</span><span class="ac">Heat: chilli, hot pepper</span></p></div><span class="fi">$25</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Shawarma Pizza to my table">+</button></li>
+<li class="ye" id="m-meat-lover-pizza" data-c="cheese" data-a data-p="25"><div><h4>Meat Lover Pizza</h4><p>Red onion, green peppers, banana hot pepper, chicken and beef pepperoni, beef bacon, tomato sauce, mozzarella cheese</p><p class="tag"><span>Contains cheese</span><span class="ac">Heat: hot pepper</span></p></div><span class="fi">$25</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Meat Lover Pizza to my table">+</button></li>
+<li class="ye" id="m-veggie-pizza" data-c="cheese" data-a data-p="24"><div><h4>Veggie Pizza</h4><p>Green pepper, red onion, banana hot pepper, tomato sauce, mozzarella cheese</p><p class="tag"><span>Contains cheese</span><span class="ac">Heat: hot pepper</span></p></div><span class="fi">$24</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Veggie Pizza to my table">+</button></li>
+<li class="ye" id="m-pesto-pizza" data-c="cheese" data-p="25"><div><h4>Pesto Pizza</h4><p>Pesto sauce, green pepper, red onion, grilled chicken, mozzarella cheese</p><p class="tag"><span>Contains cheese</span></p></div><span class="fi">$25</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Pesto Pizza to my table">+</button></li></ul></section>
+<section class="grup" id="g-wings-and-fries"><h3>Wings and fries</h3><ul><li class="ye" id="m-divine-chicken-wings" data-c="" data-a data-p="19"><div><h4>Divine Chicken Wings</h4><p>8 pieces of wings tossed in honey garlic, spicy Thai, BBQ, peri-peri or hot sauce</p><p class="tag"><span class="ac">Heat: spicy, hot sauce</span></p></div><span class="fi">$19</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Divine Chicken Wings to my table">+</button></li>
+<li class="ye" id="m-yummy-loaded-fries" data-c="cream" data-a data-p="16"><div><h4>Yummy Loaded Fries</h4><p>Fries topped with jalapeños, tomatoes, green onions, red pepper, served with salsa, sour cream</p><p class="tag"><span>Contains cream</span><span class="ac">Heat: jalapeños</span></p></div><span class="fi">$16</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Yummy Loaded Fries to my table">+</button></li>
+<li class="ye" id="m-arcadian-poutine" data-c="cheese" data-p="18"><div><h4>Arcadian Poutine</h4><p>Crispy fries with cheese curds and gravy</p><p>Add: Chicken $5, Beef $5</p><p class="tag"><span>Contains cheese</span></p></div><span class="fi">$18</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Arcadian Poutine to my table">+</button></li>
+<li class="ye" id="m-beef-taco-fries" data-c="" data-p="18"><div><h4>Beef Taco Fries</h4><p class="tag"><span class="yok">Ingredients not listed</span></p></div><span class="fi">$18</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Beef Taco Fries to my table">+</button></li>
+<li class="ye" id="m-cheese-fries" data-c="cheese" data-p="15"><div><h4>Cheese Fries</h4><p class="tag"><span>Contains cheese</span><span class="yok">Ingredients not listed</span></p></div><span class="fi">$15</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Cheese Fries to my table">+</button></li>
+<li class="ye" id="m-masala-fries" data-c="" data-p="9"><div><h4>Masala Fries</h4><p class="tag"><span class="yok">Ingredients not listed</span></p></div><span class="fi">$9</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Masala Fries to my table">+</button></li>
+<li class="ye" id="m-peri-peri-fries" data-c="" data-p="10"><div><h4>Peri Peri Fries</h4><p class="tag"><span class="yok">Ingredients not listed</span></p></div><span class="fi">$10</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Peri Peri Fries to my table">+</button></li>
+<li class="ye" id="m-regular-fries" data-c="" data-p="9"><div><h4>Regular Fries</h4><p class="tag"><span class="yok">Ingredients not listed</span></p></div><span class="fi">$9</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Regular Fries to my table">+</button></li></ul></section>
+<section class="grup" id="g-sizzlers"><h3>Sizzlers</h3><ul><li class="ye" id="m-sizzling-beef-short-ribs" data-c="" data-a data-p="39" data-f="beef-short-ribs"><div><h4>Sizzling Beef Short Ribs</h4><p>AAA beef short ribs marinated with spicy seasoning. Sides: fries, salad, rice or veggies</p><p class="tag"><span class="ac">Heat: spicy</span></p></div><span class="fi">$39</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Sizzling Beef Short Ribs to my table">+</button><img class="kf" src="arcadian/d-beef-short-ribs.webp" width="490" height="467" alt="Glazed beef short ribs on noodles" loading="lazy" decoding="async"></li>
+<li class="ye" id="m-bbq-chicken-sizzler" data-c="" data-p="25"><div><h4>BBQ Chicken Sizzler</h4><p>Flame-grilled chicken breast with BBQ sauce</p></div><span class="fi">$25</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add BBQ Chicken Sizzler to my table">+</button></li>
+<li class="ye" id="m-honey-hot-chicken-sizzler" data-c="" data-a data-p="25"><div><h4>Honey Hot Chicken Sizzler</h4><p>Flame-grilled chicken breast with honey hot sauce</p><p class="tag"><span class="ac">Heat: hot sauce</span></p></div><span class="fi">$25</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Honey Hot Chicken Sizzler to my table">+</button></li>
+<li class="ye" id="m-veggie-paneer-sizzler" data-c="cheese" data-p="25"><div><h4>Veggie Paneer Sizzler</h4><p>Fresh vegetables and paneer, flame grilled, with sauce of your choice</p><p class="tag"><span>Contains paneer</span></p></div><span class="fi">$25</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Veggie Paneer Sizzler to my table">+</button></li>
+<li class="ye" id="m-peri-peri-chicken-sizzler" data-c="" data-p="25"><div><h4>Peri Peri Chicken Sizzler</h4><p class="tag"><span class="yok">Ingredients not listed</span></p></div><span class="fi">$25</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Peri Peri Chicken Sizzler to my table">+</button></li>
+<li class="ye" id="m-peri-peri-veggie-paneer-sizzler" data-c="cheese" data-p="25"><div><h4>Peri Peri Veggie Paneer Sizzler</h4><p class="tag"><span>Contains paneer</span><span class="yok">Ingredients not listed</span></p></div><span class="fi">$25</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Peri Peri Veggie Paneer Sizzler to my table">+</button></li></ul></section>
+<section class="grup" id="g-plates"><h3>Plates</h3><ul><li class="ye" id="m-arcadian-mixed-plate" data-c="" data-p="40"><div><h4>Arcadian Mixed Plate</h4><p>Peri peri chicken, shawarma chicken, lamb chop 2 pieces, hummus, garlic sauce, rice, cucumber salad</p></div><span class="fi">$40</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Arcadian Mixed Plate to my table">+</button></li>
+<li class="ye" id="m-arcadian-mix-chicken-plate" data-c="" data-p="29"><div><h4>Arcadian Mix Chicken Plate</h4><p>Peri peri chicken breast and shawarma chicken served with rice and salad</p></div><span class="fi">$29</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Arcadian Mix Chicken Plate to my table">+</button></li>
+<li class="ye" id="m-peri-peri-chicken-plate" data-c="" data-p="27"><div><h4>Peri Peri Chicken Plate</h4><p>Peri peri flavoured chicken served with rice and salad</p></div><span class="fi">$27</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Peri Peri Chicken Plate to my table">+</button></li>
+<li class="ye" id="m-peri-peri-paneer-plate" data-c="cheese" data-p="24"><div><h4>Peri Peri Paneer Plate</h4><p>Peri peri flavoured paneer served with rice and salad</p><p class="tag"><span>Contains paneer</span></p></div><span class="fi">$24</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Peri Peri Paneer Plate to my table">+</button></li>
+<li class="ye" id="m-peri-peri-shrimp-plate" data-c="shrimp" data-p="28"><div><h4>Peri Peri Shrimp Plate</h4><p>Grilled shrimps served with rice and salad</p><p class="tag"><span>Contains shrimp</span></p></div><span class="fi">$28</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Peri Peri Shrimp Plate to my table">+</button></li>
+<li class="ye" id="m-chilli-chicken" data-c="" data-a data-p="24"><div><h4>Chilli Chicken</h4><p>Breaded chicken tossed in chilli sauce, served with fried rice</p><p class="tag"><span class="ac">Heat: chilli</span></p></div><span class="fi">$24</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Chilli Chicken to my table">+</button></li>
+<li class="ye" id="m-chowmein" data-c="" data-p="18"><div><h4>Chowmein</h4><p>Noodles with chicken, sautéed ginger, garlic, carrot, cabbage, green pepper, green onion</p><p>Add: Chicken $5</p></div><span class="fi">$18</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Chowmein to my table">+</button></li>
+<li class="ye" id="m-chicken-shawarma-plate" data-c="" data-p="24"><div><h4>Chicken Shawarma Plate</h4><p>Shawarma chicken, fattoush salad, rice, hummus, garlic sauce</p></div><span class="fi">$24</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Chicken Shawarma Plate to my table">+</button></li></ul></section>
+<section class="grup" id="g-pasta"><h3>Pasta</h3><p>Add to any pasta: veggie $4, chicken $5, beef $5, shrimp $8</p><ul><li class="ye" id="m-alfredo-pasta" data-c="shrimp" data-p="23"><div><h4>Alfredo Pasta</h4><p>Fettuccine cooked with Alfredo sauce</p><p class="tag"><span>Shrimp add-on</span></p></div><span class="fi">$23</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Alfredo Pasta to my table">+</button></li>
+<li class="ye" id="m-rose-pasta" data-c="shrimp cream" data-p="23" data-f="rose-pasta"><div><h4>Rosé Pasta</h4><p>Penne pasta cooked with creamy rosé sauce</p><p class="tag"><span>Shrimp add-on</span><span>Described as creamy</span></p></div><span class="fi">$23</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Rosé Pasta to my table">+</button><img class="kf" src="arcadian/d-rose-pasta.webp" width="545" height="541" alt="Rosé pasta topped with shrimps, with a slice of garlic bread" loading="lazy" decoding="async"></li>
+<li class="ye" id="m-pesto-pasta" data-c="shrimp" data-p="23"><div><h4>Pesto Pasta</h4><p>Penne pasta cooked with classic pesto sauce and homemade sauce</p><p class="tag"><span>Shrimp add-on</span></p></div><span class="fi">$23</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Pesto Pasta to my table">+</button></li>
+<li class="ye" id="m-parmesan-chicken" data-c="shrimp cheese" data-p="28" data-f="parmesan-chicken"><div><h4>Parmesan Chicken</h4><p>Breaded chicken breast topped with cheese and tomato sauce, served with spaghetti rosé sauce</p><p class="tag"><span>Shrimp add-on</span><span>Contains cheese</span></p></div><span class="fi">$28</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Parmesan Chicken to my table">+</button><img class="kf" src="arcadian/d-parmesan-chicken.webp" width="527" height="366" alt="Breaded chicken breast under melted cheese beside rosé spaghetti" loading="lazy" decoding="async"></li></ul></section>
+<section class="grup" id="g-salad"><h3>Salad</h3><p>Add to any salad: chicken $5, shrimps $6</p><ul><li class="ye" id="m-special-pineapple-greek-salad" data-c="shrimp cheese" data-p="23"><div><h4>Special Pineapple Greek Salad</h4><p>Fresh pineapple, cucumber, red onion, red pepper, cherry tomatoes, feta cheese, Greek vinaigrette dressing</p><p class="tag"><span>Shrimp add-on</span><span>Contains cheese</span></p></div><span class="fi">$23</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Special Pineapple Greek Salad to my table">+</button></li>
+<li class="ye" id="m-fattoush-salad" data-c="shrimp" data-p="18"><div><h4>Fattoush Salad</h4><p>Romaine lettuce, fresh vegetables, crispy pita, sumac dressing</p><p class="tag"><span>Shrimp add-on</span></p></div><span class="fi">$18</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Fattoush Salad to my table">+</button></li>
+<li class="ye" id="m-greek-salad" data-c="shrimp cheese" data-p="18"><div><h4>Greek Salad</h4><p>Romaine lettuce, red onion, tomatoes, olives, feta cheese, Greek vinaigrette dressing</p><p class="tag"><span>Shrimp add-on</span><span>Contains cheese</span></p></div><span class="fi">$18</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Greek Salad to my table">+</button></li>
+<li class="ye" id="m-caesar-salad" data-c="shrimp cheese cream" data-p="17"><div><h4>Caesar Salad</h4><p>Romaine lettuce, croutons, Parmesan cheese tossed in creamy Caesar dressing</p><p class="tag"><span>Shrimp add-on</span><span>Contains cheese</span><span>Described as creamy</span></p></div><span class="fi">$17</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Caesar Salad to my table">+</button></li></ul></section>
+<section class="grup" id="g-steak"><h3>Steak</h3><p>Add to any steak: shrimp $8, lobster tail $30, sautéed mushrooms $5</p><ul><li class="ye" id="m-veal-tomahawk-steak" data-c="shrimp lobster cream" data-p="65"><div><h4>Veal Tomahawk Steak</h4><p>16 oz. Juicy flavourful steak seasoned with herbs, topped with creamy mushrooms, served with mashed potatoes</p><p class="tag"><span>Shrimp add-on</span><span>Lobster add-on</span><span>Described as creamy</span></p></div><span class="fi">$65</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Veal Tomahawk Steak to my table">+</button></li>
+<li class="ye" id="m-ribeye" data-c="shrimp lobster" data-p="50"><div><h4>Ribeye</h4><p>12 oz. Rich and marbled cut for bold flavours, served with your choice of side: fresh mixed vegetables, rice or salad</p><p class="tag"><span>Shrimp add-on</span><span>Lobster add-on</span></p></div><span class="fi">$50</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Ribeye to my table">+</button></li>
+<li class="ye" id="m-sirloin" data-c="shrimp lobster" data-p="50"><div><h4>Sirloin</h4><p>12 oz. Tender and lean steak grilled to perfection, served with fresh mixed vegetables, rice or salad</p><p class="tag"><span>Shrimp add-on</span><span>Lobster add-on</span></p></div><span class="fi">$50</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Sirloin to my table">+</button></li>
+<li class="ye" id="m-lamb-chops" data-c="shrimp lobster" data-p="49" data-f="lamb-chops"><div><h4>Lamb Chops</h4><p class="tag"><span>Shrimp add-on</span><span>Lobster add-on</span><span class="yok">Ingredients not listed</span></p></div><span class="fi">$49</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Lamb Chops to my table">+</button><img class="kf" src="arcadian/d-lamb-chops.webp" width="524" height="398" alt="Lamb chops with grilled asparagus and tomato" loading="lazy" decoding="async"></li></ul></section>
+<section class="grup" id="g-arcadian-platters"><h3>Arcadian platters</h3><ul><li class="ye" id="m-appetizer-platter" data-c="" data-p="50"><div><h4>Appetizer Platter</h4><p>A mix of 3 appetizers</p></div><span class="fi">$50</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Appetizer Platter to my table">+</button></li>
+<li class="ye" id="m-arcadian-chicken-platter" data-c="" data-p="for 2:65,for 4:120"><div><h4>Arcadian Chicken Platter</h4><p>Grilled chicken breast, wings, tenders, chicken leg</p></div><span class="fi"><small>for 2</small> $65<br><small>for 4</small> $120</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Arcadian Chicken Platter to my table">+</button></li>
+<li class="ye" id="m-arcadian-meat-platter" data-c="" data-p="for 2:80,for 4:160" data-f="meat-platter"><div><h4>Arcadian Meat Platter</h4><p>Lamb chops, Arabian mandi, steak, sliders, tenders</p></div><span class="fi"><small>for 2</small> $80<br><small>for 4</small> $160</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Arcadian Meat Platter to my table">+</button><img class="kf" src="arcadian/d-meat-platter.webp" width="698" height="591" alt="A round platter of grilled meats, sliced steak, charred tomatoes and yellow rice around a square of golden mash" loading="lazy" decoding="async"></li></ul></section>
+<section class="grup" id="g-four-course-tasting"><h3>Four-Course Tasting</h3><p>Includes 1 appetizer, 1 main, 1 dessert and 1 mocktail</p><ul><li class="ye" id="m-tasting-course-no-beef" data-c="" data-p="60"><div><h4>Tasting Course, No Beef</h4><p class="tag"><span class="yok">Ingredients not listed</span></p></div><span class="fi">$60</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Tasting Course, No Beef to my table">+</button></li>
+<li class="ye" id="m-tasting-course-steak-selection" data-c="" data-p="80"><div><h4>Tasting Course, Steak Selection</h4><p class="tag"><span class="yok">Ingredients not listed</span></p></div><span class="fi">$80</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Tasting Course, Steak Selection to my table">+</button></li></ul></section>
+<section class="grup" id="g-seafood"><h3>Seafood</h3><ul><li class="ye" id="m-salmon-steak" data-c="fish" data-p="42"><div><h4>Salmon Steak</h4><p>12 oz. Grilled Atlantic salmon steak served with fresh mixed vegetables, fries, salad or rice</p><p class="tag"><span>Contains salmon</span></p></div><span class="fi">$42</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Salmon Steak to my table">+</button></li>
+<li class="ye" id="m-steak-with-lobster-tail" data-c="lobster cream" data-p="80" data-f="steak-lobster"><div><h4>Steak with Lobster Tail</h4><p>12 oz. New York steak, grilled lobster tail, garlic butter and fresh herbs, served with rice, salad or fries</p><p class="tag"><span>Contains lobster</span><span>Contains butter</span></p></div><span class="fi">$80</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Steak with Lobster Tail to my table">+</button><img class="kf" src="arcadian/d-steak-lobster.webp" width="493" height="376" alt="Grilled steak topped with a lobster tail" loading="lazy" decoding="async"></li>
+<li class="ye" id="m-steak-grilled-shrimp" data-c="shrimp cream" data-p="62"><div><h4>Steak &amp; Grilled Shrimp</h4><p>12 oz. New York steak and grilled shrimps, garlic butter, served with mixed vegetables, fries, salad or rice</p><p class="tag"><span>Contains shrimp</span><span>Contains butter</span></p></div><span class="fi">$62</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Steak &amp; Grilled Shrimp to my table">+</button></li>
+<li class="ye" id="m-salmon-and-lobster" data-c="lobster fish cream" data-p="70"><div><h4>Salmon and Lobster</h4><p>12 oz. salmon steak and lobster tail cooked with garlic butter and herbs, served with mixed vegetables, fries, salad or rice</p><p class="tag"><span>Contains lobster</span><span>Contains salmon</span><span>Contains butter</span></p></div><span class="fi">$70</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Salmon and Lobster to my table">+</button></li>
+<li class="ye" id="m-seafood-pasta" data-c="shrimp shell fish cream" data-p="37" data-f="seafood-pasta"><div><h4>Seafood Pasta</h4><p>Spaghetti pasta cooked with mussel, shrimp, scallop, fish and calamari in creamy rosé sauce</p><p class="tag"><span>Contains shrimp</span><span>Contains mussel</span><span>Contains scallop</span><span>Contains calamari</span><span>Contains fish</span><span>Described as creamy</span></p></div><span class="fi">$37</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Seafood Pasta to my table">+</button><img class="kf" src="arcadian/d-seafood-pasta.webp" width="609" height="521" alt="Rosé spaghetti with mussels, shrimps and calamari rings" loading="lazy" decoding="async"></li></ul></section>
+<section class="grup" id="g-handhelds"><h3>Handhelds</h3><ul><li class="ye" id="m-arcadian-cheese-burger" data-c="cheese" data-p="22"><div><h4>Arcadian Cheese Burger</h4><p>6 oz beef patty, lettuce, tomato, onion, crispy onion, pickles, cheese, Arcadian sauce. Served with fries</p><p class="tag"><span>Contains cheese</span></p></div><span class="fi">$22</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Arcadian Cheese Burger to my table">+</button></li>
+<li class="ye" id="m-nashville-hot-chicken-sandwich" data-c="cheese mayo" data-a data-p="22"><div><h4>Nashville Hot Chicken Sandwich</h4><p>Breaded chicken breast with Nashville hot sauce, lettuce, tomato, cheese and mayo</p><p class="tag"><span>Contains cheese</span><span>Contains mayo</span><span class="ac">Heat: hot sauce</span></p></div><span class="fi">$22</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Nashville Hot Chicken Sandwich to my table">+</button></li>
+<li class="ye" id="m-crispy-chicken-wrap" data-c="" data-a data-p="22"><div><h4>Crispy Chicken Wrap</h4><p>Crispy chicken tender, lettuce, tomato, onion, jalapeño, garlic sauce, white sauce</p><p class="tag"><span class="ac">Heat: jalapeños</span></p></div><span class="fi">$22</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Crispy Chicken Wrap to my table">+</button></li>
+<li class="ye" id="m-royal-veggie-burger" data-c="cheese" data-p="22"><div><h4>Royal Veggie Burger</h4><p>House-made veggie patty, lettuce, tomato, onion, pickles, cheese, Arcadian sauce. Served with fries</p><p class="tag"><span>Contains cheese</span></p></div><span class="fi">$22</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Royal Veggie Burger to my table">+</button></li>
+<li class="ye" id="m-grand-club-sandwich" data-c="" data-p="22"><div><h4>Grand Club Sandwich</h4><p>Tomato, cucumber, tandoori chicken breast, Arcadian sauce. Served with fries</p></div><span class="fi">$22</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Grand Club Sandwich to my table">+</button></li>
+<li class="ye" id="m-grilled-paneer-sandwich" data-c="cheese mayo" data-p="22"><div><h4>Grilled Paneer Sandwich</h4><p>Our house-marinated and grilled paneer with lettuce, tomato and mayo, served on grilled ciabatta bread</p><p class="tag"><span>Contains paneer</span><span>Contains mayo</span></p></div><span class="fi">$22</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Grilled Paneer Sandwich to my table">+</button></li>
+<li class="ye" id="m-chicken-shawarma-wrap" data-c="" data-p="22"><div><h4>Chicken Shawarma Wrap</h4><p>Lettuce, tomatoes, onion, pickles, garlic sauce, white sauce. Served with fries</p></div><span class="fi">$22</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Chicken Shawarma Wrap to my table">+</button></li></ul></section>
+<section class="grup" id="g-desserts"><h3>Desserts</h3><ul><li class="ye" id="m-chocolate-lava-cake" data-c="cream" data-p="19" data-f="chocolate-lava-cake"><div><h4>Chocolate Lava Cake</h4><p>Hot chocolate lava cake served with vanilla ice cream</p><p class="tag"><span>Contains cream</span></p></div><span class="fi">$19</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Chocolate Lava Cake to my table">+</button><img class="kf" src="arcadian/d-chocolate-lava-cake.webp" width="523" height="479" alt="Chocolate lava cake with a scoop of vanilla ice cream" loading="lazy" decoding="async"></li>
+<li class="ye" id="m-mudd-cake" data-c="cream" data-p="18"><div><h4>Mudd Cake</h4><p>Hot skillet, rich and moist chocolate Mudd cake served with vanilla ice cream and chocolate sauce</p><p class="tag"><span>Contains cream</span></p></div><span class="fi">$18</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Mudd Cake to my table">+</button></li>
+<li class="ye" id="m-gulab-jamun-with-ice-cream" data-c="cream" data-p="14"><div><h4>Gulab Jamun With Ice Cream</h4><p>2 hot gulab jamun with vanilla ice cream</p><p class="tag"><span>Contains cream</span></p></div><span class="fi">$14</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Gulab Jamun With Ice Cream to my table">+</button></li>
+<li class="ye" id="m-new-york-cheesecake" data-c="cheese" data-p="14"><div><h4>New York Cheesecake</h4><p>New York cheesecake with strawberry dressing</p><p class="tag"><span>Contains cheese</span></p></div><span class="fi">$14</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add New York Cheesecake to my table">+</button></li>
+<li class="ye" id="m-two-scoops-vanilla-ice-cream" data-c="cream" data-p="8"><div><h4>Two Scoops Vanilla Ice Cream</h4><p class="tag"><span>Contains cream</span><span class="yok">Ingredients not listed</span></p></div><span class="fi">$8</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Two Scoops Vanilla Ice Cream to my table">+</button></li></ul></section>
+<section class="grup" id="g-fruit-plate"><h3>Fruit plate</h3><ul><li class="ye" id="m-fruit-plate" data-c="" data-p="16"><div><h4>Fruit Plate</h4><p>Depends on the season and availability</p></div><span class="fi">$16</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Fruit Plate to my table">+</button></li>
+<li class="ye" id="m-dry-fruit-plate" data-c="" data-p="19"><div><h4>Dry Fruit Plate</h4><p>Depends on the season and availability</p></div><span class="fi">$19</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Dry Fruit Plate to my table">+</button></li></ul></section></div>
+<div id="p-b" class="pan" role="tabpanel" aria-labelledby="t-b"><p class="lead" style="margin-top:8px">A zero-proof bar: theatrical mocktails, thick shakes and slow-brewed chai. Drinks are listed without ingredients, so please ask your server about any allergies.</p><section class="grup" id="g-fusion-mocktails"><h3>Fusion mocktails</h3><ul><li class="ye" id="m-watermelon-blast" data-c="" data-p="20"><div><h4>Watermelon Blast</h4></div><span class="fi">$20</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Watermelon Blast to my table">+</button></li>
+<li class="ye" id="m-pineapple-blast" data-c="" data-p="20"><div><h4>Pineapple Blast</h4></div><span class="fi">$20</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Pineapple Blast to my table">+</button></li>
+<li class="ye" id="m-sunset-paradise" data-c="" data-p="15"><div><h4>Sunset Paradise</h4></div><span class="fi">$15</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Sunset Paradise to my table">+</button></li>
+<li class="ye" id="m-the-arcadian-jewel" data-c="" data-p="15"><div><h4>The Arcadian Jewel</h4></div><span class="fi">$15</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add The Arcadian Jewel to my table">+</button></li>
+<li class="ye" id="m-pomegranate-potion" data-c="" data-p="12"><div><h4>Pomegranate Potion</h4></div><span class="fi">$12</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Pomegranate Potion to my table">+</button></li>
+<li class="ye" id="m-spicy-guava" data-c="" data-p="13"><div><h4>Spicy Guava</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Spicy Guava to my table">+</button></li>
+<li class="ye" id="m-midnight-bliss" data-c="" data-p="13"><div><h4>Midnight Bliss</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Midnight Bliss to my table">+</button></li>
+<li class="ye" id="m-holiday-sangria" data-c="" data-p="13"><div><h4>Holiday Sangria</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Holiday Sangria to my table">+</button></li>
+<li class="ye" id="m-watermelon-wonder-wave" data-c="" data-p="13"><div><h4>Watermelon Wonder Wave</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Watermelon Wonder Wave to my table">+</button></li>
+<li class="ye" id="m-mojitos" data-c="" data-p="13"><div><h4>Mojitos</h4><p>Mango, strawberry, pineapple, blueberry or mint</p></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Mojitos to my table">+</button></li></ul></section>
+<section class="grup" id="g-chilled-mocktails"><h3>Chilled mocktails</h3><ul><li class="ye" id="m-lime-margarita" data-c="" data-p="13"><div><h4>Lime Margarita</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Lime Margarita to my table">+</button></li>
+<li class="ye" id="m-strawberry-margarita" data-c="" data-p="13"><div><h4>Strawberry Margarita</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Strawberry Margarita to my table">+</button></li>
+<li class="ye" id="m-pina-colada" data-c="" data-p="13"><div><h4>Piña Colada</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Piña Colada to my table">+</button></li>
+<li class="ye" id="m-rose-lychee-plump" data-c="" data-p="13"><div><h4>Rosé Lychee Plump</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Rosé Lychee Plump to my table">+</button></li></ul></section>
+<section class="grup" id="g-shakes"><h3>Shakes</h3><ul><li class="ye" id="m-oreo-milkshake" data-c="" data-p="13"><div><h4>Oreo Milkshake</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Oreo Milkshake to my table">+</button></li>
+<li class="ye" id="m-mango-milkshake" data-c="" data-p="12"><div><h4>Mango Milkshake</h4></div><span class="fi">$12</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Mango Milkshake to my table">+</button></li>
+<li class="ye" id="m-ferrero-rocher-milkshake" data-c="" data-p="15"><div><h4>Ferrero Rocher Milkshake</h4></div><span class="fi">$15</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Ferrero Rocher Milkshake to my table">+</button></li>
+<li class="ye" id="m-kitkat-milkshake" data-c="" data-p="13"><div><h4>KitKat Milkshake</h4></div><span class="fi">$13</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add KitKat Milkshake to my table">+</button></li>
+<li class="ye" id="m-strawberry-milkshake" data-c="" data-p="12"><div><h4>Strawberry Milkshake</h4></div><span class="fi">$12</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Strawberry Milkshake to my table">+</button></li>
+<li class="ye" id="m-vanilla-milkshake" data-c="" data-p="11"><div><h4>Vanilla Milkshake</h4></div><span class="fi">$11</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Vanilla Milkshake to my table">+</button></li>
+<li class="ye" id="m-caramel-frappe" data-c="" data-p="12"><div><h4>Caramel Frappé</h4></div><span class="fi">$12</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Caramel Frappé to my table">+</button></li>
+<li class="ye" id="m-oreo-frappe" data-c="" data-p="12"><div><h4>Oreo Frappé</h4></div><span class="fi">$12</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Oreo Frappé to my table">+</button></li></ul></section>
+<section class="grup" id="g-hot-drinks"><h3>Hot drinks</h3><ul><li class="ye" id="m-karak-chai" data-c="" data-p="6"><div><h4>Karak Chai</h4></div><span class="fi">$6</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Karak Chai to my table">+</button></li>
+<li class="ye" id="m-kashmiri-chai" data-c="" data-p="6"><div><h4>Kashmiri Chai</h4></div><span class="fi">$6</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Kashmiri Chai to my table">+</button></li>
+<li class="ye" id="m-cardamom-chai" data-c="" data-p="6"><div><h4>Cardamom Chai</h4></div><span class="fi">$6</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Cardamom Chai to my table">+</button></li>
+<li class="ye" id="m-green-tea-or-black-tea-kettle" data-c="" data-p="for 3:15,for 4:20"><div><h4>Green Tea or Black Tea Kettle</h4></div><span class="fi"><small>for 3</small> $15<br><small>for 4</small> $20</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Green Tea or Black Tea Kettle to my table">+</button></li>
+<li class="ye" id="m-cup-of-green-tea" data-c="" data-p="5"><div><h4>Cup of Green Tea</h4></div><span class="fi">$5</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Cup of Green Tea to my table">+</button></li>
+<li class="ye" id="m-cup-of-black-tea" data-c="" data-p="5"><div><h4>Cup of Black Tea</h4></div><span class="fi">$5</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Cup of Black Tea to my table">+</button></li>
+<li class="ye" id="m-coffee" data-c="" data-p="5"><div><h4>Coffee</h4></div><span class="fi">$5</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Coffee to my table">+</button></li>
+<li class="ye" id="m-cappuccino" data-c="" data-p="7"><div><h4>Cappuccino</h4></div><span class="fi">$7</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Cappuccino to my table">+</button></li>
+<li class="ye" id="m-latte" data-c="" data-p="7"><div><h4>Latte</h4></div><span class="fi">$7</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Latte to my table">+</button></li>
+<li class="ye" id="m-americano" data-c="" data-p="5"><div><h4>Americano</h4></div><span class="fi">$5</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Americano to my table">+</button></li>
+<li class="ye" id="m-espresso" data-c="" data-p="4"><div><h4>Espresso</h4></div><span class="fi">$4</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Espresso to my table">+</button></li></ul></section>
+<section class="grup" id="g-cold-drinks"><h3>Cold drinks</h3><ul><li class="ye" id="m-pop" data-c="" data-p="4"><div><h4>Pop</h4><p>Coke, Diet Coke, Sprite, ginger ale, Orange Crush</p></div><span class="fi">$4</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Pop to my table">+</button></li>
+<li class="ye" id="m-barbican" data-c="" data-p="6"><div><h4>Barbican</h4><p>Peach, pineapple, pomegranate</p></div><span class="fi">$6</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Barbican to my table">+</button></li>
+<li class="ye" id="m-red-bull" data-c="" data-p="6"><div><h4>Red Bull</h4></div><span class="fi">$6</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Red Bull to my table">+</button></li>
+<li class="ye" id="m-fresh-juice" data-c="" data-p="6"><div><h4>Fresh Juice</h4><p>Orange, seasonal</p></div><span class="fi">$6</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Fresh Juice to my table">+</button></li>
+<li class="ye" id="m-sparkling-water" data-c="" data-p="5"><div><h4>Sparkling Water</h4></div><span class="fi">$5</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Sparkling Water to my table">+</button></li>
+<li class="ye" id="m-fiji-spring-water" data-c="" data-p="5"><div><h4>Fiji Spring Water</h4></div><span class="fi">$5</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Fiji Spring Water to my table">+</button></li>
+<li class="ye" id="m-regular-water-bottle" data-c="" data-p="3"><div><h4>Regular Water Bottle</h4></div><span class="fi">$3</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Regular Water Bottle to my table">+</button></li></ul></section></div>
+<div id="p-s" class="pan" role="tabpanel" aria-labelledby="t-s"><p class="lead" style="margin-top:8px">From the classics to fruit heads and the Ferrari, prepared by our shisha masters.</p><section class="grup" id="g-classics"><h3>Classics</h3><ul><li class="ye" id="m-double-apple" data-c="" data-p="30"><div><h4>Double Apple</h4></div><span class="fi">$30</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Double Apple to my table">+</button></li>
+<li class="ye" id="m-gum-mint" data-c="" data-p="30"><div><h4>Gum Mint</h4></div><span class="fi">$30</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Gum Mint to my table">+</button></li>
+<li class="ye" id="m-lemon-mint" data-c="" data-p="30"><div><h4>Lemon Mint</h4></div><span class="fi">$30</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Lemon Mint to my table">+</button></li>
+<li class="ye" id="m-orange-mint" data-c="" data-p="30"><div><h4>Orange Mint</h4></div><span class="fi">$30</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Orange Mint to my table">+</button></li>
+<li class="ye" id="m-grape-mint" data-c="" data-p="30"><div><h4>Grape Mint</h4></div><span class="fi">$30</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Grape Mint to my table">+</button></li></ul></section><section class="grup" id="g-premium"><h3>Premium</h3><ul><li class="ye" id="m-skyfall" data-c="" data-p="35"><div><h4>Skyfall</h4></div><span class="fi">$35</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Skyfall to my table">+</button></li>
+<li class="ye" id="m-orange-kiwi" data-c="" data-p="35"><div><h4>Orange + Kiwi</h4></div><span class="fi">$35</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Orange + Kiwi to my table">+</button></li>
+<li class="ye" id="m-paan-kiwi" data-c="" data-p="35"><div><h4>Paan Kiwi</h4></div><span class="fi">$35</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Paan Kiwi to my table">+</button></li>
+<li class="ye" id="m-mango-paan" data-c="" data-p="35"><div><h4>Mango Paan</h4></div><span class="fi">$35</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Mango Paan to my table">+</button></li>
+<li class="ye" id="m-peach-paan" data-c="" data-p="35"><div><h4>Peach + Paan</h4></div><span class="fi">$35</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Peach + Paan to my table">+</button></li>
+<li class="ye" id="m-blueberry-mint" data-c="" data-p="35"><div><h4>Blueberry Mint</h4></div><span class="fi">$35</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Blueberry Mint to my table">+</button></li>
+<li class="ye" id="m-paan-mint" data-c="" data-p="35"><div><h4>Paan Mint</h4></div><span class="fi">$35</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Paan Mint to my table">+</button></li></ul></section><section class="grup" id="g-special"><h3>Special</h3><ul><li class="ye" id="m-arcadian-special" data-c="" data-p="40"><div><h4>Arcadian Special</h4></div><span class="fi">$40</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Arcadian Special to my table">+</button></li>
+<li class="ye" id="m-lady-luck" data-c="" data-p="40"><div><h4>Lady Luck</h4></div><span class="fi">$40</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Lady Luck to my table">+</button></li>
+<li class="ye" id="m-jack-sparrow" data-c="" data-p="40"><div><h4>Jack Sparrow</h4></div><span class="fi">$40</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Jack Sparrow to my table">+</button></li>
+<li class="ye" id="m-blue-lit" data-c="" data-p="40"><div><h4>Blue Lit</h4></div><span class="fi">$40</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Blue Lit to my table">+</button></li>
+<li class="ye" id="m-lime-lit" data-c="" data-p="40"><div><h4>Lime Lit</h4></div><span class="fi">$40</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Lime Lit to my table">+</button></li>
+<li class="ye" id="m-watermelon-lit" data-c="" data-p="40"><div><h4>Watermelon Lit</h4></div><span class="fi">$40</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Watermelon Lit to my table">+</button></li>
+<li class="ye" id="m-house-special" data-c="" data-p="40"><div><h4>House Special</h4></div><span class="fi">$40</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add House Special to my table">+</button></li></ul></section><section class="grup" id="g-premium-fruit-head"><h3>Premium fruit head</h3><ul><li class="ye" id="m-pineapple-deluxe" data-c="" data-p="75"><div><h4>Pineapple Deluxe</h4></div><span class="fi">$75</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Pineapple Deluxe to my table">+</button></li>
+<li class="ye" id="m-orange" data-c="" data-p="65"><div><h4>Orange</h4></div><span class="fi">$65</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Orange to my table">+</button></li>
+<li class="ye" id="m-dragonfruit" data-c="" data-p="65"><div><h4>Dragonfruit</h4></div><span class="fi">$65</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Dragonfruit to my table">+</button></li></ul></section><section class="grup" id="g-luxury-shisha"><h3>Luxury shisha</h3><ul><li class="ye" id="m-cocoyaya-fly" data-c="" data-p="99"><div><h4>Cocoyaya Fly</h4></div><span class="fi">$99</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Cocoyaya Fly to my table">+</button></li>
+<li class="ye" id="m-cocoyaya-wing" data-c="" data-p="99"><div><h4>Cocoyaya Wing</h4></div><span class="fi">$99</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Cocoyaya Wing to my table">+</button></li>
+<li class="ye" id="m-ferrari-shisha" data-c="" data-p="99"><div><h4>Ferrari Shisha</h4></div><span class="fi">$99</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Ferrari Shisha to my table">+</button></li></ul></section><section class="grup" id="g-extras"><h3>Extras</h3><ul><li class="ye" id="m-extra-head" data-c="" data-p="15"><div><h4>Extra Head</h4></div><span class="fi">$15</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Extra Head to my table">+</button></li>
+<li class="ye" id="m-quasar-head-bowl" data-c="" data-p="5"><div><h4>Quasar Head Bowl</h4></div><span class="fi">$5</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Quasar Head Bowl to my table">+</button></li>
+<li class="ye" id="m-ice-pipe" data-c="" data-p="5"><div><h4>Ice Pipe</h4></div><span class="fi">$5</span><button type="button" class="ekle" aria-pressed="false" aria-label="Add Ice Pipe to my table">+</button></li></ul></section></div>
+<button type="button" class="btn dahasi" id="dahasi" hidden>Show the full menu</button>
+<p class="bos" id="bos" hidden>Nothing on this list matches. Clear the search or a filter to see more.</p>
+</div>
+</div>
+</section>
+
+<section class="bar-s" id="bar" aria-labelledby="h-b"><div class="sis" id="sis">
+<picture><source media="(max-width:760px)" srcset="arcadian/kase-m.webp"><img src="arcadian/kase.webp" width="1400" height="1312" loading="lazy" decoding="async" alt="A coral mocktail in a beaded glass, set in a glass bowl of leaves and river stones while white vapour pours over the rim. Behind it, a painted lion looks out of the dark."></picture>
+<canvas aria-hidden="true"></canvas>
+<div class="w"><h2 id="h-b">Zero-proof, full theatre</h2>
+<div class="son"><p>Every drink at the bar is alcohol-free. The smoke is part of the show: brush it aside.</p><a class="btn" href="#menu" data-sek="t-b">See the bar menu</a></div></div>
+</div></section>
+
+<section class="sec ust w" id="events" aria-labelledby="h-e">
+<h2 id="h-e">Celebrate in gold</h2>
+<p class="lead">Set the table yourself. Every choice changes the scene and the estimate.</p>
+<noscript><p class="lead"><strong>To plan an event, call Mississauga on 647-615-5582 or Richmond Hill on 289-269-2433.</strong></p></noscript>
+<div class="etk">
+<div class="sol"><div class="masa" id="masa" role="img" aria-label="Illustration of your table"><img src="arcadian/m-tadim11.webp" width="1200" height="900" loading="lazy" decoding="async" alt=""><span class="serit" id="serit"></span></div>
+<p class="not" style="margin-top:12px" id="masa-yazi">Illustration of your choices, not a photo of the lounge.</p>
+<div class="gercek"><img src="arcadian/birthday-arch.webp" width="620" height="1063" style="object-position:50% 74%" loading="lazy" decoding="async" alt="A real birthday set-up at Arcadian: a gold arch with flowers and a glowing Happy Birthday sign over a velvet chair."><img src="arcadian/anniversary-table.webp" width="620" height="1063" style="object-position:50% 66%" loading="lazy" decoding="async" alt="A real anniversary table at Arcadian: Happy Anniversary written in rose petals between candles on black marble."></div>
+<p class="not" style="margin-top:12px">Photos from Arcadian celebrations.</p></div>
+<form class="form" id="etk" novalidate>
+<fieldset><legend>What are you celebrating?</legend><div class="cip" id="tur"><label><input type="radio" name="tur" value="Birthday" checked>Birthday</label><label><input type="radio" name="tur" value="Anniversary">Anniversary</label><label><input type="radio" name="tur" value="Corporate event">Corporate event</label><label><input type="radio" name="tur" value="Wedding reception">Wedding reception</label><label><input type="radio" name="tur" value="Mehndi night">Mehndi night</label><label><input type="radio" name="tur" value="Bridal shower">Bridal shower</label><label><input type="radio" name="tur" value="Private buyout">Private buyout</label></div></fieldset>
+<fieldset><legend>Lounge</legend><div class="iki"><label><input type="radio" name="sube3" value="mi" checked>Mississauga</label><label><input type="radio" name="sube3" value="rh">Richmond Hill</label></div></fieldset>
+<div><div class="gs"><label class="lb" for="ek" style="margin:0">Guests</label><output id="ek-s" for="ek">12</output></div><input type="range" id="ek" min="2" max="80" step="1" value="12"></div>
+<fieldset><legend>Food</legend><div class="cip" id="yemek"><label><input type="radio" name="yemek" value="t60" checked>Four-Course Tasting, no beef</label><label><input type="radio" name="yemek" value="t80">Four-Course Tasting, steak</label><label><input type="radio" name="yemek" value="pc">Chicken platters</label><label><input type="radio" name="yemek" value="pm">Meat platters</label></div></fieldset>
+<fieldset><legend id="mok-b">Mocktails for everyone</legend><div class="cip" id="mok"><label><input type="radio" name="mok" value="0" checked><span id="mok-0">One each is included</span></label><label><input type="radio" name="mok" value="13">Chilled mocktails, $13</label><label><input type="radio" name="mok" value="15">Arcadian Jewel, $15</label><label><input type="radio" name="mok" value="20">Watermelon Blast, $20</label></div></fieldset>
+<fieldset><legend>Decoration requests</legend><div class="cip" id="sus"><label><input type="checkbox" value="mum" checked>Candles</label><label><input type="checkbox" value="gul">Rose petals</label><label><input type="checkbox" value="neon" checked>Flower arch with neon</label></div></fieldset>
+<div class="paket" role="group" aria-labelledby="pk-b"><h3 id="pk-b">Your package</h3><ul id="pk"></ul><div class="tut"><span>Food and drinks</span><output id="tutar" aria-live="polite">$720</output></div>
+<p class="not" style="margin-top:10px">Estimate only, before tax. This is a demo, nothing is sent.</p>
+<div class="btns"><button type="button" class="btn g" id="pk-k">Copy my package</button><a class="btn" data-telb href="tel:+16476155582">Call Mississauga</a></div></div>
+</form>
+</div>
+</section>
+
+<section class="sec w nar" id="shisha" aria-labelledby="h-s">
+<img src="arcadian/nargile.webp" width="900" height="1125" loading="lazy" decoding="async" alt="A black and gold shisha on a marble table in front of emerald velvet seats.">
+<div><h2 id="h-s">The shisha list</h2><ul><li><b>Classics</b><span>$30</span></li><li><b>Premium</b><span>$35</span></li><li><b>Special</b><span>$40</span></li><li><b>Premium fruit head</b><span>$65 to $75</span></li><li><b>Luxury shisha</b><span>$99</span></li><li><b>Extras</b><span>$5 to $15</span></li></ul><a class="btn" href="#menu" data-sek="t-s">See every option</a></div>
+</section>
+
+<section class="sec w" id="visit" aria-labelledby="h-v">
+<h2 id="h-v">Find your door</h2>
+<div class="yer">
+<div><h3>Mississauga</h3><p class="dur" data-d="mi" style="margin-top:12px">Open every day</p>
+<address>4120 Dixie Rd, Mississauga, ON L4W 4V8</address>
+<table><caption class="vh">Mississauga hours</caption><tr><th scope="row">Sunday to Thursday</th><td>1:00 pm to 2:00 am</td></tr><tr><th scope="row">Friday and Saturday</th><td>1:00 pm to 3:00 am</td></tr></table>
+<div class="bag"><a href="tel:+16476155582">647-615-5582</a><a href="mailto:arcadiancafeandlounge@gmail.com">arcadiancafeandlounge@gmail.com</a><a href="https://www.instagram.com/arcadianloungecanada/" target="_blank" rel="noopener">@arcadianloungecanada</a><a href="https://www.google.com/maps/search/?api=1&amp;query=4120+Dixie+Rd+Mississauga+ON+L4W+4V8" target="_blank" rel="noopener">Directions<span class="vh"> to Mississauga</span></a></div>
+<button type="button" class="btn har" data-q="4120 Dixie Rd, Mississauga, ON L4W 4V8" style="margin-top:14px">Show map<span class="vh"> of Mississauga</span></button></div>
+<div><h3>Richmond Hill</h3><p class="dur" data-d="rh" style="margin-top:12px">Open every day</p>
+<address>115 York Blvd, Unit 9, Richmond Hill, ON L4B 3B4</address>
+<table><caption class="vh">Richmond Hill hours</caption><tr><th scope="row">Sunday to Thursday</th><td>12:00 pm to 2:00 am</td></tr><tr><th scope="row">Friday and Saturday</th><td>12:00 pm to 3:00 am</td></tr></table>
+<div class="bag"><a href="tel:+12892692433">289-269-2433</a><a href="mailto:arcadianrichmond@gmail.com">arcadianrichmond@gmail.com</a><a href="https://www.instagram.com/arcadianrichmondhill/" target="_blank" rel="noopener">@arcadianrichmondhill</a><a href="https://www.google.com/maps/search/?api=1&amp;query=115+York+Blvd+Unit+9+Richmond+Hill+ON+L4B+3B4" target="_blank" rel="noopener">Directions<span class="vh"> to Richmond Hill</span></a></div>
+<button type="button" class="btn har" data-q="115 York Blvd Unit 9, Richmond Hill, ON L4B 3B4" style="margin-top:14px">Show map<span class="vh"> of Richmond Hill</span></button></div>
+</div>
+</section>
+</main>
+<footer><div class="w"><p>Design concept by <a href="/">EY Studios</a>. Not the official Arcadian website.</p><p>The full kitchen is halal. The bar is alcohol-free.</p></div></footer>
+
+<nav class="alt" aria-label="Quick actions"><a href="#menu">Menu</a><a class="g" href="#reserve">Reserve</a><a href="#events">Event</a></nav>
+<button type="button" class="btn masa-ac" id="masa-ac" hidden>My table</button>
+<dialog id="davet" aria-labelledby="dv-b"><div class="dav"><img src="arcadian/aslan-s.webp" width="132" height="192" alt=""><h2 id="dv-b" tabindex="-1">A table for two</h2><dl id="dv"></dl><p class="demo">This is a demo, no booking is made.</p><p class="not" style="margin-top:6px">To book for real, call <a data-tela href="tel:+16476155582">647-615-5582</a>.</p><div class="btns"><button type="button" class="btn g" id="dv-k">Copy details</button><button type="button" class="btn" data-kapat>Close</button></div></div></dialog>
+<dialog id="masam" aria-labelledby="ms-b"><div class="dav" style="text-align:left"><h2 id="ms-b" tabindex="-1">My table</h2><ul class="liste" id="ms"></ul><p class="top"><span>Total</span><span id="ms-t">$0</span></p><p class="not" style="margin-top:8px">Before tax. A note to show your server, not an order.</p><div class="btns" style="justify-content:flex-start"><button type="button" class="btn g" id="ms-k">Copy list</button><button type="button" class="btn" data-kapat>Close</button></div></div></dialog>
+<div class="soyle" id="soyle" role="status"></div>
+<script>
+(function(){
+'use strict';
+var D=document,H=D.documentElement,q=function(s,k){return(k||D).querySelector(s)},qa=function(s,k){return[].slice.call((k||D).querySelectorAll(s))};
+var AZ=matchMedia('(prefers-reduced-motion:reduce)'),YOL='arcadian/';
+function kayit(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var soy,soyT;function soyle(t){soy=soy||q('#soyle');soy.textContent=t;soy.classList.add('on');clearTimeout(soyT);soyT=setTimeout(function(){soy.classList.remove('on')},2600)}
+function kopyala(t,m){function ok(){soyle(m)}function yedek(){var a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';(q('dialog[open]')||D.body).appendChild(a);a.select();try{D.execCommand('copy');ok()}catch(e){}a.remove()}
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(ok,yedek);else yedek()}
+var para=function(n){return'$'+String(n).replace(/\B(?=(\d{3})+$)/g,',')};
+
+/* şubeler ve Toronto saati */
+var S={mi:{ad:'Mississauga',ac:780,tel:'647-615-5582',adr:'4120 Dixie Rd, ON L4W 4V8',h:'4120+Dixie+Rd+Mississauga+ON+L4W+4V8'},rh:{ad:'Richmond Hill',ac:720,tel:'289-269-2433',adr:'115 York Blvd, Unit 9, ON L4B 3B4',h:'115+York+Blvd+Unit+9+Richmond+Hill+ON+L4B+3B4'}};
+var GUN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],AY=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function kapanis(g){return g===5||g===6?1620:1560}
+function toronto(t){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Toronto',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(t||new Date()).forEach(function(x){p[x.type]=+x.value});
+  return{t:Date.UTC(p.year,p.month-1,p.day),g:new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay(),dk:(p.hour%24)*60+p.minute}}
+function saatYaz(m,k){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),d=m%60,a=h<12?'am':'pm';h=h%12||12;return h+(d||!k?':'+(d<10?'0':'')+d:'')+' '+a}
+function durum(s,n){var o=S[s].ac,dun=(n.g+6)%7;if(n.dk>=o&&n.dk<kapanis(n.g))return{a:1,y:'Open now · until '+saatYaz(kapanis(n.g),1)};if(n.dk+1440<kapanis(dun))return{a:1,y:'Open now · until '+saatYaz(kapanis(dun),1)};return{a:0,y:'Opens at '+saatYaz(o,1)}}
+var sube=kayit('arc-sube')==='rh'?'rh':'mi',simdi=toronto();
+function durumYaz(){simdi=toronto();qa('[data-durum],[data-d]').forEach(function(e){var d=durum(e.getAttribute('data-d')||sube,simdi),y=d.y.split(' · ');e.innerHTML='<span>'+y[0]+(y[1]?'<span class="uz"> · '+y[1]+'</span>':'')+'</span>';e.classList.toggle('ac',!!d.a)});}
+function subeYaz(){var s=S[sube];q('#sube').value=sube;
+  qa('input[name^=sube]').forEach(function(i){i.checked=i.value===sube});
+  qa('.kapi').forEach(function(k){k.classList.toggle('sec-li',k.getAttribute('data-s')===sube)});
+  qa('[data-ad]').forEach(function(e){e.textContent=s.ad});
+  var a=q('[data-adres] a');a.textContent=s.adr;a.href='https://www.google.com/maps/search/?api=1&query='+s.h;
+  qa('[data-tel] a,[data-tela],[data-telb]').forEach(function(e){e.href='tel:+1'+s.tel.replace(/-/g,'');e.textContent=e.hasAttribute('data-telb')?'Call '+s.ad:s.tel});
+  q('[data-gun]').textContent=GUN[simdi.g]+' hours';q('[data-saat]').textContent=saatYaz(s.ac)+' to '+saatYaz(kapanis(simdi.g));
+  durumYaz();gunler();etk()}
+function subeSec(v){if(v===sube)return;sube=v;kayit('arc-sube',v);subeYaz();soyle(S[v].ad+' selected')}
+D.addEventListener('change',function(e){if(e.target.id==='sube'||/^sube\d$/.test(e.target.name))subeSec(e.target.value)});
+
+/* rezervasyon */
+var BOL={loca:['Velvet booth','Curved red velvet with zebra seats.'],avize:['Under the chandelier','The middle of the room, beneath the rings of light.'],kose:['Quiet corner','Small tables beside the red blossom.'],buyuk:['The long table','One table for the whole party.']};
+var bolge='',kisi=2,gun=null,sR=q('#saat');
+function bolgeYaz(){qa('.isk').forEach(function(i){i.classList.toggle('yan',i.getAttribute('data-b')===bolge);i.classList.remove('on')});q('#bolge-yazi').textContent=bolge?BOL[bolge][0]+'. '+BOL[bolge][1]:'Four places to sit. Light one up.'}
+qa('.bol').forEach(function(l){var i=q('input',l),im=q('.isk[data-b='+i.value+']');i.addEventListener('change',function(){bolge=i.value;bolgeYaz()});
+  l.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&bolge!==i.value)im.classList.add('on')});l.addEventListener('pointerleave',function(){im.classList.remove('on')})});
+qa('.plan .isk').forEach(function(i){i.loading='lazy'});
+qa('.say button').forEach(function(b){b.addEventListener('click',function(){kisi=Math.max(1,Math.min(20,kisi+ +b.getAttribute('data-k')));q('#kisi').textContent=kisi})});
+function ilkDk(t){var a=S[sube].ac;if(t===simdi.t){while(a<simdi.dk+30)a+=30}return a}
+function gunler(){var k=q('#gunler'),h='',son=0;if(!k)return;if(gun===null||gun<simdi.t)gun=simdi.t;
+  for(var i=0,n=0;n<14;i++){var t=simdi.t+i*864e5,d=new Date(t),g=d.getUTCDay();if(ilkDk(t)>kapanis(g)-60){if(gun===t)gun=t+864e5;continue}n++;
+    h+='<label><input type="radio" name="gun" value="'+t+'"'+(t===gun?' checked':'')+' aria-label="'+GUN[g]+', '+AY[d.getUTCMonth()]+' '+d.getUTCDate()+(i===0?', today':'')+'"><span aria-hidden="true">'+(i===0?'Tonight':GUN[g].slice(0,3))+'</span><b aria-hidden="true">'+d.getUTCDate()+'</b><span aria-hidden="true">'+AY[d.getUTCMonth()].slice(0,3)+'</span></label>'}
+  k.innerHTML=h;saatKur(true)}
+q('#gunler').addEventListener('change',function(e){gun=+e.target.value;saatKur()});
+var bas=780,dk=1200;
+function saatKur(){var g=new Date(gun).getUTCDay();bas=ilkDk(gun);var son=kapanis(g)-60;sR.max=(son-bas)/30;dk=Math.max(bas,Math.min(son,dk));sR.value=(dk-bas)/30;q('#uc1').textContent=saatYaz(bas,1);q('#uc2').textContent=saatYaz(son,1);saatY()}
+function dilim(){var g=new Date(gun).getUTCDay();return dk<1020?'Afternoon':dk<1440?'Evening':'After midnight, '+GUN[(g+1)%7].slice(0,3)}
+function dolgu(r){r.style.setProperty('--d',(r.max>r.min?(r.value-r.min)/(r.max-r.min)*100:0)+'%')}
+function saatY(){dk=bas+sR.value*30;var y=saatYaz(dk);q('#saat-b').textContent=y;q('#saat-k').textContent=dilim();sR.setAttribute('aria-valuetext',y+', '+dilim());dolgu(sR)}
+sR.addEventListener('input',saatY);
+qa('.saat button').forEach(function(b){b.addEventListener('click',function(){sR.value=+sR.value+ +b.getAttribute('data-t');saatY()})});
+var SAYI=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'],davM='';
+q('#rez').addEventListener('submit',function(e){e.preventDefault();
+  if(!bolge){var p=q('.plan');p.scrollIntoView({block:'center',behavior:AZ.matches?'auto':'smooth'});q('#bolge-yazi').textContent='Choose a part of the room first.';soyle('Choose a part of the room first');q('.bol input').focus({preventScroll:true});return}
+  var d=new Date(gun),g=GUN[d.getUTCDay()]+', '+AY[d.getUTCMonth()]+' '+d.getUTCDate(),s=S[sube],gece=dk>=1440?' (after midnight)':'';
+  q('#dv-b').textContent=kisi===1?'A table for one':'A table for '+(SAYI[kisi]||kisi);
+  var L=[['Where',s.ad],['Night of',g],['Arrive at',saatYaz(dk)+gece],['Seated',BOL[bolge][0]]],kc=Object.keys(masa).length;
+  if(kc)L.push(['Noted for the table',kc===1?'1 dish':kc+' dishes']);
+  q('#dv').innerHTML=L.map(function(x){return'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('');
+  davM='Arcadian '+s.ad+', '+s.adr+'\n'+g+', '+saatYaz(dk)+gece+'\n'+kisi+(kisi===1?' guest, ':' guests, ')+BOL[bolge][0]+(kc?'\n'+masaMetin():'')+'\nDemo only, no booking has been made. To book: '+s.tel;
+  ac('#davet')});
+q('#dv-k').addEventListener('click',function(){kopyala(davM,'Details copied')});
+function ac(s){var d=q(s);if(d.showModal)d.showModal();else d.setAttribute('open','');var b=q('[tabindex="-1"]',d);if(b)b.focus({preventScroll:true});d.scrollTop=0}
+qa('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-kapat]'))d.close?d.close():d.removeAttribute('open')})});
+
+/* menü: sekme, arama, süzgeç */
+var sek=qa('.sekme button'),pan=qa('.pan'),aktif='t-k',ara=q('#ara');
+function sekSec(id,od){aktif=id;sek.forEach(function(b){var a=b.id===id;b.setAttribute('aria-selected',a);b.tabIndex=a?0:-1;if(a&&od)b.focus()});pan.forEach(function(p){p.hidden=p.getAttribute('aria-labelledby')!==id});q('#suz-ac').hidden=id!=='t-k';if(id!=='t-k')suzAc(false);suz(true);if(id!=='t-k')bosSahne()}
+sek.forEach(function(b,i){b.addEventListener('click',function(){sekSec(b.id)});b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?2:-9;if(n===-9)return;e.preventDefault();sekSec(sek[(n+3)%3].id,true)})});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-sek]');if(a){sekSec(a.getAttribute('data-sek'))}});
+var acik=false;function suzAc(v){acik=v;q('#suz').hidden=!v;q('#suz-ac').setAttribute('aria-expanded',v)}
+q('#suz-ac').addEventListener('click',function(){suzAc(!acik)});
+var duz=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')},YE=qa('.ye').map(function(l){return{l:l,m:duz((q('h4',l).textContent+' '+qa('div>p:not(.tag)',l).map(function(p){return p.textContent}).join(' '))),c:(l.getAttribute('data-c')||'').split(' '),a:l.hasAttribute('data-a'),p:l.closest('.pan')}}),son=[];
+function suz(hemen){var g=qa('#gizle :checked').map(function(i){return i.value}),h=q('#aci :checked').value,s=duz(ara.value.trim()).split(/\s+/).filter(Boolean),P=pan.filter(function(p){return!p.hidden})[0],n=0,top=0,k=aktif==='t-k',sayi=(k?g.length+(h?1:0):0);
+  YE.forEach(function(y){if(y.p!==P)return;top++;var o=s.every(function(w){return y.m.indexOf(w)>=0});if(k){if(g.some(function(x){return y.c.indexOf(x)>=0}))o=false;if(h&&(h==='1')!==y.a)o=false}y.o=o;if(o)n++;
+    clearTimeout(y.t);if(o){if(y.l.hidden){y.l.hidden=false;if(!hemen&&!AZ.matches){y.l.classList.add('sonuk');y.l.offsetWidth}}y.l.classList.remove('sonuk')}else if(!y.l.hidden){y.l.classList.add('sonuk');if(hemen||AZ.matches)y.l.hidden=true;else y.t=setTimeout(function(){y.l.hidden=true;grupla(P)},430)}});
+  H.classList.toggle('suzuk',sayi>0);grupla(P);q('#suz-ac').textContent=sayi?'Filters ('+sayi+')':'Filters';
+  var ad=k?'dishes':aktif==='t-b'?'drinks':'options';q('#sayim').textContent=n===top?top+' '+ad:'Showing '+n+' of '+top+' '+ad;q('#temizle').hidden=!(sayi||s.length);q('#bos').hidden=n>0}
+var hepsi=false;function grupla(P){var ozet=!hepsi&&aktif==='t-k'&&!ara.value.trim()&&!H.classList.contains('suzuk');qa('.grup',P).forEach(function(g,i){g.hidden=(ozet&&i>1)||!qa('.ye',g).some(function(l){return!l.hidden})});q('#dahasi').hidden=!ozet;q('#kat').hidden=aktif!=='t-k'}
+function tumu(){hepsi=true;grupla(pan[0])}
+q('#dahasi').addEventListener('click',function(){tumu();var h=q('#p-k .grup:nth-child(3) .ekle');h.focus({preventScroll:true})});q('#kat').addEventListener('click',function(e){if(e.target.closest('a'))tumu()});
+var aT;ara.addEventListener('input',function(){clearTimeout(aT);aT=setTimeout(suz,140)});qa('#gizle input,#aci input').forEach(function(i){i.addEventListener('change',function(){suz()})});
+q('#temizle').addEventListener('click',function(){ara.value='';qa('#gizle :checked').forEach(function(i){i.checked=false});q('#aci input').checked=true;suz();q('#ara').focus()});
+/* tabaktaki ışık */
+var sah=q('#sahne'),sahS='Arcadian Meat Platter',genis=matchMedia('(min-width:1081px)'),sT;
+function fiyatYaz(l){return l.getAttribute('data-p').split(',').map(function(x){return'$'+x.split(':').pop()}).join(' / ')}
+function goster(l){qa('.ye.isikta').forEach(function(x){if(x!==l)x.classList.remove('isikta')});l.classList.add('isikta');if(!genis.matches)return;var ad=q('h4',l).textContent;if(ad===sahS)return;sahS=ad;var f=l.getAttribute('data-f'),p=q('div>p:not(.tag)',l),im=null;
+  function bas_(){if(sahS!==ad)return;sah.innerHTML='';if(im)sah.appendChild(im);else{var y=D.createElement('p');y.className='yaz';y.textContent=p?p.textContent.replace(/\. Served.*$/,''):l.closest('.grup').querySelector('h3').textContent;sah.appendChild(y)}var c=D.createElement('figcaption');c.innerHTML='<b></b><span></span>';c.firstChild.textContent=ad;c.lastChild.textContent=fiyatYaz(l);sah.appendChild(c);sah.classList.remove('git')}
+  sah.classList.add('git');clearTimeout(sT);sT=setTimeout(function(){if(f){im=new Image();im.alt='';im.onload=bas_;im.onerror=function(){im=null;bas_()};im.src=YOL+'d-'+f+'.webp'}else bas_()},AZ.matches?0:260)}
+function bosSahne(){var P=pan.filter(function(p){return!p.hidden})[0],l=q('.ye',P);if(l&&genis.matches){goster(l);l.classList.remove('isikta')}}
+var hT;qa('.menu .pan').forEach(function(p){p.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var l=e.target.closest('.ye');clearTimeout(hT);if(l)hT=setTimeout(function(){goster(l)},90)});p.addEventListener('click',function(e){var l=e.target.closest('.ye');if(l)goster(l)});p.addEventListener('focusin',function(e){var l=e.target.closest('.ye');if(l)goster(l)})});
+/* masam */
+var masa={};try{masa=JSON.parse(sessionStorage.getItem('arc-masa')||'{}')||{}}catch(e){}
+function masaTop(){return Object.keys(masa).reduce(function(t,k){return t+masa[k].f*masa[k].n},0)}
+function masaMetin(){return Object.keys(masa).map(function(k){return masa[k].n+' x '+k+', '+para(masa[k].f*masa[k].n)}).join('\n')+'\nTotal '+para(masaTop())+' before tax'}
+function masaYaz(){try{sessionStorage.setItem('arc-masa',JSON.stringify(masa))}catch(e){}var K=Object.keys(masa),n=K.reduce(function(t,k){return t+masa[k].n},0),b=q('#masa-ac');b.hidden=!n;b.textContent='My table ('+n+') '+para(masaTop());
+  qa('.ye').forEach(function(l){var ad=q('h4',l).textContent,v=K.some(function(k){return k===ad||k.indexOf(ad+' for ')===0}),e=q('.ekle',l);e.classList.toggle('var',v);e.setAttribute('aria-pressed',v);e.textContent=v?'✓':'+';e.setAttribute('aria-label',(v?'Remove ':'Add ')+ad+(v?' from':' to')+' my table')});
+  var u=q('#ms');u.innerHTML='';K.forEach(function(k){var li=D.createElement('li');li.innerHTML='<b></b><div class="adet"><button type="button">−</button><span></span><button type="button">+</button></div><span class="not"></span>';q('b',li).textContent=k;q('.adet span',li).textContent=masa[k].n;q('.not',li).textContent=para(masa[k].f*masa[k].n);
+    qa('button',li).forEach(function(x,i){x.setAttribute('aria-label',(i?'One more ':'One fewer ')+k);x.addEventListener('click',function(){masa[k].n+=i?1:-1;var bit=masa[k].n<1;if(bit)delete masa[k];masaYaz();if(!Object.keys(masa).length){q('#masam').close();return}var sir=qa('#ms li').filter(function(y){return q('b',y).textContent===k})[0];(sir?qa('button',sir)[i]:q('#ms-b')).focus()})});u.appendChild(li)});q('#ms-t').textContent=para(masaTop())}
+D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ekle');if(!b)return;var l=b.closest('.ye'),ad=q('h4',l).textContent,p=l.getAttribute('data-p').split(',')[0].split(':'),k=p.length>1?ad+' '+p[0]:ad,v=b.classList.contains('var');
+  if(v)Object.keys(masa).forEach(function(x){if(x===ad||x.indexOf(ad+' for ')===0)delete masa[x]});else masa[k]={f:+p[p.length-1],n:1};masaYaz();soyle(v?'Removed from my table':k+' noted on my table')});
+q('#masa-ac').addEventListener('click',function(){ac('#masam')});q('#ms-k').addEventListener('click',function(){kopyala(masaMetin(),'List copied')});
+
+/* etkinlik paketi */
+var mk=q('#masa'),kat={},pkM='';
+function katman(rol,ad,sinif){var var_=kat[rol];if(var_&&var_.ad===ad)return;kat[rol]={ad:ad};var eski=qa('[data-r='+rol+']',mk);
+  function sil(){eski.forEach(function(x){x.style.opacity=0;setTimeout(function(){x.remove()},AZ.matches?0:850)})}
+  if(!ad){sil();return}var im=new Image();im.alt='';im.className=sinif;im.setAttribute('data-r',rol);im.style.opacity=0;im.onload=function(){if(kat[rol].ad!==ad)return;if(rol==='taban'){var ilk=q('.k',mk)||q('#serit');mk.insertBefore(im,ilk)}else mk.insertBefore(im,q('#serit'));im.offsetWidth;im.style.opacity='';if(rol==='taban')setTimeout(function(){eski.forEach(function(x){x.remove()})},AZ.matches?0:850);else sil();if(sinif.indexOf('mum')>=0)setTimeout(function(){im.classList.add('can')},900)};im.src=YOL+ad}
+q('img',mk).setAttribute('data-r','taban');kat.taban={ad:'m-tadim11.webp'};
+var gorundu=false;
+function etk(){var F=q('#etk');if(!F)return;var tur=q('#tur :checked').value,n=+q('#ek').value,y=q('#yemek :checked').value,m=+q('#mok :checked').value,sus=qa('#sus :checked').map(function(i){return i.value}),var_=function(x){return sus.indexOf(x)>=0},tad=y[0]==='t';
+  q('#ek-s').textContent=n;q('#ek').setAttribute('aria-valuetext',n+' guests');dolgu(q('#ek'));q('#mok-b').textContent=tad?'An extra round of mocktails':'Mocktails for everyone';q('#mok-0').textContent=tad?'One each is included':'None';
+  var L=[],t=0,ekle=function(a,f){L.push([a,f]);if(typeof f==='number')t+=f};
+  if(tad){var b=+y.slice(1);ekle(n+' × Four-Course Tasting, '+(b===60?'no beef':'steak selection'),n*b)}
+  else{var a4=Math.floor(n/4),r=n%4,ad=y==='pc'?'Arcadian Chicken Platter':'Arcadian Meat Platter',f4=y==='pc'?120:160,f2=y==='pc'?65:80;if(r===3){a4++;r=0}if(a4)ekle(a4+' × '+ad+' for 4',a4*f4);if(r)ekle('1 × '+ad+' for 2',f2)}
+  if(m)ekle(n+' × '+(m===13?'Chilled mocktail':m===15?'The Arcadian Jewel':'Watermelon Blast'),n*m);
+  var SA={mum:'candles',gul:'rose petals',neon:'flower arch with neon'},sy=sus.map(function(x){return SA[x]}).join(', ');
+  if(sy)L.push([sy.charAt(0).toUpperCase()+sy.slice(1),'On request']);L.push(['Room and set-up','On request']);
+  q('#pk-b').textContent=tur+' for '+n+', '+S[sube].ad;q('#pk').innerHTML=L.map(function(x){return'<li><span>'+x[0]+'</span><span>'+(typeof x[1]==='number'?para(x[1]):x[1])+'</span></li>'}).join('');q('#tutar').textContent=para(t);q('#serit').innerHTML='<span>'+tur+' for '+n+'</span><b>'+para(t)+'</b>';
+  pkM=tur+' at Arcadian '+S[sube].ad+', '+n+' guests\n'+L.map(function(x){return x[0]+': '+(typeof x[1]==='number'?para(x[1]):x[1].toLowerCase())}).join('\n')+'\nFood and drinks: '+para(t)+' (estimate only, before tax)\nPhone: '+S[sube].tel;
+  var v=(tad?'tadim':'tepsi')+(var_('gul')?'1':'0')+(tad||m?'1':'0');
+  mk.setAttribute('aria-label','Illustration of your table: '+(tad?'plated courses':'sharing platters')+(tad||m?' with mocktails':'')+(sy?', '+sy:'')+(var_('neon')&&(tur==='Birthday'||tur==='Anniversary')?', reading Happy '+tur:'')+'.');
+  if(!gorundu)return;katman('taban','m-'+v+'.webp','');katman('mum',var_('mum')?'m-'+v+'-mum.webp':'','k mum');katman('neon',var_('neon')?'m-'+v+'-neon.webp':'','k');katman('yazi',var_('neon')?'m-'+(tur==='Birthday'?'dogum':tur==='Anniversary'?'yil':'ev')+'.webp':'','k')}
+q('#etk').addEventListener('input',etk);q('#etk').addEventListener('submit',function(e){e.preventDefault()});
+q('#pk-k').addEventListener('click',function(){kopyala(pkM,'Package copied')});
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();gorundu=true;etk()}},{rootMargin:'500px'}).observe(mk);
+
+/* harita */
+qa('.har').forEach(function(b){b.addEventListener('click',function(){var k=D.createElement('div');k.className='harita';var f=D.createElement('iframe');f.title='Map: '+b.getAttribute('data-q');f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.src='https://www.google.com/maps?q='+encodeURIComponent(b.getAttribute('data-q'))+'&output=embed';k.appendChild(f);b.replaceWith(k)})});
+
+new IntersectionObserver(function(e){D.body.classList.toggle('ust-de',e[0].isIntersecting)},{rootMargin:'-90px 0px 0px'}).observe(q('#opening'));
+subeYaz();masaYaz();sekSec('t-k');setInterval(durumYaz,30000);
+
+/* ---- WebGL ortak ---- */
+function gl_(c,alfa,fs){var g=c.getContext('webgl',{alpha:alfa,antialias:false,premultipliedAlpha:true,powerPreference:'high-performance'});if(!g)return null;
+  function s(t,k){var o=g.createShader(t);g.shaderSource(o,k);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){console.warn(g.getShaderInfoLog(o));return null}return o}
+  var p=g.createProgram(),v=s(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0,1);}'),f=s(g.FRAGMENT_SHADER,'#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 v;'+fs);if(!v||!f)return null;
+  g.attachShader(p,v);g.attachShader(p,f);g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return null;g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),g.STATIC_DRAW);var l=g.getAttribLocation(p,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+  var U={};return{g:g,u:function(n){return U[n]||(U[n]=g.getUniformLocation(p,n))},doku:function(b,im,tekrar){var t=g.createTexture();g.activeTexture(g.TEXTURE0+b);g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);var w=tekrar?g.REPEAT:g.CLAMP_TO_EDGE;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,w);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,w);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);if(im)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);return t},ciz:function(){g.drawArrays(g.TRIANGLE_STRIP,0,4)}}}
+function boy(c,but){var r=c.getBoundingClientRect(),o=Math.min(devicePixelRatio||1,2),k=Math.min(o,Math.sqrt(but/Math.max(1,r.width*r.height))),w=Math.max(2,Math.round(r.width*k)),h=Math.max(2,Math.round(r.height*k));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return r}
+function kapla(W,h,iw,ih,px,py){var s=Math.max(W/iw,h/ih),cx=W/(iw*s),cy=h/(ih*s);return[cx,cy,(1-cx)*px,(1-cy)*py]}
+var yum=function(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+
+/* ---- açılış: ışığı ziyaretçi taşır ---- */
+(function(){
+  var hero=q('#opening'),c=q('#isik'),im=q('#salon'),sal=q('#salter'),gec=q('#gec'),ilk=H.classList.contains('intro');
+  function bitir(){H.classList.remove('intro');H.classList.remove('bas');gec.hidden=true;kayit('arc-lit','1')}
+  if(AZ.matches){H.classList.remove('intro');return}
+  var X=gl_(c,false,'uniform sampler2D S,I,M,A;uniform vec4 C,Q;uniform vec2 P,W;uniform float a,K,L,V,B,F;uniform vec3 N;'+
+  'void main(){vec2 s=v*vec2(a,1.),d=s-P;float r2=dot(d,d);vec2 u=v*C.xy+C.zw;vec4 i=texture2D(I,u);vec3 c=texture2D(S,u).rgb;c*=c;'+
+  'vec2 e=vec2(.0035,0.);float zx=texture2D(I,u+e.xy).r-texture2D(I,u-e.xy).r,zy=texture2D(I,u+e.yx).r-texture2D(I,u-e.yx).r;vec3 n=normalize(vec3(-zx*5.,-zy*5.,1.));'+
+  'float f=1./(1.+r2*W.x+(i.r-.4)*(i.r-.4)*1.6);f*=f;float g=max(dot(n,normalize(vec3(-d,.32))),0.);'+
+  'float t=L-i.g,on=smoothstep(-.02,.13,t)*(1.+.55*exp(-pow((t-.10)*13.,2.)));vec3 sicak=vec3(1.,.74,.45);'+
+  'vec3 o=c*on*B+c*sicak*f*(.25+g)*K*4.2+c*i.b*on*(1.-B)*.85;'+
+  'if(V<1.){vec2 q=v*Q.xy+Q.zw;vec3 m=texture2D(M,q).rgb;m*=m;float dam=smoothstep(.015,.22,m.r-m.b*.4);float ff=1./(1.+r2*W.y);ff*=ff;vec3 mo=m*(.02+ff*2.6*K)+m*vec3(1.,.8,.5)*dam*pow(max(0.,1.-sqrt(r2)*1.25),3.)*3.*K;o=mix(mo,o,V);}'+
+  'if(F>0.){vec2 l=vec2((s.x-N.x)/(N.z*.686)+.5,(s.y-N.y)/N.z+.5);if(l.x>0.&&l.x<1.&&l.y>0.&&l.y<1.){vec4 z=texture2D(A,l);vec3 k=z.rgb*z.rgb;vec2 h=vec2(.006,.004);float gx=dot(texture2D(A,l+vec2(h.x,0.)).rgb-texture2D(A,l-vec2(h.x,0.)).rgb,vec3(.4)),gy=dot(texture2D(A,l+vec2(0.,h.y)).rgb-texture2D(A,l-vec2(0.,h.y)).rgb,vec3(.4));vec3 nn=normalize(vec3(-gx,-gy,.8));float ff=1./(1.+r2*5.);float sp=pow(max(dot(nn,normalize(vec3(-d,.22))),0.),14.);vec3 li=k*(.07+ff*ff*1.5*K)+vec3(1.,.76,.4)*sp*ff*.9*K*(.2+k);o=mix(o,li,z.a*F);}}'+
+  'o=o/(1.+max(o-.75,0.)*.6);float gr=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(sqrt(max(o,0.))+(gr-.5)/255.,1.);}');
+  if(!X){H.classList.remove('intro');return}
+  var g=X.g,dik=/salon-m/.test(im.currentSrc||'')||(innerWidth<=760&&innerHeight>innerWidth),hazir=0,kayip=false,kare=0,gor=true,t0=0,r,DU={x:.2,y:.8,hx:.2,hy:.8,k:0,hk:0,L:ilk?0:1.3,V:ilk?0:1,B:1,hB:1,F:ilk?1:0},dokun=false,sicB=0,istedi=performance.now();
+  if(ilk){gec.hidden=false;gec.addEventListener('click',function(){atla()})}
+  var R=['salon-'+(dik?'m':'d'),'isik-'+(dik?'m':'d')].concat(ilk?['mermer'+(dik?'-m':''),'aslan']:[]),G=[],bek=R.length,iptal=false;
+  function yukle(){R.forEach(function(n,i){var x=new Image();x.onload=function(){G[i]=x;if(!--bek)basla()};x.onerror=function(){iptal=true;bitir()};x.src=YOL+n+'.webp'})}
+  function basla(){if(iptal)return;if(ilk&&performance.now()-istedi>2600){DU.V=1;DU.L=1.3;DU.F=0;ilk=false;bitir()}
+    G.forEach(function(x,i){X.doku(i,x)});['S','I','M','A'].forEach(function(n,i){g.uniform1i(X.u(n),i<G.length?i:0)});hazir=1;olc();t0=performance.now();c.classList.add('on');sal.hidden=false;iste()}
+  function olc(){r=boy(c,matchMedia('(pointer:coarse)').matches?1100000:1600000);g.viewport(0,0,c.width,c.height);var a=r.width/r.height;g.uniform1f(X.u('a'),a);var C=dik?kapla(r.width,r.height,1000,1361,.5,.5):kapla(r.width,r.height,2000,1333,.34,.5);DU.C=C;DU.a=a;g.uniform4fv(X.u('C'),C);g.uniform4fv(X.u('Q'),dik?kapla(r.width,r.height,640,1152,.5,.5):kapla(r.width,r.height,1400,840,.5,.5));g.uniform2f(X.u('W'),a<1?15:9,a<1?11:6.5);im.style.objectPosition=dik?'50% 50%':'';kir=1}
+  var kir=0;
+  function iste(){if(!kare&&gor&&hazir&&!kayip)kare=requestAnimationFrame(ciz)}
+  function atla(){if(!ilk)return;t0=-1e9;iste()}
+  function ciz(n){kare=0;var devam=false;
+    if(ilk){var t=(n-t0)/1000;devam=true;DU.L=yum(.95,2.35,t)*1.25;DU.V=yum(.85,1.55,t);DU.F=1-yum(1.35,2.05,t);if(!dokun){var y=yum(0,.8,t);DU.x=DU.a*(.12+.40*y);DU.y=.86-.5*Math.sin(y*1.35);DU.k=yum(0,.25,t)*(1-yum(1.5,2.3,t))*1.15}else DU.k=1.15;
+      if(t>1.45&&!H.classList.contains('bas'))H.classList.add('bas');
+      if(t>=2.4){ilk=false;DU.F=0;DU.V=1;DU.L=1.3;DU.hk=dokun?.3:0;bitir()}}
+    var hiz=.16;DU.x+=(DU.hx*(dokun||!ilk?1:0)+(dokun||!ilk?0:DU.x)-DU.x)*hiz;DU.y+=((dokun||!ilk?DU.hy:DU.y)-DU.y)*hiz;if(!ilk){DU.k+=(DU.hk-DU.k)*.09;DU.B+=(DU.hB-DU.B)*.055;if(Math.abs(DU.hx-DU.x)+Math.abs(DU.hy-DU.y)+Math.abs(DU.hk-DU.k)+Math.abs(DU.hB-DU.B)>.004)devam=true}
+    var C=DU.C,tx=dik?.41:.336,ty=.39,y1=yum(.9,2,(n-t0)/1000),px=(tx-C[2])/C[0]*DU.a,py=(ty-C[3])/C[1],bx=DU.a/2,by=dik?.36:.42,bh=dik?.36:.5,lh=.15/C[1];
+    g.uniform3f(X.u('N'),bx+(px-bx)*y1,by+(py-by)*y1,bh+(lh-bh)*y1);
+    g.uniform2f(X.u('P'),DU.x,DU.y);g.uniform1f(X.u('K'),DU.k);g.uniform1f(X.u('L'),DU.L);g.uniform1f(X.u('V'),DU.V);g.uniform1f(X.u('B'),DU.B);g.uniform1f(X.u('F'),DU.F);X.ciz();if(devam||kir){kir=0;iste()}}
+  function yer(x,y){var b=hero.getBoundingClientRect();DU.hx=(x-b.left)/b.height;DU.hy=(y-b.top)/b.height;if(!dokun&&!ilk&&DU.k<.02){DU.x=DU.hx;DU.y=DU.hy}dokun=true;DU.hk=sicB?1.25:.34;iste()}
+  hero.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')yer(e.clientX,e.clientY)},{passive:true});
+  hero.addEventListener('pointerleave',function(){dokun=false;DU.hk=sicB?.8:0;iste()});
+  ['touchstart','touchmove'].forEach(function(o){hero.addEventListener(o,function(e){var t=e.touches[0];if(t)yer(t.clientX,t.clientY)},{passive:true})});
+  hero.addEventListener('touchend',function(){DU.hk=sicB?1.1:0;dokun=false;iste()},{passive:true});
+  sal.addEventListener('click',function(){sicB=!sicB;sal.setAttribute('aria-pressed',sicB);q('span',sal).textContent=sicB?'Turn the lights up':'Turn the lights down';DU.hB=sicB?.035:1;DU.hk=sicB?1.2:0;if(sicB){DU.hx=DU.a*(dik?.5:.42);DU.hy=.42;if(DU.k<.05){DU.x=DU.hx;DU.y=DU.hy}}iste();if(sicB)soyle(matchMedia('(hover:none)').matches?'Move your finger to carry the light':'Move the pointer to carry the light')});
+  new IntersectionObserver(function(e){gor=e[0].isIntersecting;iste()}).observe(hero);
+  var bT;addEventListener('resize',function(){clearTimeout(bT);bT=setTimeout(function(){if(hazir){olc();iste()}},120)});
+  c.addEventListener('webglcontextlost',function(e){e.preventDefault();kayip=true;c.classList.remove('on');bitir()});
+  ilk?yukle():(D.readyState==='complete'?yukle():addEventListener('load',yukle));
+})();
+
+/* ---- duman: kaydırdıkça açılır, parmak ve fare de dağıtır ---- */
+(function(){
+  var bol=q('#bar'),sis=q('#sis'),c=q('canvas',sis),h2=q('h2',sis),son=q('.son',sis),res=q('picture img',sis);if(AZ.matches){c.remove();return}
+  var X=null,g,kare=0,gor=false,p=0,hp=0,r,t0=performance.now(),sd=D.createElement('canvas'),sx=sd.getContext('2d'),kirli=true,izT=0;sd.width=sd.height=96;sx.fillStyle='#000';sx.fillRect(0,0,96,96);
+  function gurultu(){var n=256,o=new Uint8Array(n*n*4),T=[];for(var k=0;k<2;k++){var a=new Float32Array(n*n);[[4,.5],[8,.27],[16,.14],[32,.07],[64,.03]].forEach(function(q_){var m=q_[0],z=[];for(var i=0;i<m*m;i++)z.push(Math.random());for(var y=0;y<n;y++)for(var x=0;x<n;x++){var u=x/n*m,w=y/n*m,xi=u|0,yi=w|0,fx=u-xi,fy=w-yi;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);var x2=(xi+1)%m,y2=(yi+1)%m;a[y*n+x]+=q_[1]*((z[yi*m+xi]*(1-fx)+z[yi*m+x2]*fx)*(1-fy)+(z[y2*m+xi]*(1-fx)+z[y2*m+x2]*fx)*fy)}});T.push(a)}
+    for(var i=0;i<n*n;i++){o[i*4]=Math.max(0,Math.min(255,(T[0][i]-.5)*430+128));o[i*4+1]=Math.max(0,Math.min(255,(T[1][i]-.5)*430+128));o[i*4+3]=255}return o}
+  function kur(){X=gl_(c,true,'uniform sampler2D N,W;uniform float a,p,t;uniform vec2 K;void main(){vec2 s=v*vec2(a,1.)*max(1.,.62/a);vec2 b=K*vec2(a,1.)*max(1.,.62/a);'+
+    'vec2 w=texture2D(N,s*.32+vec2(.012,-.02)*t).rg-.5;float f=texture2D(N,s*.42+w*.32+vec2(-.008,.026)*t).r;float f2=texture2D(N,s*1.15+w*.5+vec2(.015,.034)*t).g;f=f*.68+f2*.32;'+
+    'vec2 d=(s-b)*vec2(.92,1.05);float r=length(d);float ac=p*1.75;float m=smoothstep(ac-.62,ac+.10,r+(f-.5)*.85+.04);float y=mix(.52+.62*f,1.02,(1.-p)*(1.-p)*.35);float yo=clamp(m*y*1.12,0.,1.);'+
+    'float dip=smoothstep(.70,1.05,v.y)*smoothstep(.35,.8,f)*.42;yo=max(yo,dip*(1.-m));float el=texture2D(W,v).r;yo*=1.-el*.94;'+
+    'float is=exp(-r*r*(5.5-p*2.));vec3 k=mix(vec3(.075,.052,.043),vec3(.70,.43,.24),is*(.34+.62*f))+vec3(.17,.125,.095)*pow(f,2.2)*(.6+is*.7);float kon=smoothstep(.35,.75,f);k*=.55+.7*kon;gl_FragColor=vec4(k*yo,yo);}');
+    if(!X){c.remove();h2.style.top='';return false}g=X.g;var u=gurultu(),tx=g.createTexture();g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,tx);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,256,256,0,g.RGBA,g.UNSIGNED_BYTE,u);['WRAP_S','WRAP_T'].forEach(function(k){g.texParameteri(g.TEXTURE_2D,g['TEXTURE_'+k],g.REPEAT)});g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);X.doku(1,sd);g.uniform1i(X.u('N'),0);g.uniform1i(X.u('W'),1);olc();return true}
+  function olc(){r=boy(c,260000);g.viewport(0,0,c.width,c.height);var a=r.width/r.height;g.uniform1f(X.u('a'),a);if(a<1)g.uniform2f(X.u('K'),.47,.60);else g.uniform2f(X.u('K'),.47,.62)}
+  function oku(){var b=bol.getBoundingClientRect(),v=innerHeight;hp=Math.max(0,Math.min(1,(-b.top+v*.12)/Math.max(1,b.height-v*1.12)))}
+  function ciz(n){kare=0;if(!gor)return;p+=(hp-p)*.12;var ac=yum(.02,.86,p);
+    h2.style.transform='translateY(calc(-50% - '+(yum(.12,.62,p)*Math.min(30,50-11800/innerHeight)).toFixed(2)+'vh)) scale('+(1-.34*yum(.12,.62,p)).toFixed(4)+')';son.style.opacity=yum(.5,.8,p).toFixed(3);son.style.visibility=p>.45?'visible':'hidden';res.style.transform='scale('+(1.14-.14*ac).toFixed(4)+')';
+    if(n-izT>30){izT=n;sx.fillStyle='rgba(0,0,0,.035)';sx.fillRect(0,0,96,96);g.activeTexture(g.TEXTURE1);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,sd)}
+    g.uniform1f(X.u('p'),ac);g.uniform1f(X.u('t'),((n-t0)/1000)%4000);X.ciz();kare=requestAnimationFrame(ciz)}
+  function sur(x,y){var b=c.getBoundingClientRect(),u=(x-b.left)/b.width*96,w=(y-b.top)/b.height*96,a=b.width/b.height,R=a<1?26:15;sx.save();sx.translate(u,w);sx.scale(1,a<1?a:a);var gr=sx.createRadialGradient(0,0,0,0,0,R);gr.addColorStop(0,'rgba(255,255,255,.34)');gr.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=gr;sx.fillRect(-R,-R,2*R,2*R);sx.restore()}
+  sis.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')sur(e.clientX,e.clientY)},{passive:true});
+  ['touchstart','touchmove'].forEach(function(o){sis.addEventListener(o,function(e){var t=e.touches[0];if(t)sur(t.clientX,t.clientY)},{passive:true})});
+  addEventListener('scroll',function(){if(gor)oku()},{passive:true});
+  new IntersectionObserver(function(e){gor=e[0].isIntersecting;if(gor){if(!X&&kur()===false){gor=false;return}oku();if(!kare)kare=requestAnimationFrame(ciz)}}).observe(bol);
+  addEventListener('resize',function(){if(X&&g){olc();oku()}});
+  c.addEventListener('webglcontextlost',function(e){e.preventDefault();gor=false;c.remove()});
+})();
+})();
+
+</script>
+</body>
+</html>
