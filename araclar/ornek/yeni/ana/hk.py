@@ -4,7 +4,7 @@ import json, re, math, sys
 K = ['hk', 'hk_b', 'hk_p', 'hk_1', 'hk_2', 'hk_3', 'hk_4', 'hk_k', 'hk_s', 'hk_a', 'hk_d', 'hk_y', 'hk_yv', 'hk_h', 'hk_hv', 'hk_n']
 T = {
 'tr': ['Hakkımızda', 'Biz hazırlarız, site sizin olur.',
- 'EY Studios, işletmeler için web sitesi hazırlayan yedi kişilik bir ekip. Görüşmeden yayına kadar bütün işi biz yürütür, Türkiye’nin her yerinden müşteriyle uzaktan çalışırız.',
+ 'EY Studios, işletmeler için web sitesi hazırlayan yedi kişilik bir ekip. Görüşmeden yayına kadar bütün işi biz yürütür, dünyanın her yerinden müşteriyle uzaktan çalışırız.',
  'Alan adını işletmenizin adına kaydederiz, site her zaman sizin kalır.', 'Fiyatı ve kapsamı işe başlamadan yazılı veririz.',
  'Google’da birincilik sözü vermeyiz, altyapıyı doğru kurarız.', 'Yayından sonra değişiklik gerekirse bize yazmanız yeterli.',
  'Alan adı kaydı', 'Kayıt sahibi', 'Alan adı', 'isletmeniz.com.tr', 'Yenileme', 'Yılda bir, yalnızca alan adı ücreti', 'Barındırma', 'Aylık sunucu ücreti yok',
