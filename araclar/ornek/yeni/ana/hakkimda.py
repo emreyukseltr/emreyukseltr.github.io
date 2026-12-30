@@ -141,18 +141,18 @@ CSS = '''  /* Hakkımda: kartvizit (önü adın baş harfleri EY, arkası kareko
   .hm-d { position: relative; aspect-ratio: 85 / 52; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .1, .2, 1); cursor: pointer; }
   .hm-d.ark { transform: rotateY(180deg); }
   .hm-o, .hm-r { position: absolute; inset: 0; display: flex; border-radius: 10px; padding: 1.2rem; padding: clamp(1.15rem, 6.4cqw, 2.3rem); -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: visibility 0s .35s; box-shadow: 0 1px 0 rgba(12,16,32,.12), 0 24px 44px -26px rgba(12,16,60,.55); }
-  .hm-o { flex-direction: column; justify-content: space-between; background: linear-gradient(155deg, #0D1B52, #07103A 52%, #040925); color: #fff; }
+  .hm-o { flex-direction: column; justify-content: space-between; background: linear-gradient(155deg, #081135, #040920 52%, #020410); color: #fff; }
   .hm-o canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
   .hm-o p { position: relative; }
-  .hm-o::after, .hm-r::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(142,165,255,.24); pointer-events: none; }
-  .hm-r { transform: rotateY(180deg); align-items: center; gap: 1rem; gap: clamp(1rem, 4.4cqw, 1.7rem); background: linear-gradient(205deg, #0D1B52, #07103A 52%, #040925); color: #fff; visibility: hidden; }
+  .hm-o::after, .hm-r::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(142,165,255,.2); pointer-events: none; }
+  .hm-r { transform: rotateY(180deg); align-items: center; gap: 1rem; gap: clamp(1rem, 4.4cqw, 1.7rem); background: linear-gradient(205deg, #081135, #040920 52%, #020410); color: #fff; visibility: hidden; }
   .hm-d.ark .hm-o { visibility: hidden; }
   .hm-d.ark .hm-r { visibility: visible; }
-  .hm-ad { margin: 0; font: 600 4rem/.98 var(--display); font-size: clamp(2.6rem, 19cqw, 7rem); letter-spacing: -.045em; color: #8DA2FF; }
+  .hm-ad { margin: 0; font: 600 4rem/.98 var(--display); font-size: clamp(2.6rem, 19cqw, 7rem); letter-spacing: -.045em; color: #7F95F5; }
   .hm-ad span { display: block; }
   .hm-ad b { font-weight: 600; color: #fff; }
   .hm-a { display: flex; justify-content: space-between; gap: 1rem; margin: 0; font-weight: 550; }
-  .hm-r svg { flex: none; width: 44%; height: auto; padding: 2.6%; border-radius: 6px; background: #fff; color: #07103A; }
+  .hm-r svg { flex: none; width: 44%; height: auto; padding: 2.6%; border-radius: 6px; background: #fff; color: #040920; }
   .hm-r p { margin: 0 0 .5rem; font: 600 1rem/1.32 var(--display); font-size: clamp(.95rem, 3.5cqw, 1.25rem); letter-spacing: -.01em; }
   .hm-r a { display: block; width: fit-content; padding: .22rem 0; color: #A9B9FF; font-weight: 600; text-underline-offset: 4px; }
   .hm-c { display: block; min-height: 44px; margin: .5rem 0 0; padding: 0; border: 0; background: none; color: var(--accent); font: 600 1rem/1.3 var(--body, inherit); font-family: inherit; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
@@ -194,10 +194,10 @@ JS = '''  /* Hakkımda: kartvizit dokununca döner; ön yüzünde yıldırım d�
       return k; }
     function isikYap() { var k = tuval(bulut.width, bulut.height), q = k.getContext('2d'), w = k.width, h = k.height, X = bx / W * w, g = q.createRadialGradient(X, h * .3, 0, X, h * .3, w * .62); q.drawImage(bulut, 0, 0); q.globalCompositeOperation = 'destination-in'; g.addColorStop(0, '#000'); g.addColorStop(.45, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(0, 0, w, h); return k; }
     function ciz(t) { var w = S.width, h = S.height, ilk = Math.min(1, t / .1), s = t - .1, F = s < 0 ? 0 : Math.min(1, Math.exp(-s * 9) + .75 * Math.exp(-Math.pow((s - .2) / .045, 2)) + .3 * Math.exp(-s * 2.2)), I = s < 0 ? .6 : .52 + .48 * F, g;
-      x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .3; x.drawImage(bulut, 0, 0, w, h);
+      x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .2; x.drawImage(bulut, 0, 0, w, h);
       if (eski && t < .5) { x.globalAlpha = .52 * (1 - t / .5); x.drawImage(eski, 0, 0); }
-      x.globalAlpha = .22 + .78 * F; x.drawImage(isik, 0, 0, w, h);
-      if (F > .02) { g = x.createRadialGradient(bx * o, h * .35, 0, bx * o, h * .35, w * .6); g.addColorStop(0, 'rgba(66,104,255,.42)'); g.addColorStop(1, 'rgba(40,70,255,0)'); x.globalAlpha = F; x.fillStyle = g; x.fillRect(0, 0, w, h); }
+      x.globalAlpha = .16 + .66 * F; x.drawImage(isik, 0, 0, w, h);
+      if (F > .02) { g = x.createRadialGradient(bx * o, h * .35, 0, bx * o, h * .35, w * .6); g.addColorStop(0, 'rgba(52,88,240,.3)'); g.addColorStop(1, 'rgba(40,70,255,0)'); x.globalAlpha = F; x.fillStyle = g; x.fillRect(0, 0, w, h); }
       x.globalAlpha = I; if (ilk < 1) { x.save(); x.beginPath(); x.rect(0, 0, w, h * ilk); x.clip(); } x.drawImage(yeni, 0, 0); if (ilk < 1) x.restore(); }
     function don2(z) { kare = 0; if (!t0) t0 = z; var t = (z - t0) / 1000; ciz(t); if (!gor) return; if (t < 2.2) kare = requestAnimationFrame(don2); else bekle = setTimeout(dus, 2200 + R() * 2600); }
     function dus(hx) { if (!gor || document.hidden || (yeni && az)) return; clearTimeout(bekle); cancelAnimationFrame(kare); var w = d.clientWidth, h = d.clientHeight; if (!w) return;
