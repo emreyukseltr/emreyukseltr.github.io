@@ -117,7 +117,7 @@ function etk(){var F=q('#etk');if(!F)return;var tur=q('#tur :checked').value,n=+
   if(m)ekle(n+' × '+(m===13?'Chilled mocktail':m===15?'The Arcadian Jewel':'Watermelon Blast'),n*m);
   var SA={mum:'candles',gul:'rose petals',neon:'flower arch with neon'},sy=sus.map(function(x){return SA[x]}).join(', ');
   if(sy)L.push([sy.charAt(0).toUpperCase()+sy.slice(1),'On request']);L.push(['Room and set-up','On request']);
-  q('#pk-b').textContent=tur+' for '+n+', '+S[sube].ad;q('#pk').innerHTML=L.map(function(x){return'<li><span>'+x[0]+'</span><span>'+(typeof x[1]==='number'?para(x[1]):x[1])+'</span></li>'}).join('');q('#tutar').textContent=para(t);q('#serit').innerHTML='<span>'+tur+' for '+n+'</span><b>'+para(t)+'</b>';
+  q('#pk-b').textContent=tur+' for\u00a0'+n+', '+S[sube].ad.replace(' ','\u00a0');q('#pk').innerHTML=L.map(function(x){return'<li><span>'+x[0]+'</span><span>'+(typeof x[1]==='number'?para(x[1]):x[1])+'</span></li>'}).join('');q('#tutar').textContent=para(t);q('#serit').innerHTML='<span>'+tur+' for '+n+'</span><b>'+para(t)+'</b>';
   pkM=tur+' at Arcadian '+S[sube].ad+', '+n+' guests\n'+L.map(function(x){return x[0]+': '+(typeof x[1]==='number'?para(x[1]):x[1].toLowerCase())}).join('\n')+'\nFood and drinks: '+para(t)+' (estimate only, before tax)\nPhone: '+S[sube].tel;
   var v=(tad?'tadim':'tepsi')+(var_('gul')?'1':'0')+(tad||m?'1':'0');
   mk.setAttribute('aria-label','Illustration of your table: '+(tad?'plated courses':'sharing platters')+(tad||m?' with mocktails':'')+(sy?', '+sy:'')+(var_('neon')&&(tur==='Birthday'||tur==='Anniversary')?', reading Happy '+tur:'')+'.');
@@ -130,6 +130,17 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go
 qa('.har').forEach(function(b){b.addEventListener('click',function(){var k=D.createElement('div');k.className='harita';var f=D.createElement('iframe');f.title='Map: '+b.getAttribute('data-q');f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.src='https://www.google.com/maps?q='+encodeURIComponent(b.getAttribute('data-q'))+'&output=embed';k.appendChild(f);b.replaceWith(k)})});
 
 new IntersectionObserver(function(e){D.body.classList.toggle('ust-de',e[0].isIntersecting)},{rootMargin:'-90px 0px 0px'}).observe(q('#opening'));
+/* ışık bulunduğun bölüme düşer: üst menü, alt çubuk, bölüm zemini */
+(function(){var B=qa('main>section'),NV={opening:'',lounges:'lounges',reserve:'',menu:'menu',bar:'bar',events:'events',shisha:'menu',visit:'visit'},AL={menu:0,bar:0,shisha:0,events:2},T=q('#tepsi'),ta=qa('a',T),ust=qa('.bar nav a'),su=null;
+  function yak(id){if(id===su)return;su=id;ust.forEach(function(a){a.getAttribute('href')==='#'+NV[id]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});var i=id in AL?AL[id]:1;T.style.setProperty('--i',i);ta.forEach(function(a,k){k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
+  var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)yak(x.target.id)})},{rootMargin:'-46% 0px -53%'});B.forEach(function(b){o.observe(b)});
+  if(!AZ.matches){var z=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){z.unobserve(x.target);x.target.classList.remove('kapali')}})},{rootMargin:'0px 0px -38%'});qa('.sec').forEach(function(b){if(b.getBoundingClientRect().top>innerHeight*.6)b.classList.add('kapali');z.observe(b)})}
+  if(matchMedia('(hover:hover)').matches)D.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.btn');if(b){var r=b.getBoundingClientRect();b.style.setProperty('--x',Math.round((1-(e.clientX-r.left)/r.width)*100))}},{passive:true});
+  /* davetiye: kart imlece ve parmağa göre eğilir, yaldız parlar */
+  var K=q('#davet .dav'),d=q('#davet');function eg(x,y){var r=d.getBoundingClientRect(),a=(x-r.left)/r.width,c=(y-r.top)/r.height;K.style.setProperty('--fx',a*100+'%');K.style.setProperty('--fy',c*100+'%');if(!AZ.matches){K.style.setProperty('--ey',((a-.5)*9).toFixed(2)+'deg');K.style.setProperty('--ex',((.5-c)*7).toFixed(2)+'deg')}}
+  d.addEventListener('pointermove',function(e){eg(e.clientX,e.clientY)},{passive:true});d.addEventListener('touchmove',function(e){var t=e.touches[0];if(t)eg(t.clientX,t.clientY)},{passive:true});
+  ['pointerleave','touchend','close'].forEach(function(n){d.addEventListener(n,function(){['--ex','--ey','--fx','--fy'].forEach(function(v){K.style.removeProperty(v)})},{passive:true})});
+})();
 subeYaz();masaYaz();sekSec('t-k');setInterval(durumYaz,30000);
 
 /* ---- WebGL ortak ---- */
