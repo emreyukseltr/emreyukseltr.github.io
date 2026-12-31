@@ -3,8 +3,9 @@
 var D=document,H=D.documentElement,q=function(s,k){return(k||D).querySelector(s)},qa=function(s,k){return[].slice.call((k||D).querySelectorAll(s))};
 var AZ=matchMedia('(prefers-reduced-motion:reduce)'),YOL='arcadian/';
 function kayit(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var soy,soyT;function soyle(t){soy=soy||q('#soyle');soy.textContent=t;soy.classList.add('on');clearTimeout(soyT);soyT=setTimeout(function(){soy.classList.remove('on')},2600)}
-function kopyala(t,m){function ok(){soyle(m)}function yedek(){var a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';(q('dialog[open]')||D.body).appendChild(a);a.select();try{D.execCommand('copy');ok()}catch(e){}a.remove()}
+/* etkGor: etkinlik bölümü ekranda. O sırada bildirim yalnız ekran okuyucuya gider, görünürde yazıların üstüne çıkmaz */
+var soy,soyT,etkGor=false;function soyle(t){soy=soy||q('#soyle');soy.textContent=t;soy.classList.toggle('on',!etkGor);clearTimeout(soyT);soyT=setTimeout(function(){soy.classList.remove('on')},2600)}
+function kopyala(t,m,b){function ok(){soyle(m);if(!b)return;var y=b.getAttribute('data-y')||b.textContent;b.setAttribute('data-y',y);b.style.minWidth=b.offsetWidth+'px';b.textContent='Copied';clearTimeout(b.zam);b.zam=setTimeout(function(){b.textContent=y;b.style.minWidth=''},2600)}function yedek(){var a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';(q('dialog[open]')||D.body).appendChild(a);a.select();try{D.execCommand('copy');ok()}catch(e){}a.remove()}
   if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(ok,yedek);else yedek()}
 var para=function(n){return'$'+String(n).replace(/\B(?=(\d{3})+$)/g,',')};
 
@@ -94,13 +95,15 @@ var hT;qa('.menu .pan').forEach(function(p){p.addEventListener('pointerover',fun
 var masa={};try{masa=JSON.parse(sessionStorage.getItem('arc-masa')||'{}')||{}}catch(e){}
 function masaTop(){return Object.keys(masa).reduce(function(t,k){return t+masa[k].f*masa[k].n},0)}
 function masaMetin(){return Object.keys(masa).map(function(k){return masa[k].n+' x '+k+', '+para(masa[k].f*masa[k].n)}).join('\n')+'\nTotal '+para(masaTop())+' before tax'}
-function masaYaz(){try{sessionStorage.setItem('arc-masa',JSON.stringify(masa))}catch(e){}var K=Object.keys(masa),n=K.reduce(function(t,k){return t+masa[k].n},0),b=q('#masa-ac');b.hidden=!n;b.textContent='My table ('+n+') '+para(masaTop());
+function masaYaz(){try{sessionStorage.setItem('arc-masa',JSON.stringify(masa))}catch(e){}var K=Object.keys(masa),n=K.reduce(function(t,k){return t+masa[k].n},0),b=q('#masa-ac');b.hidden=!n||etkGor;b.textContent='My table ('+n+') '+para(masaTop());
   qa('.ye').forEach(function(l){var ad=q('h4',l).textContent,v=K.some(function(k){return k===ad||k.indexOf(ad+' for ')===0}),e=q('.ekle',l);e.classList.toggle('var',v);e.setAttribute('aria-pressed',v);e.textContent=v?'✓':'+';e.setAttribute('aria-label',(v?'Remove ':'Add ')+ad+(v?' from':' to')+' my table')});
   var u=q('#ms');u.innerHTML='';K.forEach(function(k){var li=D.createElement('li');li.innerHTML='<b></b><div class="adet"><button type="button">−</button><span></span><button type="button">+</button></div><span class="not"></span>';q('b',li).textContent=k;q('.adet span',li).textContent=masa[k].n;q('.not',li).textContent=para(masa[k].f*masa[k].n);
     qa('button',li).forEach(function(x,i){x.setAttribute('aria-label',(i?'One more ':'One fewer ')+k);x.addEventListener('click',function(){masa[k].n+=i?1:-1;var bit=masa[k].n<1;if(bit)delete masa[k];masaYaz();if(!Object.keys(masa).length){q('#masam').close();return}var sir=qa('#ms li').filter(function(y){return q('b',y).textContent===k})[0];(sir?qa('button',sir)[i]:q('#ms-b')).focus()})});u.appendChild(li)});q('#ms-t').textContent=para(masaTop())}
 D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ekle');if(!b)return;var l=b.closest('.ye'),ad=q('h4',l).textContent,p=l.getAttribute('data-p').split(',')[0].split(':'),k=p.length>1?ad+' '+p[0]:ad,v=b.classList.contains('var');
   if(v)Object.keys(masa).forEach(function(x){if(x===ad||x.indexOf(ad+' for ')===0)delete masa[x]});else masa[k]={f:+p[p.length-1],n:1};masaYaz();soyle(v?'Removed from my table':k+' noted on my table')});
-q('#masa-ac').addEventListener('click',function(){ac('#masam')});q('#ms-k').addEventListener('click',function(){kopyala(masaMetin(),'List copied')});
+q('#masa-ac').addEventListener('click',function(){ac('#masam')});
+/* etkinlik bölümünde My table düğmesi yazıların üstüne biniyordu: bölüm ekrandayken hidden (tıklanmaz, klavye uğramaz), liste durur */
+new IntersectionObserver(function(){var r=q('#events').getBoundingClientRect();etkGor=r.top<innerHeight&&r.bottom>0;D.documentElement.classList.toggle('etkinlikte',etkGor);if(etkGor&&soy)soy.classList.remove('on');q('#masa-ac').hidden=etkGor||!Object.keys(masa).length}).observe(q('#events'));q('#ms-k').addEventListener('click',function(){kopyala(masaMetin(),'List copied')});
 
 /* etkinlik paketi */
 var mk=q('#masa'),kat={},pkM='';
@@ -123,7 +126,7 @@ function etk(){var F=q('#etk');if(!F)return;var tur=q('#tur :checked').value,n=+
   mk.setAttribute('aria-label','Illustration of your table: '+(tad?'plated courses':'sharing platters')+(tad||m?' with mocktails':'')+(sy?', '+sy:'')+(var_('neon')&&(tur==='Birthday'||tur==='Anniversary')?', reading Happy '+tur:'')+'.');
   if(!gorundu)return;katman('taban','m-'+v+'.webp','');katman('mum',var_('mum')?'m-'+v+'-mum.webp':'','k mum');katman('neon',var_('neon')?'m-'+v+'-neon.webp':'','k');katman('yazi',var_('neon')?'m-'+(tur==='Birthday'?'dogum':tur==='Anniversary'?'yil':'ev')+'.webp':'','k')}
 q('#etk').addEventListener('input',etk);q('#etk').addEventListener('submit',function(e){e.preventDefault()});
-q('#pk-k').addEventListener('click',function(){kopyala(pkM,'Package copied')});
+q('#pk-k').addEventListener('click',function(){kopyala(pkM,'Package copied',this)});
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();gorundu=true;etk()}},{rootMargin:'500px'}).observe(mk);
 
 /* harita */

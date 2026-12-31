@@ -15,3 +15,6 @@ Adres: bu sayfada `.html` uzantısı adres çubuğundan silinmez, çünkü aynı
   eşleme `betik.js` içindeki `AL` (çubuk) ve `NV` (üst menü) listelerinde.
 - Çubuğun altında yazı kalmasın diye açılış, duman bölümü ve `scroll-padding-bottom` 150 px pay bırakır; çubuk büyürse üçü birlikte değişir.
 - Köşesi oyuk çerçeveler `stil.css` başındaki `--c-*` ve `--k-*` SVG'leridir (`border-image`); altın dolgu `:before` üstündedir.
+- "My table" düğmesi ve bildirimler etkinlik bölümü ekrandayken görünmez (`betik.js` içinde `etkGor`): düğme `hidden` olur, liste durur;
+  bildirim yalnız ekran okuyucuya gider, kopyalama onayı düğmenin kendisinde yazar.
+- Alt çubuğun arkası minyatürlerin tepesinden itibaren tam kapalıdır (`.alt` içindeki `--g`); yazılar minyatürün arkasından görünmesin.
