@@ -160,12 +160,13 @@ main{position:relative;z-index:1}
 .kc a{align-self:flex-start;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ch);text-decoration:none;padding:10px 0;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 @media (min-width:600px){
   .kc{min-height:clamp(226px,32vh,390px);flex-direction:column}
-  .kc img{position:static;width:100%;flex:1 1 0;height:auto;min-height:104px;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+  .kc img{position:static;width:100%;flex:1 1 0;height:auto;min-height:104px;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
   .kt{width:100%;padding:2px 18px 8px}
   .kc p{flex:0 0 auto}
 }
 @media (min-width:1180px) and (max-height:860px){.kc p{display:none}.kc h3{font-size:25px}}
 @media (min-width:900px) and (max-height:720px){.kc p{display:none}}
+.kol h2 em{display:inline-block}
 @media (min-width:600px) and (orientation:portrait){.kol-head{max-width:none}}
 @media (max-height:620px) and (orientation:portrait){.kc{min-height:148px}.kc p{display:none}}
 @media (max-width:350px){html[lang=en] .mets{letter-spacing:0;gap:6px 9px;font-size:10.5px}}
@@ -332,7 +333,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
 </style>
 <!-- ey-dil: yabancı ziyaretçiye İngilizce (metinler media/dil/ornek/, çevirici media/dil/ornek.js); Türkiye'dekilere Türkçe -->
 <style>.ey-wait body{opacity:0}</style>
-<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/kuyumcu'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=3';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
+<script>(function(){var h=document.documentElement,s=null,n=(navigator.language||'tr').slice(0,2).toLowerCase(),z='';try{s=localStorage.getItem('ey-lang')}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!s)s=n=='ku'||/bot\b|spider|lighthouse|headlesschrome|inspectiontool/i.test(navigator.userAgent)||(n=='en'&&/Istanbul|Turkey/.test(z))?'tr':n;if(s=='tr')return;h.classList.add('ey-wait');setTimeout(function(){h.classList.remove('ey-wait')},2500);['ornek','ornek/kuyumcu'].forEach(function(x){var d=document.createElement('script');d.async=false;d.src='/media/dil/'+x+'.js?v=4';document.head.appendChild(d)});h.setAttribute('data-ey-en','')})();</script>
 <style>/* adın noktası ve kuyruğu (İ, ş, ç, ğ) kesilmesin */#brand{padding-block:.28em;margin-block:-.28em}</style>
 </head>
 <body>
@@ -820,20 +821,22 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
 
   /* =====================================================================
      YEDEK FİLM — 3B açılamayan cihazda aynı yüzüğün önceden çekilmiş kareleri (araclar/kuyumcu/film.js)
-     Her eğim yarım turluk bir döngüdür (384 kare, saniyede 60). Yol üstünde 14 eğim var: aradaki açıya en yakını
-     resim döndürülüp azıcık bükülerek gidilir, fark hep çok küçük olduğu için yüzüğün şekli bozulmaz.
+     Her eğim yarım turluk bir döngüdür (384 kare, saniyede 60); yol üstünde 20 eğim var. Karede halka ile taş başlığı ayrı katmandır:
+     her biri, aradaki eğimde olması gereken yere kendi başına oturtulur. Böylece taş ne dönerken ne de döngü değişirken yerinden oynar.
      Kareler VP9 ile sıkıştırılmıştır ve tarayıcının kendi çözücüsüyle (WebCodecs) açılır; o yoksa 96 resimlik eski döngüler oynar.
      ===================================================================== */
-  var FV = 4, FN = 384;
-  /* rx eğim, rz yatış, f odak (çekildiği duruş); k: karenin sol, üst, kenarı (yüzük çapı cinsinden); m metal. film.js'teki VSET ile aynı */
+  var FV = 5, FN = 384;
+  /* rx eğim, m metal; k: karenin sol, üst, kenarı (yüzük çapı cinsinden). film.js eğimleri buradan okur */
   var VK = {
+    c: { rx: -.072, m: 0 }, g: { rx: .01, m: 0 }, h: { rx: .088, m: 0 }, i: { rx: .162, m: 0 }, j: { rx: .232, m: 0 }, a: { rx: .2978, m: 0 }, k: { rx: .364, m: 0 }, l: { rx: .43, m: 0 }, m: { rx: .493, m: 0 },
+    y: { rx: .535, m: 0 }, n: { rx: .577, m: 0 }, z: { rx: .618, m: 0 }, b: { rx: .6598, m: 0 }, o: { rx: .66, m: 0 }, s: { rx: .735, m: 0 }, u: { rx: .81, m: 0 }, v: { rx: .885, m: 0 }, w: { rx: .96, m: 0 }, x: { rx: 1.033, m: 0 }, d: { rx: 1.1054, m: 0 },
+    e: { rx: .3194, m: 1 }, f: { rx: .3194, m: 2 }, p: { rx: .493, m: 1 }, r: { rx: .493, m: 2 }
+  }, KU = [-.61, -.632, 1.22];
+  /* eski tarayıcı için (film.js'teki SET): tek katman, f odak, k çekim karesi */
+  var FK = {
     a: { rx: .30, rz: -.12, f: 0, m: 0 }, b: { rx: .66, rz: .02, f: 1, m: 0, k: [-.69, -.35, 1.38] }, c: { rx: -.08, rz: .45, f: .12, m: 0, k: [-.66, -.64, 1.32] }, d: { rx: 1.12, rz: .12, f: 0, m: 0 },
-    e: { rx: .32, rz: -.06, f: 0, m: 1 }, f: { rx: .32, rz: -.06, f: 0, m: 2 }, p: { rx: .5, rz: -.16, f: 0, m: 1 }, r: { rx: .5, rz: -.16, f: 0, m: 2 },
-    g: { rx: .045, rz: .35, f: 0, m: 0 }, h: { rx: .172, rz: .2, f: 0, m: 0 }, i: { rx: .42, rz: 0, f: 0, m: 0 }, j: { rx: .54, rz: 0, f: 0, m: 0 },
-    k: { rx: .66, rz: .2, f: 0, m: 0 }, l: { rx: .775, rz: .2, f: 0, m: 0 }, m: { rx: .89, rz: .18, f: 0, m: 0 }, n: { rx: 1.005, rz: .15, f: 0, m: 0 }
+    e: { rx: .32, rz: -.06, f: 0, m: 1 }, f: { rx: .32, rz: -.06, f: 0, m: 2 }
   };
-  /* eski tarayıcı için (film.js'teki SET) */
-  var FK = { a: VK.a, b: VK.b, c: VK.c, d: VK.d, e: VK.e, f: VK.f };
   /* =====================================================================
      IŞILTI — yüzük döndükçe ışığı yakalayan fasetler çakar. Yerler ve anlar dönüş açısından hesaplanır:
      film de canlı 3B de aynı noktaları aynı açıda yakar. Ayrıca açılışta, metal ya da seçim değişince omuzdan omuza bir ışık geçer.
@@ -1053,9 +1056,9 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
         .catch(function () { if (z.dene++ < 3) setTimeout(function () { z.yolda = 0; al(ad, yol, cb); }, 2500 * z.dene); });
     }
     function ac(b) {
-      var v = new DataView(b), n = v.getUint32(0, true), p = 12 + 12 * n, ch = [], i, l;
+      var v = new DataView(b), n = v.getUint32(0, true), p = 28 + 12 * n, ch = [], i, l;
       for (i = 0; i < n; i++) { l = v.getUint32(12 + 4 * i, true); ch.push(new Uint8Array(b, p, l)); p += l; }
-      return { n: n, G: v.getUint32(4, true), boy: v.getUint32(8, true), ch: ch, ku: new Uint16Array(b, 12 + 4 * n, 4 * n) };   /* ku: her karede yüzüğün kapladığı kutu (x0, y0, x1, y1) */
+      return { n: n, G: v.getUint32(4, true), boy: v.getUint32(8, true), ch: ch, ku: new Uint16Array(b, 12 + 4 * n, 4 * n), bs: new Float32Array(b.slice(12 + 12 * n, 28 + 12 * n)) };   /* ku: her karede halkanın kapladığı kutu (x0, y0, x1, y1); bs: taş katmanının yeri (sol, üst, en, boy; halka birimi) */
     }
     /* çizim yetişmiyorsa inmiş döngüler de sırayla hafif kopyayla değişir; oynayan duruş sıradaki anahtar karede, hiç duraksamadan */
     function hafifle() {
@@ -1081,7 +1084,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     }
     function tasarim(ad) { al(ad, '/media/kuyumcu/film/t/' + ad.slice(1) + '.webp', function (z, b) { z.kare = [new Blob([b], { type: 'image/webp' })]; iste(z, 0); }); }
     /* iniş sırası: önce açılış ve yakın plan, kaydırma başlayınca kalanlar; yaklaşılan duruş öne geçer */
-    var YOL = [['b', 'j', 'i'], ['c', 'h', 'g'], ['d', 'm', 'k', 'n', 'l'], ['e', 'f'], ['j', 'p', 'r']];   /* her bölümün sonraki bölüme giderken geçtiği eğimler */
+    var YOL = [['b', 'l', 'n', 'k', 'm', 'z', 'y'], ['c', 'i', 'g', 'j', 'h'], ['d', 'u', 's', 'w', 'o', 'v', 'x'], ['e', 'f'], ['m', 'p', 'r']];   /* her bölümün sonraki bölüme giderken geçtiği eğimler */
     function sira() {
       if (!indir || video === null) return;
       var sp = storyPos(W.pageYOffset || 0), az = navigator.connection && navigator.connection.saveData, L2 = ['a'], yolda = 0, inenN = 0, b = Math.min(4, Math.floor(sp + .15)), i, q;
@@ -1116,7 +1119,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     }
     function inmis(ad) { return Z[ad] && (Z[ad].v || Z[ad].son); }
     function secim(kk, e) {
-      var K = video ? VK : FK, m = Math.round(mCur), en = 9, k = '', ad, u;
+      var K = video === false ? FK : VK, m = Math.round(mCur), en = 9, k = '', ad, u;
       if (kk > .5) {
         var ozel = CFG.width !== 2 || CFG.stone !== 1 || CFG.fin !== 0, t = 't' + CFG.metal + CFG.stone + CFG.fin + '-' + Math.round(CFG.width * 2);
         if (ozel) { if (indir) tasarim(t); if (var_(t)) { if (Z[t].kare && !Z[t].bm[0]) iste(Z[t], 0); return t; } if (sec[0] === 't') return sec; }
@@ -1125,8 +1128,8 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       if (m && !inmis(['a', 'e', 'f'][m]) && !inmis(['a', 'p', 'r'][m])) { if (indir && video !== null) dongu(['a', 'e', 'f'][m]); m = 0; }
       for (ad in K) {
         if (K[ad].m !== m || !inmis(ad)) continue;
-        u = Math.abs(e - kn(ad).e) - (ad === sec ? .014 : 0);
-        if (video && ad === 'b') u += cur.f < .35 ? .2 : -.02 - .1 * cl((cur.f - .5) * 2.5, 0, 1);   /* yakın planda en net çekim kalır: imleç yüzüğü eğse de küçük kareye düşülmez */
+        u = Math.abs(e - kn(ad).e) - (ad === sec ? .018 : 0);
+        if (video && ad === 'b') u += cur.f < .35 ? .2 : -.045 * cl((cur.f - .4) * 2, 0, 1);   /* yakın planda en net çekim kalır: imleç yüzüğü eğse de küçük kareye düşülmez */
         if (u < en) { en = u; k = ad; }
       }
       /* hazırlanan duruş, eldekinden iyi olduğu sürece yarıda bırakılmaz */
@@ -1134,13 +1137,14 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       return k || 'a';
     }
     var TK = { rx: .5, rz: -.16, f: 0 };
-    /* Her duruş = ekranda döndürme (b) · öne eğim (e) · kendi ekseninde dönüş (w kadar kaymış). Yatış farkı resmi döndürüp
-       dönüş karesini kaydırarak kusursuz karşılanır; geriye yalnız küçük eğim farkı kalır, o da halka düzleminde bükülür */
+    /* Her duruş = ekranda döndürme (b) · öne eğim (e) · kendi ekseninde dönüş (w kadar kaymış). Yatış resmi döndürüp
+       dönüş karesini kaydırarak kusursuz karşılanır; geriye yalnız küçük eğim farkı kalır */
     function kanon(o) {
       var s1 = Math.sin(o.rz), c1 = Math.cos(o.rz), s2 = Math.sin(o.rx), c2 = Math.cos(o.rx), b = Math.atan2(s1, c1 * c2);
       return { b: b, e: Math.asin(c1 * s2), w: Math.atan2(-Math.sin(b) * s2, Math.cos(b) * c1 + Math.sin(b) * s1 * c2) };
     }
-    function kn(ad) { var K = VK[ad] || TK; if (!K.kn) { K.kn = kanon(K); K.kn.w = Math.round(K.kn.w / pi * 384) * pi / 384; } return K.kn; }   /* w tam kareye oturur: duruş değişince ritim bozulmaz */
+    function kk_(K) { if (!K.kn) { K.kn = kanon({ rx: K.rx, rz: K.rz || 0 }); K.kn.w = Math.round(K.kn.w / pi * 384) * pi / 384; } return K.kn; }   /* w tam kareye oturur: duruş değişince ritim bozulmaz */
+    function kn(ad) { return kk_((video === false ? FK : VK)[ad] || TK); }
     function sira_(ad) { return mod(Math.floor((aci - kn(ad).w) / pi * FN + .1)); }   /* bu duruşta gösterilecek kare */
     function mat(m, n) { return [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]]; }
     function dond(a) { var c1 = Math.cos(a), s1 = Math.sin(a); return [c1, s1, -s1, c1, 0, 0]; }
@@ -1150,32 +1154,77 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       for (i = 0; i < 4; i++) { x = m[0] * X[i] + m[2] * Y[i] + m[4]; y = m[1] * X[i] + m[3] * Y[i] + m[5]; r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x); r[3] = Math.max(r[3], y); }
       return r;
     }
-    /* duruşun şimdiki karesi: resim, karenin tuvaldeki yeri (m: kare pikseli → tuval pikseli), yüzüğün kutusu (k) ve ekranda kapladığı yer (r) */
+    /* ---- çekimlerin geometrisi: bütün döngüler aynı kamerayla, dik eksenle çekilir (film.js). iz(): yüzüğün noktası (dönüşten sonra x, y, z) o eğimde karenin neresine düşer ---- */
+    var UZ = 8.812;
+    function iz(x, y, z, s1, c1) { y -= .25; var w = UZ / (UZ - y * s1 - z * c1); return [x * w, (z * s1 - y * c1) * w]; }
+    /* halka: eA eğiminde çekilmiş kare e eğimine taşınır (x' = a x, y' = s x + d y + c). Halka düz olduğu için kusursuza yakın oturur */
+    var TETA = [], BAS = [];
+    (function () { for (var i = 0; i < 16; i++) TETA.push([Math.sin(i * Math.PI / 8), Math.cos(i * Math.PI / 8)]); })();
+    function halkaU(eA, e, fi, yum) {
+      var sA = Math.sin(eA), cA = Math.cos(eA), sB = Math.sin(e), cB = Math.cos(e), cf = Math.cos(fi), sf = Math.sin(fi), P = [], i, p, q, t, n = 16, xm = 0, ym = 0, tm = 0, um = 0, xx = yum, xy = 0, yy = 0, xt = 0, yt = 0, xu = yum, D2, s, d;
+      for (i = 0; i < n; i++) { t = TETA[i]; p = iz(t[0] * cf, t[1], -t[0] * sf, sA, cA); q = iz(t[0] * cf, t[1], -t[0] * sf, sB, cB); P.push([p[0], p[1], q[1], q[0]]); xm += p[0] / n; ym += p[1] / n; tm += q[1] / n; um += q[0] / n; }
+      P.forEach(function (p) { var x = p[0] - xm, y = p[1] - ym; xx += x * x / n; xy += x * y / n; yy += y * y / n; xt += x * (p[2] - tm) / n; yt += y * (p[2] - tm) / n; xu += x * (p[3] - um) / n; });
+      D2 = xx * yy - xy * xy; s = (xt * yy - yt * xy) / D2; d = (yt * xx - xt * xy) / D2;
+      return { a: xu / xx, x: um - xm * xu / xx, s: s, d: d, c: tm - s * xm - d * ym };
+    }
+    /* taş ve tırnaklar: eksenin çevresinde döneldir, dönüş açısından etkilenmez, hiç yatmaz; görünen kenarlarına göre oturur */
+    (function () { for (var i = 0; i < 24; i++) { var t = i * Math.PI / 12, c1 = Math.cos(t), s1 = Math.sin(t); BAS.push([.395 * s1, 1.5, .395 * c1, 1, c1 > -.1 ? 9 : .7], [.22 * s1, 1.626, .22 * c1, 1, 9], [.31 * s1, 1.57, .31 * c1, 1, c1 > -.2 ? 9 : .6]); if (c1 > 0) BAS.push([.262 * s1, 1.335, .262 * c1, .6, .95], [.118 * s1, 1.185, .118 * c1, .5, .6]); } })();
+    function basU(eA, e) {
+      var sA = Math.sin(eA), cA = Math.cos(eA), sB = Math.sin(e), cB = Math.cos(e), w = 0, ym = 0, tm = 0, yy = 0, yt = 0, xx = 0, xu = 0, P = [];
+      BAS.forEach(function (b) { if (b[4] < 1 && (b[3] === 1 ? eA < b[4] : eA > b[4])) return; var p = iz(b[0], b[1], b[2], sA, cA), q = iz(b[0], b[1], b[2], sB, cB), g = b[3] < 1 ? b[3] * Math.max(.15, 1 - eA) : 1; P.push([p[1], q[1], g]); w += g; ym += g * p[1]; tm += g * q[1]; xx += g * p[0] * p[0]; xu += g * p[0] * q[0]; });
+      ym /= w; tm /= w; P.forEach(function (p) { yy += p[2] * (p[0] - ym) * (p[0] - ym); yt += p[2] * (p[0] - ym) * (p[1] - tm); });
+      return { a: xu / xx, x: 0, s: 0, d: yt / yy, c: tm - ym * yt / yy };
+    }
+    /* duruşun şimdiki karesi: resim, katmanların tuvaldeki yeri (m halka, mb taş: kare pikseli → tuval pikseli), halkanın kutusu (k) ve ekranda kapladığı yer (r) */
     function yer(ad, o) {
-      var z = Z[ad], im = resim(ad, sira_(ad)), K = VK[ad] || TK, k = K.k || [-.625, -.625, 1.25]; if (!im) return null;
-      var sz = o.sz, yk = 1.25 * (K.f - o.f) * sz / 2.36, vid = z.v && im.timestamp !== undefined, n = vid ? im.displayWidth : im.naturalWidth || im.width, h = n * 1 || 1;
-      var A = kn(ad), B = kanon(o), fi = pi * Math.max(0, z.sira) / FN + A.w, cf = Math.cos(fi), t = !vid && ad[0] === 't' ? 0 : Math.sin(fi) * cf / (cf * cf + .06), v = Math.cos(B.e) / Math.cos(A.e);
-      var m = mat([px, 0, 0, px, (o.cx - yk * Math.sin(o.rz)) * px, (o.cy - yk * Math.cos(o.rz) * Math.cos(o.rx)) * px], mat(dond(-B.b), mat([1, -t * (Math.sin(B.e) - Math.sin(A.e) * v), 0, 1 + (v - 1) * .8, 0, 0], mat(dond(A.b), [k[2] * sz / h, 0, 0, k[2] * sz / h, k[0] * sz, k[1] * sz]))));
-      var q = vid ? z.v.ku : null, i = 4 * z.sira, u = vid ? n / z.v.boy : 1, ku = !q ? [0, 0, n, n] : u === 1 ? [q[i], q[i + 1], q[i + 2], q[i + 3]] : [Math.max(4, Math.floor(q[i] * u / 4 - 1) * 4), Math.max(4, Math.floor(q[i + 1] * u / 4 - 1) * 4), Math.min(n - 4, Math.ceil(q[i + 2] * u / 4 + 1) * 4), Math.min(n - 4, Math.ceil(q[i + 3] * u / 4 + 1) * 4)];
-      return { im: im, vid: vid, n: n, m: m, k: ku, r: sar(m, ku[0], ku[1], ku[2], ku[3]) };
+      var z = Z[ad], im = resim(ad, sira_(ad)); if (!im) return null;
+      var S = o.sz / 2.36, vid = z.v && im.timestamp !== undefined, K = (vid ? VK : FK)[ad] || TK, k = K.k || (vid ? KU : [-.625, -.625, 1.25]), n = vid ? im.displayWidth : im.naturalWidth || im.width, q = 2.36 * k[2] / (n || 1);
+      var A = kk_(K), B = kanon(o), fi = pi * Math.max(0, z.sira) / FN + A.w, sB = Math.sin(B.e), cB = Math.cos(B.e), U, V, m, mb, r, r2, i, u, ku, t, bs;
+      var G = mat([px, 0, 0, px, o.cx * px, o.cy * px], mat(dond(-B.b), [S, 0, 0, S, 0, -iz(0, .25 + 1.25 * o.f, 0, sB, cB)[1] * S]));   /* odak noktası (o.f) ekranda hep (cx, cy)'dedir */
+      if (!vid) {
+        /* tek katman: taşın ortası yerinde tutulur */
+        t = mat([1, 0, 0, 1, 0, iz(0, .25 + 1.25 * K.f, 0, Math.sin(A.e), Math.cos(A.e))[1]], mat(dond(A.b), [q, 0, 0, q, k[0] * 2.36, k[1] * 2.36]));
+        if (ad[0] === 't' || z.kare && z.kare.length < 2 || !z.kare) U = basU(A.e, B.e); else { U = halkaU(A.e, B.e, fi, .3); U.c += iz(0, 1.5, 0, sB, cB)[1] - U.c - U.d * iz(0, 1.5, 0, Math.sin(A.e), Math.cos(A.e))[1]; U.x = 0; }
+        m = mat(G, mat([U.a, U.s, 0, U.d, U.x, U.c], t));
+        return { im: im, vid: false, n: n, m: m, k: [0, 0, n, n], r: sar(m, 0, 0, n, n) };
+      }
+      U = halkaU(A.e, B.e, fi, .004); V = basU(A.e, B.e); bs = z.v.bs; t = duzen(n, bs, k[2]);
+      m = mat(G, mat([U.a, U.s, 0, U.d, U.x, U.c], [q, 0, 0, q, k[0] * 2.36, k[1] * 2.36]));
+      mb = mat(G, mat([V.a, 0, 0, V.d, 0, V.c], [bs[2] / t[3], 0, 0, bs[3] / t[4], bs[0], bs[1]]));
+      q = z.v.ku; i = 4 * z.sira; u = n / z.v.boy; ku = u === 1 ? [q[i], q[i + 1], q[i + 2], q[i + 3]] : [Math.max(4, Math.floor(q[i] * u / 4 - 1) * 4), Math.max(4, Math.floor(q[i + 1] * u / 4 - 1) * 4), Math.min(n - 4, Math.ceil(q[i + 2] * u / 4 + 1) * 4), Math.min(n - 4, Math.ceil(q[i + 3] * u / 4 + 1) * 4)];
+      r = sar(m, ku[0], ku[1], ku[2], ku[3]); r2 = sar(mb, 0, 0, t[3], t[4]);
+      return { im: im, vid: true, n: n, m: m, mb: mb, t: t, k: ku, r: [Math.min(r[0], r2[0]), Math.min(r[1], r2[1]), Math.max(r[2], r2[2]), Math.max(r[3], r2[3])] };
+    }
+    /* karenin düzeni (film.js, kutu.py ile aynı): üstte halka; altında solda halkanın yarı boy silueti (iki yanından 2·t[0] kırpık), ortada taş (t[1], t[2] yeri; t[3] × t[4]), sağında taşın yarı boy silueti */
+    function duzen(n, bs, k2) {
+      var x = 8 * Math.floor(n * .0375 / 8 + .5), w = 8 * Math.floor(bs[2] / 2.36 / k2 * n / 8 + .5), h2 = 8 * Math.floor(bs[3] / 2.36 / k2 * n / 8 + .5), a = n / 2 - 2 * x + 8;
+      return [x, a, n, w, h2, a + w + 8];
     }
     function parca(q, im, x, y, w, h, X, Y, E) {
       var f = null; try { f = new VideoFrame(im, { visibleRect: { x: x, y: y, width: w, height: h } }); } catch (e) {}
       if (f) { q.drawImage(f, X, Y, w * E, h * E); f.close(); } else q.drawImage(im, x, y, w, h, X, Y, w * E, h * E);
     }
+    /* kırpılacak parça: m ile taşınan karenin yalnız ekranda görünen yeri, 4 piksellik adımlarla */
+    function gorunen(m, k, kx, ky, kw, kh) {
+      var D2 = m[0] * m[3] - m[1] * m[2], t = sar([m[3] / D2, -m[1] / D2, -m[2] / D2, m[0] / D2, (m[2] * m[5] - m[3] * m[4]) / D2, (m[1] * m[4] - m[0] * m[5]) / D2], kx, ky, kx + kw, ky + kh);
+      var x0 = Math.max(k[0], Math.floor(t[0] / 4 - 1) * 4), y0 = Math.max(k[1], Math.floor(t[1] / 4 - 1) * 4), x1 = Math.min(k[2], Math.ceil(t[2] / 4 + 1) * 4), y1 = Math.min(k[3], Math.ceil(t[3] / 4 + 1) * 4);
+      return x1 - x0 < 8 || y1 - y0 < 8 ? null : [x0, y0, x1 - x0, y1 - y0];
+    }
     function ciz(q, y, kx, ky, kw, kh) {
       if (!y) return;
-      var m = y.m, k = y.k, x0, y0, x1, y1, D2, t;
+      var m = y.m, t = y.t, p;
       q.globalAlpha = 1; q.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
       if (!y.vid) { q.drawImage(y.im, 0, 0, y.n, y.n); return; }
-      /* yalnız yüzüğün ekranda görünen parçası çizilir */
-      D2 = m[0] * m[3] - m[1] * m[2];
-      t = sar([m[3] / D2, -m[1] / D2, -m[2] / D2, m[0] / D2, (m[2] * m[5] - m[3] * m[4]) / D2, (m[1] * m[4] - m[0] * m[5]) / D2], kx, ky, kx + kw, ky + kh);
-      x0 = Math.max(k[0], Math.floor(t[0] / 4 - 1) * 4); y0 = Math.max(k[1], Math.floor(t[1] / 4 - 1) * 4); x1 = Math.min(k[2], Math.ceil(t[2] / 4 + 1) * 4); y1 = Math.min(k[3], Math.ceil(t[3] / 4 + 1) * 4);
-      if (x1 - x0 < 8 || y1 - y0 < 8) return;
-      /* siluet zemini karartır, siyah zeminli yüzük üstüne eklenir: kenarlar tertemiz */
-      q.globalCompositeOperation = 'multiply'; parca(q, y.im, x0 / 2, y.n + y0 / 2, (x1 - x0) / 2, (y1 - y0) / 2, x0, y0, 2);
-      q.globalCompositeOperation = 'lighter'; parca(q, y.im, x0, y0, x1 - x0, y1 - y0, x0, y0, 1);
+      /* siluet zemini karartır, siyah zeminli yüzük üstüne eklenir: kenarlar tertemiz. Önce halka, sonra önünde duran taş */
+      if (p = gorunen(m, y.k, kx, ky, kw, kh)) {
+        q.globalCompositeOperation = 'multiply'; parca(q, y.im, p[0] / 2 - t[0], y.n + p[1] / 2, p[2] / 2, p[3] / 2, p[0], p[1], 2);
+        q.globalCompositeOperation = 'lighter'; parca(q, y.im, p[0], p[1], p[2], p[3], p[0], p[1], 1);
+      }
+      m = y.mb; if (p = gorunen(m, [0, 0, t[3], t[4]], kx, ky, kw, kh)) {
+        q.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
+        q.globalCompositeOperation = 'multiply'; parca(q, y.im, t[5] + p[0] / 2, t[2] + p[1] / 2, p[2] / 2, p[3] / 2, p[0], p[1], 2);
+        q.globalCompositeOperation = 'lighter'; parca(q, y.im, t[1] + p[0], t[2] + p[1], p[2], p[3], p[0], p[1], 1);
+      }
     }
     /* zemindeki ışık: her karede yeniden büyütmek çizimin en pahalı işiydi. İki hazır zemin var; yüzük yürürken arkadaki dört karede,
        parça parça yeni yerine çizilir, bitince öne geçer. Çizimde öndeki olduğu gibi kopyalanır */
@@ -1211,19 +1260,18 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     });
     /* bu karede yanan noktaların ekrandaki yeri (tuval pikseli) */
     function isilti(o, now) {
-      var z = Z[sec], R = [], S = o.sz / 2.36, off = .25 + o.f * 1.25, c1 = Math.cos(o.rz), s1 = Math.sin(o.rz), c2 = Math.cos(o.rx), s2 = Math.sin(o.rx), fi, i, p, x, y, w, X, Y, Zz, nz, b, cf, sf, VS = 5.54 / CH, tx, ty;
+      var z = Z[sec], R = [], S = o.sz / 2.36, B, fi, i, p, q, x, w, nz, b, cf, sf, sB, cB, cb, sb, od, ts, X, Y;
       if (sec[0] === 't' || !z || z.sira < 0) return R;
-      fi = pi * z.sira / FN + kn(sec).w - aci; fi = aci + fi - Math.round(fi / pi) * pi - kanon(o).w;   /* ekrandaki karenin açısı */
-      ISI.yak(fi, now); cf = Math.cos(fi); sf = Math.sin(fi);
-      tx = -(1.5 - off) * s1; ty = (1.5 - off) * c1 * c2;
+      B = kanon(o); sB = Math.sin(B.e); cB = Math.cos(B.e); cb = Math.cos(B.b); sb = Math.sin(B.b); od = iz(0, .25 + 1.25 * o.f, 0, sB, cB)[1]; ts = iz(0, 1.5, 0, sB, cB)[1];
+      fi = pi * z.sira / FN + kn(sec).w - aci; fi = aci + fi - Math.round(fi / pi) * pi;   /* ekrandaki karenin açısı */
+      ISI.yak(fi - B.w, now); cf = Math.cos(fi); sf = Math.sin(fi);
       for (i = 0; i < ISI.P.length; i++) {
         p = ISI.P[i]; if (p.v < .04) continue;
-        nz = (-p.nx * sf + p.nz * cf); x = p.nx * cf + p.nz * sf; nz = (x * s1 + p.ny * c1) * s2 + nz * c2; if (nz < .1) continue;
-        x = p.x * cf + p.z * sf; w = -p.x * sf + p.z * cf; y = p.y - off;
-        X = x * c1 - y * s1; y = x * s1 + y * c1; Y = y * c2 - w * s2; Zz = y * s2 + w * c2;
-        if (p.gr === 1 && Zz < (1.5 - off) * c1 * s2 && Math.pow((X - tx) / .4, 2) + Math.pow((Y - ty) / (.4 * Math.max(.45, Math.abs(s2))), 2) < 1) continue;   /* taşın arkasında kalan */
-        w = 12 / (12 - Zz * S * VS); b = cl(o.sz * .2 * p.g, 9, 150) * (.3 + .7 * p.v) * px;
-        R.push({ x: (o.cx + X * S * w) * px, y: (o.cy - Y * S * w) * px, b: b, v: Math.min(1, p.v * cl(nz * 2.4, 0, 1)), u: p.u });
+        nz = p.ny * sB + (p.nz * cf - p.nx * sf) * cB; if (nz < .1) continue;
+        x = p.x * cf + p.z * sf; w = p.z * cf - p.x * sf; q = iz(x, p.y, w, sB, cB);
+        if (p.gr === 1 && (p.y - .25) * sB + w * cB < 1.25 * sB && Math.pow(q[0] / .4, 2) + Math.pow((q[1] - ts) / (.4 * Math.max(.45, Math.abs(sB))), 2) < 1) continue;   /* taşın arkasında kalan */
+        X = q[0]; Y = q[1] - od; b = cl(o.sz * .2 * p.g, 9, 150) * (.3 + .7 * p.v) * px;
+        R.push({ x: (o.cx + (X * cb + Y * sb) * S) * px, y: (o.cy + (Y * cb - X * sb) * S) * px, b: b, v: Math.min(1, p.v * cl(nz * 2.4, 0, 1)), u: p.u });
       }
       return R;
     }
@@ -1281,7 +1329,8 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       var on = kanon({ rx: egik.rx + (tgt.rx - cur.rx) * .55, rz: egik.rz + (tgt.rz - cur.rz) * .55 }).e, yeni = secim(kk, on);
       if (aday && aday !== yeni && aday !== sec) { bosalt(Z[aday], null); aday = ''; }
       if (yeni !== sec && gec === 1) {
-        if (hazir(yeni, sira_(yeni))) { gecS = sec[0] === 't' && yeni[0] === 't' || VK[sec] && VK[yeni] && VK[sec].m === VK[yeni].m ? .14 : .3; onceki = sec; sec = yeni; gec = 0; aday = ''; zorla = true; } else aday = yeni;
+        var yan = hizK < 3 && VK[sec] && VK[yeni] && VK[sec].m === VK[yeni].m && Math.abs(Math.cos(aci)) < .2 && Math.abs(on - kn(sec).e) < .085;
+        if (hazir(yeni, sira_(yeni)) && !yan) { gecS = sec[0] === 't' && yeni[0] === 't' || VK[sec] && VK[yeni] && VK[sec].m === VK[yeni].m ? .17 : .3; onceki = sec; sec = yeni; gec = 0; aday = ''; zorla = true; } else aday = yeni;
       }
       /* tek görüntüyle durduğu anlarda (seçilen tasarım, kareler inerken) hafifçe salınır, hiç donmaz */
       salin += ((donuyor ? 0 : 1) - salin) * a; if (donuyor && salin < .004) salin = 0;
