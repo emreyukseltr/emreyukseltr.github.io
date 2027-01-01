@@ -161,6 +161,7 @@ main{position:relative;z-index:1}
 @media (min-width:600px){
   .kc{min-height:clamp(226px,32vh,390px);flex-direction:column}
   .kc img{position:static;width:100%;flex:1 1 0;height:auto;min-height:104px;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+  .kc:nth-child(2) img,.kc:nth-child(3) img{width:auto;max-width:100%;aspect-ratio:15/11;align-self:center;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent);mask-image:radial-gradient(closest-side,#000 74%,transparent)}
   .kt{width:100%;padding:2px 18px 8px}
   .kc p{flex:0 0 auto}
 }
@@ -965,7 +966,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     function basa(z, k) { if (z.ni >= 0) { z.dec.reset(); z.dec.configure(VP); } z.ni = k; }
     function ver(z, k) { z.dec.decode(new EncodedVideoChunk({ type: k % z.v.G ? 'delta' : 'key', timestamp: k, data: z.v.ch[k] })); }
     /* hafif kopya yalnız sayfa kayarken: durunca tam boy kareler geri gelir (sıradaki anahtar karede, duraksamadan) */
-    function surum(z) { var v = hafif && !durgun ? z.vh || z.vb : z.vb || z.vh; z.yv = v && v !== z.v ? v : null; }
+    function surum(z) { var v = (hafif || z.ge && hizK > (z.v === z.vh ? .8 : 1.3)) && !durgun ? z.vh || z.vb : z.vb || z.vh; z.yv = v && v !== z.v ? v : null; }
     function besle(z, i) {
       surum(z);
       if (z.yv && (z.ni < 0 || yon > 0 && !z.geri && z.ni % z.yv.G === 0)) { z.v = z.yv; z.yv = null; }
@@ -1059,9 +1060,9 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
         .catch(function () { if (z.dene++ < 3) setTimeout(function () { z.yolda = 0; al(ad, yol, cb); }, 2500 * z.dene); });
     }
     function ac(b) {
-      var v = new DataView(b), n = v.getUint32(0, true), p = 28 + 12 * n, ch = [], i, l;
+      var v = new DataView(b), n = v.getUint32(0, true), p = 28 + 60 * n, ch = [], i, l;
       for (i = 0; i < n; i++) { l = v.getUint32(12 + 4 * i, true); ch.push(new Uint8Array(b, p, l)); p += l; }
-      return { n: n, G: v.getUint32(4, true), boy: v.getUint32(8, true), ch: ch, ku: new Uint16Array(b, 12 + 4 * n, 4 * n), bs: new Float32Array(b.slice(12 + 12 * n, 28 + 12 * n)) };   /* ku: her karede halkanın kapladığı kutu (x0, y0, x1, y1); bs: taş katmanının yeri (sol, üst, en, boy; halka birimi) */
+      return { n: n, G: v.getUint32(4, true), boy: v.getUint32(8, true), ch: ch, ku: new Uint16Array(b, 12 + 4 * n, 4 * n), bs: new Float32Array(b.slice(12 + 12 * n, 28 + 12 * n)), se: new Uint8Array(b, 28 + 12 * n, 48 * n) };   /* ku: her karede halkanın kapladığı kutu (x0, y0, x1, y1); bs: taş katmanının yeri (sol, üst, en, boy; halka birimi); se: halkanın 12 yatay şeritte kapladığı yerler (kutu.py) */
     }
     /* çizim yetişmiyorsa inmiş döngüler de sırayla hafif kopyayla değişir; oynayan duruş sıradaki anahtar karede, hiç duraksamadan */
     function hafifle() {
@@ -1076,20 +1077,21 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     }
     /* hızlı kaydırmada kullanılan anahtar kareler (film/q) */
     function hizliAl(ad, z) { fetch('/media/kuyumcu/film/q/' + ad + '.bin?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b2) { z.no = NO.push(z) - 1; z.qb = -1; z.q = ac(b2).ch; }).catch(function () {}); }
-    /* yavaş hat: önce bütün eğimlerin küçük kopyası iner (ara açılar eksikken geçiş büyük olur), sonra tam boyları sırayla gelir; değişim anahtar karede, fark edilmeden olur */
+    /* yavaş hat: önce bütün eğimlerin küçük kopyası iner (ara açılar eksikken geçiş büyük olur), sonra tam boyları sırayla gelir; değişim anahtar karede, fark edilmeden olur.
+       Yakın plana giden yoldaki eğimler (k l m y n z) hep böyledir: hızlı kaydırırken küçük kopyayla geçilir, yavaşlayınca tam boyu oynar (surum) */
     var yavas = !!(navigator.connection && navigator.connection.downlink && navigator.connection.downlink < 8), netYolda = 0;
     function netlestir(L2) {
-      if (!yavas || hafif || netYolda || !video) return;
+      if (hafif || netYolda || !video) return;
       var q, z = null, i; for (i = 0; i < L2.length && !z; i++) { q = L2[i]; z = Z[q] && Z[q].vh && !Z[q].vb && !Z[q].nt ? Z[q] : null; }
       if (!z) return; netYolda = 1;
-      fetch('/media/kuyumcu/film/v/' + q + '.bin?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { netYolda = 0; if (!video || Z[q] !== z) return; z.vb = ac(b); hizliAl(q, z); sira(); })
+      fetch('/media/kuyumcu/film/v/' + q + '.bin?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { netYolda = 0; if (!video || Z[q] !== z) return; z.vb = ac(b); if (!z.q) hizliAl(q, z); sira(); })
         .catch(function () { netYolda = 0; z.nt = 1; sira(); });
     }
     function dongu(ad) {
-      var kucuk = hafif || yavas;
+      var gecit = /[klmynz]/.test(ad), kucuk = hafif || yavas || gecit;
       if (video) { al(ad, '/media/kuyumcu/film/' + (kucuk ? 'h/' : 'v/') + ad + '.bin', function (z, b) {
-        if (!video) return; z.v = ac(b); if (kucuk) { z.vh = z.v; z.hf = 1; } else z.vb = z.v;   /* açılış görüntüsü ilk kare açılana dek kalır */
-        if (hafif || !kucuk) hizliAl(ad, z);
+        if (!video) return; z.v = ac(b); z.ge = gecit; if (kucuk) { z.vh = z.v; z.hf = 1; } else z.vb = z.v;   /* açılış görüntüsü ilk kare açılana dek kalır */
+        if (hafif || !yavas) hizliAl(ad, z);
       }); return; }
       al(ad, '/media/kuyumcu/film/' + ad + '.bin', function (z, b) {
         var v = new DataView(b), n = v.getUint32(0, true), p = 4 + 4 * n, L2 = [], i, l;
@@ -1145,7 +1147,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       for (ad in K) {
         if (K[ad].m !== m || !inmis(ad)) continue;
         u = Math.abs(e - kn(ad).e) - (ad === sec ? .018 : 0);
-        if (video && ad === 'b') u += cur.f < .35 ? .2 : -.045 * cl((cur.f - .4) * 2, 0, 1);   /* yakın planda en net çekim kalır: imleç yüzüğü eğse de küçük kareye düşülmez */
+        if (video && ad === 'b') u += cur.f < .35 ? .2 : -.015 * cl((cur.f - .4) * 2, 0, 1);   /* yakın planda en net çekim kalır: imleç yüzüğü eğse de küçük kareye düşülmez */
         if (u < en) { en = u; k = ad; }
       }
       /* hazırlanan duruş, eldekinden iyi olduğu sürece yarıda bırakılmaz */
@@ -1209,38 +1211,50 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       mb = mat(G, mat([V.a, 0, 0, V.d, 0, V.c], [bs[2] / t[3], 0, 0, bs[3] / t[4], bs[0], bs[1]]));
       q = z.v.ku; i = 4 * z.sira; u = n / z.v.boy; ku = u === 1 ? [q[i], q[i + 1], q[i + 2], q[i + 3]] : [Math.max(4, Math.floor(q[i] * u / 4 - 1) * 4), Math.max(4, Math.floor(q[i + 1] * u / 4 - 1) * 4), Math.min(n - 4, Math.ceil(q[i + 2] * u / 4 + 1) * 4), Math.min(n - 4, Math.ceil(q[i + 3] * u / 4 + 1) * 4)];
       r = sar(m, ku[0], ku[1], ku[2], ku[3]); r2 = sar(mb, 0, 0, t[3], t[4]);
-      return { im: im, vid: true, n: n, m: m, mb: mb, t: t, k: ku, r: [Math.min(r[0], r2[0]), Math.min(r[1], r2[1]), Math.max(r[2], r2[2]), Math.max(r[3], r2[3])] };
+      for (i = 0, k = [], q = z.v.se, u = 48 * z.sira; i < 24; i++) if (q[u + 2 * i + 1]) k.push([Math.max(2 * t[0], Math.floor(q[u + 2 * i] * n / 1024) * 4), 4 * Math.floor((i >> 1) * n / 48 + .5), Math.min(n - 2 * t[0], Math.ceil(q[u + 2 * i + 1] * n / 1024) * 4), 4 * Math.floor(((i >> 1) + 1) * n / 48 + .5)]);
+      return { im: im, vid: true, n: n, m: m, mb: mb, t: t, k: k, r: [Math.min(r[0], r2[0]), Math.min(r[1], r2[1]), Math.max(r[2], r2[2]), Math.max(r[3], r2[3])] };
     }
     /* karenin düzeni (film.js, kutu.py ile aynı): üstte halka; altında solda halkanın yarı boy silueti (iki yanından 2·t[0] kırpık), ortada taş (t[1], t[2] yeri; t[3] × t[4]), sağında taşın yarı boy silueti */
     function duzen(n, bs, k2) {
       var x = 8 * Math.floor(n * .0375 / 8 + .5), w = 8 * Math.floor(bs[2] / 2.36 / k2 * n / 8 + .5), h2 = 8 * Math.floor(bs[3] / 2.36 / k2 * n / 8 + .5), a = n / 2 - 2 * x + 8;
       return [x, a, n, w, h2, a + w + 8];
     }
-    function parca(q, im, x, y, w, h, X, Y, E) {
+    /* karenin bir parçası; b: parçanın yalnız bu kadar satırı çizilir */
+    function parca(q, im, x, y, w, h, X, Y, E, b) {
+      b = b || h;
       var f = null; try { f = new VideoFrame(im, { visibleRect: { x: x, y: y, width: w, height: h } }); } catch (e) {}
-      if (f) { q.drawImage(f, X, Y, w * E, h * E); f.close(); } else q.drawImage(im, x, y, w, h, X, Y, w * E, h * E);
+      if (f) { q.drawImage(f, 0, 0, w, b, X, Y, w * E, b * E); f.close(); } else q.drawImage(im, x, y, w, b, X, Y, w * E, b * E);
     }
-    /* kırpılacak parça: m ile taşınan karenin yalnız ekranda görünen yeri, 4 piksellik adımlarla */
-    function gorunen(m, k, kx, ky, kw, kh) {
-      var D2 = m[0] * m[3] - m[1] * m[2], t = sar([m[3] / D2, -m[1] / D2, -m[2] / D2, m[0] / D2, (m[2] * m[5] - m[3] * m[4]) / D2, (m[1] * m[4] - m[0] * m[5]) / D2], kx, ky, kx + kw, ky + kh);
-      var x0 = Math.max(k[0], Math.floor(t[0] / 4 - 1) * 4), y0 = Math.max(k[1], Math.floor(t[1] / 4 - 1) * 4), x1 = Math.min(k[2], Math.ceil(t[2] / 4 + 1) * 4), y1 = Math.min(k[3], Math.ceil(t[3] / 4 + 1) * 4);
-      return x1 - x0 < 8 || y1 - y0 < 8 ? null : [x0, y0, x1 - x0, y1 - y0];
+    /* kırpılacak parçalar: m ile taşınan karenin yalnız ekranda görünen yeri, 4 piksellik adımlarla */
+    function gorunen(m, K, kx, ky, kw, kh) {
+      var D2 = m[0] * m[3] - m[1] * m[2], t = sar([m[3] / D2, -m[1] / D2, -m[2] / D2, m[0] / D2, (m[2] * m[5] - m[3] * m[4]) / D2, (m[1] * m[4] - m[0] * m[5]) / D2], kx, ky, kx + kw, ky + kh), O = [];
+      var a = Math.floor(t[0] / 4 - 1) * 4, b = Math.floor(t[1] / 4 - 1) * 4, e = Math.ceil(t[2] / 4 + 1) * 4, f = Math.ceil(t[3] / 4 + 1) * 4;
+      K.forEach(function (k) { var x0 = Math.max(k[0], a), y0 = Math.max(k[1], b), x1 = Math.min(k[2], e), y1 = Math.min(k[3], f); if (x1 - x0 >= 4 && y1 - y0 >= 4) O.push([x0, y0, x1 - x0, y1 - y0]); });
+      return O;
+    }
+    /* duruşları üst üste katlar: L2 = [[duruş, gücü], …]. Her parçada önce siluet zemini karartır, sonra siyah zeminli yüzük üstüne eklenir: kenarlar tertemiz.
+       Önce halka (şerit şerit, boş ortası atlanır), sonra önünde duran taş. Şeritler kıl payı biner ve sırayla (siluet, renk) işlenir: tam yan yana dursalar
+       ekran kartı birleşme çizgisinde tek tük pikseli atlar ve altının içinde siyah noktalar yanıp söner */
+    function katla(q, L2, kx, ky, kw, kh) {
+      for (var kt = 0; kt < 2; kt++) L2.forEach(function (e) {
+        var y = e[0], t = y.t, m = kt ? y.mb : y.m;
+        if (!(e[1] > 0)) return;
+        q.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]); q.globalAlpha = e[1]; var bin = .06 / Math.abs(m[3]);
+        gorunen(m, kt ? [[0, 0, t[3], t[4]]] : y.k, kx, ky, kw, kh).forEach(function (p) {
+          var h = Math.min(y.n - p[1], p[3] + 4);
+          q.globalCompositeOperation = 'multiply';
+          if (kt) parca(q, y.im, t[5] + p[0] / 2, t[2] + p[1] / 2, p[2] / 2, p[3] / 2, p[0], p[1], 2); else parca(q, y.im, p[0] / 2 - t[0], y.n + p[1] / 2, p[2] / 2, h / 2, p[0], p[1], 2, (p[3] + bin) / 2);
+          q.globalCompositeOperation = 'lighter';
+          if (kt) parca(q, y.im, t[1] + p[0], t[2] + p[1], p[2], p[3], p[0], p[1], 1); else parca(q, y.im, p[0], p[1], p[2], h, p[0], p[1], 1, p[3] + bin);
+        });
+      });
+      q.globalAlpha = 1; q.globalCompositeOperation = 'source-over';
     }
     function ciz(q, y, kx, ky, kw, kh) {
       if (!y) return;
-      var m = y.m, t = y.t, p;
-      q.globalAlpha = 1; q.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
-      if (!y.vid) { q.drawImage(y.im, 0, 0, y.n, y.n); return; }
-      /* siluet zemini karartır, siyah zeminli yüzük üstüne eklenir: kenarlar tertemiz. Önce halka, sonra önünde duran taş */
-      if (p = gorunen(m, y.k, kx, ky, kw, kh)) {
-        q.globalCompositeOperation = 'multiply'; parca(q, y.im, p[0] / 2 - t[0], y.n + p[1] / 2, p[2] / 2, p[3] / 2, p[0], p[1], 2);
-        q.globalCompositeOperation = 'lighter'; parca(q, y.im, p[0], p[1], p[2], p[3], p[0], p[1], 1);
-      }
-      m = y.mb; if (p = gorunen(m, [0, 0, t[3], t[4]], kx, ky, kw, kh)) {
-        q.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
-        q.globalCompositeOperation = 'multiply'; parca(q, y.im, t[5] + p[0] / 2, t[2] + p[1] / 2, p[2] / 2, p[3] / 2, p[0], p[1], 2);
-        q.globalCompositeOperation = 'lighter'; parca(q, y.im, t[1] + p[0], t[2] + p[1], p[2], p[3], p[0], p[1], 1);
-      }
+      if (y.pop) { katla(q, y, kx, ky, kw, kh); return; }
+      if (y.vid) { katla(q, [[y, 1]], kx, ky, kw, kh); return; }
+      var m = y.m; q.globalAlpha = 1; q.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]); q.drawImage(y.im, 0, 0, y.n, y.n);
     }
     /* zemindeki ışık: her karede yeniden büyütmek çizimin en pahalı işiydi. İki hazır zemin var; yüzük yürürken arkadaki dört karede,
        parça parça yeni yerine çizilir, bitince öne geçer. Çizimde öndeki olduğu gibi kopyalanır */
@@ -1320,7 +1334,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
          Dururken her tazelemede tam bir yeni kare (120 Hz ve üstünde iki, üç tazelemede bir); 96 karelik eski döngüde ve hareket azaltmada yarı hız */
       mxC += (mx - mxC) * a; myC += (my - myC) * a;
       yS = yS === null ? y : yS + (y - yS) * (1 - Math.exp(-dt * 13)); if (Math.abs(y - yS) < .2) yS = y;   /* tekerlek sayfayı basamak basamak kaydırsa da dönüş akar */
-      var eK = 1 - .55 * cl(cur.f, 0, 1), egik = { rx: cur.rx + myC * .07 * eK, rz: cur.rz - mxC * .05 * eK };   /* imlece doğru hafifçe eğilir, yakın planda daha az */
+      var eK = 1 - .55 * cl(cur.f, 0, 1), egik = { rx: cur.rx + myC * .04 * eK, rz: cur.rz - mxC * .05 * eK };   /* imlece doğru hafifçe eğilir, yakın planda daha az */
       var donuyor = doner(sec), ham, faz, ek = cur.ry + yS * .0008 + kanon(egik).w, kac = (t_.per < .0105 ? Math.round(1 / t_.per / 60) : 1) * (video ? 1 : 2) * (RM ? 2 : 1), ad1 = pi / FN / kac, oto, dEk;
       if (aci === null) { aci = turn + ek; sonTur = turn; sonEk = ek; }
       dEk = ek - sonEk; sonEk = ek;
@@ -1390,8 +1404,9 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       if (!zemin(o, boyandi) && !boyandi && y1) { kx = r[0]; ky = r[1]; kw = r[2] - kx; kh = r[3] - ky; }
       sonYer = bu; boyandi = false; zorla = false; son = o;
       if (kw > 0 && kh > 0) {
-        sahne(g, y2 || y1, o, kx, ky, kw, kh);
-        if (y2 && y1 && r[2] > r[0] && r[3] > r[1]) {
+        var iki = y2 && y1 && y2.vid && y1.vid;
+        sahne(g, iki ? [[y2, 1 - smooth(cl(gec * 2.6 - 1.6, 0, 1))], [y1, smooth(Math.min(1, gec * 1.6))]] : y2 || y1, o, kx, ky, kw, kh);
+        if (!iki && y2 && y1 && r[2] > r[0] && r[3] > r[1]) {
           sahne(ag, y1, o, r[0], r[1], r[2] - r[0], r[3] - r[1]);
           g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = smooth(gec); g.drawImage(ara, r[0], r[1], r[2] - r[0], r[3] - r[1], r[0], r[1], r[2] - r[0], r[3] - r[1]); g.globalAlpha = 1;
         }
@@ -1565,7 +1580,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       ' vec3 no=normalize((uFi*vec4(n,0.0)).xyz);vec3 o=(uFi*vec4(vW,1.0)).xyz+no*0.010;vec3 g=normalize((uFi*vec4(r,0.0)).xyz);float t=0.03;float ne=0.0;vec3 p;if(uGv>0.5&&dot(no.xy,o.xy)<0.0)t=9.0;',
       ' for(int i=0;i<IZ;i++){if(i>=uIz||t>2.9)break;p=o+g*t;float a=uGv>0.5?9.0:dGov(p);float b=uBi.z>0.5?dBas(p):9.0;float e=uBi.z>0.5?dTas(p):9.0;float m=min(a,min(b,e));if(m<0.0026){ne=m==a?1.0:m==b?2.0:3.0;break;}t+=max(m,0.005);}',
       ' if(ne>0.5&&ne<2.5){vec3 n2=yon(p,ne);vec3 r2=reflect(g,n2);L=uRenk*isik(normalize(uF2W*r2),pz*1.6+0.05)*(0.55+0.45*smoothstep(0.0,0.22,t));}',
-      ' else if(ne>2.5){vec3 w=normalize(uF2W*g);float a=sin(p.x*41.0+w.y*9.0)*sin(p.z*37.0+w.x*8.0);L=isik(reflect(w,normalize(uF2W*vec3(p.x,0.6*sign(p.y-1.5),p.z))),0.25)*0.7+vec3(0.9,0.93,1.0)*smoothstep(0.1,0.7,a);}',
+      ' else if(ne>2.5){vec3 w=normalize(uF2W*g);float ti=floor((p.y-1.5-uBi.w)*14.0);float k=floor(atan(p.z,p.x)*5.0929582+ti*0.5);float a=(k-ti*0.5+0.5)/5.0929582;float h=fract(sin(k*12.9898+ti*78.233)*43.7585+dot(w,vec3(1.7,2.3,1.1)));L=isik(reflect(w,normalize(uF2W*vec3(cos(a)*0.65,0.75*sign(p.y-1.5-uBi.w),sin(a)*0.65))),0.12)*0.55+vec3(0.9,0.93,1.0)*(0.10+0.95*smoothstep(0.40,0.80,h));}',
       ' else L=isik(r,pz);',
       '#else', ' L=isik(r,pz);', '#endif',
       ' gl_FragColor=vec4(L*F*1.06,1.0);', '#include <tonemapping_fragment>', '#include <encodings_fragment>', '}'].join('\n');

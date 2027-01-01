@@ -9,5 +9,5 @@ for a in ('altin','vitrin'):
     if len(F)<20:print(a,'eksik:',len(F));continue
     Image.open(F[0]).convert('RGB').save(O+a+'.webp',quality=86,method=6)
     L=C+'v-%s.txt'%a;open(L,'w').write(''.join("file '%s'\nduration 0.0416667\n"%os.path.abspath(f) for f in F+F[-2:0:-1]))
-    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',L,'-vf','fps=24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryslow','-crf','23','-profile:v','high','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart','-an',O+a+'.mp4'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',L,'-vf','fps=24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryslow','-crf','28','-profile:v','high','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart','-an',O+a+'.mp4'],check=True)
     print(a,len(F),'kare',os.path.getsize(O+a+'.mp4')//1024,'KB')

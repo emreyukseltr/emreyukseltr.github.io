@@ -10,4 +10,4 @@ for ad in sys.argv[1:]:
     p=32;C=[]
     while p<len(r): z=struct.unpack_from('<I',r,p)[0];C.append(r[p+12:p+12+z]);p+=12+z
     assert len(C)==n//4 and all((c[0]&4)==0 for c in C),(ad,len(C))   # hepsi anahtar kare
-    open(f'{K}/q/{ad}.bin','wb').write(struct.pack('<%dI'%(len(C)+3),len(C),1,B,*map(len,C))+bytes(8*len(C))+struct.pack('<4f',*bs)+b''.join(C));print(ad,B,len(C),sum(map(len,C))//1024,'KB',flush=True)
+    open(f'{K}/q/{ad}.bin','wb').write(struct.pack('<%dI'%(len(C)+3),len(C),1,B,*map(len,C))+bytes(8*len(C))+struct.pack('<4f',*bs)+bytes(48*len(C))+b''.join(C));print(ad,B,len(C),sum(map(len,C))//1024,'KB',flush=True)

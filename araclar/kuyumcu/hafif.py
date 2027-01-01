@@ -10,5 +10,5 @@ for ad in sys.argv[1:]:
     p=32;C=[]
     while p<len(r): z=struct.unpack_from('<I',r,p)[0];C.append(r[p+12:p+12+z]);p+=12+z
     assert len(C)==n,(ad,len(C))
-    yol=f'{K}/h/{ad}.bin';open(yol,'wb').write(struct.pack('<%dI'%(n+3),n,int(g),B,*map(len,C))+bytes(8*n)+struct.pack('<4f',*bs)+b''.join(C));print(ad,boy,'→',B,len(b)//1024,'→',sum(map(len,C))//1024,'KB',flush=True)
+    yol=f'{K}/h/{ad}.bin';open(yol,'wb').write(struct.pack('<%dI'%(n+3),n,int(g),B,*map(len,C))+bytes(8*n)+struct.pack('<4f',*bs)+bytes(48*n)+b''.join(C));print(ad,boy,'→',B,len(b)//1024,'→',sum(map(len,C))//1024,'KB',flush=True)
     subprocess.run([sys.executable,Y+'/kutu.py',yol],check=True)

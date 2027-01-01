@@ -5,7 +5,7 @@ const R=path.join(__dirname,'../..');
 let h=fs.readFileSync(R+'/kuyumcu.html','utf8');
 const d=(a,b)=>{if(!h.includes(a))throw Error('bulunamadı: '+a);h=h.split(a).join(b)};
 d("alpha: false","alpha: true");d("renderer.setClearColor(0x0b0a09, 1)","renderer.setClearColor(0x000000, 0)");d("scene.add(bg);","");
-d("update(dt, now);","update(0, 0);");d("var tierName = (weak ||","var tierName = 'hi', eskiKat = (weak ||");d("hi: { dpr: 2, px: 2.6e6","hi: { dpr: 4, px: 16e6");d("var glc = null, AA = !mobile && (W.devicePixelRatio || 1) < 1.5;","var glc = null, AA = true;");
+d("update(Math.min(.05, dt), now);","update(0, 0);");d("var tierName = (weak ||","var tierName = 'hi', eskiKat = (weak ||");d("hi: { dpr: 2, px: 2.6e6","hi: { dpr: 4, px: 16e6");d("var glc = null, AA = !mobile && (W.devicePixelRatio || 1) < 1.5;","var glc = null, AA = true;");
 d("failIfMajorPerformanceCaveat: true","failIfMajorPerformanceCaveat: false");d("transparent: true, depthWrite: false, blending: THREE.AdditiveBlending","visible: false");
 d("</head>","<style>html,body{background:none!important}body>*:not(#gl){visibility:hidden!important}#poster{display:none}#gl{transition:none}</style></head>");
 const T={'.js':'text/javascript','.webp':'image/webp','.woff2':'font/woff2'};

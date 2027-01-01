@@ -44,14 +44,14 @@ for(const ad of process.argv.slice(2)){const K=fs.mkdtempSync(path.join(os.tmpdi
 import sys,struct,subprocess,os,json
 K,o,A=sys.argv[1],sys.argv[2],json.loads(sys.argv[3])
 B,SS,aw,ah,mx,ax,ax2,q,G=[A[k] for k in 'B SS aw ah mx ax ax2 q G'.split()];y=B//2;V=int(B*SS);U=lambda a:int(a*SS)
-R='format=gbrp,scale=%d:%d:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p';M='alphaextract,negate,scale=%d:%d:flags=area,format=gray,scale=%d:%d:in_range=pc:out_range=tv,format=yuv420p'
+R='format=gbrp,scale=%d:%d:flags=lanczos+accurate_rnd+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv420p';M='alphaextract,negate,scale=%d:%d:flags=area,format=gray,scale=%d:%d:in_range=pc:out_range=tv,format=yuv420p'
 F=f'[0]split[h][t];[h]crop={V}:{V}:0:0,split[x][y];[t]crop={U(aw)}:{U(ah)}:0:{V},split[z][w];[x]premultiply=inplace=1,{R%(B,B)},pad={B}:{B+y}:0:0:black[r];[y]{M%(y,y,y,y)},crop={y-2*mx}:{y}:{mx}:0[m];[z]premultiply=inplace=1,{R%(aw,ah)}[zr];[w]{M%(aw//2,ah//2,aw//2,ah//2)}[wm];[r][m]overlay=0:{B}:format=yuv420[a];[a][zr]overlay={ax}:{B}:format=yuv420[b];[b][wm]overlay={ax2}:{B}:format=yuv420'
 subprocess.run(['ffmpeg','-v','error','-y','-framerate','60','-i',K+'/%03d.png','-filter_complex',F,'-c:v','libvpx-vp9','-crf',str(q),'-b:v','0','-g',str(G),'-keyint_min',str(G),'-lag-in-frames','16','-auto-alt-ref','1','-row-mt','1','-threads','4','-deadline','good','-cpu-used','2','-f','ivf',K+'/o.ivf'],check=True)
 b=open(K+'/o.ivf','rb').read();p=32;C=[]
 while p<len(b):
     z=struct.unpack_from('<I',b,p)[0];C.append(b[p+12:p+12+z]);p+=12+z
 n=len(C);os.makedirs(os.path.dirname(o),exist_ok=True)
-open(o,'wb').write(struct.pack('<%dI'%(n+3),n,G,B,*map(len,C))+bytes(8*n)+struct.pack('<4f',*A['bs'])+b''.join(C));print(o,n,'kare',sum(map(len,C))//1024,'KB')`,K,`${O}/v/${ad[1]}.bin`,JSON.stringify({B,SS,aw,ah,mx,ax,ax2,bs,q:S.q||38,G:S.g||VG}));execFileSync('python3',[__dirname+'/kutu.py',`${O}/v/${ad[1]}.bin`],{stdio:'inherit'});}
+open(o,'wb').write(struct.pack('<%dI'%(n+3),n,G,B,*map(len,C))+bytes(8*n)+struct.pack('<4f',*A['bs'])+bytes(48*n)+b''.join(C));print(o,n,'kare',sum(map(len,C))//1024,'KB')`,K,`${O}/v/${ad[1]}.bin`,JSON.stringify({B,SS,aw,ah,mx,ax,ax2,bs,q:S.q||38,G:S.g||VG}));execFileSync('python3',[__dirname+'/kutu.py',`${O}/v/${ad[1]}.bin`],{stdio:'inherit'});}
   else if(ad[0]!='t'){const S=SET[ad],ku=S.kutu||[-.625,-.625,1.25],boy=S.boy||720,or=S.oran||.58,V=boy,sz=V/ku[2],VH=Math.max(V,Math.round(sz/or));
     const cx=(VH-V)/2-ku[0]*sz,cy=(VH-V)/2-ku[1]*sz,st={cx,cy,sz,rx:S.rx,rz:S.rz,ry:0,f:S.f,sp:0,sh:0,spot:1};
     await cek([...Array(N)].map((_,i)=>({ad:String(i).padStart(3,'0'),a:[Math.PI*i/N,st,0,S.m,null]})),VH,S.dp||2,{x:(VH-V)/2,y:(VH-V)/2,width:V,height:V},K);
