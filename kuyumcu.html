@@ -78,6 +78,7 @@ button,input,select{font:inherit;color:inherit}
 .gl #poster{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
 #poster .pr{position:absolute;left:var(--X);top:var(--Y);width:calc(var(--S)/.8);transform:translate(-50%,-50%)}
 .pr img{display:block;width:100%;height:auto;transition:filter .5s}.pr.m1 img{filter:grayscale(1) brightness(1.18)}.pr.m2 img{filter:hue-rotate(-16deg) saturate(.78) brightness(1.05)}
+.nogl #poster{transition:opacity .45s}.nogl #poster.git{opacity:0}.nogl #poster .pr{transition:left .7s ease,top .6s}.nogl #poster.sol{--X:30%}
 .cfg-fb svg{display:block;width:100%;height:auto;overflow:visible}
 .m0{--g1:#fff2c8;--g2:#dcae5a;--g3:#7d5119}
 .m1{--g1:#ffffff;--g2:#c9ccd0;--g3:#5d6166}
@@ -684,7 +685,10 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     }
     var m = Math.round(metalOf(p));
     if (m !== lastUi.met) { mets.forEach(function (li, j) { li.classList.toggle('on', j === m); }); lastUi.met = m; }
-    if (!glOn) { var pc = 'pr m' + m + (y > L.kolS - L.vh * .45 && !MQ.matches ? ' kl' : ''); if (pc !== lastUi.pc) { $('#pr').className = pc; lastUi.pc = pc; } }
+    if (!glOn) { var pc = 'pr m' + m + (y > L.kolS - L.vh * .45 && !MQ.matches ? ' kl' : ''); if (pc !== lastUi.pc) { $('#pr').className = pc; lastUi.pc = pc; }
+      /* 3B yokken: yüzük yazının karşı yanına geçer, tasarım bölümü gelince çekilir (orada kendi görüntüsü var) */
+      var px = (L.land && Math.round(cf) === 2 ? 1 : 0) + (y > L.cfgT - L.vh * .62 ? 2 : 0);
+      if (px !== lastUi.px) { var ps = $('#poster'); ps.classList.toggle('sol', !!(px & 1)); ps.classList.toggle('git', px > 1); lastUi.px = px; } }
   }
   function metalOf(p) { return Math.max(0, Math.min(1, (p - 0.14) / 0.28)) + Math.max(0, Math.min(1, (p - 0.58) / 0.28)); }
 
@@ -722,7 +726,21 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   var activeAt = 0;
   function wake() { activeAt = performance.now(); if (GL.wake) GL.wake(); }
   var cv = $('#gl');
-  function fallback() { H.classList.add('nogl'); H.classList.remove('gl'); GL.on = false; cv.style.display = 'none'; ui(W.pageYOffset, false); }
+  /* 3B yokken yüzük yine döner: aynı yüzüğün önceden çekilmiş dönen görüntüsü (araclar/kuyumcu/donus.js) ilk karenin yerine geçer */
+  var donusT = 0;
+  function donus() {
+    if (donusT) return; donusT = 1;
+    var i = new Image(); i.onload = function () { var pc = $('#pr picture'), im = $('#pr img'), sr = $('#pr source'); if (sr) pc.removeChild(sr); im.src = i.src; };
+    i.onerror = function () { donusT = 0; }; i.src = '/media/kuyumcu/donus.webp?v=1';
+  }
+  function fallback(kesin) {
+    H.classList.add('nogl'); H.classList.remove('gl'); GL.on = false; cv.style.display = 'none';
+    /* sahne hikâyenin ortasında kapandıysa yazılar soluk kalmasın */
+    [heroIn].concat(chT).forEach(function (e) { e.style.opacity = e.style.transform = ''; }); lastUi.a = [-1, -1, -1, -1]; lastUi.pc = ''; lastUi.px = -1;
+    ui(W.pageYOffset, false);
+    if (kesin !== false) donus();
+  }
+  function ac3b() { H.classList.remove('nogl'); cv.style.display = ''; GL.on = true; }
 
   readCfg();
   layout();
@@ -732,19 +750,19 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   var coarse = W.matchMedia && W.matchMedia('(pointer: coarse)').matches;
   var mobile = coarse || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   var glc = null, AA = !mobile && (W.devicePixelRatio || 1) < 1.5;
-  if (!RM) {
+  {
     var attrs = { antialias: AA, alpha: false, depth: true, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true };
     try { glc = cv.getContext('webgl', attrs) || cv.getContext('experimental-webgl', attrs); } catch (e) { glc = null; }
   }
   if (!glc) { fallback(); return; }
 
-  (function load() {
-    var s = D.createElement('script'), done = false;
-    var to = setTimeout(function () { if (!done) { done = true; fallback(); } }, 10000);
-    s.src = '/media/kuyumcu/three-r128.min.js';
+  (function load(ikinci) {
+    /* yavaş bağlantıda ilk kare bekler, 3B geç gelse de açılır; inmezse bir kez daha denenir */
+    var s = D.createElement('script'), to = setTimeout(function () { fallback(false); }, 10000);
+    s.src = '/media/kuyumcu/three-r128.min.js' + (ikinci ? '?2' : '');
     s.async = true; s.crossOrigin = 'anonymous';
-    s.onload = function () { if (done) return; done = true; clearTimeout(to); if (!W.THREE) { fallback(); return; } try { boot(W.THREE); } catch (e) { if (W.console) console.warn('3B sahne açılamadı', e); fallback(); } };
-    s.onerror = function () { if (done) return; done = true; clearTimeout(to); fallback(); };
+    s.onload = function () { clearTimeout(to); if (!W.THREE) { fallback(); return; } try { ac3b(); boot(W.THREE); } catch (e) { if (W.console) console.warn('3B sahne açılamadı', e); fallback(); } };
+    s.onerror = function () { clearTimeout(to); if (ikinci) fallback(); else setTimeout(function () { load(true); }, 2500); };
     D.head.appendChild(s);
   })();
 
@@ -808,10 +826,12 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     var cubeRT = new THREE.WebGLCubeRenderTarget(tierName === 'lo' ? 128 : 256, { format: THREE.RGBFormat, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     var cubeCam = new THREE.CubeCamera(0.1, 40, cubeRT);
     env.updateMatrixWorld(true);
-    envScale(0.25); envMats[0].color.setScalar(1.9); cubeCam.update(renderer, env); envScale(1);
-    var pmrem = new THREE.PMREMGenerator(renderer);
-    var envTex = pmrem.fromScene(env, 0.03).texture;
-    pmrem.dispose();
+    function yansimaKur() {
+      envScale(0.25); envMats[0].color.setScalar(1.9); cubeCam.update(renderer, env); envScale(1);
+      var pmrem = new THREE.PMREMGenerator(renderer), t = pmrem.fromScene(env, 0.03).texture;
+      pmrem.dispose(); return t;
+    }
+    var envTex = yansimaKur();
 
     /* ---- malzemeler ---- */
     var METAL = [[0.97, 0.68, 0.31], [0.84, 0.83, 0.80], [0.97, 0.60, 0.47]];
@@ -1135,7 +1155,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     var dragging = false, lx = 0, lt = 0;
     hero.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; dragging = true; lx = e.clientX; lt = performance.now(); dragV = 0; wake(); }, { passive: true });
     W.addEventListener('pointermove', function (e) {
-      if (!coarse) { mx = e.clientX / CW * 2 - 1; my = e.clientY / CH * 2 - 1; }
+      if (!coarse && !RM) { mx = e.clientX / CW * 2 - 1; my = e.clientY / CH * 2 - 1; }
       if (!dragging) return;
       var now = performance.now(), dx = e.clientX - lx, dtt = Math.max(8, now - lt);
       turn += dx * 0.0085; dragV = dx * 0.0085 / (dtt / 1000); lx = e.clientX; lt = now; wake();
@@ -1192,7 +1212,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       if (!dragging) { turn += dragV * dt; dragV *= Math.exp(-dt * 2.6); }
       if (!t0) t0 = now;
       var ac = smooth(cl((now - t0 - 900) / 1500, 0, 1));   /* açılış görüntüsü silinirken yüzük yerinde durur */
-      turn += dt * cur.sp * ac;
+      turn += dt * cur.sp * ac * (RM ? 0.6 : 1);      /* cihazda hareket azaltılmışsa daha yavaş döner, imleci izlemez */
       mxC += (mx * ac - mxC) * a; myC += (my * ac - myC) * a;
       rig.rotation.set(cur.rx + myC * 0.07, 0, cur.rz - mxC * 0.05);
       spin.rotation.y = turn + cur.ry + y * 0.0008;
@@ -1242,7 +1262,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
         }
       }
     }
-    function start() { if (running) return; running = true; cv.style.visibility = ''; lastT = 0; raf = requestAnimationFrame(frame); }
+    function start() { if (running || kayip) return; running = true; cv.style.visibility = ''; lastT = 0; raf = requestAnimationFrame(frame); }
     function stop() { if (!running) return; running = false; cancelAnimationFrame(raf); cv.style.visibility = 'hidden'; }
     GL.wake = function () {};
     GL.on = true;
@@ -1254,7 +1274,12 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       io.observe($('#story')); io.observe(cfgSec);
     }
     D.addEventListener('visibilitychange', function () { if (D.hidden) stop(); else if (visStory || visCfg) start(); });
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); fallback(); }, false);
+    /* telefon başka uygulamaya geçince ekran kartı belleğini boşaltabilir: sahne geri verilince yeniden kurulur, o arada dönen görüntü durur */
+    var kayip = false;
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); kayip = true; stop(); fallback(); }, false);
+    cv.addEventListener('webglcontextrestored', function () {
+      try { envTex = yansimaKur(); [metal, bandMat, eMat].forEach(function (m) { m.envMap = envTex; m.needsUpdate = true; }); etex.needsUpdate = true; kayip = false; ac3b(); resize(); if (!D.hidden && (visStory || visCfg)) start(); } catch (e) { fallback(); }
+    }, false);
     start();
   }
 })();
