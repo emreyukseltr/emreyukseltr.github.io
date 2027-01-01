@@ -1,5 +1,5 @@
 /* Vitrin gezisi: ürünler tek tek, tam ekran gezilir. Fotoğrafın kenar renkleri ekrana yayılır, böylece her ürün kendi ortamında görünür. */
-import { $, kac, para, fotoYolu } from './ortak.js?v=950ebd';
+import { $, kac, para, fotoYolu } from './ortak.js?v=79b1e6';
 const X = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 let d, m, sira = [];
 function zemin(s, i) {

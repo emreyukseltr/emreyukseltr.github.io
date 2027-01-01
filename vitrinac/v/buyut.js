@@ -1,5 +1,5 @@
 /* Fotoğrafı tam ekranda inceleme: iki parmakla ya da tekerlekle yakınlaşır, sürüklenir, çift dokunuşla büyür. */
-import { $ } from './ortak.js?v=950ebd';
+import { $ } from './ortak.js?v=79b1e6';
 export function buyut(resimler, sira) {
   const d = document.createElement('dialog'); d.id = 'buyut'; d.setAttribute('aria-label', 'Fotoğrafı inceleyin');
   d.innerHTML = `<div class="b-sahne" tabindex="-1"><img alt="" draggable="false"></div><div class="b-alt">${resimler.length > 1 ? '<button type="button" data-b="-1">Önceki</button><output></output><button type="button" data-b="1">Sonraki</button>' : `<span>Yakınlaştırmak için ${matchMedia('(hover:hover)').matches ? 'tıklayın' : 'çift dokunun'}</span>`}</div><button type="button" class="g-x" data-b="x" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;

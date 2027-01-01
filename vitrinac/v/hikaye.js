@@ -1,6 +1,6 @@
 /* Paylaşım görseli: ürünün fotoğrafından Instagram hikâyesi ya da gönderisi hazırlar. Telefonda çizilir, sunucuya gitmez. */
-import { $, kac, para, fotoYolu } from './ortak.js?v=950ebd';
-import { resimAc } from './fotoduzen.js?v=950ebd';
+import { $, kac, para, fotoYolu } from './ortak.js?v=79b1e6';
+import { resimAc } from './fotoduzen.js?v=79b1e6';
 const BOY = { hikaye: [1080, 1920], gonderi: [1080, 1350] };
 const sigdir = (x, metin, en, punto, kalin, yazi) => { // satırlara böler, sığana kadar küçültür
   for (let p = punto; p > 34; p -= 4) { x.font = `${kalin} ${p}px ${yazi}`; const s = []; let l = ''; for (const k of metin.split(/\s+/)) { const y = l ? l + ' ' + k : k; if (x.measureText(y).width > en && l) { s.push(l); l = k; } else l = y; } s.push(l); if (s.length < 3 && s.every((q) => x.measureText(q).width <= en)) return { p, s }; }

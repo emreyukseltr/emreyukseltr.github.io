@@ -1,5 +1,5 @@
-import { $, kac, para, iste, form, fotoYolu } from './ortak.js?v=950ebd';
-import { kavis } from './kavis.js?v=950ebd';
+import { $, kac, para, iste, form, fotoYolu } from './ortak.js?v=79b1e6';
+import { kavis } from './kavis.js?v=79b1e6';
 const az = matchMedia('(prefers-reduced-motion:reduce)').matches, $$ = (s, k = document) => [...k.querySelectorAll(s)];
 const V = JSON.parse($('#veri').textContent), ANAHTAR = 'sepet-' + V.no, d = $('#sepet');
 const sec = new Map(V.urunler.flatMap((u) => u.s.map((s) => [s.id, { ...s, u }])));
@@ -171,7 +171,7 @@ if (galeri && kucuk.length) {
 /* Fare fotoğrafın üzerindeyken o nokta yakınlaşır; dokununca tam ekran inceleme açılır. */
 if (galeri) {
   let bas = null; galeri.addEventListener('pointerdown', (e) => { bas = [e.clientX, e.clientY]; });
-  galeri.addEventListener('click', async (e) => { if (bas && Math.hypot(e.clientX - bas[0], e.clientY - bas[1]) > 8) return; const l = $$('img', galeri); (await import('./buyut.js?v=950ebd')).buyut(l, l.indexOf(simdiki())); });
+  galeri.addEventListener('click', async (e) => { if (bas && Math.hypot(e.clientX - bas[0], e.clientY - bas[1]) > 8) return; const l = $$('img', galeri); (await import('./buyut.js?v=79b1e6')).buyut(l, l.indexOf(simdiki())); });
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && !az) {
     galeri.addEventListener('pointermove', (e) => { const i = simdiki(); if (!i.classList.contains('mercek')) i.classList.add('mercek'); i.style.transformOrigin = `${((e.clientX - galeri.getBoundingClientRect().left) / galeri.clientWidth * 100).toFixed(2)}% ${((e.clientY - galeri.getBoundingClientRect().top) / galeri.clientHeight * 100).toFixed(2)}%`; });
     galeri.addEventListener('pointerleave', () => $$('.mercek', galeri).forEach((i) => i.classList.remove('mercek')));
@@ -219,5 +219,5 @@ const acilis = $('#acilis'), duvar = acilis && kavis(acilis);
 const baglam = { urun: urunBul, yol: urunYolu, sayi, koy, begen, begeniler: () => begeni, sepetAc: ac, begeniAc, KALP, kalp: (id) => `<button class="kalp" type="button" data-kalp="${id}" aria-pressed="${begeni.includes(id)}" aria-label="Beğendiklerime ekle">${KALP}</button>` };
 $('[data-gez]')?.addEventListener('click', async () => {
   const l = liste ? [...liste.children].filter((x) => !x.hidden).map((x) => +x.dataset.u) : [];
-  (await import('./kesfet.js?v=950ebd')).kesfet(baglam, l.length > 1 ? l : V.urunler.map((u) => u.id), duvar?.simdiki());
+  (await import('./kesfet.js?v=79b1e6')).kesfet(baglam, l.length > 1 ? l : V.urunler.map((u) => u.id), duvar?.simdiki());
 });

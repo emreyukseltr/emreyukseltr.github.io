@@ -1,5 +1,5 @@
 /* Fotoğraf düzeltme: kare çerçeveye yerleştirme, ışık, renk ve kendiliğinden düzeltme. Hepsi telefonda yapılır. */
-import { $ } from './ortak.js?v=950ebd';
+import { $ } from './ortak.js?v=79b1e6';
 const EN = 1400;
 /** Çözümlenen resmi verir: dosya ya da adres. */
 export async function resimAc(kaynak) {

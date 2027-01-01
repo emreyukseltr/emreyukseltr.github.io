@@ -1,5 +1,5 @@
-import { $, kac, para, iste, form, kanit, fotoYolu } from './ortak.js?v=950ebd';
-import { karekod } from './karekod.js?v=950ebd';
+import { $, kac, para, iste, form, kanit, fotoYolu } from './ortak.js?v=79b1e6';
+import { karekod } from './karekod.js?v=79b1e6';
 const kok = $('#uygulama'), DURUM = { yeni: 'Yeni', hazirlaniyor: 'Hazırlanıyor', kargoda: 'Kargoda', teslim: 'Teslim edildi', iptal: 'İptal' };
 const SONRA = { yeni: ['hazirlaniyor', 'Hazırlamaya başladım'], hazirlaniyor: ['kargoda', 'Kargoya verdim'], kargoda: ['teslim', 'Teslim edildi'] };
 const ODEME = { havale: 'Havale ya da EFT', kapida: 'Kapıda ödeme', konus: 'Kararlaştırılacak' };
@@ -180,7 +180,7 @@ function topluFormu(dosyalar) {
     const b = e.target.closest('button'); if (!b) return; const n = b.dataset.tsil;
     if (n === 'hepsi') return icerik();
     if (n) { l[n] = null; b.closest('li').remove(); const kac_ = l.filter(Boolean).length; if (!kac_) return icerik(); $('h1', f).textContent = `${kac_} ürün ekleyin`; }
-    if (b.dataset.tduz) try { const x = l[b.dataset.tduz], y = await (await import('./fotoduzen.js?v=950ebd')).fotoDuzenle(x.f); if (y) { x.f = y; $('img', b).src = x.u = URL.createObjectURL(y); } } catch (h) { hata(h); }
+    if (b.dataset.tduz) try { const x = l[b.dataset.tduz], y = await (await import('./fotoduzen.js?v=79b1e6')).fotoDuzenle(x.f); if (y) { x.f = y; $('img', b).src = x.u = URL.createObjectURL(y); } } catch (h) { hata(h); }
   });
   form(f, async () => {
     const g = l.map((x, i) => x && { x, i, ad: f['ad' + i].value.trim(), fiyat: kurus(f['fiyat' + i].value), stok: Number(f['stok' + i].value) }).filter(Boolean), kotu = g.find((y) => !y.fiyat || y.fiyat < 100);
@@ -234,7 +234,7 @@ function urunFormu(u) {
   });
   f.addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.fduz) { const n = +b.dataset.fduz; try { const r = await (await import('./fotoduzen.js?v=950ebd')).fotoDuzenle(b.querySelector('img').src.startsWith('data:') ? b.querySelector('img').src : fotoYolu(y.fotolar[n])); if (r) { y.fotolar[n] = await fotoGonder(r); fCiz(); bildir('Fotoğraf düzeldi. Kaydetmeyi unutmayın.'); } } catch (h) { hata(h); } }
+    if (b.dataset.fduz) { const n = +b.dataset.fduz; try { const r = await (await import('./fotoduzen.js?v=79b1e6')).fotoDuzenle(b.querySelector('img').src.startsWith('data:') ? b.querySelector('img').src : fotoYolu(y.fotolar[n])); if (r) { y.fotolar[n] = await fotoGonder(r); fCiz(); bildir('Fotoğraf düzeldi. Kaydetmeyi unutmayın.'); } } catch (h) { hata(h); } }
     else if (b.dataset.fsil) { y.fotolar.splice(+b.dataset.fsil, 1); fCiz(); }
     else if (b.dataset.ssil) { sOku(); y.secenekler.splice(+b.dataset.ssil, 1); if (!y.secenekler.length) { y.secenekler = [{ ad: '', stok: 1 }]; y.cok = false; } sCiz(); }
     else if (b.dataset.e === 'sec') { sOku(); if (y.secenekler.length === 1 && !y.secenekler[0].ad && !y.cok) y.cok = true; else if (y.secenekler.length < 20) y.secenekler.push({ ad: '', stok: 1 }); sCiz(); [...sk.querySelectorAll('.sad')].at(-1).focus(); }
@@ -326,7 +326,7 @@ kok.addEventListener('click', async (e) => {
     else if (v.i === 'yeniUrun') urunFormu();
     else if (v.stok) stokBas(b);
     else if (v.fiyat) fiyatDuz(b);
-    else if (v.hikaye) (await import('./hikaye.js?v=950ebd')).hikaye(D.urunler.find((u) => u.id === +v.hikaye), D.magaza, adres(), indir, bildir);
+    else if (v.hikaye) (await import('./hikaye.js?v=79b1e6')).hikaye(D.urunler.find((u) => u.id === +v.hikaye), D.magaza, adres(), indir, bildir);
     else if (v.duzenle) urunFormu(D.urunler.find((u) => u.id === +v.duzenle));
     else if (v.durum || v.i === 'kisisel') {
       const id = +b.closest('.siparis').dataset.id, s = D.siparisler.find((x) => x.id === id), g = v.i ? { kisiselSil: true } : { durum: v.durum };
