@@ -2,6 +2,7 @@
 //   node araclar/kuyumcu/film.js a b c d e f   → media/kuyumcu/film/<ad>.bin (yarım tur, 96 kare; yüzük yarım turda kendisiyle aynı görünür)
 //   node araclar/kuyumcu/film.js va vb vc … vn → media/kuyumcu/film/v/<ad>.bin (asıl kullanılan akıcı döngüler: yarım tur 384 kare, 14 eğim; üstteki a…f yalnız WebCodecs'i olmayan eski tarayıcı için)
 //   node araclar/kuyumcu/film.js t0 t1 t2      → media/kuyumcu/film/t/<metal><taş><yüzey>-<genişlik×2>.webp (tasarım seçenekleri, metal başına 78)
+//   va…vr değişince ardından python3 araclar/kuyumcu/hafif.py a b … r (zayıf cihaz için küçük kopyalar, film/h)
 // Yüzük, taş, KD/KM ya da CF değişince yeniden çalıştır ve sayfadaki FV sayısını artır; duruşlar (SET) sayfadaki FK ile aynı olmalı.
 const fs=require('fs'),path=require('path'),http=require('http'),os=require('os'),{execFileSync}=require('child_process'),{chromium}=require('playwright');
 const R=path.join(__dirname,'../..'),N=96,ISCI=+process.env.ISCI||2,O=R+'/media/kuyumcu/film';
