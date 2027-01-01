@@ -1052,7 +1052,10 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     function al(ad, yol, cb) {
       if (Z[ad] && (Z[ad].kare || Z[ad].v || Z[ad].yolda)) return;
       var z = Z[ad] || (Z[ad] = { bm: {}, is: {}, n: 0, son: null, su: 0, sira: -1, ni: -1, dene: 0 }); z.yolda = 1;
-      fetch(yol + '?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { z.yolda = 0; cb(z, b); sira(); })
+      var t0 = performance.now();
+      fetch(yol + '?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
+        if (ad === 'a' && !yavas && b.byteLength > 1e6) yavas = b.byteLength * 8e-3 / Math.max(1, performance.now() - t0) < 40;   /* Mbit/sn */
+        z.yolda = 0; cb(z, b); sira(); })
         .catch(function () { if (z.dene++ < 3) setTimeout(function () { z.yolda = 0; al(ad, yol, cb); }, 2500 * z.dene); });
     }
     function ac(b) {
@@ -1071,10 +1074,22 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
         }).catch(function () {});
       })();
     }
+    /* hızlı kaydırmada kullanılan anahtar kareler (film/q) */
+    function hizliAl(ad, z) { fetch('/media/kuyumcu/film/q/' + ad + '.bin?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b2) { z.no = NO.push(z) - 1; z.qb = -1; z.q = ac(b2).ch; }).catch(function () {}); }
+    /* yavaş hat: önce bütün eğimlerin küçük kopyası iner (ara açılar eksikken geçiş büyük olur), sonra tam boyları sırayla gelir; değişim anahtar karede, fark edilmeden olur */
+    var yavas = !!(navigator.connection && navigator.connection.downlink && navigator.connection.downlink < 8), netYolda = 0;
+    function netlestir(L2) {
+      if (!yavas || hafif || netYolda || !video) return;
+      var q, z = null, i; for (i = 0; i < L2.length && !z; i++) { q = L2[i]; z = Z[q] && Z[q].vh && !Z[q].vb && !Z[q].nt ? Z[q] : null; }
+      if (!z) return; netYolda = 1;
+      fetch('/media/kuyumcu/film/v/' + q + '.bin?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { netYolda = 0; if (!video || Z[q] !== z) return; z.vb = ac(b); hizliAl(q, z); sira(); })
+        .catch(function () { netYolda = 0; z.nt = 1; sira(); });
+    }
     function dongu(ad) {
-      if (video) { al(ad, '/media/kuyumcu/film/' + (hafif ? 'h/' : 'v/') + ad + '.bin', function (z, b) {
-        if (!video) return; z.v = ac(b); if (hafif) z.vh = z.v; else z.vb = z.v;   /* açılış görüntüsü ilk kare açılana dek kalır */
-        fetch('/media/kuyumcu/film/q/' + ad + '.bin?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b2) { z.no = NO.push(z) - 1; z.qb = -1; z.q = ac(b2).ch; }).catch(function () {});
+      var kucuk = hafif || yavas;
+      if (video) { al(ad, '/media/kuyumcu/film/' + (kucuk ? 'h/' : 'v/') + ad + '.bin', function (z, b) {
+        if (!video) return; z.v = ac(b); if (kucuk) { z.vh = z.v; z.hf = 1; } else z.vb = z.v;   /* açılış görüntüsü ilk kare açılana dek kalır */
+        if (hafif || !kucuk) hizliAl(ad, z);
       }); return; }
       al(ad, '/media/kuyumcu/film/' + ad + '.bin', function (z, b) {
         var v = new DataView(b), n = v.getUint32(0, true), p = 4 + 4 * n, L2 = [], i, l;
@@ -1098,6 +1113,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
         if (i && !(Z.a && (Z.a.kare || Z.a.v))) return;   /* önce açılış döngüsü */
         dongu(q); yolda++;
       }
+      if (!yolda) netlestir([sec].concat(L2));
     }
     /* ilk kare: açılış görüntüsü; döngü inene dek onunla yürür */
     function ilkResim() {
