@@ -59,6 +59,7 @@ self-contained HTML file in the repo root.
   Owner's request, 1 Jan 2027: the ring must travel down the page with the scroll while turning round and round, smoothly, on every device. The turn is coupled to scrolling (`cur.ry + y * .0008` on top of its own slow turn); never clamp or remove that
   coupling, never leave a still picture. Live 3D runs wherever a real graphics card is behind WebGL (also with reduced motion, and when the browser refuses `failIfMajorPerformanceCaveat`); elsewhere `filmKur()` plays pre-rendered loops with the same pose and angle:
   `media/kuyumcu/film/v` (384 frames), `h` (light copies, `hafif.py`), `q` (every 4th frame as key frames for fast scrolling, `hizli.py`), old WebP loops for browsers without WebCodecs. Raise `FV` when film files change; after re-rendering with `film.js` run `hafif.py` and `hizli.py` again.
+  Close-up (second row of `KD`/`KM`): never larger than the ready-made frame allows (loop `b`, ring about 1040 px; 1.12 desktop, 1.55 phone), otherwise it looks blurred (owner's complaint, 1 Jan 2027). Quality may drop only while scrolling (`hO`), at rest it returns to full size (`durgun`, `dO`).
   `/kuyumcu?durum` shows what a device uses (3D or film, card, pictures per second): ask the owner for a screenshot of it before guessing.
 - **Renovation demo.** The hero of `tadilat.html` stacks a drawing and the finished photo (`media/tadilat/cizim*.webp`, `mutfak-*.webp`, same frame, so replace
   them as a pair); the text exists twice, one copy per layer (the second is `aria-hidden`): change both.

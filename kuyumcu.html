@@ -700,8 +700,8 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   /* ---- sahne durumları: 3B sahne de yedek film de bu yolu izler ---- */
   var KEYS = ['cx', 'cy', 'sz', 'rx', 'rz', 'ry', 'f', 'sp', 'sh', 'spot'];
   function S(cx, cy, sz, rx, rz, ry, f, sp, sh, spot) { return { cx: cx, cy: cy, sz: sz, rx: rx, rz: rz, ry: ry, f: f, sp: sp, sh: sh, spot: spot }; }
-  var KD = [S(.70, .50, .58, .30, -.12, 0, 0, .32, 1, 1), S(.64, .50, 1.9, .66, .02, .5, 1, .1, 0, .8), S(.275, .50, .70, -.08, .45, 1.4, .12, .18, .5, 1), S(.68, .50, .74, 1.12, .12, 2.2, 0, .16, .35, 1), S(.66, .42, .48, .32, -.06, 3.1, 0, .28, 1, 1)];
-  var KM = [S(.5, .285, .62, .30, -.12, 0, 0, .32, 1, 1), S(.5, .33, 2.2, .66, .02, .5, 1, .1, 0, .8), S(.52, .33, .84, -.08, .45, 1.4, .12, .18, .5, 1), S(.5, .33, .80, 1.12, .12, 2.2, 0, .16, .35, 1), S(.5, .44, .62, .32, -.06, 3.1, 0, .28, 1, 1)];
+  var KD = [S(.70, .50, .58, .30, -.12, 0, 0, .32, 1, 1), S(.68, .41, 1.12, .66, .02, .5, 1, .1, 0, .8), S(.275, .50, .70, -.08, .45, 1.4, .12, .18, .5, 1), S(.68, .50, .74, 1.12, .12, 2.2, 0, .16, .35, 1), S(.66, .42, .48, .32, -.06, 3.1, 0, .28, 1, 1)];
+  var KM = [S(.5, .285, .62, .30, -.12, 0, 0, .32, 1, 1), S(.5, .30, 1.55, .66, .02, .5, 1, .1, 0, .8), S(.52, .33, .84, -.08, .45, 1.4, .12, .18, .5, 1), S(.5, .33, .80, 1.12, .12, 2.2, 0, .16, .35, 1), S(.5, .44, .62, .32, -.06, 3.1, 0, .28, 1, 1)];
   var CF = S(0, 0, 0, .5, -.16, 3.1, 0, .22, .7, 1);
   var cur = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), tgt = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), first = true;
   var mCur = 0, turn = 0, dragV = 0, mx = 0, my = 0;
@@ -732,6 +732,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     var mn = Math.min(CW, L.vh || CH);
     tgt.cx *= CW; tgt.cy *= (L.vh || CH); var kisa = !L.land && (L.vh || CH) <= 680;
     if (kisa) tgt.cy -= .045 * (L.vh || CH) * cl(1 - storyPos(y), 0, 1);
+    if (kisa) tgt.cy -= .065 * (L.vh || CH) * tgt.f;   /* kısa telefonda taş yazının karartısına girmesin */
     if (L.land && CH <= 520) tgt.cx += .2 * CW * cl(storyPos(y) - 3, 0, 1);
     tgt.sz *= (L.land ? mn : Math.min(mn, .56 * (L.vh || CH))) * (kisa ? .806 : 1);   /* geniş dik ekranda (tablet) yüzük başlığa binmesin */
     /* yapılandırıcı: yüzük pencereye bağlanır */
@@ -779,7 +780,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     c.id = 'film'; c.setAttribute('aria-hidden', 'true');
     var pst = $('#poster'); pst.parentNode.insertBefore(c, pst.nextSibling);
     var ara = D.createElement('canvas'), ag = ara.getContext('2d', { alpha: false });
-    var CW = 1, CH = 1, px = 1, raf = 0, gorunur = true, indir = false, zorla = true, boyandi = true, son = {}, soner = 0, olcek = 1, pn = 0, ps = 0;
+    var CW = 1, CH = 1, px = 1, raf = 0, gorunur = true, indir = false, zorla = true, boyandi = true, son = {}, soner = 0, olcek = 1, hO = 1, dO = 1, dur_ = 0, durgun = false, durAgir = false, pn = 0, ps = 0;
     var sec = 'a', onceki = '', gec = 1, salin = 0, pi = Math.PI;
     var F = { on: false };
 
@@ -841,7 +842,10 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     function goster(z, k) { var e = z.son; if (e === z.bm[k]) return; z.son = z.bm[k]; if (z.sira >= 0 && z.bm[z.sira] === e) delete z.bm[z.sira]; if (e && e.timestamp !== undefined) kapa(e); z.sira = k; }
     function basa(z, k) { if (z.ni >= 0) { z.dec.reset(); z.dec.configure(VP); } z.ni = k; }
     function ver(z, k) { z.dec.decode(new EncodedVideoChunk({ type: k % z.v.G ? 'delta' : 'key', timestamp: k, data: z.v.ch[k] })); }
+    /* hafif kopya yalnız sayfa kayarken: durunca tam boy kareler geri gelir (sıradaki anahtar karede, duraksamadan) */
+    function surum(z) { var v = hafif && !durgun ? z.vh || z.vb : z.vb || z.vh; z.yv = v && v !== z.v ? v : null; }
     function besle(z, i) {
+      surum(z);
       if (z.yv && (z.ni < 0 || yon > 0 && !z.geri && z.ni % z.yv.G === 0)) { z.v = z.yv; z.yv = null; }
       var G = z.v.G, g = Math.floor(i / G) * G, a, n, k;
       z.su = i; z.acik = true;
@@ -941,13 +945,13 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       (function bir() {
         var q = L2.shift(), z = Z[q]; if (!q || !video) return; if (!z || !z.v) { bir(); return; }
         fetch('/media/kuyumcu/film/h/' + q + '.bin?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
-          if (!video || Z[q] !== z) return; var v = ac(b); z.hf = 1; if (z.dec) z.yv = v; else z.v = v; bir();
+          if (!video || Z[q] !== z) return; z.vh = ac(b); z.hf = 1; bir();
         }).catch(function () {});
       })();
     }
     function dongu(ad) {
       if (video) { al(ad, '/media/kuyumcu/film/' + (hafif ? 'h/' : 'v/') + ad + '.bin', function (z, b) {
-        if (!video) return; z.v = ac(b);   /* açılış görüntüsü ilk kare açılana dek kalır */
+        if (!video) return; z.v = ac(b); if (hafif) z.vh = z.v; else z.vb = z.v;   /* açılış görüntüsü ilk kare açılana dek kalır */
         fetch('/media/kuyumcu/film/q/' + ad + '.bin?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b2) { z.no = NO.push(z) - 1; z.qb = -1; z.q = ac(b2).ch; }).catch(function () {});
       }); return; }
       al(ad, '/media/kuyumcu/film/' + ad + '.bin', function (z, b) {
@@ -1003,7 +1007,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       for (ad in K) {
         if (K[ad].m !== m || !inmis(ad)) continue;
         u = Math.abs(e - kn(ad).e) - (ad === sec ? .014 : 0);
-        if (video && ad === 'b') u += cur.f < .35 ? .2 : -.02;   /* yakın planda en net çekim öne geçer */
+        if (video && ad === 'b') u += cur.f < .35 ? .2 : -.02 - .1 * cl((cur.f - .5) * 2.5, 0, 1);   /* yakın planda en net çekim kalır: imleç yüzüğü eğse de küçük kareye düşülmez */
         if (u < en) { en = u; k = ad; }
       }
       /* hazırlanan duruş, eldekinden iyi olduğu sürece yarıda bırakılmaz */
@@ -1104,7 +1108,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
          Dururken her tazelemede tam bir yeni kare (120 Hz ve üstünde iki, üç tazelemede bir); 96 karelik eski döngüde ve hareket azaltmada yarı hız */
       mxC += (mx - mxC) * a; myC += (my - myC) * a;
       yS = yS === null ? y : yS + (y - yS) * (1 - Math.exp(-dt * 13)); if (Math.abs(y - yS) < .2) yS = y;   /* tekerlek sayfayı basamak basamak kaydırsa da dönüş akar */
-      var egik = { rx: cur.rx + myC * .07, rz: cur.rz - mxC * .05 };   /* imlece doğru hafifçe eğilir */
+      var eK = 1 - .55 * cl(cur.f, 0, 1), egik = { rx: cur.rx + myC * .07 * eK, rz: cur.rz - mxC * .05 * eK };   /* imlece doğru hafifçe eğilir, yakın planda daha az */
       var donuyor = doner(sec), ham, faz, ek = cur.ry + yS * .0008 + kanon(egik).w, kac = (t_.per < .0105 ? Math.round(1 / t_.per / 60) : 1) * (video ? 1 : 2) * (RM ? 2 : 1), ad1 = pi / FN / kac, oto, dEk;
       if (aci === null) { aci = turn + ek; sonTur = turn; sonEk = ek; }
       dEk = ek - sonEk; sonEk = ek;
@@ -1133,22 +1137,26 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       }
       /* tek görüntüyle durduğu anlarda (seçilen tasarım, kareler inerken) hafifçe salınır, hiç donmaz */
       salin += ((donuyor ? 0 : 1) - salin) * a; if (donuyor && salin < .004) salin = 0;
+      /* kalite iki hâl için ayrı tutulur: kayarken akıcılık (hO), dururken netlik önce gelir; dururken de yetişmiyorsa (durAgir) hafifte kalınır */
+      dur_ = gec === 1 && !dragging && Math.abs(y - yS) < 1 && Math.abs(tgt.sz - cur.sz) + Math.abs(tgt.cx - cur.cx) + Math.abs(tgt.cy - cur.cy) < 4 ? dur_ + dt : 0;
+      if (durgun !== (dur_ > .25 && !durAgir)) { durgun = !durgun; pn = ps = p30 = agir = rahat = 0; if (durgun) yarim = 0; if (olcek !== (durgun ? Math.max(dO, hO) : hO)) { olcek = durgun ? Math.max(dO, hO) : hO; F.boy(true); } }
       var o = { cx: cur.cx, cy: cur.cy, sz: cur.sz, rx: egik.rx + salin * .07 * Math.sin(now * .0009), rz: egik.rz + salin * .06 * Math.sin(now * .00125), f: cur.f, sh: cur.sh, faz: faz };
       var ilk = !son.sz, oynadi = ilk || Math.abs(o.cx - son.cx) + Math.abs(o.cy - son.cy) + Math.abs(o.sz - son.sz) > .08 || Math.abs(o.f - son.f) > .0006 || Math.abs(o.sh - son.sh) > .01;
       if (!(oynadi || zorla || zS < 4 || faz !== son.faz || gec < 1 || Math.abs(o.rx - son.rx) + Math.abs(o.rz - son.rz) > .0006)) { ui(y, true); return; }
-      if (yarim && (yarim = 3 - yarim) === 1 && !ilk && gec === 1) { ui(y, true); return; }   /* en zayıf cihazda iki tazelemede bir, ama eşit aralıkla */
+      if (yarim && (yarim = 3 - yarim) === 1 && !ilk && gec === 1) { if (gd < .4) { pn++; ps += gd; } ui(y, true); return; }   /* en zayıf cihazda iki tazelemede bir, ama eşit aralıkla */
       /* çizim yetişmiyorsa önce hafif kopyaya geçilir, sonra çözünürlük kademeli düşer; çok geride kalınca beklenmez, iki adım birden atılır.
          Aralıkların hepsi 33 ms ise sebep çizim değildir (pil tasarrufu ekranı 30'a indirir), netliğe dokunulmaz */
       if (!ilk && gd < .4) { pn++; ps += gd; if (gd > .0305 && gd < .0362) p30++; if (pn > 34 || ps > .9) {
         var yeniO = olcek, ort = ps / pn;
-        if (p30 > pn * .88) agir = 0;
+        if (!yarim && p30 > pn * .88) agir = 0;
         else if (ort > Math.max(.0195, t_.per * 1.17)) { rahat = 0; if (++agir > 1 || ort > .028) {
           agir = 0;
-          if (video && !hafif) { hafifle(); if (ort > .028) yeniO = olcek * .8; } else if (olcek > .55) yeniO = olcek * (ort > .034 ? .64 : .8); else if (ort > .027) yarim = yarim || 1;
-          yeniO = Math.max(.5, yeniO);
+          if (durgun) { if (olcek > .82 && hO < .82) dO = yeniO = .8; else if (olcek > hO || hafif) durAgir = true; else if (video && !hafif) hafifle(); else hO = .8; }   /* bir sonraki karede kayarkenki ayara dönülür */
+          else if (video && !hafif) { hafifle(); if (ort > .028) yeniO = olcek * .8; } else if (olcek > .7) yeniO = olcek * (ort > .034 ? .64 : .8); else if (ort > .027) yarim = yarim || 1;
+          yeniO = Math.max(.64, yeniO);
         } }
         else { agir = 0; if (ort < .0178 && ++rahat > (yarim ? 1 : 5) && (yarim || olcek < 1) && artis < 3) { rahat = 0; artis++; if (yarim) yarim = 0; else yeniO = Math.min(1, olcek / .8); } }   /* geçici bir yüktüyse hız ve netlik geri gelir */
-        if (yeniO !== olcek) { olcek = yeniO; F.boy(true); }
+        if (yeniO !== olcek) { olcek = yeniO; if (!durgun) hO = olcek; F.boy(true); }
         pn = ps = p30 = 0;
       } }
       /* yüzük yerindeyse yalnız eski ve yeni karenin kapladığı yer yeniden çizilir */
