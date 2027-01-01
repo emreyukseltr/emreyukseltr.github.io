@@ -56,6 +56,7 @@ try{history.scrollRestoration='manual';if(location.hash)history.replaceState(nul
   --ln:rgba(243,236,224,.13);--ln2:rgba(243,236,224,.22);
   --serif:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif;
   --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --g1:#fff2c8;--g2:#dcae5a;--g3:#7d5119;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -77,8 +78,11 @@ button,input,select{font:inherit;color:inherit}
 .gl #poster{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
 #poster .pr{position:absolute;left:var(--X);top:var(--Y);width:calc(var(--S)/.8);transform:translate(-50%,-50%)}
 .pr img{display:block;width:100%;height:auto;transition:filter .5s}.pr.m1 img{filter:grayscale(1) brightness(1.18)}.pr.m2 img{filter:hue-rotate(-16deg) saturate(.78) brightness(1.05)}
-/* 3B açılamayan cihaz: aynı yüzüğün önceden çekilmiş kareleri aynı yolu izler (film) */
-#film{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:none;z-index:0;pointer-events:none}.film #film{display:block}.film #poster{visibility:hidden}
+.cfg-fb svg{display:block;width:100%;height:auto;overflow:visible}
+.m0{--g1:#fff2c8;--g2:#dcae5a;--g3:#7d5119}
+.m1{--g1:#ffffff;--g2:#c9ccd0;--g3:#5d6166}
+.m2{--g1:#ffe3d6;--g2:#dc9a80;--g3:#7a4031}
+.f1 .hl{opacity:.22}
 .s0 .dia,.s2 .dia{display:none}
 .row{display:none}.s2 .row{display:inline}
 
@@ -116,6 +120,7 @@ main{position:relative;z-index:1}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .hint{display:flex;align-items:center;gap:10px;margin-top:22px;font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
 .hint svg{width:30px;height:16px;flex:0 0 auto}
+.nogl .hint{display:none}
 
 /* ---------- bölümler (sabitlenen anlatı) ---------- */
 .ch{position:relative;height:125vh}
@@ -154,6 +159,9 @@ main{position:relative;z-index:1}
 .cfg-head{grid-area:head;padding:96px 16px 8px}
 .cfg-head p{color:var(--iv2);max-width:30rem}
 .cfg-win{grid-area:win;position:relative;height:clamp(250px,46svh,440px)}
+.cfg-fb{display:none;position:absolute;left:50%;top:50%;width:min(64%,40vh);transform:translate(-50%,-50%)}
+.nogl .cfg-win{background:radial-gradient(60% 60% at 50% 45%,#262019,#0b0a09 75%)}
+.nogl .cfg-fb{display:block}
 .cfg-tag{position:absolute;left:16px;right:16px;bottom:10px;text-align:center;font:600 10.5px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--iv2)}
 .cfg-form{grid-area:form;background:var(--ink);padding:18px 16px 80px;display:flex;flex-direction:column;gap:22px;min-width:0}
 .grp{border:0;margin:0;padding:0;min-width:0}
@@ -253,6 +261,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   .kol-track{--n:3;--g:16px;--p:6vw}
   .cfg-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"win head" "win form";align-items:start}
   .cfg-win{grid-row:1 / span 2;position:sticky;top:0;height:100vh}
+  .cfg-fb{width:min(56%,56vh)}
   .cfg-head{padding:17vh 6vw 0 2vw;background:var(--ink)}
   .cfg-form{padding:28px 6vw 16vh 2vw}
   .sec{padding:130px 6vw}
@@ -365,6 +374,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
         <p>Seçimlerin yüzükte anında görünür. Hazır olunca talebini WhatsApp'tan gönder; ustamız fiyat ve teslim süresiyle dönsün.</p>
       </div>
       <div class="cfg-win" id="cfgWin">
+        <div class="cfg-fb m0 s1" id="cfgFb"></div>
         <p class="cfg-tag" id="cfgTag" aria-live="polite">Sarı altın · 2 mm · Parlak · Tek taş</p>
       </div>
       <form class="cfg-form" id="cfgForm" onsubmit="return false" novalidate>
@@ -553,12 +563,55 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   fitBrand();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { fitBrand(); layout(); });
 
+  /* ---------- Çizim (yalnız 3B açılamayan cihazda yapılandırıcı önizlemesi) ---------- */
+  function ringSVG(id) {
+    var i, xs = [], tx = [], lx = [], N = 8;
+    for (i = 0; i <= N; i++) xs.push(132 + 136 * (0.5 - 0.5 * Math.cos(Math.PI * i / N)));
+    for (i = 0; i <= 4; i++) tx.push(170 + 60 * (0.5 - 0.5 * Math.cos(Math.PI * i / 4)));
+    for (i = 0; i <= 4; i++) lx.push(200 + (xs[2 * i] - 200) * 0.42);
+    var yG = 128, yB = 131, yT = 100, yL = 160, yC = 190;
+    var pal = ['#f4f7fa', '#9fadb9', '#323a42', '#dfe7ee', '#5f6b77', '#ffffff', '#1f252b', '#c3ced7', '#ffe2b8', '#aad6ff'];
+    var f = '';
+    var pt = function (x, y) { return x.toFixed(1) + ',' + y; };
+    var tri = function (a, b, c, col) { f += '<path d="M' + a + 'L' + b + 'L' + c + 'Z" fill="' + col + '"/>'; };
+    for (i = 0; i < 8; i++) tri(pt(xs[i], yG), pt(xs[i + 1], yG), pt(tx[Math.floor((i + 1) / 2)], yT), pal[(i * 3) % 8]);
+    for (i = 0; i < 4; i++) tri(pt(tx[i], yT), pt(tx[i + 1], yT), pt(xs[2 * i + 1], yG), pal[(i * 5 + 1) % 8]);
+    for (i = 0; i < 8; i++) tri(pt(xs[i], yB), pt(xs[i + 1], yB), pt(lx[Math.floor((i + 1) / 2)], yL), pal[(i * 3 + 2) % 10]);
+    for (i = 0; i < 4; i++) tri(pt(lx[i], yL), pt(lx[i + 1], yL), pt(xs[2 * i + 1], yB), pal[(i * 7 + 4) % 8]);
+    for (i = 0; i < 4; i++) tri(pt(lx[i], yL), pt(lx[i + 1], yL), pt(200, yC), pal[(i * 3 + 5) % 10]);
+    var star = function (x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r * 1.6 + '" fill="url(#' + id + 'g)"/><path d="M' + x + ',' + (y - r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'Q' + x + ',' + y + ' ' + x + ',' + (y + r) + 'Q' + x + ',' + y + ' ' + (x - r) + ',' + y + 'Q' + x + ',' + y + ' ' + x + ',' + (y - r) + 'Z" fill="#fff"/>'; };
+    var row = '';
+    for (i = -4; i <= 4; i++) { var t = i * 0.15; row += '<circle cx="' + (200 + 126 * Math.sin(t)).toFixed(1) + '" cy="' + (292 - 128 * Math.cos(t) + 2).toFixed(1) + '" r="7.5" fill="url(#' + id + 'd)" stroke="var(--g3)" stroke-width="1.5"/>'; }
+    return '<svg viewBox="0 0 400 440" aria-hidden="true"><defs>' +
+      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset=".32" style="stop-color:var(--g2)"/><stop offset=".6" style="stop-color:var(--g3)"/><stop offset=".84" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g1)"/></linearGradient>' +
+      '<linearGradient id="' + id + 'w" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g3)"/></linearGradient>' +
+      '<radialGradient id="' + id + 's"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + id + 'g"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + id + 'd" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#b9c4cd"/><stop offset="1" stop-color="#3a434c"/></radialGradient>' +
+      '</defs>' +
+      '<ellipse cx="200" cy="426" rx="140" ry="12" fill="url(#' + id + 's)"/>' +
+      '<path fill-rule="evenodd" fill="url(#' + id + 'w)" d="M98,286a102,104 0 1,0 204,0a102,104 0 1,0 -204,0Z M100,274a100,98 0 1,0 200,0a100,98 0 1,0 -200,0Z"/>' +
+      '<g class="dia"><path d="M182,176 160,128M218,176 240,128M193,178 186,128M207,178 214,128" stroke="url(#' + id + 'b)" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="200" cy="168" rx="26" ry="5" fill="none" stroke="url(#' + id + 'b)" stroke-width="4"/>' +
+      '<g stroke="rgba(255,255,255,.28)" stroke-width=".6">' + f + '</g>' +
+      '<rect x="132" y="127.5" width="136" height="3.5" fill="#b6c0c8"/><ellipse cx="200" cy="100" rx="30" ry="3" fill="#eef3f7"/>' +
+      '<path d="M160,128 156,120M240,128 244,120M186,128 184,104M214,128 216,104" stroke="url(#' + id + 'b)" stroke-width="5" stroke-linecap="round"/>' +
+      star(168, 106, 11) + star(236, 114, 8) + star(152, 132, 14) + star(204, 150, 7) + '</g>' +
+      '<path fill-rule="evenodd" fill="url(#' + id + 'b)" d="M74,292a126,128 0 1,0 252,0a126,128 0 1,0 -252,0Z M98,286a102,104 0 1,0 204,0a102,104 0 1,0 -204,0Z"/>' +
+      '<g class="row">' + row + '</g>' +
+      '<path class="hl" d="M84,262A122,124 0 0 1 168,170" stroke="#fff" stroke-opacity=".6" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
+      '<path class="hl" d="M126,396A116,104 0 0 0 292,372" stroke="#fff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path class="hl" d="M300,236A100,100 0 0 0 262,196" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+  $('#cfgFb').innerHTML = ringSVG('pb');
+
   /* ---------- Alyans yapılandırıcı ---------- */
   var MET = ['Sarı altın', 'Beyaz altın', 'Rose altın'], FIN = ['Parlak', 'Mat'], STN = ['Taşsız', 'Tek taş', 'Sıra taş'];
   var CFG = { metal: 0, width: 2, fin: 0, stone: 1, text: '', size: '', pair: false, name: '', rev: 0 };
   var fS = $('#fS');
   for (var n = 6; n <= 28; n++) { var o = D.createElement('option'); o.value = String(n); o.textContent = n + ' numara'; fS.appendChild(o); }
-  var form = $('#cfgForm'), fW = $('#fW'), fT = $('#fT'), fN = $('#fN'), fP = $('#fP');
+  var form = $('#cfgForm'), fW = $('#fW'), fT = $('#fT'), fN = $('#fN'), fP = $('#fP'), fb = $('#cfgFb');
   function readCfg() {
     var g = function (nm) { var c = form.querySelector('input[name="' + nm + '"]:checked'); return c ? +c.value : 0; };
     CFG.metal = g('metal'); CFG.fin = g('fin'); CFG.stone = g('stone');
@@ -568,6 +621,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     fW.style.setProperty('--p', ((CFG.width - 2) / 6 * 100) + '%');
     $('#oT').textContent = Array.from(fT.value).length + ' / 22';
     $('#cfgTag').textContent = MET[CFG.metal] + ' · ' + String(CFG.width).replace('.', ',') + ' mm · ' + FIN[CFG.fin] + ' · ' + STN[CFG.stone];
+    fb.className = 'cfg-fb m' + CFG.metal + ' s' + CFG.stone + ' f' + CFG.fin;
     var size = CFG.size === '?' ? 'Bilmiyorum, mağazada ölçtürmek istiyorum' : CFG.size ? CFG.size + ' numara' : 'Belirtmedim';
     var msg = hi + 'sitenizdeki tasarım aracından alyans talebi göndermek istiyorum.\n' +
       '• Metal: ' + MET[CFG.metal] + '\n' +
@@ -638,7 +692,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   function onScroll() { wake(); if (!GL.on && !fallbackTick) { fallbackTick = true; requestAnimationFrame(function () { fallbackTick = false; ui(W.pageYOffset, false); }); } }
   W.addEventListener('scroll', onScroll, { passive: true });
   var rzT = 0;
-  W.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { layout(); if (GL.resize) GL.resize(); if (Film && Film.on) Film.boy(); ui(W.pageYOffset, GL.on); }, 120); }, { passive: true });
+  W.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { layout(); if (GL.resize) GL.resize(); ui(W.pageYOffset, GL.on); }, 120); }, { passive: true });
   W.addEventListener('load', function () { layout(); ui(W.pageYOffset, GL.on); });
 
   /* ---------- Ortaya çıkış ---------- */
@@ -668,27 +722,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   var activeAt = 0;
   function wake() { activeAt = performance.now(); if (GL.wake) GL.wake(); }
   var cv = $('#gl');
-  /* 3B yoksa, çok ağır kalıyorsa ya da geç iniyorsa yüzük yolculuğuna önceden çekilmiş kareleriyle devam eder */
-  var Film = null;
-  function fallback(kesin) {
-    H.classList.add('nogl'); H.classList.remove('gl'); cv.style.display = 'none';
-    if (!Film) Film = filmKur();
-    GL.on = !!Film;
-    if (Film) Film.ac(kesin !== false);
-  }
-  function ac3b() { H.classList.remove('nogl'); cv.style.display = ''; GL.on = true; }
-  /* ?durum: bu cihazda hangi görüntünün çalıştığını yazar (sorun bildirirken ekran görüntüsü için) */
-  function durum() {
-    var k = D.createElement('pre'), n = 0, t0 = performance.now(), fz = 0, ef = -1;
-    k.style.cssText = 'position:fixed;left:8px;top:70px;z-index:9999;margin:0;padding:10px 12px;background:#000d;color:#fff;font:12px/1.5 monospace;border-radius:8px;max-width:calc(100vw - 16px);white-space:pre-wrap;word-break:break-word;pointer-events:none';
-    D.body.appendChild(k);
-    (function w() {
-      var s = performance.now(), b3 = H.classList.contains('gl') && GL.bilgi ? GL.bilgi() : null, fb = !b3 && Film && Film.bilgi ? Film.bilgi() : null, es = b3 ? b3.kare : fb ? fb.sira : ef; n++; if (es !== ef) { ef = es; fz++; }
-      if (s - t0 > 1000) { k.textContent = 'görüntü: ' + (H.classList.contains('gl') ? '3B' : 'film ' + (fb ? (fb.video === true ? (fb.hafif ? 'hafif' : 'akıcı') : fb.video === false ? 'eski' : '…') : '')) + '\nekran kartı: ' + (gpuAd || 'yok') + '\ntazeleme: ' + Math.round(n * 1000 / (s - t0)) + (b3 ? '  yüzük: ' + Math.round(fz * 1000 / (s - t0)) + '  kart: ' + b3.kart.toFixed(1) + ' ms  basamak: ' + b3.basamak + '  ölçek: ' + b3.dpr.toFixed(2) : '') + (fb ? '  yüzük: ' + Math.round(fz * 1000 / (s - t0)) + '  duruş: ' + fb.sec + '  ölçek: ' + fb.olcek.toFixed(2) + '\ninen: ' + fb.inen : '') + '\nhareket azaltma: ' + (RM ? 'açık' : 'kapalı') + '\n' + navigator.userAgent; n = fz = 0; t0 = s; }
-      requestAnimationFrame(w);
-    })();
-  }
-  function filmBitti() { if (Film && Film.on) Film.kapat(); }
+  function fallback() { H.classList.add('nogl'); H.classList.remove('gl'); GL.on = false; cv.style.display = 'none'; ui(W.pageYOffset, false); }
 
   readCfg();
   layout();
@@ -697,477 +731,27 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var coarse = W.matchMedia && W.matchMedia('(pointer: coarse)').matches;
   var mobile = coarse || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-  /* ---- sahne durumları: 3B sahne de yedek film de bu yolu izler ---- */
-  var KEYS = ['cx', 'cy', 'sz', 'rx', 'rz', 'ry', 'f', 'sp', 'sh', 'spot'];
-  function S(cx, cy, sz, rx, rz, ry, f, sp, sh, spot) { return { cx: cx, cy: cy, sz: sz, rx: rx, rz: rz, ry: ry, f: f, sp: sp, sh: sh, spot: spot }; }
-  var KD = [S(.70, .50, .58, .30, -.12, 0, 0, .32, 1, 1), S(.64, .50, 1.9, .66, .02, .5, 1, .1, 0, .8), S(.275, .50, .70, -.08, .45, 1.4, .12, .18, .5, 1), S(.68, .50, .74, 1.12, .12, 2.2, 0, .16, .35, 1), S(.66, .42, .48, .32, -.06, 3.1, 0, .28, 1, 1)];
-  var KM = [S(.5, .285, .62, .30, -.12, 0, 0, .32, 1, 1), S(.5, .33, 2.2, .66, .02, .5, 1, .1, 0, .8), S(.52, .33, .84, -.08, .45, 1.4, .12, .18, .5, 1), S(.5, .33, .80, 1.12, .12, 2.2, 0, .16, .35, 1), S(.5, .44, .62, .32, -.06, 3.1, 0, .28, 1, 1)];
-  var CF = S(0, 0, 0, .5, -.16, 3.1, 0, .22, .7, 1);
-  var cur = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), tgt = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), first = true;
-  var mCur = 0, turn = 0, dragV = 0, mx = 0, my = 0;
-  var smooth = function (t) { return t * t * (3 - 2 * t); };
-  var cl = function (v, a, b) { return v < a ? a : v > b ? b : v; };
-
-  /* ekranın tazeleme hızını izler (60, 75, 120, 144 Hz …), geçen süreyi tam tazeleme sayısına oturtur: hareket her karede eşit adım atar */
-  function saatKur() {
-    var per = 1 / 60, son = 0;
-    return { sifir: function () { son = 0; }, bak: function (now) {
-      var gd = son ? (now - son) / 1000 : per, n; son = now;
-      if (gd > .003 && gd < .03) per += (gd - per) * .06;
-      n = Math.max(1, Math.round(gd / per));
-      return { ham: gd, n: n, per: per, dt: Math.min(.05, Math.abs(gd - n * per) < per * .3 ? n * per : gd) };
-    } };
-  }
-  function sample(y) {
-    var K = L.land ? KD : KM, sp = storyPos(y), i = Math.min(4, Math.floor(sp)), t = sp - i, A, B, j;
-    A = K[Math.min(i, 4)]; B = K[Math.min(i + 1, 4)];
-    if (i >= 4) { A = K[4]; B = K[4]; t = 0; }
-    t = smooth(cl(t, 0, 1));
-    for (j = 0; j < KEYS.length; j++) tgt[KEYS[j]] = A[KEYS[j]] + (B[KEYS[j]] - A[KEYS[j]]) * t;
-  }
-  /* y konumunda yüzüğün duracağı yer (tgt); dönen değer: tasarım penceresine bağlanma oranı */
-  function hedef(y, CW, CH) {
-    var i;
-    sample(y);
-    var mn = Math.min(CW, L.vh || CH);
-    tgt.cx *= CW; tgt.cy *= (L.vh || CH); var kisa = !L.land && (L.vh || CH) <= 680;
-    if (kisa) tgt.cy -= .045 * (L.vh || CH) * cl(1 - storyPos(y), 0, 1);
-    if (L.land && CH <= 520) tgt.cx += .2 * CW * cl(storyPos(y) - 3, 0, 1);
-    tgt.sz *= (L.land ? mn : Math.min(mn, .56 * (L.vh || CH))) * (kisa ? .806 : 1);   /* geniş dik ekranda (tablet) yüzük başlığa binmesin */
-    /* yapılandırıcı: yüzük pencereye bağlanır */
-    var kk = cl(((L.vh || CH) - (L.cfgT - y)) / ((L.vh || CH) * 0.85), 0, 1); kk = smooth(kk);
-    if (kk > 0) {
-      var rc = cfgWin.getBoundingClientRect();
-      var ax = rc.left + rc.width / 2, ay = rc.top + rc.height * 0.52, as = Math.min(rc.width * 0.56, rc.height * 0.44);
-      tgt.cx += (ax - tgt.cx) * kk; tgt.cy += (ay - tgt.cy) * kk; tgt.sz += (as - tgt.sz) * kk;
-      for (i = 3; i < KEYS.length; i++) { var kn = KEYS[i]; tgt[kn] += (CF[kn] - tgt[kn]) * kk; }
-    }
-    return kk;
-  }
-  /* ---- etkileşim: sürükleyerek çevirme (pasif dinleyiciler, kaydırma serbest) ---- */
-  var dragging = false, lx = 0, lt = 0;
-  hero.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; dragging = true; lx = e.clientX; lt = performance.now(); dragV = 0; wake(); }, { passive: true });
-  W.addEventListener('pointermove', function (e) {
-    if (!coarse && !RM) { mx = e.clientX / L.vw * 2 - 1; my = e.clientY / L.vh * 2 - 1; }
-    if (!dragging) return;
-    var now = performance.now(), dx = e.clientX - lx, dtt = Math.max(8, now - lt);
-    turn += dx * 0.0085; dragV = dx * 0.0085 / (dtt / 1000); lx = e.clientX; lt = now; wake();
-  }, { passive: true });
-  var endDrag = function () { dragging = false; };
-  W.addEventListener('pointerup', endDrag, { passive: true });
-  W.addEventListener('pointercancel', endDrag, { passive: true });
-
-  /* =====================================================================
-     YEDEK FİLM — 3B açılamayan cihazda aynı yüzüğün önceden çekilmiş kareleri (araclar/kuyumcu/film.js)
-     Her eğim yarım turluk bir döngüdür (384 kare, saniyede 60). Yol üstünde 14 eğim var: aradaki açıya en yakını
-     resim döndürülüp azıcık bükülerek gidilir, fark hep çok küçük olduğu için yüzüğün şekli bozulmaz.
-     Kareler VP9 ile sıkıştırılmıştır ve tarayıcının kendi çözücüsüyle (WebCodecs) açılır; o yoksa 96 resimlik eski döngüler oynar.
-     ===================================================================== */
-  var FV = 3, FN = 384;
-  /* rx eğim, rz yatış, f odak (çekildiği duruş); k: karenin sol, üst, kenarı (yüzük çapı cinsinden); m metal. film.js'teki VSET ile aynı */
-  var VK = {
-    a: { rx: .30, rz: -.12, f: 0, m: 0 }, b: { rx: .66, rz: .02, f: 1, m: 0, k: [-.69, -.35, 1.38] }, c: { rx: -.08, rz: .45, f: .12, m: 0, k: [-.66, -.64, 1.32] }, d: { rx: 1.12, rz: .12, f: 0, m: 0 },
-    e: { rx: .32, rz: -.06, f: 0, m: 1 }, f: { rx: .32, rz: -.06, f: 0, m: 2 }, p: { rx: .5, rz: -.16, f: 0, m: 1 }, r: { rx: .5, rz: -.16, f: 0, m: 2 },
-    g: { rx: .045, rz: .35, f: 0, m: 0 }, h: { rx: .172, rz: .2, f: 0, m: 0 }, i: { rx: .42, rz: 0, f: 0, m: 0 }, j: { rx: .54, rz: 0, f: 0, m: 0 },
-    k: { rx: .66, rz: .2, f: 0, m: 0 }, l: { rx: .775, rz: .2, f: 0, m: 0 }, m: { rx: .89, rz: .18, f: 0, m: 0 }, n: { rx: 1.005, rz: .15, f: 0, m: 0 }
-  };
-  /* eski tarayıcı için (film.js'teki SET) */
-  var FK = { a: VK.a, b: VK.b, c: VK.c, d: VK.d, e: VK.e, f: VK.f };
-  function filmKur() {
-    var c = D.createElement('canvas'), g = c.getContext && c.getContext('2d', { alpha: false });
-    if (!g) return null;
-    c.id = 'film'; c.setAttribute('aria-hidden', 'true');
-    var pst = $('#poster'); pst.parentNode.insertBefore(c, pst.nextSibling);
-    var ara = D.createElement('canvas'), ag = ara.getContext('2d', { alpha: false });
-    var CW = 1, CH = 1, px = 1, raf = 0, gorunur = true, indir = false, zorla = true, boyandi = true, son = {}, soner = 0, olcek = 1, pn = 0, ps = 0;
-    var sec = 'a', onceki = '', gec = 1, salin = 0, pi = Math.PI;
-    var F = { on: false };
-
-    /* ışık halkası ve gölge: açılış görüntüsündeki geçişle aynı */
-    var isik = D.createElement('canvas'); isik.width = isik.height = 768;
-    (function () {
-      var q = isik.getContext('2d'), im = q.createImageData(768, 768), v = im.data, T = new Float32Array(3 * 400), n, t, k = 0, x, y, r, e, u;
-      var ST = [[0, 62, 52, 42], [.2, 59, 50, 40], [.4, 53, 45, 36], [.6, 44, 38, 30], [.8, 36, 30, 25], [1, 28, 24, 20], [1.25, 22, 19, 16], [1.5, 18, 16, 13], [1.9, 15, 13, 11], [2.4, 13, 11, 10], [3.2, 11, 10, 9], [9, 11, 10, 9]];
-      for (n = 0; n < 400; n++) { t = n / 384 * 3.2; while (ST[k + 1][0] < t) k++; u = (t - ST[k][0]) / (ST[k + 1][0] - ST[k][0]); for (e = 0; e < 3; e++) T[3 * n + e] = ST[k][e + 1] + (ST[k + 1][e + 1] - ST[k][e + 1]) * u; }
-      for (y = 0, n = 0; y < 768; y++) for (x = 0; x < 768; x++, n += 4) { r = Math.min(384, Math.sqrt((x - 383.5) * (x - 383.5) + (y - 383.5) * (y - 383.5))) | 0; u = Math.random(); v[n] = T[3 * r] + u; v[n + 1] = T[3 * r + 1] + u; v[n + 2] = T[3 * r + 2] + u; v[n + 3] = 255; }
-      q.putImageData(im, 0, 0);
-    })();
-    var golge = D.createElement('canvas'); golge.width = golge.height = 64;
-    (function () { var q = golge.getContext('2d'), r = q.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(5,4,4,.6)'); r.addColorStop(1, 'rgba(5,4,4,0)'); q.fillStyle = r; q.fillRect(0, 0, 64, 64); })();
-
-    /* ---- kareler ---- */
-    var Z = {};   /* duruş adı → { kare: [Blob] ya da v: video, bm: {sıra: resim}, son: resim } */
-    var VP = { codec: 'vp09.00.50.08', optimizeForLatency: true, hardwareAcceleration: 'prefer-software', colorSpace: { primaries: 'bt709', transfer: 'iec61966-2-1', matrix: 'bt709', fullRange: false } };
-    var video = null, yon = 1, hafif = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2 || !!(navigator.connection && navigator.connection.saveData);   /* hafif: zayıf cihazda küçük kareli kopya (film/h) */
-       /* video: null soruluyor, true WebCodecs var, false eski döngüler */
-    function eski() {
-      if (video === false) return;
-      video = false; FN = 96; sec = 'a'; onceki = aday = ''; gec = 1; yon = 1;
-      for (var q in Z) if (Z[q].v || q !== 'a' && q[0] !== 't') { birak(Z[q]); delete Z[q]; }
-      if (!Z.a) ilkResim(); sira();
-    }
-    if (W.VideoDecoder && W.EncodedVideoChunk) {
-      var sor = function (son2) {
-        try { VideoDecoder.isConfigSupported(VP).then(function (r) { if (r && r.supported) { video = true; sira(); } else throw 0; }).catch(function () { if (son2) eski(); else { VP.hardwareAcceleration = 'no-preference'; sor(true); } }); } catch (e) { setTimeout(eski, 0); }
-      };
-      sor();
-    } else setTimeout(eski, 0);
-    function kapa(b) { if (b && b.close) b.close(); }
-    /* duruş bırakılınca kareleri ve çözücüsü kapanır, son karesi kalmaz */
-    function birak(z) {
-      if (!z || !z.v) return;
-      if (z.dec) { try { z.dec.close(); } catch (e) {} z.dec = null; }
-      if (z.yv) { z.v = z.yv; z.yv = null; }
-      for (var i in z.bm) kapa(z.bm[i]); z.bm = {}; z.son = null; z.ni = -1; z.sira = -1;
-    }
-    function mod(a) { return ((a % FN) + FN) % FN; }
-    /* dönüş yönünde 8 kare önden çözülür; geri çevirirken anahtar kare aralığı (G) tümden açılır. Geciken kare, eldekinden yeniyse yine gösterilir */
-    function onde(k, i) { return yon > 0 ? mod(k - i) : mod(i - k); }
-    function cozucu(z) {
-      var dec = z.dec = new VideoDecoder({
-        output: function (f) {
-          var k = f.timestamp, u = onde(k, z.su), g = FN - u;
-          if (z.dec !== dec) { f.close(); return; }
-          if (z.bm[k] && z.bm[k] !== z.son) kapa(z.bm[k]);
-          if (u <= (yon > 0 ? 9 : 2) + z.v.G * (yon > 0 ? 1 : 2)) { if (z.bm[k] === z.son && z.son) { f.close(); return; } z.bm[k] = f; if (u < 2) zorla = true; }
-          else if (z.sira >= 0 && g < 48 && g < FN - onde(z.sira, z.su)) { z.bm[k] = f; goster(z, k); zorla = true; }
-          else f.close();
-        },
-        error: function () { if (z.dec === dec) eski(); }
-      });
-      dec.configure(VP); z.ni = -1; z.geri = 0;
-    }
-    function uzak(a, b) { return Math.min(mod(a - b), mod(b - a)); }
-    function goster(z, k) { var e = z.son; if (e === z.bm[k]) return; z.son = z.bm[k]; if (z.sira >= 0 && z.bm[z.sira] === e) delete z.bm[z.sira]; if (e && e.timestamp !== undefined) kapa(e); z.sira = k; }
-    function basa(z, k) { if (z.ni >= 0) { z.dec.reset(); z.dec.configure(VP); } z.ni = k; }
-    function ver(z, k) { z.dec.decode(new EncodedVideoChunk({ type: k % z.v.G ? 'delta' : 'key', timestamp: k, data: z.v.ch[k] })); }
-    function besle(z, i) {
-      if (z.yv && (z.ni < 0 || yon > 0 && !z.geri && z.ni % z.yv.G === 0)) { z.v = z.yv; z.yv = null; }
-      var G = z.v.G, g = Math.floor(i / G) * G, a, n, k;
-      z.su = i;
-      try {
-        if (!z.dec) cozucu(z);
-        if (yon > 0) {
-          a = z.ni < 0 ? -1 : mod(z.ni - i);
-          if (a < 0 || z.geri || (a > 9 + G && FN - a > G) || z.dec.decodeQueueSize > 40) {
-            /* ekranda olmayan duruş sıradaki anahtar kareden başlar: baştan çözüp yetişmeye çalışmaz, dönüş oraya gelince hazırdır */
-            basa(z, z.sira < 0 && i - g > 5 ? mod(g + G) : g); z.geri = 0; a = mod(z.ni - i);
-          }
-          if (a <= 8 || a > 9 + G) for (n = 0; n < 2 * G + 9 && mod(z.ni - i) !== 8 && !(z.yv && z.ni % z.yv.G === 0); n++) { ver(z, z.ni); z.ni = (z.ni + 1) % FN; }
-        } else {
-          if (!z.geri) { if (z.dec.decodeQueueSize > 4) basa(z, g); z.ni = g; z.geri = 1; z.gb = []; }
-          /* önce şimdiki kareye kadarki parça, sıra boşsa bir önceki parça; çözücü yetişmiyorsa yeni iş verilmez, gelen en yakın kare gösterilir */
-          [g, mod(g - G)].forEach(function (g0, s2) {
-            if (z.gb.indexOf(g0) >= 0 || z.dec.decodeQueueSize > (s2 ? 3 : G)) return;
-            z.gb.push(g0); if (z.gb.length > 3) z.gb.shift();
-            for (var q = g0, en = s2 ? g0 + G - 1 : i; q <= en; q++) ver(z, q);
-          });
-        }
-      } catch (e) { eski(); return; }
-      for (k in z.bm) if (z.bm[k] !== z.son && onde(+k, i) > (yon > 0 ? 9 + G : 2 + 2 * G)) { kapa(z.bm[k]); delete z.bm[k]; }
-    }
-
-    function coz(blob, cb) {
-      if (W.createImageBitmap) { createImageBitmap(blob).then(cb, function () { cb(null); }); return; }
-      var u = URL.createObjectURL(blob), im = new Image();
-      im.onload = function () { cb(im); URL.revokeObjectURL(u); }; im.onerror = function () { cb(null); }; im.src = u;
-    }
-    function bosalt(z, tut) { if (z.v) { birak(z); return; } for (var i in z.bm) if (z.bm[i] !== tut && z.bm[i] !== z.son) { kapa(z.bm[i]); delete z.bm[i]; } }
-    function iste(z, i) {
-      if (z.bm[i] || z.is[i] || z.n > 1) return;
-      z.is[i] = 1; z.n++;
-      coz(z.kare[i], function (b) {
-        delete z.is[i]; z.n--; if (!b) return;
-        var ks = Object.keys(z.bm), en = -1, k = '';
-        if (ks.length > 5) {   /* şimdiki kareye en uzak olan bırakılır */
-          ks.forEach(function (j) { var u = Math.abs(j - z.su); u = Math.min(u, FN - u); if (u > en && z.bm[j] !== z.son) { en = u; k = j; } });
-          if (k !== '') { kapa(z.bm[k]); delete z.bm[k]; }
-        }
-        z.bm[i] = b; if (!z.son) z.son = b; zorla = true;
-      });
-    }
-    function resim(ad, i) {
-      var z = Z[ad];
-      if (z.v) {
-        besle(z, i); if (!z.v) return z.son;
-        /* tam kare henüz yoksa eldekilerin en yakını */
-        var en = z.sira < 0 ? 12 : uzak(z.sira, i), yk = -1, k, u;
-        if (z.bm[i]) yk = i; else for (k in z.bm) { u = uzak(+k, i); if (u < en) { en = u; yk = +k; } }
-        if (yk >= 0) goster(z, yk);
-        return z.son;
-      }
-      if (!z.kare) return z.son;
-      if (z.kare.length < 2) i = 0;
-      z.su = i;
-      if (z.bm[i]) { if (z.son !== z.bm[i]) { var e = z.son; z.son = z.bm[i]; z.sira = i; if (e && e.close && !Object.keys(z.bm).some(function (j) { return z.bm[j] === e; })) e.close(); } }
-      iste(z, i); if (z.kare.length > 1) iste(z, (i + (yon < 0 ? FN - 1 : 1)) % FN);
-      return z.son;
-    }
-    function al(ad, yol, cb) {
-      if (Z[ad] && (Z[ad].kare || Z[ad].v || Z[ad].yolda)) return;
-      var z = Z[ad] || (Z[ad] = { bm: {}, is: {}, n: 0, son: null, su: 0, sira: -1, ni: -1, dene: 0 }); z.yolda = 1;
-      fetch(yol + '?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { z.yolda = 0; cb(z, b); sira(); })
-        .catch(function () { if (z.dene++ < 3) setTimeout(function () { z.yolda = 0; al(ad, yol, cb); }, 2500 * z.dene); });
-    }
-    function ac(b) {
-      var v = new DataView(b), n = v.getUint32(0, true), p = 12 + 12 * n, ch = [], i, l;
-      for (i = 0; i < n; i++) { l = v.getUint32(12 + 4 * i, true); ch.push(new Uint8Array(b, p, l)); p += l; }
-      return { n: n, G: v.getUint32(4, true), boy: v.getUint32(8, true), ch: ch, ku: new Uint16Array(b, 12 + 4 * n, 4 * n) };   /* ku: her karede yüzüğün kapladığı kutu (x0, y0, x1, y1) */
-    }
-    /* çizim yetişmiyorsa inmiş döngüler de sırayla hafif kopyayla değişir; oynayan duruş sıradaki anahtar karede, hiç duraksamadan */
-    function hafifle() {
-      hafif = true;
-      var L2 = Object.keys(Z).filter(function (q) { return Z[q].v && !Z[q].hf; }).sort(function (x) { return x === sec ? -1 : 1; });
-      (function bir() {
-        var q = L2.shift(), z = Z[q]; if (!q || !video) return; if (!z || !z.v) { bir(); return; }
-        fetch('/media/kuyumcu/film/h/' + q + '.bin?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
-          if (!video || Z[q] !== z) return; var v = ac(b); z.hf = 1; if (z.dec) z.yv = v; else z.v = v; bir();
-        }).catch(function () {});
-      })();
-    }
-    function dongu(ad) {
-      if (video) { al(ad, '/media/kuyumcu/film/' + (hafif ? 'h/' : 'v/') + ad + '.bin', function (z, b) { if (video) z.v = ac(b); /* açılış görüntüsü ilk kare açılana dek kalır */ }); return; }
-      al(ad, '/media/kuyumcu/film/' + ad + '.bin', function (z, b) {
-        var v = new DataView(b), n = v.getUint32(0, true), p = 4 + 4 * n, L2 = [], i, l;
-        for (i = 0; i < n; i++) { l = v.getUint32(4 + 4 * i, true); L2.push(new Blob([new Uint8Array(b, p, l)], { type: 'image/webp' })); p += l; }
-        z.kare = L2; iste(z, 0);
-      });
-    }
-    function tasarim(ad) { al(ad, '/media/kuyumcu/film/t/' + ad.slice(1) + '.webp', function (z, b) { z.kare = [new Blob([b], { type: 'image/webp' })]; iste(z, 0); }); }
-    /* iniş sırası: önce açılış ve yakın plan, kaydırma başlayınca kalanlar; yaklaşılan duruş öne geçer */
-    var YOL = [['b', 'j', 'i'], ['c', 'h', 'g'], ['d', 'm', 'k', 'n', 'l'], ['e', 'f'], ['j', 'p', 'r']];   /* her bölümün sonraki bölüme giderken geçtiği eğimler */
-    function sira() {
-      if (!indir || video === null) return;
-      var sp = storyPos(W.pageYOffset || 0), az = navigator.connection && navigator.connection.saveData, L2 = ['a'], yolda = 0, b = Math.min(4, Math.floor(sp + .15)), i, q;
-      for (q in Z) if (Z[q].yolda && q[0] !== 't') yolda++;
-      if (b > 3) L2 = L2.concat(YOL[3], YOL[4]);
-      for (i = 0; i < 5; i++) L2 = L2.concat(YOL[(b + i) % 5]);
-      if (b) L2 = L2.concat(YOL[b - 1]);
-      for (i = 0; i < L2.length && yolda < 2; i++) {
-        q = L2[i]; if (!video && !FK[q] || Z[q] && (Z[q].kare || Z[q].v || Z[q].yolda)) continue;
-        if (sp < .02 && i > 3 || az && !/[abcd]/.test(q)) continue;
-        if (i && !(Z.a && (Z.a.kare || Z.a.v))) return;   /* önce açılış döngüsü */
-        dongu(q); yolda++;
-      }
-    }
-    /* ilk kare: açılış görüntüsü; döngü inene dek onunla yürür */
-    function ilkResim() {
-      var im = $('#pr img'), z = Z.a = { bm: {}, is: {}, n: 0, son: null, su: 0, sira: -1, ni: -1, dene: 0 };
-      var hazir = function () { if (!z.son && im.naturalWidth) { z.son = im; zorla = true; } };
-      if (im.complete) hazir(); else im.addEventListener('load', hazir);
-    }
-    ilkResim();
-
-    /* ---- hangi duruş ---- */
-    function var_(ad) { return Z[ad] && Z[ad].son; }
-    function doner(ad) { return Z[ad] && (Z[ad].v || Z[ad].kare && Z[ad].kare.length > 1); }
-    /* geçilecek duruşun şimdiki açısı hazır mı: değilse çözülür, o ana dek eldeki duruş sürer */
-    function hazir(ad, i) {
-      var z = Z[ad]; if (!z.v) return !!z.son;
-      besle(z, i); if (!z.v) return false;
-      if (z.bm[i]) goster(z, i);
-      return z.sira >= 0 && uzak(z.sira, i) < 3;
-    }
-    function inmis(ad) { return Z[ad] && (Z[ad].v || Z[ad].son); }
-    function secim(kk, e) {
-      var K = video ? VK : FK, m = Math.round(mCur), en = 9, k = '', ad, u;
-      if (kk > .5) {
-        var ozel = CFG.width !== 2 || CFG.stone !== 1 || CFG.fin !== 0, t = 't' + CFG.metal + CFG.stone + CFG.fin + '-' + Math.round(CFG.width * 2);
-        if (ozel) { if (indir) tasarim(t); if (var_(t)) { if (Z[t].kare && !Z[t].bm[0]) iste(Z[t], 0); return t; } if (sec[0] === 't') return sec; }
-        m = CFG.metal;
-      }
-      if (m && !inmis(['a', 'e', 'f'][m]) && !inmis(['a', 'p', 'r'][m])) { if (indir && video !== null) dongu(['a', 'e', 'f'][m]); m = 0; }
-      for (ad in K) {
-        if (K[ad].m !== m || !inmis(ad)) continue;
-        u = Math.abs(e - kn(ad).e) - (ad === sec ? .014 : 0);
-        if (video && ad === 'b') u += cur.f < .35 ? .2 : -.02;   /* yakın planda en net çekim öne geçer */
-        if (u < en) { en = u; k = ad; }
-      }
-      /* hazırlanan duruş, eldekinden iyi olduğu sürece yarıda bırakılmaz */
-      if (aday && aday !== sec && K[aday] && K[sec] && K[aday].m === m && K[sec].m === m && k !== sec && Math.abs(e - kn(aday).e) < Math.abs(e - kn(sec).e) - .02) return aday;
-      return k || 'a';
-    }
-    var TK = { rx: .5, rz: -.16, f: 0 };
-    /* Her duruş = ekranda döndürme (b) · öne eğim (e) · kendi ekseninde dönüş (w kadar kaymış). Yatış farkı resmi döndürüp
-       dönüş karesini kaydırarak kusursuz karşılanır; geriye yalnız küçük eğim farkı kalır, o da halka düzleminde bükülür */
-    function kanon(o) {
-      var s1 = Math.sin(o.rz), c1 = Math.cos(o.rz), s2 = Math.sin(o.rx), c2 = Math.cos(o.rx), b = Math.atan2(s1, c1 * c2);
-      return { b: b, e: Math.asin(c1 * s2), w: Math.atan2(-Math.sin(b) * s2, Math.cos(b) * c1 + Math.sin(b) * s1 * c2) };
-    }
-    function kn(ad) { var K = VK[ad] || TK; if (!K.kn) { K.kn = kanon(K); K.kn.w = Math.round(K.kn.w / pi * 384) * pi / 384; } return K.kn; }   /* w tam kareye oturur: duruş değişince ritim bozulmaz */
-    function sira_(ad) { return mod(Math.floor((aci - kn(ad).w) / pi * FN + .1)); }   /* bu duruşta gösterilecek kare */
-    function mat(m, n) { return [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]]; }
-    function dond(a) { var c1 = Math.cos(a), s1 = Math.sin(a); return [c1, s1, -s1, c1, 0, 0]; }
-    /* dikdörtgenin m ile taşınmış hâlini saran kutu: [x0, y0, x1, y1] */
-    function sar(m, x0, y0, x1, y1) {
-      var X = [x0, x1, x0, x1], Y = [y0, y0, y1, y1], r = [1e9, 1e9, -1e9, -1e9], i, x, y;
-      for (i = 0; i < 4; i++) { x = m[0] * X[i] + m[2] * Y[i] + m[4]; y = m[1] * X[i] + m[3] * Y[i] + m[5]; r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x); r[3] = Math.max(r[3], y); }
-      return r;
-    }
-    /* duruşun şimdiki karesi: resim, karenin tuvaldeki yeri (m: kare pikseli → tuval pikseli), yüzüğün kutusu (k) ve ekranda kapladığı yer (r) */
-    function yer(ad, o) {
-      var z = Z[ad], im = resim(ad, sira_(ad)), K = VK[ad] || TK, k = K.k || [-.625, -.625, 1.25]; if (!im) return null;
-      var sz = o.sz, yk = 1.25 * (K.f - o.f) * sz / 2.36, vid = z.v && im.timestamp !== undefined, n = vid ? im.displayWidth : im.naturalWidth || im.width, h = n * 1 || 1;
-      var A = kn(ad), B = kanon(o), fi = pi * Math.max(0, z.sira) / FN + A.w, cf = Math.cos(fi), t = !vid && ad[0] === 't' ? 0 : Math.sin(fi) * cf / (cf * cf + .06), v = Math.cos(B.e) / Math.cos(A.e);
-      var m = mat([px, 0, 0, px, (o.cx - yk * Math.sin(o.rz)) * px, (o.cy - yk * Math.cos(o.rz) * Math.cos(o.rx)) * px], mat(dond(-B.b), mat([1, -t * (Math.sin(B.e) - Math.sin(A.e) * v), 0, 1 + (v - 1) * .8, 0, 0], mat(dond(A.b), [k[2] * sz / h, 0, 0, k[2] * sz / h, k[0] * sz, k[1] * sz]))));
-      var q = vid ? z.v.ku : null, i = 4 * z.sira, u = vid ? n / z.v.boy : 1, ku = !q ? [0, 0, n, n] : u === 1 ? [q[i], q[i + 1], q[i + 2], q[i + 3]] : [Math.max(4, Math.floor(q[i] * u / 4 - 1) * 4), Math.max(4, Math.floor(q[i + 1] * u / 4 - 1) * 4), Math.min(n - 4, Math.ceil(q[i + 2] * u / 4 + 1) * 4), Math.min(n - 4, Math.ceil(q[i + 3] * u / 4 + 1) * 4)];
-      return { im: im, vid: vid, n: n, m: m, k: ku, r: sar(m, ku[0], ku[1], ku[2], ku[3]) };
-    }
-    function parca(q, im, x, y, w, h, X, Y, E) {
-      var f = null; try { f = new VideoFrame(im, { visibleRect: { x: x, y: y, width: w, height: h } }); } catch (e) {}
-      if (f) { q.drawImage(f, X, Y, w * E, h * E); f.close(); } else q.drawImage(im, x, y, w, h, X, Y, w * E, h * E);
-    }
-    function ciz(q, y, kx, ky, kw, kh) {
-      if (!y) return;
-      var m = y.m, k = y.k, x0, y0, x1, y1, D2, t;
-      q.globalAlpha = 1; q.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
-      if (!y.vid) { q.drawImage(y.im, 0, 0, y.n, y.n); return; }
-      /* yalnız yüzüğün ekranda görünen parçası çizilir */
-      D2 = m[0] * m[3] - m[1] * m[2];
-      t = sar([m[3] / D2, -m[1] / D2, -m[2] / D2, m[0] / D2, (m[2] * m[5] - m[3] * m[4]) / D2, (m[1] * m[4] - m[0] * m[5]) / D2], kx, ky, kx + kw, ky + kh);
-      x0 = Math.max(k[0], Math.floor(t[0] / 4 - 1) * 4); y0 = Math.max(k[1], Math.floor(t[1] / 4 - 1) * 4); x1 = Math.min(k[2], Math.ceil(t[2] / 4 + 1) * 4); y1 = Math.min(k[3], Math.ceil(t[3] / 4 + 1) * 4);
-      if (x1 - x0 < 8 || y1 - y0 < 8) return;
-      /* siluet zemini karartır, siyah zeminli yüzük üstüne eklenir: kenarlar tertemiz */
-      q.globalCompositeOperation = 'multiply'; parca(q, y.im, x0 / 2, y.n + y0 / 2, (x1 - x0) / 2, (y1 - y0) / 2, x0, y0, 2);
-      q.globalCompositeOperation = 'lighter'; parca(q, y.im, x0, y0, x1 - x0, y1 - y0, x0, y0, 1);
-    }
-    /* bir duruşun bütün görüntüsü: zemin, ışık, gölge, yüzük */
-    function sahne(q, yr, o, kx, ky, kw, kh) {
-      q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.beginPath(); q.rect(kx, ky, kw, kh); q.clip();
-      q.globalAlpha = 1; q.globalCompositeOperation = 'source-over';
-      var R2 = Math.max(220, o.sz * .95) * 3.2 * px, mx2 = o.cx * px, my2 = (o.cy - o.sz * .08) * px;
-      if (mx2 - R2 > kx || my2 - R2 > ky || mx2 + R2 < kx + kw || my2 + R2 < ky + kh) { q.fillStyle = 'rgb(11,10,9)'; q.fillRect(kx, ky, kw, kh); }
-      q.drawImage(isik, mx2 - R2, my2 - R2, 2 * R2, 2 * R2);
-      if (o.sh > .02) { q.globalAlpha = Math.min(1, o.sh); q.drawImage(golge, (o.cx - o.sz * .9) * px, (o.cy + o.sz * .52) * px, o.sz * 1.8 * px, o.sz * .2 * px); q.globalAlpha = 1; }
-      ciz(q, yr, kx, ky, kw, kh); q.restore();
-    }
-
-    F.boy = function (yeni) {
-      var w = Math.max(1, H.clientWidth), h = Math.max(1, c.clientHeight || W.innerHeight);
-      if (!yeni && w === CW && Math.abs(h - CH) < 2 && c.width > 1) return;
-      CW = w; CH = h; px = Math.min(W.devicePixelRatio || 1, 2, Math.sqrt(2.4e6 / (CW * CH))) * olcek;
-      c.width = ara.width = Math.round(CW * px); c.height = ara.height = Math.round(CH * px); zorla = boyandi = true;
-    };
-
-    var saat = saatKur(), sonFaz = 0, geriN = 0, aday = '', gecS = .14, agir = 0, rahat = 0, artis = 0, yarim = 0, sonYer = null, tutT = 0, ileriN = 0, aci = null, sonTur = 0, p30 = 0;
-    function kare(now) {
-      raf = requestAnimationFrame(kare);
-      var t_ = saat.bak(now), gd = t_.ham, dt = t_.dt, y = W.pageYOffset || 0, i;
-      var kk = hedef(y, CW, CH), a = 1 - Math.exp(dt * -5.2), aP = a + (1 - a) * Math.pow(kk, 4);
-      if (first) { for (i = 0; i < KEYS.length; i++) cur[KEYS[i]] = tgt[KEYS[i]]; first = false; }
-      for (i = 0; i < KEYS.length; i++) cur[KEYS[i]] += (tgt[KEYS[i]] - cur[KEYS[i]]) * (i < 3 ? aP : a);
-      var p = cl((y - L.kolS) / (L.kolE - L.kolS), 0, 1), mT = y < L.kolS ? 0 : metalOf(p);
-      mT += (CFG.metal - mT) * kk; mCur += (mT - mCur) * a;
-      /* dönüş: her tazelemede tam bir yeni kare (120 Hz ve üstünde iki, üç tazelemede bir), hep eşit adımla. Kaydırma dönüşü hızlandırıp yavaşlatmaz;
-         96 karelik eski döngüde ve hareket azaltmada yarı hızla ilerler. Parmakla çevirme serbesttir */
-      var donuyor = doner(sec), ham, faz, ek = cur.ry + y * .0008 + kanon(cur).w, kac = (t_.per < .0105 ? Math.round(1 / t_.per / 60) : 1) * (video ? 1 : 2) * (RM ? 2 : 1), ad1 = pi / FN / kac, oto = t_.n * ad1;
-      if (aci === null) { aci = turn + ek; sonTur = turn; }
-      if (dragging) { if (turn !== sonTur) tutT = now; if (now - tutT < 160) oto = 0; }   /* parmaktayken kendi dönmez */
-      else { turn += dragV * dt; dragV *= Math.exp(-dt * 2.6); if (Math.abs(dragV) < .02) dragV = 0; }
-      aci += turn - sonTur + (donuyor ? oto : 0); if (!dragging && !dragV) aci = Math.round(aci / ad1) * ad1;
-      turn = sonTur = aci - ek;   /* 3B devralırsa aynı açıdan sürer */
-      ham = aci / pi; faz = sira_(sec);
-      if (ham < sonFaz - .0004) { ileriN = 0; if (++geriN > 1) yon = -1; } else if (ham > sonFaz) { geriN = 0; if (++ileriN > 2) yon = 1; } sonFaz = ham;
-      /* duruş değişimi: yeni duruşun aynı açısı hazır olunca kısa geçiş */
-      if (gec < 1) { gec = Math.min(1, gec + dt / gecS); if (gec === 1 && onceki) { bosalt(Z[onceki], null); onceki = ''; } }
-      /* varılacak eğime göre seçilir: çekim hazır olana dek yüzük oraya gelmiş olur */
-      var on = kanon({ rx: cur.rx + (tgt.rx - cur.rx) * .55, rz: cur.rz + (tgt.rz - cur.rz) * .55 }).e, yeni = secim(kk, on);
-      if (aday && aday !== yeni && aday !== sec) { bosalt(Z[aday], null); aday = ''; }
-      if (yeni !== sec && gec === 1) {
-        if (hazir(yeni, sira_(yeni))) { gecS = sec[0] === 't' && yeni[0] === 't' || VK[sec] && VK[yeni] && VK[sec].m === VK[yeni].m ? .14 : .3; onceki = sec; sec = yeni; gec = 0; aday = ''; zorla = true; } else aday = yeni;
-      }
-      /* tek görüntüyle durduğu anlarda (seçilen tasarım, kareler inerken) hafifçe salınır, hiç donmaz */
-      salin += ((donuyor ? 0 : 1) - salin) * a; if (donuyor && salin < .004) salin = 0;
-      var o = { cx: cur.cx, cy: cur.cy, sz: cur.sz, rx: cur.rx + salin * .07 * Math.sin(now * .0009), rz: cur.rz + salin * .06 * Math.sin(now * .00125), f: cur.f, sh: cur.sh, faz: faz };
-      var ilk = !son.sz, oynadi = ilk || Math.abs(o.cx - son.cx) + Math.abs(o.cy - son.cy) + Math.abs(o.sz - son.sz) > .08 || Math.abs(o.f - son.f) > .0006 || Math.abs(o.sh - son.sh) > .01;
-      if (!(oynadi || zorla || faz !== son.faz || gec < 1 || Math.abs(o.rx - son.rx) + Math.abs(o.rz - son.rz) > .0006)) { ui(y, true); return; }
-      if (yarim && (yarim = 3 - yarim) === 1 && !ilk && gec === 1) { ui(y, true); return; }   /* en zayıf cihazda iki tazelemede bir, ama eşit aralıkla */
-      /* çizim yetişmiyorsa önce hafif kopyaya geçilir, sonra çözünürlük kademeli düşer; çok geride kalınca beklenmez, iki adım birden atılır.
-         Aralıkların hepsi 33 ms ise sebep çizim değildir (pil tasarrufu ekranı 30'a indirir), netliğe dokunulmaz */
-      if (!ilk && gd < .4) { pn++; ps += gd; if (gd > .0305 && gd < .0362) p30++; if (pn > 34 || ps > .9) {
-        var yeniO = olcek, ort = ps / pn;
-        if (p30 > pn * .88) agir = 0;
-        else if (ort > Math.max(.0195, t_.per * 1.17)) { rahat = 0; if (++agir > 1 || ort > .028) {
-          agir = 0;
-          if (video && !hafif) { hafifle(); if (ort > .028) yeniO = olcek * .8; } else if (olcek > .55) yeniO = olcek * (ort > .034 ? .64 : .8); else if (ort > .027) yarim = yarim || 1;
-          yeniO = Math.max(.5, yeniO);
-        } }
-        else { agir = 0; if (ort < .0178 && ++rahat > (yarim ? 1 : 5) && (yarim || olcek < 1) && artis < 3) { rahat = 0; artis++; if (yarim) yarim = 0; else yeniO = Math.min(1, olcek / .8); } }   /* geçici bir yüktüyse hız ve netlik geri gelir */
-        if (yeniO !== olcek) { olcek = yeniO; F.boy(true); }
-        pn = ps = p30 = 0;
-      } }
-      /* yüzük yerindeyse yalnız eski ve yeni karenin kapladığı yer yeniden çizilir */
-      var y1 = yer(sec, o), y2 = gec < 1 && onceki ? yer(onceki, o) : null, r = y1 ? y1.r.slice() : [0, 0, 0, 0], kx = 0, ky = 0, kw = c.width, kh = c.height;
-      /* işlemci tıkanıp iki duruş aynı açıda kalamadıysa üst üste bindirilmez: yüzük çift görünmez */
-      if (y2 && Z[sec].v && Z[onceki].v && uzak(mod(Z[sec].sira - sira_(sec)), mod(Z[onceki].sira - sira_(onceki))) > 2) { y2 = null; }
-      var kat = function (b) { r[0] = Math.min(r[0], b[0]); r[1] = Math.min(r[1], b[1]); r[2] = Math.max(r[2], b[2]); r[3] = Math.max(r[3], b[3]); };
-      if (y2) kat(y2.r);
-      var bu = r.slice(); if (sonYer) kat(sonYer);
-      r = [Math.max(0, Math.floor(r[0]) - 3), Math.max(0, Math.floor(r[1]) - 3), Math.min(kw, Math.ceil(r[2]) + 3), Math.min(kh, Math.ceil(r[3]) + 3)];
-      if (!oynadi && !boyandi && y1) { kx = r[0]; ky = r[1]; kw = r[2] - kx; kh = r[3] - ky; }
-      sonYer = bu; boyandi = false; zorla = false; son = o;
-      if (kw > 0 && kh > 0) {
-        sahne(g, y2 || y1, o, kx, ky, kw, kh);
-        if (y2 && y1 && r[2] > r[0] && r[3] > r[1]) {
-          sahne(ag, y1, o, r[0], r[1], r[2] - r[0], r[3] - r[1]);
-          g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = smooth(gec); g.drawImage(ara, r[0], r[1], r[2] - r[0], r[3] - r[1], r[0], r[1], r[2] - r[0], r[3] - r[1]); g.globalAlpha = 1;
-        }
-      }
-      if (var_(sec) && !H.classList.contains('film')) H.classList.add('film');
-      ui(y, true);
-    }
-    function basla() { if (raf || !F.on || !gorunur || D.hidden) return; c.style.visibility = ''; saat.sifir(); zorla = boyandi = true; raf = requestAnimationFrame(kare); }
-    function dur() { cancelAnimationFrame(raf); raf = 0; }
-    F.bilgi = function () { return { video: video, sec: sec, olcek: olcek, hafif: hafif, yarim: yarim, sira: Z[sec] ? Z[sec].sira + sec : -1, inen: Object.keys(Z).filter(function (q) { return doner(q); }).join('') }; };
-    F.ac = function (indirsin) {
-      indir = indir || indirsin; sira();
-      if (F.on) return;
-      clearTimeout(soner); c.style.opacity = c.style.transition = '';
-      F.on = true; c.style.display = 'block'; F.boy(); c.style.display = ''; basla();
-    };
-    /* 3B geldi: son kare açılış görüntüsü gibi silinir */
-    F.kapat = function () { F.on = false; indir = false; dur(); c.style.transition = 'opacity .9s ease'; c.style.opacity = '0'; soner = setTimeout(function () { H.classList.remove('film'); for (var q in Z) birak(Z[q]); }, 950); };
-    if ('IntersectionObserver' in W) {
-      var st = true, ct = false, io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.target.id === 'story') st = e.isIntersecting; else ct = e.isIntersecting; });
-        gorunur = st || ct; if (gorunur) basla(); else { dur(); c.style.visibility = 'hidden'; }
-      });
-      io.observe($('#story')); io.observe(cfgSec);
-    }
-    D.addEventListener('visibilitychange', function () { if (D.hidden) dur(); else basla(); });
-    W.addEventListener('scroll', function () { if (F.on) sira(); }, { passive: true });
-    return F;
-  }
-
-  var gpuAd = '';
   var glc = null, AA = !mobile && (W.devicePixelRatio || 1) < 1.5;
-  {
+  if (!RM) {
     var attrs = { antialias: AA, alpha: false, depth: true, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true };
     try { glc = cv.getContext('webgl', attrs) || cv.getContext('experimental-webgl', attrs); } catch (e) { glc = null; }
-    /* tarayıcı "yavaş olur" diye vermediyse ısrar edilmez: orada film daha akıcıdır. Kartın adı yalnız ?durum için okunur */
-    if (!glc && /[?&]durum/.test(location.search)) try {
-      var dn = D.createElement('canvas').getContext('webgl'), dk = dn && dn.getExtension('WEBGL_debug_renderer_info'), dl = dn && dn.getExtension('WEBGL_lose_context');
-      gpuAd = (dk ? String(dn.getParameter(dk.UNMASKED_RENDERER_WEBGL) || '') : '') + ' (tarayıcı yavaş diyor)'; if (dl) dl.loseContext();
-    } catch (e) {}
   }
-  /* ekran kartı yerine işlemciyle çizen tarayıcıda 3B hem yorar hem pütürlü olur: orada film daha iyi (?3b=1 yine de 3B açar, ölçüm araçları için) */
-  var gpu = '';
-  if (glc) try { var dbg = glc.getExtension('WEBGL_debug_renderer_info'); if (dbg) gpu = gpuAd = String(glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || ''); } catch (e) {}
-  if (/[?&]durum/.test(location.search)) durum();
-  if (!glc || (/swiftshader|llvmpipe|softpipe|basic render|software/i.test(gpu) && !/[?&]3b=1/.test(location.search))) { fallback(); return; }
+  if (!glc) { fallback(); return; }
 
-  (function load(ikinci) {
-    /* yavaş bağlantıda ilk kare bekler, 3B geç gelse de açılır; inmezse bir kez daha denenir */
-    var s = D.createElement('script'), to = setTimeout(function () { fallback(false); }, 10000);
-    s.src = '/media/kuyumcu/three-r128.min.js' + (ikinci ? '?2' : '');
+  (function load() {
+    var s = D.createElement('script'), done = false;
+    var to = setTimeout(function () { if (!done) { done = true; fallback(); } }, 10000);
+    s.src = '/media/kuyumcu/three-r128.min.js';
     s.async = true; s.crossOrigin = 'anonymous';
-    s.onload = function () { clearTimeout(to); if (!W.THREE) { fallback(); return; } try { ac3b(); boot(W.THREE); } catch (e) { if (W.console) console.warn('3B sahne açılamadı', e); fallback(); } };
-    s.onerror = function () { clearTimeout(to); if (ikinci) fallback(); else setTimeout(function () { load(true); }, 2500); };
+    s.onload = function () { if (done) return; done = true; clearTimeout(to); if (!W.THREE) { fallback(); return; } try { boot(W.THREE); } catch (e) { if (W.console) console.warn('3B sahne açılamadı', e); fallback(); } };
+    s.onerror = function () { if (done) return; done = true; clearTimeout(to); fallback(); };
     D.head.appendChild(s);
   })();
 
   function boot(THREE) {
     /* ---- kalite kademesi ---- */
+    var gpu = '';
+    try { var dbg = glc.getExtension('WEBGL_debug_renderer_info'); if (dbg) gpu = String(glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || ''); } catch (e) {}
     var mem = navigator.deviceMemory || 8, cores = navigator.hardwareConcurrency || 8;
     var weak = /swiftshader|llvmpipe|softpipe|mali-4|mali-t[0-9]|adreno \(tm\) [1-4][0-9]{2}\b|powervr sgx|intel.*(gma|hd graphics [2-5][0-9]{2,3}\b)/i.test(gpu);
     var TIERS = {
@@ -1224,12 +808,10 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     var cubeRT = new THREE.WebGLCubeRenderTarget(tierName === 'lo' ? 128 : 256, { format: THREE.RGBFormat, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     var cubeCam = new THREE.CubeCamera(0.1, 40, cubeRT);
     env.updateMatrixWorld(true);
-    function yansimaKur() {
-      envScale(0.25); envMats[0].color.setScalar(1.9); cubeCam.update(renderer, env); envScale(1);
-      var pmrem = new THREE.PMREMGenerator(renderer), t = pmrem.fromScene(env, 0.03).texture;
-      pmrem.dispose(); return t;
-    }
-    var envTex = yansimaKur();
+    envScale(0.25); envMats[0].color.setScalar(1.9); cubeCam.update(renderer, env); envScale(1);
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    var envTex = pmrem.fromScene(env, 0.03).texture;
+    pmrem.dispose();
 
     /* ---- malzemeler ---- */
     var METAL = [[0.97, 0.68, 0.31], [0.84, 0.83, 0.80], [0.97, 0.60, 0.47]];
@@ -1363,7 +945,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
 
     var dVert = 'varying vec3 vP;varying vec3 vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
     var dFrag = [
-      'uniform samplerCube envMap;uniform vec3 uCamL;uniform mat3 uL2W;uniform vec4 uPl[NPL];uniform float uGain;uniform int uB;',
+      'uniform samplerCube envMap;uniform vec3 uCamL;uniform mat3 uL2W;uniform vec4 uPl[NPL];uniform float uGain;',
       'varying vec3 vP;varying vec3 vN;',
       /* stüdyo yansıması + küçük parlak pencereler: açık ve koyu fasetler yan yana gelsin */
       'vec3 envL(vec3 d){vec3 w=normalize(uL2W*d);vec3 e=min(textureCube(envMap,w).rgb*uGain,vec3(3.0));',
@@ -1375,7 +957,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       ' float ci=clamp(-dot(v,n),0.0,1.0);float F=0.172+0.828*pow(1.0-ci,5.0);',
       ' vec3 col=envL(reflect(v,n))*F;',
       ' vec3 r=refract(v,n,0.41322);vec3 p=vP;vec3 inner=vec3(0.0);bool outd=false;',
-      ' for(int b=0;b<BOUNCES;b++){if(b>=uB)break;',
+      ' for(int b=0;b<BOUNCES;b++){',
       '  float tm=100.0;vec3 nh=vec3(0.0,1.0,0.0);',
       '  for(int j=0;j<NPL;j++){vec4 pl=uPl[j];float dn=dot(r,pl.xyz);if(dn>0.0001){float t=(pl.w-dot(p,pl.xyz))/dn;if(t>0.0001&&t<tm){tm=t;nh=pl.xyz;}}}',
       '  if(tm>50.0)break;',
@@ -1393,7 +975,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       '}'].join('\n');
     var diaMat = new THREE.ShaderMaterial({
       defines: { BOUNCES: Q.b, NPL: planes.length },
-      uniforms: { envMap: { value: cubeRT.texture }, uCamL: { value: new THREE.Vector3() }, uL2W: { value: new THREE.Matrix3() }, uPl: { value: planes }, uGain: { value: 4.0 }, uB: { value: Q.b } },
+      uniforms: { envMap: { value: cubeRT.texture }, uCamL: { value: new THREE.Vector3() }, uL2W: { value: new THREE.Matrix3() }, uPl: { value: planes }, uGain: { value: 4.0 } },
       vertexShader: dVert, fragmentShader: dFrag
     });
     /* küçük sıra taşlar: ucuz tek kırılma */
@@ -1513,7 +1095,25 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     });
     var bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat); bg.frustumCulled = false; bg.renderOrder = -10; scene.add(bg);
 
-    var inceM = 1, rCur = 0.12, wCur = 1, dCur = 1, rowCur = 0, mxC = 0, myC = 0;
+    /* ---- sahne durumları ---- */
+    var KEYS = ['cx', 'cy', 'sz', 'rx', 'rz', 'ry', 'f', 'sp', 'sh', 'spot'];
+    function S(cx, cy, sz, rx, rz, ry, f, sp, sh, spot) { return { cx: cx, cy: cy, sz: sz, rx: rx, rz: rz, ry: ry, f: f, sp: sp, sh: sh, spot: spot }; }
+    var KD = [S(.70, .50, .58, .30, -.12, 0, 0, .32, 1, 1), S(.64, .50, 1.9, .66, .02, .5, 1, .1, 0, .8), S(.30, .50, .70, -.08, .45, 1.4, .12, .18, .5, 1), S(.68, .50, .74, 1.12, .12, 2.2, 0, .16, .35, 1), S(.66, .42, .48, .32, -.06, 3.1, 0, .28, 1, 1)];
+    var KM = [S(.5, .285, .62, .30, -.12, 0, 0, .32, 1, 1), S(.5, .33, 2.2, .66, .02, .5, 1, .1, 0, .8), S(.52, .33, .84, -.08, .45, 1.4, .12, .18, .5, 1), S(.5, .33, .80, 1.12, .12, 2.2, 0, .16, .35, 1), S(.5, .44, .62, .32, -.06, 3.1, 0, .28, 1, 1)];
+    var CF = S(0, 0, 0, .5, -.16, 3.1, 0, .22, .7, 1);
+    var cur = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), tgt = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), first = true;
+    var inceM = 1, mCur = 0, rCur = 0.12, wCur = 1, dCur = 1, rowCur = 0, turn = 0, dragV = 0, mx = 0, my = 0, mxC = 0, myC = 0;
+    var smooth = function (t) { return t * t * (3 - 2 * t); };
+    var cl = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+
+    function sample(y) {
+      var K = L.land ? KD : KM, sp = storyPos(y), i = Math.min(4, Math.floor(sp)), t = sp - i, A, B, j;
+      A = K[Math.min(i, 4)]; B = K[Math.min(i + 1, 4)];
+      if (i >= 4) { A = K[4]; B = K[4]; t = 0; }
+      t = smooth(cl(t, 0, 1));
+      for (j = 0; j < KEYS.length; j++) tgt[KEYS[j]] = A[KEYS[j]] + (B[KEYS[j]] - A[KEYS[j]]) * t;
+    }
+
     /* ---- boyut ---- */
     var CW = 1, CH = 1, dpr = 1, dprScale = 1;
     function resize() {
@@ -1531,14 +1131,40 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     GL.resize = function () { var w = H.clientWidth, h = cv.clientHeight || W.innerHeight; if (w !== lastW || Math.abs(h - lastH) > 140) { lastW = w; lastH = h; resize(); } };
     lastW = H.clientWidth; lastH = cv.clientHeight || W.innerHeight; resize();
 
+    /* ---- etkileşim: sürükleyerek çevirme (pasif dinleyiciler, kaydırma serbest) ---- */
+    var dragging = false, lx = 0, lt = 0;
+    hero.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; dragging = true; lx = e.clientX; lt = performance.now(); dragV = 0; wake(); }, { passive: true });
+    W.addEventListener('pointermove', function (e) {
+      if (!coarse) { mx = e.clientX / CW * 2 - 1; my = e.clientY / CH * 2 - 1; }
+      if (!dragging) return;
+      var now = performance.now(), dx = e.clientX - lx, dtt = Math.max(8, now - lt);
+      turn += dx * 0.0085; dragV = dx * 0.0085 / (dtt / 1000); lx = e.clientX; lt = now; wake();
+    }, { passive: true });
+    var endDrag = function () { dragging = false; };
+    W.addEventListener('pointerup', endDrag, { passive: true });
+    W.addEventListener('pointercancel', endDrag, { passive: true });
+
     /* ---- döngü: yalnızca sahne görünürken çalışır ---- */
-    var raf = 0, running = false, saat = saatKur(), odd = 0, perfN = 0, perfSum = 0, perfStep = 0;
+    var raf = 0, running = false, lastT = 0, odd = 0, perfN = 0, perfSum = 0, perfStep = 0;
     var inv = new THREE.Matrix4(), tmpV = new THREE.Vector3(), metalCol = metal.color, mc = [0, 0, 0];
     var visStory = true, visCfg = false, t0 = 0;
 
-    function update(dt, now, yo) {
-      var y = yo === undefined ? W.pageYOffset || 0 : yo, i;   /* yo: ölçüm için sahnenin başka bir yeri */
-      var kk = hedef(y, CW, CH);
+    function update(dt, now) {
+      var y = W.pageYOffset || 0, i;
+      sample(y);
+      var mn = Math.min(CW, L.vh || CH);
+      tgt.cx *= CW; tgt.cy *= (L.vh || CH); var kisa = !L.land && (L.vh || CH) <= 680;
+      if (kisa) tgt.cy -= .045 * (L.vh || CH) * cl(1 - storyPos(y), 0, 1);
+      if (L.land && CH <= 520) tgt.cx += .2 * CW * cl(storyPos(y) - 3, 0, 1);
+      tgt.sz *= (L.land ? mn : Math.min(mn, .56 * (L.vh || CH))) * (kisa ? .806 : 1);   /* geniş dik ekranda (tablet) yüzük başlığa binmesin */
+      /* yapılandırıcı: yüzük pencereye bağlanır */
+      var kk = cl(((L.vh || CH) - (L.cfgT - y)) / ((L.vh || CH) * 0.85), 0, 1); kk = smooth(kk);
+      if (kk > 0) {
+        var rc = cfgWin.getBoundingClientRect();
+        var ax = rc.left + rc.width / 2, ay = rc.top + rc.height * 0.52, as = Math.min(rc.width * 0.56, rc.height * 0.44);
+        tgt.cx += (ax - tgt.cx) * kk; tgt.cy += (ay - tgt.cy) * kk; tgt.sz += (as - tgt.sz) * kk;
+        for (i = 3; i < KEYS.length; i++) { var kn = KEYS[i]; tgt[kn] += (CF[kn] - tgt[kn]) * kk; }
+      }
       var a = 1 - Math.exp(-dt * 5.2), aP = a + (1 - a) * Math.pow(kk, 4);
       if (first) { for (i = 0; i < KEYS.length; i++) cur[KEYS[i]] = tgt[KEYS[i]]; first = false; }
       for (i = 0; i < KEYS.length; i++) { var key = KEYS[i]; cur[key] += (tgt[key] - cur[key]) * (i < 3 ? aP : a); }
@@ -1566,7 +1192,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       if (!dragging) { turn += dragV * dt; dragV *= Math.exp(-dt * 2.6); }
       if (!t0) t0 = now;
       var ac = smooth(cl((now - t0 - 900) / 1500, 0, 1));   /* açılış görüntüsü silinirken yüzük yerinde durur */
-      turn += dt * cur.sp * ac * (RM ? 0.6 : 1);      /* cihazda hareket azaltılmışsa daha yavaş döner, imleci izlemez */
+      turn += dt * cur.sp * ac;
       mxC += (mx * ac - mxC) * a; myC += (my * ac - myC) * a;
       rig.rotation.set(cur.rx + myC * 0.07, 0, cur.rz - mxC * 0.05);
       spin.rotation.y = turn + cur.ry + y * 0.0008;
@@ -1589,61 +1215,34 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       var dpx = s * GR * 2 * CH / VIS * dCur;
       gMat.uniforms.uS.value = cl(dpx * 0.3, 4, 70) * dpr;
       gMat.uniforms.uT.value = (now / 1000) % 1000;
-      if (yo === undefined) ui(y, true);
+      ui(y, true);
     }
 
-    /* ekran kartının bir kareyi kaç ms'de çizdiği: okuma isteği kartı beklemeye zorlar */
-    var tek = new Uint8Array(4);
-    function kartMs(n, yo) {
-      var t = performance.now(), i;
-      for (i = 0; i < n; i++) { if (yo !== undefined) { turn += .03; update(0, t, yo); } renderer.render(scene, camera); }
-      glc.readPixels(0, 0, 1, 1, glc.RGBA, glc.UNSIGNED_BYTE, tek);
-      return (performance.now() - t) / n;
-    }
-    /* bir basamak hafifletir; hafifleyecek yer kalmadıysa false */
-    function hafiflet() {
-      if (perfStep > 3) return false;
-      perfStep++;
-      if (perfStep === 1 && diaMat.uniforms.uB.value > 2) diaMat.uniforms.uB.value = 2; else { dprScale *= .82; resize(); }
-      return true;
-    }
-    /* görünmeden önce en ağır yer (yakın plan) denenir: kalite baştan doğru seçilir, yolda takılıp ayar aranmaz. En hafif hâli de yetişmiyorsa film oynar */
-    function sina() {
-      var zorla3 = /[?&]3b=1/.test(location.search), tu = turn, ms, iyi = true;
-      if (zorla3) return true;
-      first = true; kartMs(2, L.A[1]); ms = kartMs(1, L.A[1]);
-      /* telefon kartı işe başlayınca hızlanır: iki ölçümün iyisi sayılır */
-      var olc = function () { return Math.min(kartMs(3, L.A[1]), kartMs(3, L.A[1])); };
-      if (ms > 60) iyi = false; else { kartMs(4, L.A[1]); while ((ms = olc()) > 11.5 && hafiflet()); if (ms > 14) iyi = false; }
-      first = true; t0 = 0; turn = tu; kart = ms; return iyi;
-    }
-    function filme() { kayip = true; stop(); fallback(); }
-    var kart = 0, sakin = 0;
     function frame(now) {
       raf = requestAnimationFrame(frame);
-      var idle = now - activeAt > 2200 && !dragging, t_ = saat.bak(now);
-      if (idle && t_.per < .0095 && (odd++ & 1)) { bekle = t_; return; }           /* 120 Hz ve üstünde, boştayken iki tazelemede bir; 60 Hz'de hep tam hız */
-      var dt = t_.dt + (bekle ? bekle.dt : 0), gap = t_.ham * 1000; bekle = null;
-      update(Math.min(.05, dt), now);
+      var idle = now - activeAt > 2200 && !dragging;
+      if (idle && (odd++ & 1)) return;           /* boştayken 30 fps */
+      var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
+      var gap = now - lastT; lastT = now;
+      update(dt, now);
       renderer.render(scene, camera);
-      if (!H.classList.contains('gl')) { H.classList.add('gl'); filmBitti(); }
-      kareN++;
-      /* kare kaçıyorsa: kart gerçekten yetişmiyor mu diye bakılır, öyleyse bir basamak hafifler, en sonda filme geçer */
+      if (!H.classList.contains('gl')) H.classList.add('gl');
+      /* yavaş cihazda çözünürlüğü kademeli düşür */
       if (!idle && gap > 0 && gap < 200) {
         perfN++; perfSum += gap;
-        if (perfN >= 40) {
+        if (perfN >= 60) {
           var avg = perfSum / perfN; perfN = 0; perfSum = 0;
-          if (sakin > 0) sakin--;
-          else if (avg > Math.max(19.3, t_.per * 1170)) {
-            kart = kartMs(2); if (kart < 9 && avg < 45) sakin = 8;
-            else if (!hafiflet() && avg > 20.5) { filme(); return; }
+          /* cihaz yetişemiyorsa önce taştaki ışık sekmesi, sonra çözünürlük, en son sekme yine azalır */
+          if (avg > 24 && perfStep < 4) {
+            perfStep++;
+            var nb = perfStep === 1 ? 2 : perfStep === 4 ? 1 : 0;
+            if (nb && diaMat.defines.BOUNCES > nb) { diaMat.defines.BOUNCES = nb; diaMat.needsUpdate = true; }
+            else { dprScale *= 0.78; resize(); }
           }
         }
       }
     }
-    var bekle = null, kareN = 0;
-    GL.bilgi = function () { return { kare: kareN, kart: kart, basamak: perfStep, dpr: dpr }; };
-    function start() { if (running || kayip) return; running = true; cv.style.visibility = ''; saat.sifir(); bekle = null; raf = requestAnimationFrame(frame); }
+    function start() { if (running) return; running = true; cv.style.visibility = ''; lastT = 0; raf = requestAnimationFrame(frame); }
     function stop() { if (!running) return; running = false; cancelAnimationFrame(raf); cv.style.visibility = 'hidden'; }
     GL.wake = function () {};
     GL.on = true;
@@ -1655,13 +1254,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       io.observe($('#story')); io.observe(cfgSec);
     }
     D.addEventListener('visibilitychange', function () { if (D.hidden) stop(); else if (visStory || visCfg) start(); });
-    /* telefon başka uygulamaya geçince ekran kartı belleğini boşaltabilir: sahne geri verilince yeniden kurulur, o arada dönen görüntü durur */
-    var kayip = false;
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); kayip = true; stop(); fallback(); }, false);
-    cv.addEventListener('webglcontextrestored', function () {
-      try { envTex = yansimaKur(); [metal, bandMat, eMat].forEach(function (m) { m.envMap = envTex; m.needsUpdate = true; }); etex.needsUpdate = true; kayip = false; ac3b(); resize(); if (!D.hidden && (visStory || visCfg)) start(); } catch (e) { fallback(); }
-    }, false);
-    if (!sina()) { filme(); return; }
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); fallback(); }, false);
     start();
   }
 })();
