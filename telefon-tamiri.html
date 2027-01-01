@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#2263A0">
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
-addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+(function(){var d=0;['wheel','touchmove','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){d=1},{passive:true,once:true})});addEventListener('pageshow',function(e){if(d&&!e.persisted)return;var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b})})();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232263A0'/%3E%3Crect x='19' y='9' width='26' height='46' rx='6' fill='%230B0D10'/%3E%3Crect x='23' y='17' width='13' height='16' rx='2' fill='%23FFB84D'/%3E%3Crect x='23' y='36' width='18' height='11' rx='2' fill='%235B636C'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="media/telefon-tamiri/ic.webp" fetchpriority="high">

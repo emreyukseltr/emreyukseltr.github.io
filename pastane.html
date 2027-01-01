@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#a5122e">
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
-addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+(function(){var d=0;['wheel','touchmove','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){d=1},{passive:true,once:true})});addEventListener('pageshow',function(e){if(d&&!e.persisted)return;var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b})})();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a5122e'/%3E%3Cpath d='M12 52V34q0-6 6-6h28q6 0 6 6v18z' fill='%23ffdedb'/%3E%3Cpath d='M12 38v-4q0-6 6-6h28q6 0 6 6v4q0 5-4 5t-4-5q0 9-5 9t-5-9q0 5-3.500 5t-3.500-5q0 11-5 11t-5-11q0 6-3 6t-3-6z' fill='%234a1f12'/%3E%3Ccircle cx='32' cy='19' r='8' fill='%23e0274a'/%3E%3Cpath d='M32 12q2-7 8-8' fill='none' stroke='%23fff' stroke-width='2.500'/%3E%3C/svg%3E">
 <!-- yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->

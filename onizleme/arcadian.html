@@ -28,7 +28,7 @@
 <link rel="preload" href="arcadian/cg.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
-addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+(function(){var d=0;['wheel','touchmove','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){d=1},{passive:true,once:true})});addEventListener('pageshow',function(e){if(d&&!e.persisted)return;var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b})})();
 (function(d){var g=0,s=0;d.className='js';try{s=localStorage.getItem('arc-lit')}catch(e){}try{g=!!document.createElement('canvas').getContext('webgl')}catch(e){}if(!s&&g&&!matchMedia('(prefers-reduced-motion:reduce)').matches)d.className='js intro'})(document.documentElement);
 </script>
 <style>

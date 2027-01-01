@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#0F2742">
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
-addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+(function(){var d=0;['wheel','touchmove','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){d=1},{passive:true,once:true})});addEventListener('pageshow',function(e){if(d&&!e.persisted)return;var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b})})();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2742'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23FFC42E'/%3E%3Cpath d='M8 52l10-15h28l10 15z' fill='%23fff'/%3E%3Cpath d='M12 44.500h40M25 37l-4 15M39 37l4 15' stroke='%230F2742' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="media/gunes-enerjisi/ev.webp" media="(min-width:761px)" fetchpriority="high">

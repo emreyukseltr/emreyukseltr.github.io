@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#ffc703">
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
-addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+(function(){var d=0;['wheel','touchmove','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){d=1},{passive:true,once:true})});addEventListener('pageshow',function(e){if(d&&!e.persisted)return;var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b})})();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc703'/%3E%3Cpath d='M14 26h36l5 24H9z' fill='%2315120a'/%3E%3Cpath d='M20 33h24M32 33v11' stroke='%23ffc703' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M9 12h9v7H9zM27 12h9v7h-9zM45 12h9v7h-9z' fill='%2315120a'/%3E%3C/svg%3E">
 <!-- yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->

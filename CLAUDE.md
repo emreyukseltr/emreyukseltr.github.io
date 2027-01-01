@@ -9,10 +9,10 @@ self-contained HTML file in the repo root.
   ```html
   <script>
   try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
-  addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+  (function(){var d=0;['wheel','touchmove','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){d=1},{passive:true,once:true})});addEventListener('pageshow',function(e){if(d&&!e.persisted)return;var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b})})();
   </script>
   ```
-  `kuyumcu.html` has a newer version of the `pageshow` line: a visitor who already scrolled while the page was still loading is not thrown back to the top. Keep it there.
+  The `pageshow` line leaves a visitor alone who already scrolled, tapped or typed while the page was still loading (1 Jan 2027: on slow connections they were thrown back to the top). Generators copy this block from `avukat.html`.
 - **Clean URLs.** Links between pages never end in `.html`: use `/` for the home page and `/berber`,
   `/masa?masa=7` etc. for pages (GitHub Pages serves the file without the extension). The head script above also
   strips `.html` from the address bar when an old link is opened. Share demo links as `eystudios.com.tr/berber?m=..`.

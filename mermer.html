@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#EFE7EB">
 <script>
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
-addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
+(function(){var d=0;['wheel','touchmove','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){d=1},{passive:true,once:true})});addEventListener('pageshow',function(e){if(d&&!e.persisted)return;var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b})})();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3F0EE'/%3E%3Cpath d='M-2 20C14 18 18 34 32 32S50 40 66 58' fill='none' stroke='%235A2740' stroke-width='7'/%3E%3Cpath d='M22 32C26 18 36 14 40 -2' fill='none' stroke='%238A5A70' stroke-width='4'/%3E%3C/svg%3E">
 <!-- yazı tipleri siteden gelir (media/fonts/d); Google'a istek gitmez -->
