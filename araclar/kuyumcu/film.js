@@ -10,18 +10,18 @@ fs.mkdirSync(O+'/t',{recursive:true});
 // ek: eğim, rz: yana yatış, f: taşa odak (sahne duraklarıyla aynı); kutu: yüzük çapı cinsinden sol, üst, kenar; boy: karenin pikseli; oran: yüzük çapı / ekran boyu (perspektif)
 const SET={a:{rx:.30,rz:-.12,f:0,m:0},b:{rx:.66,rz:.02,f:1,m:0,kutu:[-.69,-.35,1.38],boy:1440,oran:.9,dp:1.25,q:56},c:{rx:-.08,rz:.45,f:.12,m:0,kutu:[-.66,-.64,1.32],boy:760,dp:2},d:{rx:1.12,rz:.12,f:0,m:0},e:{rx:.32,rz:-.06,f:0,m:1},f:{rx:.32,rz:-.06,f:0,m:2}};
 // akıcı döngüler (va, vb … vn): yarım tur 384 kare, siyah zeminde yüzük + altında yarı boy siluet (beyaz zemin, siyah yüzük), VP9; sayfadaki VK ile aynı olmalı. oran: o eğimde yüzük çapı / ekran boyu
-const VN=384,VG=24,VSET={va:{rx:.30,rz:-.12,f:0,m:0,boy:960,oran:.6,g:8},vb:{rx:.66,rz:.02,f:1,m:0,kutu:[-.69,-.35,1.38],boy:1440,oran:1.15,dp:1.25},vc:{rx:-.08,rz:.45,f:.12,m:0,kutu:[-.66,-.64,1.32],boy:900,oran:.66},vd:{rx:1.12,rz:.12,f:0,m:0,boy:900,oran:.66},
+const VN=384,VG=24,VSET={va:{rx:.30,rz:-.12,f:0,m:0,boy:960,oran:.6,g:8},vb:{rx:.66,rz:.02,f:1,m:0,kutu:[-.69,-.35,1.38],boy:1440,oran:1.15,dp:1.25,q:40},vc:{rx:-.08,rz:.45,f:.12,m:0,kutu:[-.66,-.64,1.32],boy:900,oran:.66},vd:{rx:1.12,rz:.12,f:0,m:0,boy:900,oran:.66},
   ve:{rx:.32,rz:-.06,f:0,m:1,boy:800,oran:.56},vf:{rx:.32,rz:-.06,f:0,m:2,boy:800,oran:.56},
   vp:{rx:.5,rz:-.16,f:0,m:1,boy:640,oran:.56},vr:{rx:.5,rz:-.16,f:0,m:2,boy:640,oran:.56},
   vg:{rx:.045,rz:.35,f:0,m:0,boy:900,oran:.66,q:42},vh:{rx:.172,rz:.2,f:0,m:0,boy:900,oran:.66,q:42},vi:{rx:.42,rz:0,f:0,m:0,boy:1000,oran:.66,q:42},vj:{rx:.54,rz:0,f:0,m:0,boy:1200,oran:.66,q:42},
   vk:{rx:.66,rz:.2,f:0,m:0,boy:900,oran:.66,q:42},vl:{rx:.775,rz:.2,f:0,m:0,boy:900,oran:.66,q:42},vm:{rx:.89,rz:.18,f:0,m:0,boy:900,oran:.66,q:42},vn:{rx:1.005,rz:.15,f:0,m:0,boy:900,oran:.66,q:42}};
-let h=fs.readFileSync(R+'/kuyumcu.html','utf8');
+let h=fs.readFileSync(process.env.SAYFA||R+'/kuyumcu.html','utf8');   // SAYFA: henüz yayında olmayan deneme kopyasından çekmek için
 const d=(a,b)=>{if(!h.includes(a))throw Error('bulunamadı: '+a);h=h.split(a).join(b)};
 d("alpha: false","alpha: true");d("renderer.setClearColor(0x0b0a09, 1)","renderer.setClearColor(0x000000, 0)");d("scene.add(bg);","");
 d("raf = requestAnimationFrame(frame);\n      var idle","window.__kare = function (r, st, kk, m, cfg) { W.__S = st; W.__k = kk; W.__m = m; if (cfg) for (var q in cfg) CFG[q] = cfg[q]; turn = r; update(20, 0); update(20, 0); turn = r; update(20, 0); renderer.render(scene, camera); };\n      if (window.__S) return;\n      var idle");
 d("var a = 1 - Math.exp(-dt * 5.2)","if (W.__S) { for (var q in W.__S) tgt[q] = W.__S[q]; kk = W.__k; first = true; }\n      var a = 1 - Math.exp(-dt * 5.2)");
 d("mT += (CFG.metal - mT) * kk;","mT += (CFG.metal - mT) * kk; if (W.__S && !kk) mT = W.__m;");
-d("var tierName = (weak ||","var tierName = 'hi', eskiKat = (weak ||");d("hi: { dpr: 2, px: 2.6e6","hi: { dpr: 4, px: 16e6");d("var glc = null, AA = !mobile && (W.devicePixelRatio || 1) < 1.5;","var glc = null, AA = true;");d("avg > 24","false");
+d("var tierName = (weak ||","var tierName = 'hi', eskiKat = (weak ||");d("hi: { dpr: 2, px: 2.6e6","hi: { dpr: 4, px: 16e6");d("var glc = null, AA = !mobile && (W.devicePixelRatio || 1) < 1.5;","var glc = null, AA = true;");
 d("preserveDrawingBuffer: false","preserveDrawingBuffer: true");d("transparent: true, depthWrite: false, blending: THREE.AdditiveBlending","visible: false");
 d("</head>","<style>html,body{background:none!important}body>*:not(#gl){visibility:hidden!important}#poster{display:none!important}#gl{transition:none!important}</style></head>");
 const T={'.js':'text/javascript','.webp':'image/webp','.woff2':'font/woff2'};
