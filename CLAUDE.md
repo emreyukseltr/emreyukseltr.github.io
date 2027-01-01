@@ -56,8 +56,10 @@ self-contained HTML file in the repo root.
   (legal and health texts may need more). Samples get this from `<!-- ey-alt -->`, written by `python3 araclar/altbilgi/uygula.py`; change it there.
 - **Jeweller demo.** `kuyumcu.html` first shows a picture of its own 3D ring (`media/kuyumcu/yuzuk-{d,m}.webp`), never a drawing. After changing the ring, the diamond or the first row of
   `KD`/`KM`, run `node araclar/kuyumcu/ilk-kare.js`. The band is thin in the story and in the designer at 2 mm (default); it thickens into a classic wedding band only with the width slider (up to 8 mm). Cards move in whole steps, never half cut.
-  Owner's request, 1 Jan 2027: the page went back to its live 3D version of 22 Dec (`310604c`, plus the `pageshow` line every page has). The pre-rendered film for devices without 3D (last version: `595eb33`; `media/kuyumcu/film/`, `film.js`, `hafif.py`, `kutu.py`)
-  is not used by the page any more; do not bring it back without the owner's word. Where 3D cannot start the page shows the still picture.
+  Owner's request, 1 Jan 2027: the ring must travel down the page with the scroll while turning round and round, smoothly, on every device. The turn is coupled to scrolling (`cur.ry + y * .0008` on top of its own slow turn); never clamp or remove that
+  coupling, never leave a still picture. Live 3D runs wherever a real graphics card is behind WebGL (also with reduced motion, and when the browser refuses `failIfMajorPerformanceCaveat`); elsewhere `filmKur()` plays pre-rendered loops with the same pose and angle:
+  `media/kuyumcu/film/v` (384 frames), `h` (light copies, `hafif.py`), `q` (every 4th frame as key frames for fast scrolling, `hizli.py`), old WebP loops for browsers without WebCodecs. Raise `FV` when film files change; after re-rendering with `film.js` run `hafif.py` and `hizli.py` again.
+  `/kuyumcu?durum` shows what a device uses (3D or film, card, pictures per second): ask the owner for a screenshot of it before guessing.
 - **Renovation demo.** The hero of `tadilat.html` stacks a drawing and the finished photo (`media/tadilat/cizim*.webp`, `mutfak-*.webp`, same frame, so replace
   them as a pair); the text exists twice, one copy per layer (the second is `aria-hidden`): change both.
 - **Dental demo film.** `dis-klinigi.html` (called `dis-klinigi-super.html` before 22 Dec 2026) draws ready-made frames from `media/dis/film/{d,m}/` (d 1920×1080, m 900×1500; positions in the
