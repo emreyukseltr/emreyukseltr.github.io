@@ -12,6 +12,7 @@ self-contained HTML file in the repo root.
   addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
   </script>
   ```
+  `kuyumcu.html` has a newer version of the `pageshow` line: a visitor who already scrolled while the page was still loading is not thrown back to the top. Keep it there.
 - **Clean URLs.** Links between pages never end in `.html`: use `/` for the home page and `/berber`,
   `/masa?masa=7` etc. for pages (GitHub Pages serves the file without the extension). The head script above also
   strips `.html` from the address bar when an old link is opened. Share demo links as `eystudios.com.tr/berber?m=..`.
@@ -54,7 +55,8 @@ self-contained HTML file in the repo root.
 - **Footers stay thin (owner's request, 22 Dec).** No giant brand words, photos or stacked columns: about 110-180 px on desktop and 140-300 px on phones
   (legal and health texts may need more). Samples get this from `<!-- ey-alt -->`, written by `python3 araclar/altbilgi/uygula.py`; change it there.
 - **Jeweller demo.** `kuyumcu.html` first shows a picture of its own 3D ring (`media/kuyumcu/yuzuk-{d,m}.webp`), never a drawing. After changing the ring, the diamond or the first row of
-  `KD`/`KM`, run `node araclar/kuyumcu/ilk-kare.js` and `node araclar/kuyumcu/donus.js` (`donus.webp`, the turning ring shown where 3D cannot start; raise its `?v=`). The ring must never stand still: the 3D scene also runs with reduced motion (slower), and is rebuilt after a lost WebGL context. The band is thin in the story and in the designer at 2 mm (default); it thickens into a classic wedding band only with the width slider (up to 8 mm). Cards move in whole steps, never half cut.
+  `KD`/`KM`, run `node araclar/kuyumcu/ilk-kare.js`. Where 3D cannot start (no graphics card, software rendering, lost context, slow download) the ring makes the same scroll journey from ready-made turning loops (`filmKur()` in the page, `media/kuyumcu/film/`): after changing the ring, the diamond or the
+  poses (`rx`, `rz`, `f` in `KD`/`KM`/`CF`) run `node araclar/kuyumcu/film.js a b c d e f t0 t1 t2` and raise `FV`. The ring must never stand still and must always travel with the scroll, in both modes: test with `getContext('webgl')` returning null, and the 3D with `?3b=1` in a headless browser. The 3D scene also runs with reduced motion (slower) and is rebuilt after a lost WebGL context. The band is thin in the story and in the designer at 2 mm (default); it thickens into a classic wedding band only with the width slider (up to 8 mm). Cards move in whole steps, never half cut.
 - **Renovation demo.** The hero of `tadilat.html` stacks a drawing and the finished photo (`media/tadilat/cizim*.webp`, `mutfak-*.webp`, same frame, so replace
   them as a pair); the text exists twice, one copy per layer (the second is `aria-hidden`): change both.
 - **Dental demo film.** `dis-klinigi.html` (called `dis-klinigi-super.html` before 22 Dec 2026) draws ready-made frames from `media/dis/film/{d,m}/` (d 1920×1080, m 900×1500; positions in the
