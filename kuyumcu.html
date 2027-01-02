@@ -759,8 +759,8 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
   /* ---- sahne durumları: 3B sahne de yedek film de bu yolu izler ---- */
   var KEYS = ['cx', 'cy', 'sz', 'rx', 'rz', 'ry', 'f', 'sp', 'sh', 'spot'];
   function S(cx, cy, sz, rx, rz, ry, f, sp, sh, spot) { return { cx: cx, cy: cy, sz: sz, rx: rx, rz: rz, ry: ry, f: f, sp: sp, sh: sh, spot: spot }; }
-  var KD = [S(.70, .50, .58, .30, -.12, 0, 0, .32, 1, 1), S(.68, .41, 1.12, .66, .02, .5, 1, .1, 0, .8), S(.275, .50, .70, -.08, .45, 1.4, .12, .18, .5, 1), S(.68, .50, .74, 1.12, .12, 2.2, 0, .16, .35, 1), S(.68, .335, .40, .32, -.06, 3.1, 0, .28, 1, 1)];
-  var KM = [S(.5, .285, .62, .30, -.12, 0, 0, .32, 1, 1), S(.5, .30, 1.55, .66, .02, .5, 1, .1, 0, .8), S(.52, .33, .84, -.08, .45, 1.4, .12, .18, .5, 1), S(.5, .33, .80, 1.12, .12, 2.2, 0, .16, .35, 1), S(.5, .43, .58, .32, -.06, 3.1, 0, .28, 1, 1)];
+  var KD = [S(.70, .50, .58, .30, -.12, 0, 0, .32, 1, 1), S(.68, .41, 1.12, .66, .02, .5, 1, .1, 0, .8), S(.275, .50, .72, -.08, .45, 1.4, .12, .18, .5, 1), S(.68, .50, .72, 1.12, .12, 2.2, 0, .16, .35, 1), S(.68, .335, .40, .32, -.06, 3.1, 0, .28, 1, 1)];
+  var KM = [S(.5, .285, .62, .30, -.12, 0, 0, .32, 1, 1), S(.5, .30, 1.55, .66, .02, .5, 1, .1, 0, .8), S(.52, .33, .82, -.08, .45, 1.4, .12, .18, .5, 1), S(.5, .33, .82, 1.12, .12, 2.2, 0, .16, .35, 1), S(.5, .43, .58, .32, -.06, 3.1, 0, .28, 1, 1)];
   var CF = S(0, 0, 0, .5, -.16, 3.1, 0, .22, .7, 1);
   var cur = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), tgt = S(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), first = true;
   var mCur = 0, turn = 0, dragV = 0, mx = 0, my = 0;
@@ -826,7 +826,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
      her biri, aradaki eğimde olması gereken yere kendi başına oturtulur. Böylece taş ne dönerken ne de döngü değişirken yerinden oynar.
      Kareler VP9 ile sıkıştırılmıştır ve tarayıcının kendi çözücüsüyle (WebCodecs) açılır; o yoksa 96 resimlik eski döngüler oynar.
      ===================================================================== */
-  var FV = 5, FN = 384;
+  var FV = 6, FN = 384;
   /* rx eğim, m metal; k: karenin sol, üst, kenarı (yüzük çapı cinsinden). film.js eğimleri buradan okur */
   var VK = {
     c: { rx: -.072, m: 0 }, g: { rx: .01, m: 0 }, h: { rx: .088, m: 0 }, i: { rx: .162, m: 0 }, j: { rx: .232, m: 0 }, a: { rx: .2978, m: 0 }, k: { rx: .364, m: 0 }, l: { rx: .43, m: 0 }, m: { rx: .493, m: 0 },
@@ -850,15 +850,15 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       P.push({ x: x, y: y, z: z, nx: nx / l, ny: ny / l, nz: nz / l, g: g, gr: gr, u: r < .62 ? 0 : r < .82 ? 1 : 2, k: 4 + 2 * (i * 7 % 5), f: r * 6.283, d: 0, v: 0 });
     }
     for (k = 0; k < 8; k++) {
-      a = k * Math.PI / 4; ek(.39 * .57 * Math.cos(a), 1.5 + .39 * .322, .39 * .57 * Math.sin(a), .45 * Math.cos(a), 1, .45 * Math.sin(a), 1, 0);
-      a += Math.PI / 8; ek(.39 * .8 * Math.cos(a), 1.5 + .39 * .2, .39 * .8 * Math.sin(a), .75 * Math.cos(a), 1, .75 * Math.sin(a), .8, 0);
-      ek(.39 * Math.cos(a), 1.5 + .39 * .03, .39 * Math.sin(a), 1.2 * Math.cos(a), 1, 1.2 * Math.sin(a), .72, 0);
+      a = k * Math.PI / 4; ek(.39 * .57 * Math.cos(a), 1.5 + .39 * .322, .39 * .57 * Math.sin(a), .45 * Math.cos(a), 1, .45 * Math.sin(a), .8, 0);
+      a += Math.PI / 8; ek(.39 * .76 * Math.cos(a), 1.5 + .39 * .2, .39 * .76 * Math.sin(a), .75 * Math.cos(a), 1, .75 * Math.sin(a), .56, 0);
+      ek(.39 * .9 * Math.cos(a), 1.5 + .39 * .09, .39 * .9 * Math.sin(a), 1.2 * Math.cos(a), 1, 1.2 * Math.sin(a), .36, 0);   /* kenardaki ışıltı küçük ve taşın içinde: dışına taşarsa taş anlık büyümüş gibi görünür */
     }
     for (sd = -1; sd < 2; sd += 2) for (k = 0, an = .17; k < 11; k++) {
       ps = .05 - .0011 * k; top = 1 + 2 * (.066 - .01 * Math.pow(Math.cos(an), 2.2));
       ek(sd * Math.sin(an) * (top + .022), Math.cos(an) * (top + .022), 0, sd * Math.sin(an), Math.cos(an), 0, .44 - .012 * k, 1); an += 2 * ps / top * 1.03;
     }
-    for (k = 0; k < 6; k++) { a = Math.PI / 6 + k * Math.PI / 3; ek(.34 * Math.cos(a), 1.612, .34 * Math.sin(a), .6 * Math.cos(a), 1, .6 * Math.sin(a), .34, 2); }
+    for (k = 0; k < 6; k++) { a = Math.PI / 6 + k * Math.PI / 3; ek(.345 * Math.cos(a), 1.557, .345 * Math.sin(a), .6 * Math.cos(a), 1, .6 * Math.sin(a), .34, 2); }
     P.forEach(function (p) { p.d = .55 + Math.atan2(p.x, Math.max(.2, p.y)) * .62; });   /* ışık soldan sağa geçer */
     return {
       P: P,
@@ -1186,7 +1186,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       return { a: xu / xx, x: um - xm * xu / xx, s: s, d: d, c: tm - s * xm - d * ym };
     }
     /* taş ve tırnaklar: eksenin çevresinde döneldir, dönüş açısından etkilenmez, hiç yatmaz; görünen kenarlarına göre oturur */
-    (function () { for (var i = 0; i < 24; i++) { var t = i * Math.PI / 12, c1 = Math.cos(t), s1 = Math.sin(t); BAS.push([.395 * s1, 1.5, .395 * c1, 1, c1 > -.1 ? 9 : .7], [.22 * s1, 1.626, .22 * c1, 1, 9], [.31 * s1, 1.57, .31 * c1, 1, c1 > -.2 ? 9 : .6]); if (c1 > 0) BAS.push([.262 * s1, 1.335, .262 * c1, .6, .95], [.118 * s1, 1.185, .118 * c1, .5, .6]); } })();
+    (function () { for (var i = 0; i < 24; i++) { var t = i * Math.PI / 12, c1 = Math.cos(t), s1 = Math.sin(t); BAS.push([.395 * s1, 1.5, .395 * c1, 1, c1 > -.1 ? 9 : .7], [.22 * s1, 1.626, .22 * c1, 1, 9], [.31 * s1, 1.57, .31 * c1, 1, c1 > -.2 ? 9 : .6]); if (c1 > 0) BAS.push([.289 * s1, 1.397, .289 * c1, .6, .78], [.129 * s1, 1.259, .129 * c1, .5, .72]); } })();
     function basU(eA, e) {
       var sA = Math.sin(eA), cA = Math.cos(eA), sB = Math.sin(e), cB = Math.cos(e), w = 0, ym = 0, tm = 0, yy = 0, yt = 0, xx = 0, xu = 0, P = [];
       BAS.forEach(function (b) { if (b[4] < 1 && (b[3] === 1 ? eA < b[4] : eA > b[4])) return; var p = iz(b[0], b[1], b[2], sA, cA), q = iz(b[0], b[1], b[2], sB, cB), g = b[3] < 1 ? b[3] * Math.max(.15, 1 - eA) : 1; P.push([p[1], q[1], g]); w += g; ym += g * p[1]; tm += g * q[1]; xx += g * p[0] * p[0]; xu += g * p[0] * q[0]; });
@@ -1300,7 +1300,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
         nz = p.ny * sB + (p.nz * cf - p.nx * sf) * cB; if (nz < .1) continue;
         x = p.x * cf + p.z * sf; w = p.z * cf - p.x * sf; q = iz(x, p.y, w, sB, cB);
         if (p.gr === 1 && (p.y - .25) * sB + w * cB < 1.25 * sB && Math.pow(q[0] / .4, 2) + Math.pow((q[1] - ts) / (.4 * Math.max(.45, Math.abs(sB))), 2) < 1) continue;   /* taşın arkasında kalan */
-        X = q[0]; Y = q[1] - od; b = cl(o.sz * .2 * p.g, 9, 150) * (.3 + .7 * p.v) * px;
+        X = q[0]; Y = q[1] - od; b = cl(o.sz * .2 * p.g, 9, 130) * (.82 + .18 * p.v) * px;
         R.push({ x: (o.cx + (X * cb + Y * sb) * S) * px, y: (o.cy + (Y * cb - X * sb) * S) * px, b: b, v: Math.min(1, p.v * cl(nz * 2.4, 0, 1)), u: p.u });
       }
       return R;
@@ -1334,7 +1334,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
          Dururken her tazelemede tam bir yeni kare (120 Hz ve üstünde iki, üç tazelemede bir); 96 karelik eski döngüde ve hareket azaltmada yarı hız */
       mxC += (mx - mxC) * a; myC += (my - myC) * a;
       yS = yS === null ? y : yS + (y - yS) * (1 - Math.exp(-dt * 13)); if (Math.abs(y - yS) < .2) yS = y;   /* tekerlek sayfayı basamak basamak kaydırsa da dönüş akar */
-      var eK = 1 - .55 * cl(cur.f, 0, 1), egik = { rx: cur.rx + myC * .04 * eK, rz: cur.rz - mxC * .05 * eK };   /* imlece doğru hafifçe eğilir, yakın planda daha az */
+      var eK = 1 - .55 * cl(cur.f, 0, 1), egik = { rx: cur.rx + myC * .012 * eK, rz: cur.rz - mxC * .05 * eK };   /* imlece doğru hafifçe yana eğilir, yakın planda daha az; öne arkaya eğilse taşın boyu değişmiş gibi görünürdü */
       var donuyor = doner(sec), ham, faz, ek = cur.ry + yS * .0008 + kanon(egik).w, kac = (t_.per < .0105 ? Math.round(1 / t_.per / 60) : 1) * (video ? 1 : 2) * (RM ? 2 : 1), ad1 = pi / FN / kac, oto, dEk;
       if (aci === null) { aci = turn + ek; sonTur = turn; sonEk = ek; }
       dEk = ek - sonEk; sonEk = ek;
@@ -1562,10 +1562,11 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       'uniform mat4 uFi;uniform mat3 uF2W;uniform vec4 uBi;uniform vec3 uRenk;uniform int uIz;',
       'float dGov(vec3 p){float l=length(p.xy);float up=pow(max(0.0,p.y/max(l,0.001)),2.2);float ht=mix(0.09,0.066-0.010*up,uBi.x);float hw=mix(0.235,0.098-0.030*up,uBi.x)*uBi.y;',
       ' vec2 a=vec2(ht,hw);vec2 q=vec2(l-mix(1.09,1.0+ht,uBi.x),p.z);float k=length(q/a);return k*(k-1.0)/max(length(q/(a*a)),0.001);}',
-      'float dPar(vec3 q,vec2 a,vec2 b){vec2 e=b-a;vec2 w=q.xy-a;float h=clamp(dot(w,e)/dot(e,e),0.0,1.0);return length(vec3(w-e*h,q.z));}',
-      'float dBas(vec3 p){float l=length(p.xz);float an=mod(atan(p.z,p.x),1.0471976)-0.5235988;vec3 q=vec3(l*cos(an),p.y,l*sin(an));',
-      ' float d=min(dPar(q,vec2(0.045,1.09),vec2(0.15,1.22)),dPar(q,vec2(0.15,1.22),vec2(0.30,1.375)));d=min(d,min(dPar(q,vec2(0.30,1.375),vec2(0.392,1.475)),dPar(q,vec2(0.392,1.475),vec2(0.408,1.525))));',
-      ' d=min(d,dPar(q,vec2(0.408,1.525),vec2(0.338,1.588)))-0.0155;return min(d,min(length(vec2(l-0.262,p.y-1.335)),length(vec2(l-0.118,p.y-1.185)))-0.0122);}',
+      'float dPar(vec2 q,vec2 a,vec2 b){vec2 e=b-a;vec2 w=q-a;float h=clamp(dot(w,e)/dot(e,e),0.0,1.0);return length(w-e*h);}',
+      'float dBas(vec3 p){float l=length(p.xz);float an=mod(atan(p.z,p.x),1.0471976)-0.5235988;vec2 q=vec2(l*cos(an),p.y);',
+      ' float d=min(dPar(q,vec2(0.045,1.085),vec2(0.060,1.175)),dPar(q,vec2(0.060,1.175),vec2(0.100,1.238)));d=min(d,min(dPar(q,vec2(0.100,1.238),vec2(0.376,1.476)),dPar(q,vec2(0.376,1.476),vec2(0.3865,1.500))));',
+      ' d=min(d,min(dPar(q,vec2(0.3865,1.500),vec2(0.376,1.5215)),dPar(q,vec2(0.376,1.5215),vec2(0.342,1.545))));vec2 f=vec2(d,l*sin(an));float k=length(f/vec2(0.0078,0.0148));d=k*(k-1.0)/max(length(f/vec2(0.0000608,0.000219)),0.001);',
+      ' return min(d,min(length(vec2(l-0.289,p.y-1.3972))-0.0115,length(vec2(l-0.129,p.y-1.2594))-0.0110));}',
       'float dTas(vec3 p){vec2 q=vec2(length(p.xz),p.y-1.50-uBi.w)/0.39;return max(max(q.x*0.5664+q.y*0.8241-0.5829,q.x*0.6528-q.y*0.7576-0.6680),q.y-0.3155)*0.39;}',
       'vec3 yon(vec3 p,float b){vec2 e=vec2(0.002,0.0);if(b<1.5)return normalize(vec3(dGov(p+e.xyy)-dGov(p-e.xyy),dGov(p+e.yxy)-dGov(p-e.yxy),dGov(p+e.yyx)-dGov(p-e.yyx)));',
       ' return normalize(vec3(dBas(p+e.xyy)-dBas(p-e.xyy),dBas(p+e.yxy)-dBas(p-e.yxy),dBas(p+e.yyx)-dBas(p-e.yyx)));}'].join('\n');
@@ -1670,16 +1671,24 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     var yT = DG + (1 - RT) * TA, yS = DG + TA * (1 - RS * C22), yH = -DG - PA * (1 - RH * C22), yC = -DG - PA;
     var pt = function (r, a, y) { return [r * Math.cos(a), y, r * Math.sin(a)]; };
     var glintPts = [];
-    function diamondGeo() {
+    /* kuşak yayı: S tepeli fasetin düzlemi yarıçapı 1 olan silindirle kesişir */
+    function yay(S, A, B, a, b, n) {
+      var u = [A[0] - S[0], A[1] - S[1], A[2] - S[2]], v = [B[0] - S[0], B[1] - S[1], B[2] - S[2]], x = u[1] * v[2] - u[2] * v[1], y = u[2] * v[0] - u[0] * v[2], z = u[0] * v[1] - u[1] * v[0], w = x * S[0] + y * S[1] + z * S[2], O = [A], i, t;
+      for (i = 1; i < n; i++) { t = a + (b - a) * i / n; O.push([Math.cos(t), (w - x * Math.cos(t) - z * Math.sin(t)) / y, Math.sin(t)]); }
+      O.push(B); return O;
+    }
+    function diamondGeo(bol) {   /* bol: kuşağın sekizde birinin yarısı kaç parça; 16 köşeli kuşak dönerken eni oynatırdı */
       var tris = [], k;
       for (k = 0; k < 8; k++) {
         var a = k * Math.PI / 4, a2 = a + Math.PI / 8, a3 = a + Math.PI / 4, am = a - Math.PI / 8;
         var Tk = pt(RT, a, yT), Tk1 = pt(RT, a3, yT), Sk = pt(RS, a2, yS), Sm = pt(RS, am, yS);
         var G0 = pt(1, a, DG), G1 = pt(1, a2, DG), G2 = pt(1, a3, DG), B0 = pt(1, a, -DG), B1 = pt(1, a2, -DG), B2 = pt(1, a3, -DG);
         var Hk = pt(RH, a2, yH), Hm = pt(RH, am, yH), TC = [0, yT, 0], CU = [0, yC, 0];
-        tris.push([TC, Tk, Tk1], [Tk, Tk1, Sk], [Tk, Sm, G0], [Tk, G0, Sk], [Sk, G0, G1], [Sk, G1, G2],
-          [G0, G1, B1], [G0, B1, B0], [G1, G2, B2], [G1, B2, B1],
-          [Hk, B0, B1], [Hk, B1, B2], [CU, Hk, B0], [CU, B0, Hm]);
+        tris.push([TC, Tk, Tk1], [Tk, Tk1, Sk], [Tk, Sm, G0], [Tk, G0, Sk], [CU, Hk, B0], [CU, B0, Hm]);
+        [[a, a2, G0, G1, B0, B1], [a2, a3, G1, G2, B1, B2]].forEach(function (y) {
+          var U = yay(Sk, y[2], y[3], y[0], y[1], bol), E = yay(Hk, y[4], y[5], y[0], y[1], bol);
+          for (var i = 0; i < bol; i++) tris.push([Sk, U[i], U[i + 1]], [Hk, E[i], E[i + 1]], [U[i], U[i + 1], E[i + 1]], [U[i], E[i + 1], E[i]]);
+        });
         glintPts.push(Tk, Sk, G1);
       }
       var P = new Float32Array(tris.length * 9), N = new Float32Array(tris.length * 9);
@@ -1746,11 +1755,12 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       ' return col+ic*(1.0-F)*vec3(1.05,1.05,1.06);}'].join('\n');
     var SON = ['#include <tonemapping_fragment>', '#include <encodings_fragment>', '}'].join('\n');
     function tasU(ek) { var o = { uKc: uK.uKc, uKu: uK.uKu, uKv: uK.uKv, uKr: uK.uKr, uFi: uF.uFi, uF2W: uF.uF2W, uBi: uF.uBi, uRenk: uF.uRenk, uIz: uF.uIz }; for (var q in ek) o[q] = ek[q]; return o; }
+    /* kuşağa doğru en karanlık faset bile biraz ışık alır, kuşak ince parlak bir çizgidir: kenar hiçbir açıda zemine karışmaz, taşın boyu dönerken sabit görünür */
     var diaMat = new THREE.ShaderMaterial({
       defines: { NK: KUTU.length, IZ: IZ, BOUNCES: Q.b, NPL: planes.length },
       uniforms: tasU({ uCamL: { value: new THREE.Vector3() }, uL2W: { value: new THREE.Matrix3() }, uPl: { value: planes }, uB: { value: Q.b }, uYer: { value: new THREE.Vector4(0, 1.5, 0, .39) } }),
       vertexShader: 'varying vec3 vP;varying vec3 vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-      fragmentShader: TAS + '\nuniform vec3 uCamL;uniform mat3 uL2W;uniform vec4 uYer;varying vec3 vP;varying vec3 vN;\nvoid main(){gl_FragColor=vec4(tas(vP,normalize(vN),uCamL,uL2W,uYer.xyz,uYer.w),1.0);\n' + SON
+      fragmentShader: TAS + '\nuniform vec3 uCamL;uniform mat3 uL2W;uniform vec4 uYer;varying vec3 vP;varying vec3 vN;\nvoid main(){vec3 c=tas(vP,normalize(vN),uCamL,uL2W,uYer.xyz,uYer.w);vec3 v=normalize(vP-uCamL);vec3 g=vec3(vP.x,0.0,vP.z);g-=dot(g,v)*v;float k=smoothstep(0.76,0.98,length(g));c=max(c,vec3(0.93,0.97,1.04)*(0.17+(abs(vN.y)<0.02?0.30:0.0))*k);gl_FragColor=vec4(c,1.0);\n' + SON
     });
     /* küçük taşlar: aS = merkez x, y · yatış · boy */
     var kisaPl = [planes[0]], adimP = tierName === 'lo' ? 3 : 7;
@@ -1769,20 +1779,30 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     var band = new THREE.Mesh(bandGeo(Q.seg, Q.prof), bandMat); band.morphTargetInfluences = [1]; focus.add(band);
 
     var GY = 1.50, GR = 0.39; /* taşın kuşak yüksekliği ve yarıçapı */
+    /* tırnak: taşın altından kuşağa, oradan taca taşa yapışık çıkan yassı tel. Kuşakta taştan yalnız .004 taşar: dışarı taşan altı tel, yüzük döndükçe yuvayı
+       genişletip daraltır, taş büyüyüp küçülüyor gibi görünürdü. Kesiti elips (a: taştan dışa, b: yana), ucu yuvarlak pençe */
+    var TEL = new THREE.CatmullRomCurve3([[.045, 1.085], [.06, 1.175], [.1, 1.238], [.2, 1.3243], [.3, 1.4105], [.376, 1.476], [.3865, 1.5], [.376, 1.5215], [.342, 1.545]].map(function (p) { return new THREE.Vector3(p[0], p[1], 0); })), TELL = TEL.getLength();
+    function tirnak(dx, dz, n, m) {
+      var P = [], I = [], i, j;
+      for (i = 0; i <= n; i++) {
+        var u = i < n - 8 ? i / (n - 8) * (1 - .016 / TELL) : 1 - .016 / TELL * (1 - Math.sin((i - n + 8) / 8 * Math.PI / 2)), c = TEL.getPointAt(u), t = TEL.getTangentAt(u), ka = (1 - u) * TELL;
+        var uc = smooth(cl(1 - (ka - .02) / .04, 0, 1)), ta = smooth(cl(u * TELL / .16, 0, 1)), kp = Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, 1 - ka / .016), 2))), a = (.0115 + (.0078 - .0115) * ta + .0026 * uc) * kp, b = (.0115 + (.0148 - .0115) * ta + .0028 * uc) * kp;
+        for (j = 0; j < m; j++) { var w = j / m * Math.PI * 2, x = c.x + a * Math.cos(w) * t.y, y = c.y - a * Math.cos(w) * t.x, z = b * Math.sin(w); P.push(x * dx - z * dz, y, x * dz + z * dx); }
+      }
+      for (i = 0; i < n; i++) for (j = 0; j < m; j++) { var p = i * m + j, q = i * m + (j + 1) % m; I.push(p, p + m, q, q, p + m, q + m); }
+      var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+    }
     var headParts = [];
     for (var k = 0; k < 6; k++) {
       var ps = k * Math.PI / 3 + Math.PI / 6, dx = Math.cos(ps), dz = Math.sin(ps);
-      var V = function (r, y) { return new THREE.Vector3(dx * r, y, dz * r); };
-      var curve = new THREE.CatmullRomCurve3([V(0.045, 1.09), V(0.15, 1.22), V(0.30, 1.375), V(0.392, 1.475), V(0.408, 1.525), V(0.372, 1.572), V(0.335, 1.588)]);
-      headParts.push(new THREE.TubeGeometry(curve, Q.tube, 0.0155, 8, false));
-      var tip = new THREE.SphereGeometry(0.0205, 10, 8); tip.scale(1.25, .8, 1.25); tip.translate(dx * 0.338, 1.588, dz * 0.338); headParts.push(tip);
+      headParts.push(tirnak(dx, dz, Q.tube * 2, tierName === 'lo' ? 8 : 14));
     }
-    var gal1 = new THREE.TorusGeometry(0.262, 0.0125, 8, 64); gal1.rotateX(Math.PI / 2); gal1.translate(0, 1.335, 0); headParts.push(gal1);
-    var gal2 = new THREE.TorusGeometry(0.118, 0.012, 8, 40); gal2.rotateX(Math.PI / 2); gal2.translate(0, 1.185, 0); headParts.push(gal2);
+    var gal1 = new THREE.TorusGeometry(0.289, 0.0115, 10, 96); gal1.rotateX(Math.PI / 2); gal1.translate(0, 1.3972, 0); headParts.push(gal1);
+    var gal2 = new THREE.TorusGeometry(0.129, 0.011, 8, 56); gal2.rotateX(Math.PI / 2); gal2.translate(0, 1.2594, 0); headParts.push(gal2);
     var head = new THREE.Mesh(merge(headParts), metal); focus.add(head);
 
-    var dGeo = diamondGeo();
-    var diamond = new THREE.Mesh(dGeo, diaMat); diamond.position.y = GY; diamond.scale.setScalar(GR); focus.add(diamond);
+    var dGeo = diamondGeo(1);
+    var diamond = new THREE.Mesh(diamondGeo(tierName === 'lo' ? 2 : 4), diaMat); diamond.position.y = GY; diamond.scale.setScalar(GR); focus.add(diamond);
 
     /* ışıltı yıldızları: ISI'deki noktalar, parlaklıkları her karede oradan gelir */
     var gN = ISI.P.length, gp = new Float32Array(gN * 3), gv = new Float32Array(gN), gg = new Float32Array(gN * 2), gi;
@@ -1791,7 +1811,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
     gGeo.setAttribute('position', new THREE.BufferAttribute(gp, 3)); gGeo.setAttribute('aG', new THREE.BufferAttribute(gg, 2)); gGeo.setAttribute('aV', gvA);
     var gMat = new THREE.ShaderMaterial({
       uniforms: { uS: { value: 30 }, uD: { value: 1 } },
-      vertexShader: 'attribute vec2 aG;attribute float aV;uniform float uS;uniform float uD;varying float vI;varying vec3 vR;void main(){vI=aV;vR=aG.y<0.5?vec3(1.0,0.98,0.94):aG.y<1.5?vec3(0.745,0.84,1.0):vec3(1.0,0.80,0.63);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.0);if(aV<0.04)p=vec4(2.0,2.0,2.0,1.0);gl_Position=p;gl_PointSize=clamp(uS*aG.x,9.0,150.0)*(0.3+0.7*aV)*uD;}',
+      vertexShader: 'attribute vec2 aG;attribute float aV;uniform float uS;uniform float uD;varying float vI;varying vec3 vR;void main(){vI=aV;vR=aG.y<0.5?vec3(1.0,0.98,0.94):aG.y<1.5?vec3(0.745,0.84,1.0):vec3(1.0,0.80,0.63);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.0);if(aV<0.04)p=vec4(2.0,2.0,2.0,1.0);gl_Position=p;gl_PointSize=clamp(uS*aG.x,9.0,130.0)*(0.82+0.18*aV)*uD;}',
       fragmentShader: ['varying float vI;varying vec3 vR;void main(){vec2 p=abs(gl_PointCoord*2.0-1.0);float r=length(p);',
         'float a=exp(-r*r*90.0)+0.22*exp(-r*r*14.0)+0.8*(exp(-p.x*46.0-p.y*4.2)+exp(-p.y*46.0-p.x*4.2))+0.25*exp(-abs(p.x-p.y)*40.0-r*7.0);',
         'a=min(1.0,a)*clamp((1.0-r)*4.0,0.0,1.0);gl_FragColor=vec4(mix(vR,vec3(1.0),min(1.0,a*1.1)),a*vI);}'].join('\n'),
@@ -1909,7 +1929,7 @@ footer{position:relative;z-index:1;background:var(--ink);border-top:1px solid va
       var ac = smooth(cl((now - t0 - 900) / 1500, 0, 1));   /* açılış görüntüsü silinirken yüzük yerinde durur */
       turn += dt * cur.sp * ac * (RM ? 0.6 : 1);      /* cihazda hareket azaltılmışsa daha yavaş döner, imleci izlemez */
       mxC += (mx * ac - mxC) * a; myC += (my * ac - myC) * a;
-      rig.rotation.set(cur.rx + myC * 0.07, 0, cur.rz - mxC * 0.05);
+      rig.rotation.set(cur.rx + myC * 0.012, 0, cur.rz - mxC * 0.05);
       spin.rotation.y = turn + cur.ry + y * 0.0008;
       focus.position.y = -(0.25 + cur.f * 1.25);
       var s = cur.sz / CH * VIS / 2.36; rig.scale.setScalar(s);
